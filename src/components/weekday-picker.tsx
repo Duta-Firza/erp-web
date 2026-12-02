@@ -16,7 +16,7 @@ interface WeekdayPickerProps {
   error?: string
   /** The selected ISO weekdays. */
   value: readonly number[]
-  onChange: (value: number[]) => void
+  onChange: (value: IsoWeekday[]) => void
   disabled?: boolean
   className?: string
 }

@@ -30,7 +30,8 @@
       "companyProfile": "Perusahaan saya",
       "companyAccess": "Akses",
       "companyAudit": "Log audit",
-      "groupAudit": "Audit"
+      "groupAudit": "Audit",
+      "companySettings": "Pengaturan"
     }
   },
   "pages": {
@@ -68,7 +69,8 @@
       "companyProfileDescription": "Profil resmi perusahaan",
       "company": "Perusahaan aktif",
       "companyAccessDescription": "Siapa memegang peran admin di perusahaan ini",
-      "companyAuditDescription": "Riwayat perubahan di perusahaan ini"
+      "companyAuditDescription": "Riwayat perubahan di perusahaan ini",
+      "companySettingsDescription": "Hari kerja, zona waktu, dan bahasa"
     }
   },
   "states": {
@@ -165,7 +167,8 @@
     "TENANT_FORBIDDEN": "Anda tidak memiliki akses ke perusahaan ini.",
     "AUDIT_RANGE_INVALID": "Tanggal mulai harus sebelum tanggal akhir.",
     "AUDIT_RANGE_TOO_LONG": "Rentang tanggal paling lama 1 tahun.",
-    "INVALID_CURSOR": "Daftar telah berubah. Muat ulang, lalu coba lagi."
+    "INVALID_CURSOR": "Daftar telah berubah. Muat ulang, lalu coba lagi.",
+    "WORK_WEEK_EMPTY": "Pilih minimal satu hari kerja."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

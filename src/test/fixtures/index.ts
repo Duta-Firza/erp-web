@@ -32,6 +32,8 @@ export const ids = {
 /** Permissions of the company_admin system role (IAM-05). */
 export const companyAdminPermissions: PermissionCode[] = [
   'org.company.read',
+  'org.company_settings.read',
+  'org.company_settings.update',
   'iam.role.read',
   'iam.role_assignment.read',
   'iam.role_assignment.manage',
@@ -41,6 +43,7 @@ export const companyAdminPermissions: PermissionCode[] = [
 /** Permissions of the hr_admin system role (IAM-05). */
 export const hrAdminPermissions: PermissionCode[] = [
   'org.company.read',
+  'org.company_settings.read',
   'iam.role.read',
   'iam.role_assignment.read',
 ]

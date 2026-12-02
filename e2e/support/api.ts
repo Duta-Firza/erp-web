@@ -12,6 +12,7 @@ import type {
   CompanyMemberRoles,
   CompanyRoleAssignment,
   CompanyRoleAssignmentList,
+  CompanySettings,
   CreateCompanyRequest,
   CreateCompanyRoleAssignmentRequest,
   CreateGroupRoleAssignmentRequest,
@@ -23,6 +24,7 @@ import type {
   MeResponse,
   PermissionCode,
   UpdateCompanyRequest,
+  UpdateCompanySettingsRequest,
   UpdateGroupSettingsRequest,
   UserList,
   UserRef,
@@ -137,6 +139,8 @@ export class MockApi {
       ],
     ],
   ])
+  /** Company settings (ORG-07) by company ID, without the timezone (it lives on the company). */
+  companySettings = new Map<string, Omit<CompanySettings, 'timezone'>>()
   /** Every request the page sent to the API, in order. */
   readonly requests: { method: string; path: string; search: string; body: unknown }[] = []
   private readonly handlers: RegisteredHandler[] = []
@@ -191,6 +195,7 @@ export class MockApi {
     this.registerGroupAdmins()
     this.registerCompanies()
     this.registerTenant()
+    this.registerCompanySettings()
     this.registerCompanyRoles()
     this.registerAudit()
   }
@@ -248,6 +253,41 @@ export class MockApi {
     })
   }
 
+  private registerCompanySettings(): void {
+    const settingsOf = (companyId: string): CompanySettings => {
+      const company = this.companies.find((candidate) => candidate.id === companyId)
+      const stored = this.companySettings.get(companyId) ?? {
+        workWeek: [1, 2, 3, 4, 5],
+        defaultLocale: this.groupSettings.defaultLocale,
+      }
+      return { ...stored, timezone: company?.defaultTimezone ?? 'Asia/Jakarta' }
+    }
+    this.on('GET', '/api/v1/company-settings', (request) =>
+      this.requireTenant(request, 'org.company_settings.read', (companyId) => ({
+        json: settingsOf(companyId) satisfies CompanySettings,
+      })),
+    )
+    this.on('PATCH', '/api/v1/company-settings', (request) =>
+      this.requireTenant(request, 'org.company_settings.update', (companyId) => {
+        const { timezone, ...changes } = request.body as UpdateCompanySettingsRequest
+        if (changes.workWeek?.length === 0) {
+          return {
+            status: 422,
+            json: {
+              ...problem(422, 'WORK_WEEK_EMPTY'),
+              errors: [{ path: 'workWeek', code: 'WORK_WEEK_EMPTY', message: 'WORK_WEEK_EMPTY' }],
+            },
+          }
+        }
+        const { timezone: _timezone, ...current } = settingsOf(companyId)
+        this.companySettings.set(companyId, { ...current, ...changes })
+        const company = this.companies.find((candidate) => candidate.id === companyId)
+        if (company && timezone) company.defaultTimezone = timezone
+        return { json: settingsOf(companyId) satisfies CompanySettings }
+      }),
+    )
+  }
+
   private registerCompanyRoles(): void {
     const permissionsOf = (roles: string[]): PermissionCode[] => [
       ...new Set([
@@ -266,19 +306,7 @@ export class MockApi {
         entry.permissions = permissionsOf(held)
       }
     }
-    const tenant = (
-      request: MockRequest,
-      permission: PermissionCode,
-      respond: (companyId: string) => MockResponse,
-    ): MockResponse => {
-      if (!this.me) return problemResponse(401, 'UNAUTHENTICATED')
-      const companyId = request.request.headers()['x-company-id']
-      if (!companyId) return problemResponse(403, 'TENANT_REQUIRED')
-      const company = this.me.companies.find((candidate) => candidate.id === companyId)
-      if (!company) return problemResponse(403, 'TENANT_FORBIDDEN')
-      if (!company.permissions.includes(permission)) return problemResponse(403, 'FORBIDDEN')
-      return respond(companyId)
-    }
+    const tenant = this.requireTenant.bind(this)
     this.on('GET', '/api/v1/role-assignments', (request) =>
       tenant(request, 'iam.role_assignment.read', (companyId) => {
         const role = request.url.searchParams.get('roleCode')
@@ -597,6 +625,24 @@ export class MockApi {
       return problemResponse(403, 'FORBIDDEN')
     }
     return respond()
+  }
+
+  /**
+   * Answers like the API's tenant guard: 401 without a session, 403 without `X-Company-Id`, for a
+   * company the user cannot open, or without the permission there.
+   */
+  requireTenant(
+    request: MockRequest,
+    permission: PermissionCode,
+    respond: (companyId: string) => MockResponse | Promise<MockResponse>,
+  ): MockResponse | Promise<MockResponse> {
+    if (!this.me) return problemResponse(401, 'UNAUTHENTICATED')
+    const companyId = request.request.headers()['x-company-id']
+    if (!companyId) return problemResponse(403, 'TENANT_REQUIRED')
+    const company = this.me.companies.find((candidate) => candidate.id === companyId)
+    if (!company) return problemResponse(403, 'TENANT_FORBIDDEN')
+    if (!company.permissions.includes(permission)) return problemResponse(403, 'FORBIDDEN')
+    return respond(companyId)
   }
 
   signOut(): void {

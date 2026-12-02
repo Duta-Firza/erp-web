@@ -9,7 +9,13 @@ conflicts. Docs, specs, ADRs, progress and devlogs live in the superproject only
 
 ## Status
 
-Empty skeleton. The React application, its commands and its CI are created in FND-06 to FND-09.
+Web skeleton in place (FND-06): Vite, React, TypeScript, TanStack Router and Query, Tailwind CSS 4 with
+shadcn/ui, i18next (`id`/`en`), the PWA manifest and service worker, Biome, Vitest with MSW, and
+Playwright at 360, 768 and 1280 px. The design foundation and app shell (FND-08), CI (FND-09) and the
+generated API client (FND-07) come next. Commands and layout are in [README.md](README.md).
+
+Before you push, run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm test:e2e`.
+When you add a route, add it to `e2e/routes.ts` so the responsive check covers it.
 
 ## Stack
 

@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "Duta Firza ERP",
+    "tagline": "Attendance and leave for every Duta Firza Group company."
+  },
+  "home": {
+    "title": "Welcome",
+    "description": "The app foundation is ready. Attendance and leave features are being prepared for you."
+  },
+  "language": {
+    "label": "Language",
+    "id": "Bahasa Indonesia",
+    "en": "English"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to Home"
+  }
+}

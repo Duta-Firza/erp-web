@@ -24,6 +24,8 @@ export const PermissionCode = {
   orgdepartmentread: 'org.department.read',
   orggroup_settingsread: 'org.group_settings.read',
   orggroup_settingsupdate: 'org.group_settings.update',
+  orgpositionmanage: 'org.position.manage',
+  orgpositionread: 'org.position.read',
   orgwork_locationmanage: 'org.work_location.manage',
   orgwork_locationread: 'org.work_location.read',
   platformaudit_logread: 'platform.audit_log.read',

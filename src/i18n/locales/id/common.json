@@ -33,7 +33,8 @@
       "groupAudit": "Audit",
       "companySettings": "Pengaturan",
       "workLocations": "Lokasi kerja",
-      "departments": "Departemen"
+      "departments": "Departemen",
+      "positions": "Jabatan dan level"
     }
   },
   "pages": {
@@ -74,7 +75,8 @@
       "companyAuditDescription": "Riwayat perubahan di perusahaan ini",
       "companySettingsDescription": "Hari kerja, zona waktu, dan bahasa",
       "workLocationsDescription": "Kantor dan lokasi untuk absensi",
-      "departmentsDescription": "Struktur departemen"
+      "departmentsDescription": "Struktur departemen",
+      "positionsDescription": "Nama jabatan dan level senioritas"
     }
   },
   "states": {
@@ -184,7 +186,19 @@
     "DEPARTMENT_ALREADY_ARCHIVED": "Departemen ini sudah diarsipkan.",
     "DEPARTMENT_NOT_ARCHIVED": "Departemen ini tidak sedang diarsipkan.",
     "DEPARTMENT_NOT_FOUND": "Departemen tidak ditemukan.",
-    "DEPARTMENT_ARCHIVED": "Departemen ini diarsipkan. Pilih departemen yang aktif."
+    "DEPARTMENT_ARCHIVED": "Departemen ini diarsipkan. Pilih departemen yang aktif.",
+    "POSITION_CODE_TAKEN": "Kode ini sudah dipakai jabatan lain di perusahaan ini, termasuk yang diarsipkan.",
+    "POSITION_IN_USE": "Jabatan ini masih dipegang pegawai aktif.",
+    "POSITION_ALREADY_ARCHIVED": "Jabatan ini sudah diarsipkan.",
+    "POSITION_NOT_ARCHIVED": "Jabatan ini tidak sedang diarsipkan.",
+    "POSITION_NOT_FOUND": "Jabatan tidak ditemukan.",
+    "POSITION_ARCHIVED": "Jabatan ini diarsipkan. Pilih jabatan yang aktif.",
+    "JOB_LEVEL_NAME_TAKEN": "Nama level ini sudah dipakai di perusahaan ini.",
+    "JOB_LEVEL_IN_USE": "Masih ada pegawai aktif dengan jabatan di level ini.",
+    "JOB_LEVEL_ALREADY_ARCHIVED": "Level ini sudah diarsipkan.",
+    "JOB_LEVEL_NOT_ARCHIVED": "Level ini tidak sedang diarsipkan.",
+    "JOB_LEVEL_NOT_FOUND": "Level tidak ditemukan.",
+    "JOB_LEVEL_ARCHIVED": "Level ini diarsipkan. Pilih level yang aktif."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

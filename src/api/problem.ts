@@ -45,6 +45,16 @@ export function isApiProblem(error: unknown): error is ApiProblem {
   return error instanceof ApiProblem
 }
 
+/**
+ * A number from the problem document's extension members, for example the `activeEmployees` count
+ * of `POSITION_IN_USE`. 0 when the error is not a problem or the member is missing.
+ */
+export function problemNumber(error: unknown, member: string): number {
+  if (!isApiProblem(error) || typeof error.body !== 'object' || error.body === null) return 0
+  const value: unknown = Reflect.get(error.body, member)
+  return typeof value === 'number' ? value : 0
+}
+
 /** Whether a parsed response body has the shape of a problem document. */
 export function isProblemDocument(body: unknown): body is Problem {
   if (typeof body !== 'object' || body === null) return false

@@ -3,6 +3,8 @@ export * from './company/company';
 export * from './departments/departments';
 export * from './group/group';
 export * from './health/health';
+export * from './job-levels/job-levels';
 export * from './me/me';
 export * from './org/org';
+export * from './positions/positions';
 export * from './work-locations/work-locations';

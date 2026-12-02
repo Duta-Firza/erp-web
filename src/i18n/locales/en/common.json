@@ -33,7 +33,8 @@
       "groupAudit": "Audit",
       "companySettings": "Settings",
       "workLocations": "Work locations",
-      "departments": "Departments"
+      "departments": "Departments",
+      "positions": "Positions and levels"
     }
   },
   "pages": {
@@ -74,7 +75,8 @@
       "companyAuditDescription": "The change history of this company",
       "companySettingsDescription": "Work week, timezone and language",
       "workLocationsDescription": "Offices and sites for attendance",
-      "departmentsDescription": "Department structure"
+      "departmentsDescription": "Department structure",
+      "positionsDescription": "Job titles and seniority levels"
     }
   },
   "states": {
@@ -184,7 +186,19 @@
     "DEPARTMENT_ALREADY_ARCHIVED": "This department is already archived.",
     "DEPARTMENT_NOT_ARCHIVED": "This department is not archived.",
     "DEPARTMENT_NOT_FOUND": "The department was not found.",
-    "DEPARTMENT_ARCHIVED": "This department is archived. Choose an active department."
+    "DEPARTMENT_ARCHIVED": "This department is archived. Choose an active department.",
+    "POSITION_CODE_TAKEN": "Another position in this company already uses this code, archived ones included.",
+    "POSITION_IN_USE": "Active employees still hold this position.",
+    "POSITION_ALREADY_ARCHIVED": "This position is already archived.",
+    "POSITION_NOT_ARCHIVED": "This position is not archived.",
+    "POSITION_NOT_FOUND": "The position was not found.",
+    "POSITION_ARCHIVED": "This position is archived. Choose an active position.",
+    "JOB_LEVEL_NAME_TAKEN": "Another level in this company already has this name.",
+    "JOB_LEVEL_IN_USE": "Active employees hold a position at this level.",
+    "JOB_LEVEL_ALREADY_ARCHIVED": "This level is already archived.",
+    "JOB_LEVEL_NOT_ARCHIVED": "This level is not archived.",
+    "JOB_LEVEL_NOT_FOUND": "The level was not found.",
+    "JOB_LEVEL_ARCHIVED": "This level is archived. Choose an active level."
   },
   "notFound": {
     "title": "Page not found",

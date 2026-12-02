@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm (version from packageManager)
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint and format (Biome)
+        run: pnpm exec biome ci .
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit and component tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+        env:
+          # The e2e suite covers the component gallery. This build is tested, not deployed.
+          VITE_ENABLE_SHOWCASE: "true"
+
+      - name: Check that the generated route tree is committed
+        run: git diff --exit-code -- src/routeTree.gen.ts
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: End-to-end, responsive and accessibility tests
+        run: pnpm test:e2e
+        env:
+          PLAYWRIGHT_SKIP_BUILD: "1"
+
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+      - name: Upload screenshots (360, 768 and 1280 px)
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: test-results/screenshots/
+          retention-days: 14
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level high

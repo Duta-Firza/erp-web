@@ -27,6 +27,13 @@ test('the web app manifest describes an installable app', async ({ page, request
   )
 })
 
+test('the service worker never precaches or caches map tiles', async ({ request }) => {
+  const worker = await (await request.get('/sw.js')).text()
+  expect(worker).toContain('precacheAndRoute')
+  // Only the precache and the navigation fallback: no runtime caching of cross-origin requests.
+  expect(worker).not.toMatch(/openstreetmap|CacheFirst|StaleWhileRevalidate|NetworkFirst/)
+})
+
 test.describe('offline app shell', () => {
   test.use({ serviceWorkers: 'allow' })
 

@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import type { MeResponse } from '../src/api/generated/model'
 import { ids, meFixtures } from '../src/test/fixtures'
-import { jobLevelIds, positionIds } from '../src/test/fixtures/positions'
+import { positionIds } from '../src/test/fixtures/positions'
 import { expect, test } from './support/test'
 
 // ORG-06: positions and job levels.
@@ -71,8 +71,8 @@ test('an HR admin adds a level and a position, then archives the position', asyn
 })
 
 test('a position or level held by active employees cannot be archived', async ({ page, api }) => {
-  api.activeEmployeeCounts.set(`${ids.df}:${positionIds.hrManager}`, 2)
-  api.activeEmployeeCounts.set(`${ids.df}:${jobLevelIds.staff}`, 1)
+  // Siti holds Manajer HR (one more is counted) and Dewi a Staf-level position.
+  api.activeEmployeeCounts.set(`${ids.df}:${positionIds.hrManager}`, 1)
   await page.goto('/df/settings/positions')
 
   await openItem(page, 'Daftar jabatan', 'Manajer HR')

@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { z } from 'zod'
@@ -17,16 +17,19 @@ import type {
   UpdateDepartmentRequest,
 } from '@/api/generated/model'
 import { problemMessage } from '@/api/problem-message'
+import { useActiveCompany } from '@/app/navigation'
 import { FormField } from '@/components/form-field'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { useCan } from '@/modules/iam/permissions'
+import { EmployeePickerField, type PickedEmployee } from '@/modules/people/employee-picker'
 import { buildTree, flattenTree, selfAndDescendantIds } from './tree'
 
 const FORM_ID = 'department-form'
 const CODE_PATTERN = /^[A-Z0-9-]{2,20}$/
-const fields = ['name', 'code', 'parentId'] as const
+const fields = ['name', 'code', 'parentId', 'headEmployeeId'] as const
 
 export type DepartmentFormMode =
   | { mode: 'create'; parentId: string | null }
@@ -83,6 +86,7 @@ export function DepartmentFormDialog({
           .transform((value) => value.toUpperCase())
           .pipe(z.string().regex(CODE_PATTERN, { error: t('departments.form.codeInvalid') })),
         parentId: z.string(),
+        headEmployeeId: z.custom<PickedEmployee | null>().optional(),
       }),
     [t],
   )
@@ -99,7 +103,12 @@ export function DepartmentFormDialog({
     }),
     [editing, form],
   )
+  const company = useActiveCompany()
+  // The head is chosen from the employees (PPL-01), so it needs the employee list.
+  const can = useCan()
+  const canPickHead = Boolean(company && can('people.employee.read', company.id))
   const {
+    control,
     register,
     handleSubmit,
     reset,
@@ -123,6 +132,7 @@ export function DepartmentFormDialog({
         if (dirtyFields.name) changes.name = values.name
         if (dirtyFields.code) changes.code = values.code
         if (dirtyFields.parentId) changes.parentId = parentId
+        if (dirtyFields.headEmployeeId) changes.headEmployeeId = values.headEmployeeId?.id ?? null
         saved = await update.mutateAsync({ id: editing.id, data: changes })
         toast.success(t('departments.form.saved', { name: saved.name }))
       } else {
@@ -193,6 +203,21 @@ export function DepartmentFormDialog({
             ))}
           </NativeSelect>
         </FormField>
+        {editing && canPickHead && (
+          <Controller
+            control={control}
+            name="headEmployeeId"
+            render={({ field }) => (
+              <EmployeePickerField
+                label={t('departments.form.head')}
+                description={t('departments.form.headHint')}
+                error={errors.headEmployeeId?.message}
+                value={field.value ?? null}
+                onChange={field.onChange}
+              />
+            )}
+          />
+        )}
       </form>
     </ResponsiveDialog>
   )

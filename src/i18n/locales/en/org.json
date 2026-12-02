@@ -280,8 +280,12 @@
       "parentNone": "None (top-level department)",
       "parentMoveHint": "Change the parent to move this department with its sub-departments.",
       "created": "{{name}} added.",
-      "saved": "Changes to {{name}} saved."
-    }
+      "saved": "Changes to {{name}} saved.",
+      "head": "Department head",
+      "headHint": "Optional and informational. An active employee of this company."
+    },
+    "headLabel": "Head",
+    "noHead": "Not set"
   },
   "masterData": {
     "required": "Required.",

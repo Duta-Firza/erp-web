@@ -31,6 +31,8 @@ export function department(
     code,
     name,
     parentId,
+    headEmployeeId: null,
+    head: null,
     archivedAt,
     createdAt: '2026-12-02T02:00:00Z',
     createdBy: null,

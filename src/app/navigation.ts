@@ -17,6 +17,7 @@ import {
   SettingsIcon,
   ShieldCheckIcon,
   SlidersHorizontalIcon,
+  UsersIcon,
 } from 'lucide-react'
 import type { MeCompany, MeResponse, PermissionCode } from '@/api/generated/model'
 import { can, hasGroupArea } from '@/modules/iam/permissions'
@@ -28,6 +29,7 @@ export type NavItemId =
   | 'attendance'
   | 'requests'
   | 'approvals'
+  | 'people'
   | 'companyProfile'
   | 'companySettings'
   | 'workLocations'
@@ -49,6 +51,7 @@ type CompanyPath =
   | '/$company/attendance'
   | '/$company/requests'
   | '/$company/approvals'
+  | '/$company/people'
   | '/$company/more'
   | '/$company/settings/company'
   | '/$company/settings/general'
@@ -112,6 +115,14 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: ListChecksIcon,
     group: 'main',
     visible: approvesSomething,
+  },
+  {
+    id: 'people',
+    to: '/$company/people',
+    icon: UsersIcon,
+    group: 'main',
+    permission: 'people.employee.read',
+    desktopOnly: true,
   },
   {
     id: 'companyProfile',

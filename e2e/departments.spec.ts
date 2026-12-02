@@ -131,7 +131,8 @@ test('a move under its own sub-department is explained', async ({ page, api }) =
 })
 
 test('archiving a department in use explains what to move first', async ({ page, api }) => {
-  api.activeEmployeeCounts.set(`${ids.df}:${departmentIds.finance}`, 3)
+  // Siti works in Keuangan; two more active employees are counted on top of her.
+  api.activeEmployeeCounts.set(`${ids.df}:${departmentIds.finance}`, 2)
   await page.goto('/df/settings/departments')
   await openDepartment(page, 'Keuangan')
   await detail(page, 'Keuangan').getByRole('button', { name: 'Arsipkan' }).click()
@@ -142,7 +143,9 @@ test('archiving a department in use explains what to move first', async ({ page,
   )
 })
 
-test('archives a leaf department and restores it', async ({ page }) => {
+test('archives a leaf department and restores it', async ({ page, api }) => {
+  // Nobody works in Akuntansi in this test.
+  api.employees.set(ids.df, [])
   await page.goto('/df/settings/departments')
   await openDepartment(page, 'Akuntansi')
   await detail(page, 'Akuntansi').getByRole('button', { name: 'Arsipkan' }).click()

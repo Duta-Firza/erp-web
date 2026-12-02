@@ -274,7 +274,7 @@ export const useCreateDepartment = <TError = ErrorType<Problem>,
 }
 
 /**
- * Name, code and parent. A move is audited as an update of parentId.
+ * Name, code, parent and head. A move is audited as an update of parentId. The head is informational and cleared when their employment ends.
  * @summary Update or move a department
  */
 export const updateDepartment = async (id: string,
@@ -328,7 +328,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateDepartmentMutationVariables = {id: string;data: UpdateDepartmentRequest}
 
     /**
- * Name, code and parent. A move is audited as an update of parentId.
+ * Name, code, parent and head. A move is audited as an update of parentId. The head is informational and cleared when their employment ends.
  * @summary Update or move a department
  */
 export const useUpdateDepartment = <TError = ErrorType<Problem>,

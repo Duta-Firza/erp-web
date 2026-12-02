@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { z } from 'zod'
@@ -30,11 +30,13 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Textarea } from '@/components/ui/textarea'
 import { normalizeTaxId } from '@/lib/npwp'
 import { useCan } from '@/modules/iam/permissions'
+import { LogoField } from '@/modules/platform/files/logo-field'
 
 const FORM_ID = 'company-form'
 const CODE_PATTERN = /^[A-Z][A-Z0-9]{1,9}$/
 const COLOR_PATTERN = /^#[0-9A-Fa-f]{6}$/
 const fields = [
+  'logoFileId',
   'code',
   'legalName',
   'displayName',
@@ -52,6 +54,8 @@ interface CompanyFormDialogProps {
   company?: Company
   /** Called with the created or updated company. */
   onSaved?: (company: Company) => void
+  /** The saved logo's presigned URL expired: refetch the company. */
+  onLogoError?: () => void
 }
 
 function emptyToNull(value: string): string | null {
@@ -68,6 +72,7 @@ export function CompanyFormDialog({
   onOpenChange,
   company,
   onSaved,
+  onLogoError,
 }: CompanyFormDialogProps) {
   const { t } = useTranslation('org')
   const { t: tc } = useTranslation()
@@ -88,6 +93,7 @@ export function CompanyFormDialog({
   const schema = useMemo(() => {
     const required = t('companies.form.required')
     return z.object({
+      logoFileId: z.string().nullable(),
       code: editing
         ? z.string()
         : z
@@ -127,6 +133,7 @@ export function CompanyFormDialog({
 
   const defaults = useMemo(
     () => ({
+      logoFileId: company?.logoFileId ?? null,
       code: company?.code ?? '',
       legalName: company?.legalName ?? '',
       displayName: company?.displayName ?? '',
@@ -140,10 +147,12 @@ export function CompanyFormDialog({
   )
 
   const {
+    control,
     register,
     handleSubmit,
     reset,
     setError,
+    watch,
     formState: { errors, isSubmitting, dirtyFields },
   } = useForm<z.input<typeof schema>, unknown, z.output<typeof schema>>({
     resolver: zodResolver(schema),
@@ -165,6 +174,7 @@ export function CompanyFormDialog({
       let saved: Company
       if (company) {
         const changes: UpdateCompanyRequest = {}
+        if (dirtyFields.logoFileId) changes.logoFileId = values.logoFileId
         if (dirtyFields.legalName) changes.legalName = values.legalName
         if (dirtyFields.displayName) changes.displayName = values.displayName
         if (dirtyFields.parentCompanyId) changes.parentCompanyId = optional.parentCompanyId
@@ -223,6 +233,29 @@ export function CompanyFormDialog({
       }
     >
       <form id={FORM_ID} noValidate onSubmit={onSubmit} className="grid gap-5">
+        {company ? (
+          <Controller
+            control={control}
+            name="logoFileId"
+            render={({ field }) => (
+              <LogoField
+                label={t('companies.form.logo')}
+                name={watch('displayName') || company.displayName}
+                initials={company.code.slice(0, 4)}
+                purpose="company_logo"
+                companyId={company.id}
+                savedFileId={company.logoFileId}
+                savedUrl={company.logoUrl}
+                value={field.value}
+                onChange={field.onChange}
+                onImageError={onLogoError}
+                error={errors.logoFileId?.message}
+              />
+            )}
+          />
+        ) : (
+          <p className="text-sm text-muted-foreground">{t('companies.form.logoLater')}</p>
+        )}
         {company ? (
           <div className="grid gap-1">
             <p className="text-sm font-medium">{t('companies.form.code')}</p>

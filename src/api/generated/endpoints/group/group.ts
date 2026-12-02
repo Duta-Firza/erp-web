@@ -610,7 +610,7 @@ export const getUpdateCompanyUrl = (id: string,) => {
 }
 
 /**
- * Any field except the code.
+ * Any field except the code. `logoFileId` sets or (null) removes the logo; the previous logo is deleted.
  * @summary Update a company
  */
 export const updateCompany = async (id: string,
@@ -664,7 +664,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateCompanyMutationVariables = {id: string;data: UpdateCompanyRequest}
 
     /**
- * Any field except the code.
+ * Any field except the code. `logoFileId` sets or (null) removes the logo; the previous logo is deleted.
  * @summary Update a company
  */
 export const useUpdateCompany = <TError = ErrorType<Problem>,
@@ -1450,7 +1450,7 @@ export const getUpdateGroupSettingsUrl = () => {
 }
 
 /**
- * Changes the name, default timezone or default language. Existing companies keep their timezone. Audited with before and after values.
+ * Changes the name, default timezone, default language or logo. Existing companies keep their timezone. Audited with before and after values.
  * @summary Update the group settings
  */
 export const updateGroupSettings = async (updateGroupSettingsRequest: UpdateGroupSettingsRequest, options?: Parameters<typeof apiFetch>[1]): Promise<GroupSettings> => {
@@ -1503,7 +1503,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateGroupSettingsMutationVariables = {data: UpdateGroupSettingsRequest}
 
     /**
- * Changes the name, default timezone or default language. Existing companies keep their timezone. Audited with before and after values.
+ * Changes the name, default timezone, default language or logo. Existing companies keep their timezone. Audited with before and after values.
  * @summary Update the group settings
  */
 export const useUpdateGroupSettings = <TError = ErrorType<Problem>,

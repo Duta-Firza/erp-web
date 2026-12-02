@@ -226,7 +226,15 @@
     "INVITATION_NOT_PENDING": "Undangan ini sudah tidak menunggu aktivasi. Muat ulang halaman.",
     "ACCOUNT_ALREADY_ACTIVE": "Akun orang ini sudah aktif, jadi undangan tidak diperlukan.",
     "USER_DISABLED": "Akun orang ini dinonaktifkan.",
-    "ALREADY_INVITED": "Ada undangan yang lebih baru dan masih menunggu aktivasi."
+    "ALREADY_INVITED": "Ada undangan yang lebih baru dan masih menunggu aktivasi.",
+    "FILE_TYPE_NOT_ALLOWED": "Jenis berkas ini tidak diizinkan.",
+    "FILE_TOO_LARGE": "Berkas terlalu besar.",
+    "FILE_CONTENT_MISMATCH": "Isi berkas tidak sesuai dengan jenisnya.",
+    "FILE_NOT_FOUND": "Berkas tidak ditemukan. Unggah ulang, lalu simpan lagi.",
+    "UPLOAD_NOT_FOUND": "Unggahan sudah kedaluwarsa. Silakan unggah ulang.",
+    "UPLOAD_INCOMPLETE": "Unggahan belum selesai. Silakan unggah ulang.",
+    "STORAGE_UNAVAILABLE": "Penyimpanan berkas sedang tidak tersedia. Silakan coba lagi nanti.",
+    "COMPANY_REQUIRED": "Perusahaan untuk berkas ini belum ditentukan."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

@@ -126,5 +126,19 @@
       "email": "Email",
       "fullName": "Nama lengkap"
     }
+  },
+  "logo": {
+    "upload": "Unggah logo",
+    "replace": "Ganti",
+    "remove": "Hapus",
+    "cancel": "Batalkan unggahan",
+    "uploading": "Mengunggah logo",
+    "hint": "PNG, JPEG, atau WebP, maksimal {{size}}. Gambar persegi paling rapi.",
+    "unsaved": "Perubahan logo tersimpan setelah Anda menekan Simpan.",
+    "typeNotAllowed": "Gunakan gambar PNG, JPEG, atau WebP.",
+    "tooLarge": "Ukuran gambar maksimal {{size}}. Kecilkan gambar, lalu coba lagi.",
+    "empty": "Berkas ini kosong. Pilih gambar lain.",
+    "contentMismatch": "Isi berkas tidak sesuai dengan jenisnya. Simpan ulang gambar sebagai PNG, JPEG, atau WebP, lalu coba lagi.",
+    "uploadFailed": "Gambar tidak dapat diunggah. Periksa koneksi Anda, lalu coba lagi."
   }
 }

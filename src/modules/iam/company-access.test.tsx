@@ -18,6 +18,7 @@ const hrAdmin: MeResponse = {
       code: 'DF18',
       displayName: 'Duta Firza 18',
       brandColor: '#16a34a',
+      logoUrl: null,
       status: 'active',
       roles: ['hr_admin'],
       permissions: hrAdminPermissions,

@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useId, useMemo } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { z } from 'zod'
@@ -19,7 +19,6 @@ import {
   type UpdateGroupSettingsRequest,
 } from '@/api/generated/model'
 import { problemMessage } from '@/api/problem-message'
-import { Avatar } from '@/components/avatar'
 import { FormField } from '@/components/form-field'
 import { PageHeader } from '@/components/page-header'
 import { QueryStates } from '@/components/query-states'
@@ -31,17 +30,23 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useFormat } from '@/lib/format'
 import { mediaQueries } from '@/lib/media'
+import { refetchOnImageError } from '@/lib/presigned-image'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { useCan } from '@/modules/iam/permissions'
+import { LogoField } from '@/modules/platform/files/logo-field'
 
 const FORM_ID = 'group-settings-form'
 
-/** Group settings (ORG-01): the group name, logo (initials until PLT-02) and the defaults. */
+/** Group settings (ORG-01): the group name, the logo (PLT-02) and the defaults. */
 export function GroupSettingsPage() {
   const { t } = useTranslation('org')
   const settings = useGetGroupSettings()
 
-  if (settings.data) return <GroupSettingsForm settings={settings.data} />
+  if (settings.data) {
+    return (
+      <GroupSettingsForm settings={settings.data} onLogoError={refetchOnImageError(settings)} />
+    )
+  }
   return (
     <>
       <PageHeader title={t('groupSettings.title')} description={t('groupSettings.description')} />
@@ -64,12 +69,19 @@ function SettingsSkeleton() {
 function valuesOf(settings: GroupSettings) {
   return {
     name: settings.name,
+    logoFileId: settings.logoFileId,
     defaultTimezone: settings.defaultTimezone,
     defaultLocale: settings.defaultLocale,
   }
 }
 
-function GroupSettingsForm({ settings }: { settings: GroupSettings }) {
+interface GroupSettingsFormProps {
+  settings: GroupSettings
+  /** The saved logo's presigned URL expired: refetch the settings. */
+  onLogoError: () => void
+}
+
+function GroupSettingsForm({ settings, onLogoError }: GroupSettingsFormProps) {
   const { t } = useTranslation('org')
   const { t: tc } = useTranslation()
   const format = useFormat()
@@ -89,6 +101,7 @@ function GroupSettingsForm({ settings }: { settings: GroupSettings }) {
           .min(1, { error: t('groupSettings.nameRequired') })
           .min(2, { error: t('groupSettings.nameLength') })
           .max(100, { error: t('groupSettings.nameLength') }),
+        logoFileId: z.string().nullable(),
         defaultTimezone: z.enum(Timezone),
         defaultLocale: z.enum(Locale),
       }),
@@ -96,6 +109,7 @@ function GroupSettingsForm({ settings }: { settings: GroupSettings }) {
   )
 
   const {
+    control,
     register,
     handleSubmit,
     reset,
@@ -115,17 +129,18 @@ function GroupSettingsForm({ settings }: { settings: GroupSettings }) {
   const onSubmit = handleSubmit(async (values) => {
     const changes: UpdateGroupSettingsRequest = {}
     if (dirtyFields.name) changes.name = values.name
+    if (dirtyFields.logoFileId) changes.logoFileId = values.logoFileId
     if (dirtyFields.defaultTimezone) changes.defaultTimezone = values.defaultTimezone
     if (dirtyFields.defaultLocale) changes.defaultLocale = values.defaultLocale
     try {
       const updated = await update.mutateAsync({ data: changes })
       queryClient.setQueryData(getGetGroupSettingsQueryKey(), updated)
-      // The login page shows the group name and language.
+      // The login page shows the group name, logo and language.
       void queryClient.invalidateQueries({ queryKey: getGetBrandingQueryKey() })
       reset(valuesOf(updated))
       toast.success(t('groupSettings.saved'))
     } catch (error) {
-      const fields = ['name', 'defaultTimezone', 'defaultLocale'] as const
+      const fields = ['name', 'logoFileId', 'defaultTimezone', 'defaultLocale'] as const
       if (!applyFieldErrors(tc, error, fields, setError)) toast.error(problemMessage(tc, error))
     }
   })
@@ -180,15 +195,24 @@ function GroupSettingsForm({ settings }: { settings: GroupSettings }) {
               </h2>
               <Card>
                 <CardContent className="grid gap-6">
-                  <div className="flex items-center gap-4">
-                    <Avatar name={name || settings.name} src={settings.logoUrl} size="xl" />
-                    <div className="min-w-0 space-y-1">
-                      <p className="text-sm font-medium">{t('groupSettings.logo')}</p>
-                      <p className="text-sm text-pretty text-muted-foreground">
-                        {t('groupSettings.logoHint')}
-                      </p>
-                    </div>
-                  </div>
+                  <Controller
+                    control={control}
+                    name="logoFileId"
+                    render={({ field }) => (
+                      <LogoField
+                        label={t('groupSettings.logo')}
+                        name={name || settings.name}
+                        purpose="group_logo"
+                        savedFileId={settings.logoFileId}
+                        savedUrl={settings.logoUrl}
+                        value={field.value}
+                        onChange={field.onChange}
+                        onImageError={onLogoError}
+                        disabled={!canUpdate}
+                        error={errors.logoFileId?.message}
+                      />
+                    )}
+                  />
                   <FormField
                     label={t('groupSettings.name')}
                     description={t('groupSettings.nameHint')}

@@ -45,6 +45,7 @@ export const dewiAccount: MeResponse = {
       code: 'DF',
       displayName: 'Duta Firza',
       brandColor: '#155dfc',
+      logoUrl: null,
       status: 'active',
       roles: [],
       permissions: [],

@@ -56,9 +56,10 @@ import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { type MockEmail, registerAccount } from './mock-account'
 import { registerDepartments } from './mock-departments'
 import { registerEmployees } from './mock-employees'
+import { type MockFile, type MockUpload, registerFiles, registerStorage } from './mock-files'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
 import { registerPositions } from './mock-positions'
-import { registerWorkLocations } from './mock-work-locations'
+import { fieldProblem, registerWorkLocations } from './mock-work-locations'
 
 /*
  * A mock of the erp-api for Playwright. CI runs the e2e suite without a real API, so every
@@ -188,6 +189,16 @@ export class MockApi {
   invitations = new Map<string, Invitation[]>()
   /** Activation links (IAM-03) that still work. */
   activationTokens = new Map<string, ActivationToken>()
+  /** Upload intents (PLT-02) by upload ID, and what storage received for them. */
+  uploads = new Map<string, MockUpload>()
+  /** Completed files (PLT-02) by file ID. */
+  files = new Map<string, MockFile>()
+  /** Requests the page sent to the mocked storage (PLT-02). */
+  readonly storageRequests: { method: string; url: string }[] = []
+  /** Makes the mocked storage answer 503 to everything. */
+  storageDown = false
+  /** Holds each upload to storage this long, so the progress bar can be seen. */
+  storageDelayMs = 0
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -235,9 +246,13 @@ export class MockApi {
     )
     this.on('PATCH', '/api/v1/group/settings', ({ body }) =>
       this.requireGroup('org.group_settings.update', () => {
+        const input = body as UpdateGroupSettingsRequest
+        const logo = this.resolveLogo(input.logoFileId, 'group_logo')
+        if (logo === 'missing') return fieldProblem('FILE_NOT_FOUND', 'logoFileId')
         this.groupSettings = {
           ...this.groupSettings,
-          ...(body as UpdateGroupSettingsRequest),
+          ...input,
+          ...logo,
           updatedAt: new Date().toISOString(),
           updatedBy: this.me?.user.id ?? null,
         }
@@ -256,6 +271,22 @@ export class MockApi {
     registerEmployees(this)
     registerAccount(this)
     registerInvitations(this)
+    registerFiles(this)
+  }
+
+  /**
+   * The logo fields for a `logoFileId` in a PATCH: unchanged (`{}`), removed, a completed upload of
+   * the right purpose, or `'missing'` (FILE_NOT_FOUND).
+   */
+  resolveLogo(
+    fileId: string | null | undefined,
+    purpose: 'group_logo' | 'company_logo',
+  ): { logoFileId?: string | null; logoUrl?: string | null } | 'missing' {
+    if (fileId === undefined) return {}
+    if (fileId === null) return { logoFileId: null, logoUrl: null }
+    const file = this.files.get(fileId)
+    if (!file || file.purpose !== purpose) return 'missing'
+    return { logoFileId: fileId, logoUrl: file.url }
   }
 
   /** How many active employees a department, position or job level has (in-use checks). */
@@ -551,6 +582,7 @@ export class MockApi {
         code: company.code,
         displayName: company.displayName,
         brandColor: company.brandColor,
+        logoUrl: company.logoUrl,
         status: company.status,
         roles: ['company_admin'],
         permissions: companyAdminPermissions,
@@ -628,12 +660,28 @@ export class MockApi {
         const company = find(params.id)
         if (!company) return problemResponse(404, 'NOT_FOUND')
         const { code: _code, ...fields } = body as UpdateCompanyRequest
+        const logo = this.resolveLogo(fields.logoFileId, 'company_logo')
+        if (logo === 'missing') return fieldProblem('FILE_NOT_FOUND', 'logoFileId')
         const changes = Object.fromEntries(
           Object.entries(fields)
             .filter(([key, value]) => company[key as keyof Company] !== value)
             .map(([key, value]) => [key, { from: company[key as keyof Company], to: value }]),
         )
-        Object.assign(company, fields, { updatedAt: new Date().toISOString() })
+        Object.assign(company, fields, logo, { updatedAt: new Date().toISOString() })
+        // /me carries the company logo for the switcher.
+        for (const account of Object.values(this.accounts)) {
+          const membership = account.companies.find((candidate) => candidate.id === company.id)
+          if (membership) membership.logoUrl = company.logoUrl
+        }
+        // A copy: `me` may be a shared fixture.
+        if (this.me) {
+          this.me = {
+            ...this.me,
+            companies: this.me.companies.map((candidate) =>
+              candidate.id === company.id ? { ...candidate, logoUrl: company.logoUrl } : candidate,
+            ),
+          }
+        }
         this.recordAudit({
           company,
           entityType: 'company',
@@ -754,6 +802,8 @@ export class MockApi {
         body: TILE_PNG,
       }),
     )
+    // Object storage (PLT-02): presigned uploads and downloads go to another origin.
+    await registerStorage(this, context)
     await context.route(
       (url) => url.pathname === '/api' || url.pathname.startsWith('/api/'),
       (route, request) => this.dispatch(route, request),

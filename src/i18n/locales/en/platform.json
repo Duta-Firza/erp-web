@@ -126,5 +126,19 @@
       "email": "Email",
       "fullName": "Full name"
     }
+  },
+  "logo": {
+    "upload": "Upload logo",
+    "replace": "Replace",
+    "remove": "Remove",
+    "cancel": "Cancel the upload",
+    "uploading": "Uploading the logo",
+    "hint": "PNG, JPEG or WebP, at most {{size}}. Square images look best.",
+    "unsaved": "The logo change is saved when you press Save.",
+    "typeNotAllowed": "Use a PNG, JPEG or WebP image.",
+    "tooLarge": "The image can be at most {{size}}. Make it smaller, then try again.",
+    "empty": "This file is empty. Choose another image.",
+    "contentMismatch": "The file’s content does not match its type. Save the image again as PNG, JPEG or WebP, then try again.",
+    "uploadFailed": "The image could not be uploaded. Check your connection, then try again."
   }
 }

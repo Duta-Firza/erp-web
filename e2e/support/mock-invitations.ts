@@ -238,6 +238,7 @@ export function registerInvitations(api: MockApi): void {
         code: company.code,
         displayName: company.displayName,
         brandColor: company.brandColor,
+        logoUrl: company.logoUrl,
         status: company.status,
         roles: [],
         permissions: [],

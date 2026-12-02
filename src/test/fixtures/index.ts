@@ -75,7 +75,7 @@ function company(
   roles: RoleCode[],
   permissions: PermissionCode[],
 ): MeCompany {
-  return { id, code, displayName, brandColor, status: 'active', roles, permissions }
+  return { id, code, displayName, brandColor, logoUrl: null, status: 'active', roles, permissions }
 }
 
 export const meFixtures = {
@@ -234,6 +234,7 @@ function companyRecord(
     brandColor,
     defaultTimezone,
     status: 'active',
+    logoFileId: null,
     logoUrl: null,
     address: null,
     taxId: null,
@@ -294,6 +295,7 @@ export function companySummary(company: Company): CompanySummary {
     brandColor,
     defaultTimezone,
     status,
+    logoFileId,
     logoUrl,
   } = company
   return {
@@ -306,6 +308,7 @@ export function companySummary(company: Company): CompanySummary {
     brandColor,
     defaultTimezone,
     status,
+    logoFileId,
     logoUrl,
   }
 }

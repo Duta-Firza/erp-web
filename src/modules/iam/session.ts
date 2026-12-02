@@ -35,3 +35,11 @@ export async function loadSession(queryClient: QueryClient): Promise<MeResponse 
 export function useMe(): MeResponse | undefined {
   return useQuery(meQueryOptions()).data
 }
+
+/**
+ * The `/me` query itself, for what needs more than the data: for example refetching it when a
+ * company logo's presigned URL (PLT-02) has expired.
+ */
+export function useMeQuery() {
+  return useQuery(meQueryOptions())
+}

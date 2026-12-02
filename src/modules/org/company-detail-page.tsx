@@ -38,6 +38,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useFormat } from '@/lib/format'
 import { mediaQueries } from '@/lib/media'
 import { formatTaxId } from '@/lib/npwp'
+import { refetchOnImageError } from '@/lib/presigned-image'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { useCan } from '@/modules/iam/permissions'
 import { ArchiveCompanyDialog } from './archive-company-dialog'
@@ -80,8 +81,16 @@ export function CompanyDetailPage({ companyId, tab, onTabChange }: CompanyDetail
       </>
     )
   }
-  if (company.data)
-    return <CompanyDetail company={company.data} tab={tab} onTabChange={onTabChange} />
+  if (company.data) {
+    return (
+      <CompanyDetail
+        company={company.data}
+        tab={tab}
+        onTabChange={onTabChange}
+        onLogoError={refetchOnImageError(company)}
+      />
+    )
+  }
 
   const notFound = isApiProblem(company.error) && company.error.status === 404
   return (
@@ -120,10 +129,12 @@ function CompanyDetail({
   company,
   tab,
   onTabChange,
+  onLogoError,
 }: {
   company: Company
   tab: CompanyTab
   onTabChange: (tab: CompanyTab) => void
+  onLogoError: () => void
 }) {
   const { t } = useTranslation('org')
   const { t: tc } = useTranslation()
@@ -213,7 +224,7 @@ function CompanyDetail({
     <>
       <BackToList />
       <div className="mb-6 flex items-start gap-4 md:mb-8">
-        <CompanyAvatar company={company} size="lg" />
+        <CompanyAvatar company={company} size="lg" onImageError={onLogoError} />
         <PageHeader
           title={company.displayName}
           description={`${company.code} · ${company.legalName}`}
@@ -251,7 +262,12 @@ function CompanyDetail({
         <CompanyProfile company={company} />
       )}
 
-      <CompanyFormDialog open={editing} onOpenChange={setEditing} company={company} />
+      <CompanyFormDialog
+        open={editing}
+        onOpenChange={setEditing}
+        company={company}
+        onLogoError={onLogoError}
+      />
       <ArchiveCompanyDialog company={company} open={archiving} onOpenChange={setArchiving} />
       <ConfirmSheet
         open={unarchiving}

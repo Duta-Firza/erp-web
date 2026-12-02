@@ -12,7 +12,6 @@
     "nameRequired": "Masukkan nama grup.",
     "nameLength": "Nama grup harus 2–100 karakter.",
     "logo": "Logo",
-    "logoHint": "Selama logo belum diunggah, inisial nama grup ditampilkan. Unggah logo akan tersedia bersama fitur penyimpanan berkas.",
     "defaultTimezone": "Zona waktu bawaan",
     "defaultTimezoneHint": "Dipakai untuk perusahaan baru. Perusahaan yang sudah ada tidak berubah.",
     "defaultLocale": "Bahasa bawaan",
@@ -70,7 +69,9 @@
       "taxIdInvalid": "NPWP harus 15 atau 16 digit.",
       "addressLength": "Alamat paling banyak 500 karakter.",
       "created": "{{name}} ditambahkan.",
-      "saved": "Perubahan disimpan."
+      "saved": "Perubahan disimpan.",
+      "logo": "Logo",
+      "logoLater": "Logo dapat diunggah setelah perusahaan dibuat."
     },
     "detail": {
       "profile": "Profil",

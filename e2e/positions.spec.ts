@@ -120,6 +120,7 @@ test('read-only and no-access users', async ({ page, api }) => {
     code: 'DF',
     displayName: 'Duta Firza',
     brandColor: null,
+    logoUrl: null,
     status: 'active' as const,
     roles: [],
     permissions,

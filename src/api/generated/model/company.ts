@@ -44,7 +44,12 @@ export interface Company {
   id: string;
   legalName: string;
   /**
-     * Null until logos can be uploaded.
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  logoFileId: string | null;
+  /**
+     * Presigned image URL, valid for 5 minutes. Null without a logo.
      * @nullable
      */
   logoUrl: string | null;

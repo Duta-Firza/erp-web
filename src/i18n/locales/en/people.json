@@ -211,5 +211,37 @@
     "invitedOn": "Invitation sent {{date}}",
     "expired": "Expired",
     "active": "Active"
+  },
+  "account": {
+    "title": "My account",
+    "description": "Your profile is the same in every company you work for.",
+    "profile": "Profile",
+    "fullName": "Full name",
+    "fullNameRequired": "Enter your full name.",
+    "fullNameLength": "Your full name must be 2–120 characters.",
+    "email": "Email",
+    "emailHint": "Contact an admin to change your email.",
+    "phone": "Phone number",
+    "language": "Language",
+    "languageHint": "The language of the app and of the emails sent to you.",
+    "showPhone": "Show my phone number in the directory",
+    "showPhoneHint": "Colleagues can see your number in the company directory.",
+    "saved": "Your profile has been saved.",
+    "appearance": "This device",
+    "themeHint": "The appearance is saved on this device only.",
+    "more": "Other settings",
+    "photo": {
+      "label": "Profile photo",
+      "add": "Add photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "removeTitle": "Remove your profile photo?",
+      "removeDescription": "Your initials will show instead, in every company.",
+      "uploading": "Uploading photo",
+      "cancel": "Cancel upload",
+      "hint": "PNG, JPEG or WebP, up to {{size}}. The photo is saved as soon as it is uploaded.",
+      "saved": "Your profile photo has been updated.",
+      "removed": "Your profile photo has been removed."
+    }
   }
 }

@@ -4,9 +4,9 @@
  * Duta Firza ERP API 1.0.0
  */
 import type { MeCompany } from './meCompany';
+import type { MeUser } from './meUser';
 import type { PermissionCode } from './permissionCode';
 import type { RoleCode } from './roleCode';
-import type { UserSummary } from './userSummary';
 
 /**
  * The signed-in user, their roles and their companies.
@@ -17,5 +17,5 @@ export interface MeResponse {
   groupPermissions: PermissionCode[];
   /** Group role codes. */
   groupRoles: RoleCode[];
-  user: UserSummary;
+  user: MeUser;
 }

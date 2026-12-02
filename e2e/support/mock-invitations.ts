@@ -227,6 +227,8 @@ export function registerInvitations(api: MockApi): void {
         fullName: invitation.fullName,
         locale: 'id',
         avatarUrl: null,
+        phone: null,
+        showPhoneInDirectory: false,
       },
       groupRoles: [],
       groupPermissions: [],
@@ -267,6 +269,7 @@ export function addInvitees(api: MockApi): void {
     email: `${fullName.split(' ')[0]?.toLowerCase()}@example.test`,
     fullName,
     phone: null,
+    avatarUrl: null,
     accountStatus: 'active' as const,
   })
   const base = (key: string, no: string, fullName: string): Employee => ({

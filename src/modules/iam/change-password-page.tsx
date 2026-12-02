@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useCanGoBack, useRouter } from '@tanstack/react-router'
-import { ArrowLeftIcon, ShieldCheckIcon } from 'lucide-react'
+import { ShieldCheckIcon } from 'lucide-react'
 import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -16,8 +16,10 @@ import { PasswordInput } from '@/components/password-input'
 import { StickyActionBar } from '@/components/sticky-action-bar'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { currentLanguage } from '@/i18n'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { AccountBackLink } from '@/modules/people/account/account-layout'
 import { FormAlert, useFormAlert } from './form-alert'
 import { NewPasswordFields, UsernameHint } from './new-password-fields'
 import { confirmPasswordSchema, newPasswordSchema, passwordPolicyMessage } from './password-policy'
@@ -27,8 +29,8 @@ const FORM_ID = 'change-password-form'
 
 /**
  * Change password (IAM-02) for the signed-in user: the current password, then the new one twice.
- * The API keeps this session and ends every other one. A full-screen form with a sticky Save on
- * mobile; a settings page with Save in the header on desktop.
+ * The API keeps this session and ends every other one. A section of the account area (PPL-05): a
+ * full-screen form with a sticky Save on mobile; Save in the header on desktop.
  */
 export function ChangePasswordPage() {
   const { t } = useTranslation('iam')
@@ -70,7 +72,7 @@ export function ChangePasswordPage() {
 
   const goBack = () => {
     if (canGoBack) router.history.back()
-    else void router.navigate({ to: '/' })
+    else void router.navigate({ to: '/account' })
   }
 
   const onSubmit = handleSubmit(async ({ currentPassword, newPassword }) => {
@@ -81,6 +83,21 @@ export function ChangePasswordPage() {
       if (isApiProblem(error) && error.code === 'CURRENT_PASSWORD_INVALID') {
         setError('currentPassword', { message: tc('errors.CURRENT_PASSWORD_INVALID') })
         setFocus('currentPassword')
+        return
+      }
+      if (isApiProblem(error) && error.code === 'TOO_MANY_ATTEMPTS') {
+        // After 5 wrong current passwords, changes are locked for a while (erp-api #24).
+        const until = error.retryAfterSeconds
+          ? new Intl.DateTimeFormat(currentLanguage(), {
+              hour: '2-digit',
+              minute: '2-digit',
+            }).format(new Date(Date.now() + error.retryAfterSeconds * 1000))
+          : undefined
+        alert.show(
+          until
+            ? t('changePassword.tooManyAttemptsUntil', { time: until })
+            : t('changePassword.tooManyAttempts'),
+        )
         return
       }
       const policy = passwordPolicyMessage(t, error)
@@ -105,15 +122,7 @@ export function ChangePasswordPage() {
 
   return (
     <>
-      <Button
-        type="button"
-        variant="ghost"
-        className="-ml-3 mb-2 text-muted-foreground"
-        onClick={goBack}
-      >
-        <ArrowLeftIcon aria-hidden="true" />
-        {tc('actions.back')}
-      </Button>
+      <AccountBackLink />
       <PageHeader
         title={t('changePassword.title')}
         description={t('changePassword.description')}

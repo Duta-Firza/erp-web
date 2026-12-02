@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ArrowLeftIcon, Building2Icon, KeyRoundIcon, LogOutIcon } from 'lucide-react'
+import { ArrowLeftIcon, Building2Icon, LogOutIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { navAreaOf } from '@/app/navigation'
@@ -13,9 +13,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { refetchOnImageError } from '@/lib/presigned-image'
 import { cn } from '@/lib/utils'
+import { accountSections } from '@/modules/people/account/account-sections'
 import { hasGroupArea } from './permissions'
-import { useMe } from './session'
+import { useMeQuery } from './session'
 import { SignOutConfirm } from './sign-out'
 
 interface UserMenuProps {
@@ -26,14 +28,15 @@ interface UserMenuProps {
 }
 
 /**
- * The signed-in user's menu: who is signed in, the way into or out of the group area, "Change
- * password" (IAM-02) and "Sign out" with a confirmation. Renders nothing without a session (for example on the not-found page
+ * The signed-in user's menu: who is signed in, the way into or out of the group area, the account
+ * pages (PPL-05: "Akun saya" and its sections) and "Sign out" with a confirmation. Renders nothing without a session (for example on the not-found page
  * of a visitor).
  */
 export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProps) {
   const { t } = useTranslation('iam')
   const { t: tc } = useTranslation()
-  const me = useMe()
+  const meQuery = useMeQuery()
+  const me = meQuery.data
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const [confirmOpen, setConfirmOpen] = useState(false)
   if (!me) return null
@@ -56,7 +59,13 @@ export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProp
               variant === 'topBar' && '-mr-2',
             )}
           >
-            <Avatar name={fullName} src={avatarUrl} size="sm" decorative />
+            <Avatar
+              name={fullName}
+              src={avatarUrl}
+              size="sm"
+              decorative
+              onImageError={refetchOnImageError(meQuery)}
+            />
             {compact ? (
               // A visible label would not fit; the initials are decorative.
               <span className="sr-only">{t('account.menu')}</span>
@@ -97,12 +106,16 @@ export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProp
               </DropdownMenuItem>
             )
           )}
-          <DropdownMenuItem asChild>
-            <Link to="/account/password">
-              <KeyRoundIcon aria-hidden="true" />
-              {t('changePassword.title')}
-            </Link>
-          </DropdownMenuItem>
+          {accountSections.map((section) => (
+            <DropdownMenuItem key={section.id} asChild>
+              <Link to={section.to}>
+                <section.icon aria-hidden="true" />
+                {section.id === 'profile'
+                  ? tc('accountArea.title')
+                  : tc(`accountArea.items.${section.id}`)}
+              </Link>
+            </DropdownMenuItem>
+          ))}
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirmOpen(true)}>
             <LogOutIcon aria-hidden="true" />
             {t('logout.action')}

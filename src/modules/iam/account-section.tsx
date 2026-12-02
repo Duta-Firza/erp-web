@@ -1,20 +1,23 @@
-import { Link } from '@tanstack/react-router'
-import { KeyRoundIcon, LogOutIcon } from 'lucide-react'
+import { LogOutIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Avatar } from '@/components/avatar'
+import { List, ListItem } from '@/components/list'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { useMe } from './session'
+import { refetchOnImageError } from '@/lib/presigned-image'
+import { accountSections } from '@/modules/people/account/account-sections'
+import { useMeQuery } from './session'
 import { SignOutConfirm } from './sign-out'
 
 /**
- * The More page's account card: who is signed in, "Change password" (IAM-02) and "Sign out" with a
- * confirmation.
+ * The More page's account section: who is signed in, the account pages ("Akun saya" and its
+ * sections, PPL-05) and "Sign out" with a confirmation.
  */
 export function AccountSection() {
   const { t } = useTranslation('iam')
-  const me = useMe()
+  const { t: tc } = useTranslation()
+  const meQuery = useMeQuery()
+  const me = meQuery.data
   const [confirmOpen, setConfirmOpen] = useState(false)
   if (!me) return null
   const { fullName, email, avatarUrl } = me.user
@@ -24,34 +27,43 @@ export function AccountSection() {
       <h2 id="more-account" className="text-base font-semibold">
         {t('account.title')}
       </h2>
-      <Card>
-        <CardContent className="grid gap-4">
-          <div className="flex min-w-0 items-center gap-3">
-            <Avatar name={fullName} src={avatarUrl} size="lg" decorative />
-            <div className="min-w-0">
-              <p className="truncate font-medium">{fullName}</p>
-              <p className="truncate text-sm text-muted-foreground">{email}</p>
-            </div>
-          </div>
-          <div className="grid gap-2 md:flex md:flex-wrap">
-            <Button variant="outline" className="w-full md:w-fit" asChild>
-              <Link to="/account/password">
-                <KeyRoundIcon aria-hidden="true" />
-                {t('changePassword.title')}
-              </Link>
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full md:w-fit"
-              onClick={() => setConfirmOpen(true)}
-            >
-              <LogOutIcon aria-hidden="true" />
-              {t('logout.action')}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="flex min-w-0 items-center gap-3">
+        <Avatar
+          name={fullName}
+          src={avatarUrl}
+          size="lg"
+          decorative
+          onImageError={refetchOnImageError(meQuery)}
+        />
+        <div className="min-w-0">
+          <p className="truncate font-medium">{fullName}</p>
+          <p className="truncate text-sm text-muted-foreground">{email}</p>
+        </div>
+      </div>
+      <List>
+        {accountSections.map((section) => (
+          <ListItem
+            key={section.id}
+            leading={<section.icon />}
+            title={
+              section.id === 'profile'
+                ? tc('accountArea.title')
+                : tc(`accountArea.items.${section.id}`)
+            }
+            description={tc(`accountArea.descriptions.${section.id}`)}
+            to={section.to}
+          />
+        ))}
+      </List>
+      <Button
+        type="button"
+        variant="outline"
+        className="w-full md:w-fit"
+        onClick={() => setConfirmOpen(true)}
+      >
+        <LogOutIcon aria-hidden="true" />
+        {t('logout.action')}
+      </Button>
       <SignOutConfirm open={confirmOpen} onOpenChange={setConfirmOpen} />
     </section>
   )

@@ -117,7 +117,7 @@ test('a reset page without a token explains how to get one', async ({ page, api 
 test('a signed-in user changes their password', async ({ page, api }) => {
   await page.goto('/df/more')
   if (viewportWidth(page) < 768) {
-    await page.getByRole('link', { name: 'Ubah kata sandi' }).click()
+    await page.getByRole('link', { name: /^Kata sandi/ }).click()
   } else {
     if (viewportWidth(page) < 1024) await page.getByRole('button', { name: 'Menu akun' }).click()
     else
@@ -125,7 +125,7 @@ test('a signed-in user changes their password', async ({ page, api }) => {
         .locator('aside')
         .getByRole('button', { name: /Admin Grup/ })
         .click()
-    await page.getByRole('menuitem', { name: 'Ubah kata sandi' }).click()
+    await page.getByRole('menuitem', { name: 'Kata sandi' }).click()
   }
   await expect(page).toHaveURL('/account/password')
   await expect(page.getByRole('heading', { level: 1, name: 'Ubah kata sandi' })).toBeVisible()

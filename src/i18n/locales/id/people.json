@@ -211,5 +211,37 @@
     "invitedOn": "Undangan terkirim {{date}}",
     "expired": "Kedaluwarsa",
     "active": "Aktif"
+  },
+  "account": {
+    "title": "Akun saya",
+    "description": "Profil Anda sama di semua perusahaan tempat Anda bekerja.",
+    "profile": "Profil",
+    "fullName": "Nama lengkap",
+    "fullNameRequired": "Masukkan nama lengkap Anda.",
+    "fullNameLength": "Nama lengkap harus 2–120 karakter.",
+    "email": "Email",
+    "emailHint": "Hubungi admin untuk mengubah email.",
+    "phone": "Nomor telepon",
+    "language": "Bahasa",
+    "languageHint": "Bahasa aplikasi dan email yang dikirim kepada Anda.",
+    "showPhone": "Tampilkan nomor telepon di direktori",
+    "showPhoneHint": "Rekan kerja dapat melihat nomor Anda di direktori perusahaan.",
+    "saved": "Profil Anda telah disimpan.",
+    "appearance": "Perangkat ini",
+    "themeHint": "Tampilan disimpan di perangkat ini saja.",
+    "more": "Pengaturan lain",
+    "photo": {
+      "label": "Foto profil",
+      "add": "Tambah foto",
+      "change": "Ganti foto",
+      "remove": "Hapus foto",
+      "removeTitle": "Hapus foto profil?",
+      "removeDescription": "Inisial nama Anda akan tampil sebagai gantinya, di semua perusahaan.",
+      "uploading": "Mengunggah foto",
+      "cancel": "Batalkan unggahan",
+      "hint": "PNG, JPEG, atau WebP, maksimal {{size}}. Foto tersimpan begitu selesai diunggah.",
+      "saved": "Foto profil Anda telah diperbarui.",
+      "removed": "Foto profil Anda telah dihapus."
+    }
   }
 }

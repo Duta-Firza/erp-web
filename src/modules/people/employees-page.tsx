@@ -45,6 +45,7 @@ import {
 } from '@/components/ui/table'
 import { useFormat } from '@/lib/format'
 import { mediaQueries } from '@/lib/media'
+import { refetchOnImageError } from '@/lib/presigned-image'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { InviteResultDialog } from '@/modules/iam/invitations/invite-result-dialog'
@@ -166,6 +167,8 @@ function Employees({
     fetchPage: (cursor, signal) => listEmployees({ ...params, cursor }, { signal }),
   })
   const items = employees.items ?? []
+  // Photos are presigned URLs that expire (PLT-02): a broken one refetches the list.
+  const onImageError = refetchOnImageError(employees)
   const filtered = Boolean(
     search.q || search.status || search.departmentId || search.type || search.account,
   )
@@ -427,6 +430,7 @@ function Employees({
               <EmployeesTable
                 items={items}
                 code={code}
+                onImageError={onImageError}
                 selection={
                   canInvite
                     ? {
@@ -445,7 +449,14 @@ function Employees({
                   {items.map((employee) => (
                     <ListCheckboxItem
                       key={employee.id}
-                      leading={<Avatar name={employee.person.fullName} decorative />}
+                      leading={
+                        <Avatar
+                          name={employee.person.fullName}
+                          src={employee.person.avatarUrl}
+                          onImageError={onImageError}
+                          decorative
+                        />
+                      }
                       title={employee.person.fullName}
                       label={
                         invitable(employee)
@@ -466,7 +477,14 @@ function Employees({
                 {items.map((employee) => (
                   <ListItem
                     key={employee.id}
-                    leading={<Avatar name={employee.person.fullName} decorative />}
+                    leading={
+                      <Avatar
+                        name={employee.person.fullName}
+                        src={employee.person.avatarUrl}
+                        onImageError={onImageError}
+                        decorative
+                      />
+                    }
                     title={employee.person.fullName}
                     description={[
                       employee.employeeNo,
@@ -565,11 +583,13 @@ function SelectAllCheckbox({ selection }: { selection: TableSelection }) {
 interface EmployeesTableProps {
   items: EmployeeSummary[]
   code: string
+  /** A photo failed to load (its presigned URL expired): refetch the list. */
+  onImageError: () => void
   /** Row checkboxes for inviting (IAM-03), with `iam.invitation.manage` only. */
   selection?: TableSelection
 }
 
-function EmployeesTable({ items, code, selection }: EmployeesTableProps) {
+function EmployeesTable({ items, code, onImageError, selection }: EmployeesTableProps) {
   const { t } = useTranslation('people')
   const format = useFormat()
   return (
@@ -616,7 +636,13 @@ function EmployeesTable({ items, code, selection }: EmployeesTableProps) {
               )}
               <TableCell className={selection ? undefined : 'px-4'}>
                 <div className="flex min-w-0 items-center gap-3">
-                  <Avatar name={employee.person.fullName} size="sm" decorative />
+                  <Avatar
+                    name={employee.person.fullName}
+                    src={employee.person.avatarUrl}
+                    onImageError={onImageError}
+                    size="sm"
+                    decorative
+                  />
                   <div className="grid min-w-0">
                     <Link
                       to="/$company/people/$employeeId"

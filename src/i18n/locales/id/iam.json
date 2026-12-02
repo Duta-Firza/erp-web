@@ -141,7 +141,9 @@
     "showCurrent": "Tampilkan kata sandi saat ini",
     "currentRequired": "Masukkan kata sandi saat ini.",
     "sessionsHint": "Setelah kata sandi diubah, Anda tetap masuk di perangkat ini dan dikeluarkan dari perangkat lain.",
-    "saved": "Kata sandi Anda telah diubah. Perangkat lain telah dikeluarkan."
+    "saved": "Kata sandi Anda telah diubah. Perangkat lain telah dikeluarkan.",
+    "tooManyAttemptsUntil": "Terlalu banyak kata sandi saat ini yang salah. Silakan coba lagi setelah pukul {{time}}.",
+    "tooManyAttempts": "Terlalu banyak kata sandi saat ini yang salah. Silakan tunggu sebentar, lalu coba lagi."
   },
   "invitations": {
     "cardTitle": "Akses aplikasi",

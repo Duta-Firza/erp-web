@@ -231,7 +231,7 @@ test('the skip link moves focus to the main content', async ({ page }) => {
 test.describe('theme', () => {
   test('follows the system, and a manual choice overrides it and persists', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' })
-    await page.goto('/df/more')
+    await page.goto('/account')
     await expect(page.locator('html')).toHaveClass(/dark/)
 
     await chooseOption(page, 'Terang')

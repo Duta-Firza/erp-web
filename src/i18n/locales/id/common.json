@@ -38,6 +38,18 @@
       "people": "Pegawai"
     }
   },
+  "accountArea": {
+    "title": "Akun saya",
+    "sections": "Bagian akun",
+    "items": {
+      "profile": "Profil",
+      "password": "Kata sandi"
+    },
+    "descriptions": {
+      "profile": "Foto, nama, telepon, dan bahasa",
+      "password": "Ganti kata sandi untuk masuk"
+    }
+  },
   "pages": {
     "home": {
       "title": "Beranda",
@@ -62,7 +74,6 @@
     "more": {
       "title": "Lainnya",
       "description": "Pengaturan dan informasi aplikasi.",
-      "preferences": "Preferensi",
       "about": "Tentang aplikasi",
       "version": "Versi {{version}}",
       "showcase": "Galeri komponen",

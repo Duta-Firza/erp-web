@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, redirect, useRouterState } from '@tanstack/rea
 import { useEffect } from 'react'
 import { navAreaOf, useActiveCompany } from '@/app/navigation'
 import { AppShell } from '@/components/shell/app-shell'
-import { followSuggestedLanguage } from '@/i18n'
+import { applyUserLanguage } from '@/i18n'
 import { loadSession, useMe } from '@/modules/iam/session'
 import { SessionErrorPage } from '@/modules/iam/session-error-page'
 import { UserMenu } from '@/modules/iam/user-menu'
@@ -17,6 +17,8 @@ export const Route = createFileRoute('/_app')({
   beforeLoad: async ({ context, location }) => {
     const me = await loadSession(context.queryClient)
     if (!me) throw redirect({ to: '/login', search: { redirect: location.href }, replace: true })
+    // Before the first paint of the app, so it never flashes in the device's language.
+    applyUserLanguage(me.user.locale)
     return { me }
   },
   errorComponent: SessionErrorPage,
@@ -27,8 +29,8 @@ function AppLayout() {
   const locale = useMe()?.user.locale
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const company = useActiveCompany()
-  // The user's own language applies until they pick one on this device.
-  useEffect(() => followSuggestedLanguage(locale), [locale])
+  // Signed in, the user's own language applies (PPL-05); a change in "Akun saya" lands here.
+  useEffect(() => applyUserLanguage(locale), [locale])
   // Inside a company, the company switcher takes the place of the app name (ORG-03).
   const switcher = navAreaOf(pathname) === 'app' ? company : undefined
 

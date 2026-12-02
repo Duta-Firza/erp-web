@@ -37,10 +37,12 @@ export default defineConfig({
     use: { ...devices['Desktop Chrome'], viewport, hasTouch },
   })),
   webServer: {
-    // CI builds in an earlier step and sets PLAYWRIGHT_SKIP_BUILD to avoid building twice.
+    // CI builds in an earlier step and sets PLAYWRIGHT_SKIP_BUILD to avoid building twice. The
+    // e2e build enables the component showcase, which the responsive spec covers.
     command: process.env.PLAYWRIGHT_SKIP_BUILD
       ? `pnpm preview --port ${PORT} --strictPort`
       : `pnpm build && pnpm preview --port ${PORT} --strictPort`,
+    env: { VITE_ENABLE_SHOWCASE: 'true' },
     url: baseURL,
     reuseExistingServer: !isCI,
     timeout: 180_000,

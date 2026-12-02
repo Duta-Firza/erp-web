@@ -1,7 +1,8 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { QueryClient } from '@tanstack/react-query'
 import { createMemoryHistory, RouterProvider } from '@tanstack/react-router'
 import { render } from '@testing-library/react'
 import type { ReactElement } from 'react'
+import { AppProviders } from '@/app/providers'
 import { createAppRouter } from '@/app/router'
 
 /** A query client for tests: no retries and no garbage-collection timers left running. */
@@ -14,11 +15,11 @@ export function createTestQueryClient(): QueryClient {
   })
 }
 
-/** Renders a component that needs TanStack Query. */
-export function renderWithQuery(ui: ReactElement, queryClient = createTestQueryClient()) {
+/** Renders a component inside the app providers (theme, query, tooltips, toaster). */
+export function renderWithProviders(ui: ReactElement, queryClient = createTestQueryClient()) {
   return {
     queryClient,
-    ...render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>),
+    ...render(<AppProviders queryClient={queryClient}>{ui}</AppProviders>),
   }
 }
 
@@ -32,9 +33,9 @@ export function renderRoute(path: string, queryClient = createTestQueryClient())
     router,
     queryClient,
     ...render(
-      <QueryClientProvider client={queryClient}>
+      <AppProviders queryClient={queryClient}>
         <RouterProvider router={router} />
-      </QueryClientProvider>,
+      </AppProviders>,
     ),
   }
 }

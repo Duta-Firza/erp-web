@@ -7,7 +7,8 @@ for (const route of appRoutes) {
   test(`${route.name} (${route.path}) has no horizontal overflow`, async ({ page }, testInfo) => {
     await page.goto(route.path)
     await expect(page.getByRole('main')).toBeVisible()
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Navigasi utama' })).toBeVisible()
 
     await expectNoHorizontalOverflow(page)
 
@@ -22,6 +23,20 @@ for (const route of appRoutes) {
     })
   })
 }
+
+test('main screens in dark mode have no horizontal overflow', async ({ page }, testInfo) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  for (const route of appRoutes.filter(({ name }) => ['home', 'more'].includes(name))) {
+    await page.goto(route.path)
+    await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible()
+    await expect(page.locator('html')).toHaveClass(/dark/)
+    await expectNoHorizontalOverflow(page)
+    await page.screenshot({
+      path: `test-results/screenshots/${testInfo.project.name}/${route.name}-dark.png`,
+      fullPage: true,
+    })
+  }
+})
 
 test('the overflow guard fails when an element is wider than the viewport', async ({ page }) => {
   await page.goto('/')

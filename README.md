@@ -10,8 +10,8 @@ superproject, not this repo alone:
 git clone --recurse-submodules https://github.com/Duta-Firza/erp.git
 ```
 
-**Status:** web skeleton (FND-06), design foundation with the responsive app shell (FND-08) and CI
-(FND-09). The generated API client (FND-07) comes next.
+**Status:** web skeleton (FND-06), design foundation with the responsive app shell (FND-08), CI
+(FND-09) and the generated API client (FND-07). Feature work starts with Phase 1.
 
 ## Stack
 
@@ -51,6 +51,8 @@ does this; `pnpm dev` always has it).
 | `pnpm typecheck` | `tsc -b` over the app, tests and config projects |
 | `pnpm test` | Unit and component tests (Vitest, jsdom, MSW) |
 | `pnpm test:e2e` | Builds, serves the build and runs Playwright at 360, 768 and 1280 px |
+| `pnpm gen:api` | Copies `../erp-api/openapi.json` to `openapi/openapi.json` and regenerates `src/api/generated/` |
+| `pnpm gen:api:check` | Regenerates from the committed spec and fails if `src/api/generated/` changes (CI) |
 | `pnpm gen:pwa-assets` | Regenerates the PWA icons in `public/` from `public/favicon.svg` |
 
 The first `pnpm test:e2e` needs a browser: `pnpm exec playwright install chromium`.
@@ -81,11 +83,33 @@ e2e/              # Playwright specs; routes.ts lists every route for the respon
 - **Responsive.** No horizontal scrolling at any width. `e2e/responsive.spec.ts` checks every route in
   `e2e/routes.ts` at the three widths and saves screenshots to `test-results/screenshots/`.
 
+## API client
+
+The API contract is erp-api's OpenAPI document (ADR 0007). erp-web keeps a committed copy in
+`openapi/openapi.json`, because its CI cannot read the erp-api repository, and generates TanStack Query
+hooks and types from it with orval into `src/api/generated/`. **Never edit generated files or write API
+types by hand.**
+
+- After an API change is merged in erp-api, run `pnpm gen:api` inside the superproject (it needs
+  `../erp-api`), then commit `openapi/` and `src/api/generated/` together. CI runs `pnpm gen:api:check`
+  and fails when they disagree.
+- Use the generated hooks, for example `useGetHealth()` from
+  `src/api/generated/endpoints/health/health`.
+- Every request goes through `src/api/client.ts`: same-origin `/api`, `credentials: 'include'`, JSON, a
+  UUIDv7 `X-Request-Id`, `Accept-Language`, and `X-Company-Id` once the tenant context registers itself
+  with `setCompanyIdProvider` (ORG-03).
+- Errors are thrown as `ApiProblem` (`src/api/problem.ts`), which carries the RFC 9457 problem document
+  with its `status` and `code`. Show users `problemMessage(t, error)`: it translates `errors.<CODE>` from
+  the common namespace, with a generic fallback. Network failures are `NETWORK_ERROR` (status 0), error
+  responses without a problem body are `UNEXPECTED_RESPONSE`. Queries never retry 4xx responses.
+- In tests, MSW handlers (`src/test/msw/handlers.ts`) return bodies typed with the generated models.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: `pnpm install
 --frozen-lockfile`, `biome ci`, typecheck, unit tests, build, a check that `src/routeTree.gen.ts` is
-committed, the Playwright suite (Chromium, three widths) and `pnpm audit --prod --audit-level high`.
+committed, `pnpm gen:api:check`, the Playwright suite (Chromium, three widths) and
+`pnpm audit --prod --audit-level high`.
 On failure the Playwright report is uploaded as the `playwright-report` artifact; on success the
 screenshots are uploaded as `screenshots`, ready for the PR description. A PR merges only when CI is
 green. Dependabot proposes npm updates weekly (minor and patch grouped) and GitHub Actions updates

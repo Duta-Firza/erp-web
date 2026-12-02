@@ -27,6 +27,8 @@ interface ListItemProps {
   to?: LinkProps['to']
   /** Makes the row a button. */
   onClick?: () => void
+  /** Let the description wrap instead of truncating it (for messages that must be read in full). */
+  wrapDescription?: boolean
   className?: string
 }
 
@@ -38,6 +40,7 @@ export function ListItem({
   trailing,
   to,
   onClick,
+  wrapDescription = false,
   className,
 }: ListItemProps) {
   const interactive = Boolean(to ?? onClick)
@@ -55,7 +58,16 @@ export function ListItem({
       )}
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{title}</p>
-        {description && <p className="truncate text-sm text-muted-foreground">{description}</p>}
+        {description && (
+          <p
+            className={cn(
+              'text-sm text-muted-foreground',
+              wrapDescription ? 'text-pretty' : 'truncate',
+            )}
+          >
+            {description}
+          </p>
+        )}
       </div>
       {trailing && <div className="shrink-0">{trailing}</div>}
       {interactive && (

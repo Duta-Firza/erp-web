@@ -86,6 +86,28 @@
     "updateAvailable": "A new version of the app is available.",
     "updateDescription": "Reload to use the latest version."
   },
+  "serverStatus": {
+    "label": "Server status",
+    "checking": "Checking…",
+    "online": "Connected",
+    "unavailable": "Unavailable",
+    "offline": "Device offline",
+    "onlineDescription": "The service is running normally."
+  },
+  "errors": {
+    "default": "Something went wrong. Please try again.",
+    "NETWORK_ERROR": "The server cannot be reached. Check your connection, then try again.",
+    "UNEXPECTED_RESPONSE": "The server sent an unexpected response. Please try again.",
+    "BAD_REQUEST": "The request is not valid.",
+    "VALIDATION_FAILED": "Some fields are not valid. Please check the form.",
+    "UNAUTHENTICATED": "Your session has ended. Please sign in again.",
+    "FORBIDDEN": "You do not have access to this action.",
+    "NOT_FOUND": "The data you are looking for was not found.",
+    "CONFLICT": "The data has changed. Reload, then try again.",
+    "RATE_LIMITED": "Too many requests. Please wait a moment, then try again.",
+    "INTERNAL_ERROR": "Something went wrong on the server. Please try again later.",
+    "SERVICE_UNAVAILABLE": "The service is unavailable. Please try again later."
+  },
   "notFound": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has been moved.",

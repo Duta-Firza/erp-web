@@ -7,6 +7,7 @@ import { List, ListItem } from '@/components/list'
 import { PageHeader } from '@/components/page-header'
 import { ThemeSwitcher } from '@/components/theme-switcher'
 import { Card, CardContent } from '@/components/ui/card'
+import { ServerStatusItem } from '@/modules/platform/server-status-item'
 
 export const Route = createFileRoute('/_app/more')({
   component: MorePage,
@@ -45,6 +46,7 @@ function MorePage() {
               title={t('app.name')}
               description={t('pages.more.version', { version: __APP_VERSION__ })}
             />
+            <ServerStatusItem />
             {showcaseEnabled && (
               <ListItem
                 leading={<LayoutGridIcon />}

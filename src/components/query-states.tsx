@@ -66,7 +66,7 @@ interface QueryStatesProps {
  */
 export function QueryStates({ query, loading, children, noAccess }: QueryStatesProps) {
   const { t } = useTranslation()
-  if (query.isPending) return query.fetchStatus === 'paused' ? <OfflineState /> : <>{loading}</>
+  if (query.isPending) return query.fetchStatus === 'paused' ? <OfflineState /> : loading
   if (query.data === undefined && query.error) {
     if (isApiProblem(query.error) && query.error.status === 403) {
       return <>{noAccess ?? <NoAccessState />}</>

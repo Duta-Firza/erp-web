@@ -21,6 +21,17 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'requests', path: '/requests', heading: 'Pengajuan' },
   { name: 'approvals', path: '/approvals', heading: 'Persetujuan' },
   { name: 'more', path: '/more', heading: 'Lainnya' },
+  { name: 'group-companies', path: '/group/companies', heading: 'Perusahaan' },
+  {
+    name: 'group-company',
+    path: '/group/companies/01938000-0000-7000-8000-0000000000d1',
+    heading: 'Duta Firza',
+  },
+  {
+    name: 'group-company-admins',
+    path: '/group/companies/01938000-0000-7000-8000-0000000000d2?tab=admins',
+    heading: 'Duta Firza 18',
+  },
   { name: 'group-admins', path: '/group/admins', heading: 'Admin grup' },
   { name: 'group-settings', path: '/group/settings', heading: 'Pengaturan grup' },
   // Development showcase; enabled in the e2e build (VITE_ENABLE_SHOWCASE=true).

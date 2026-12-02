@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { z } from 'zod'
-import { problemFieldErrors } from '@/api/field-errors'
+import { applyFieldErrors } from '@/api/field-errors'
 import {
   getGetGroupSettingsQueryKey,
   useGetGroupSettings,
@@ -125,14 +125,8 @@ function GroupSettingsForm({ settings }: { settings: GroupSettings }) {
       reset(valuesOf(updated))
       toast.success(t('groupSettings.saved'))
     } catch (error) {
-      const fields = problemFieldErrors(error)
-      const known = (['name', 'defaultTimezone', 'defaultLocale'] as const).filter(
-        (field) => fields[field],
-      )
-      for (const field of known) {
-        setError(field, { message: fields[field]?.message ?? problemMessage(tc, error) })
-      }
-      if (known.length === 0) toast.error(problemMessage(tc, error))
+      const fields = ['name', 'defaultTimezone', 'defaultLocale'] as const
+      if (!applyFieldErrors(tc, error, fields, setError)) toast.error(problemMessage(tc, error))
     }
   })
 

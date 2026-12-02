@@ -7,7 +7,11 @@ import type {
   CompanyAdmin,
   CompanyAdminList,
   CompanyList,
+  CompanyMemberRoles,
+  CompanyRoleAssignment,
+  CompanyRoleAssignmentList,
   CreateCompanyRequest,
+  CreateCompanyRoleAssignmentRequest,
   CreateGroupRoleAssignmentRequest,
   GroupRoleAssignment,
   GroupRoleAssignmentList,
@@ -15,6 +19,7 @@ import type {
   LoginRequest,
   LoginResponse,
   MeResponse,
+  PermissionCode,
   UpdateCompanyRequest,
   UpdateGroupSettingsRequest,
   UserList,
@@ -26,6 +31,7 @@ import {
   companyFixtures,
   companySummary,
   groupSettingsFixture,
+  hrAdminPermissions,
   ids,
   meFixtures,
   problem,
@@ -101,11 +107,43 @@ export class MockApi {
   companyAdmins = new Map<string, CompanyAdmin[]>([
     [ids.df18, [companyAdmin(userFixtures.companyAdmin, 'ca-1')]],
   ])
+  /** Company role assignments (IAM-05) by company ID: the tenant view of the roles. */
+  companyRoles = new Map<string, CompanyMemberRoles[]>([
+    [
+      ids.df18,
+      [
+        {
+          user: userFixtures.companyAdmin,
+          roles: [{ id: 'ra-1', roleCode: 'company_admin', createdAt: '2026-12-01T03:00:00Z' }],
+        },
+        {
+          user: userFixtures.member,
+          roles: [{ id: 'ra-2', roleCode: 'hr_admin', createdAt: '2026-12-01T04:00:00Z' }],
+        },
+      ],
+    ],
+    [
+      ids.df,
+      [
+        {
+          user: userFixtures.companyAdmin,
+          roles: [{ id: 'ra-3', roleCode: 'hr_admin', createdAt: '2026-12-01T03:00:00Z' }],
+        },
+      ],
+    ],
+  ])
   /** Every request the page sent to the API, in order. */
   readonly requests: { method: string; path: string; search: string; body: unknown }[] = []
   private readonly handlers: RegisteredHandler[] = []
 
   constructor() {
+    // Rina holds HR Admin in DF18 in the role store above: her /me says so too.
+    const rina = this.accounts[userFixtures.member.email]
+    const rinaDf18 = rina?.companies.find((company) => company.id === ids.df18)
+    if (rinaDf18) {
+      rinaDf18.roles = ['hr_admin']
+      rinaDf18.permissions = [...hrAdminPermissions]
+    }
     this.on('GET', '/api/health', () => ({ json: { status: 'ok' } }))
     this.on('GET', '/api/v1/me', () =>
       this.me ? { json: this.me satisfies MeResponse } : problemResponse(401, 'UNAUTHENTICATED'),
@@ -148,6 +186,7 @@ export class MockApi {
     this.registerGroupAdmins()
     this.registerCompanies()
     this.registerTenant()
+    this.registerCompanyRoles()
   }
 
   private registerGroupAdmins(): void {
@@ -201,6 +240,102 @@ export class MockApi {
       if (!member || !company) return problemResponse(403, 'TENANT_FORBIDDEN')
       return { json: company satisfies Company }
     })
+  }
+
+  private registerCompanyRoles(): void {
+    const permissionsOf = (roles: string[]): PermissionCode[] => [
+      ...new Set([
+        ...(roles.includes('company_admin') ? companyAdminPermissions : []),
+        ...(roles.includes('hr_admin') ? hrAdminPermissions : []),
+      ]),
+    ]
+    const syncAccount = (userId: string, companyId: string) => {
+      const account = Object.values(this.accounts).find((candidate) => candidate.user.id === userId)
+      const entry = account?.companies.find((company) => company.id === companyId)
+      const held = (this.companyRoles.get(companyId) ?? [])
+        .find((member) => member.user.id === userId)
+        ?.roles.map((role) => role.roleCode)
+      if (entry && held) {
+        entry.roles = held
+        entry.permissions = permissionsOf(held)
+      }
+    }
+    const tenant = (
+      request: MockRequest,
+      permission: PermissionCode,
+      respond: (companyId: string) => MockResponse,
+    ): MockResponse => {
+      if (!this.me) return problemResponse(401, 'UNAUTHENTICATED')
+      const companyId = request.request.headers()['x-company-id']
+      if (!companyId) return problemResponse(403, 'TENANT_REQUIRED')
+      const company = this.me.companies.find((candidate) => candidate.id === companyId)
+      if (!company) return problemResponse(403, 'TENANT_FORBIDDEN')
+      if (!company.permissions.includes(permission)) return problemResponse(403, 'FORBIDDEN')
+      return respond(companyId)
+    }
+    this.on('GET', '/api/v1/role-assignments', (request) =>
+      tenant(request, 'iam.role_assignment.read', (companyId) => {
+        const role = request.url.searchParams.get('roleCode')
+        const data = (this.companyRoles.get(companyId) ?? []).filter(
+          (member) => !role || member.roles.some((held) => held.roleCode === role),
+        )
+        return { json: { data, nextCursor: null } satisfies CompanyRoleAssignmentList }
+      }),
+    )
+    this.on('POST', '/api/v1/role-assignments', (request) =>
+      tenant(request, 'iam.role_assignment.manage', (companyId) => {
+        const { userId, roleCode } = request.body as CreateCompanyRoleAssignmentRequest
+        const member = (this.companyRoles.get(companyId) ?? []).find(
+          (candidate) => candidate.user.id === userId,
+        )
+        if (!member) {
+          return {
+            status: 422,
+            json: {
+              ...problem(422, 'USER_NOT_MEMBER'),
+              errors: [{ path: 'userId', code: 'USER_NOT_MEMBER', message: 'USER_NOT_MEMBER' }],
+            },
+          }
+        }
+        if (member.roles.some((held) => held.roleCode === roleCode)) {
+          return problemResponse(409, 'ROLE_ALREADY_ASSIGNED')
+        }
+        const held = { id: `ra-${Date.now()}`, roleCode, createdAt: new Date().toISOString() }
+        member.roles.push(held)
+        syncAccount(userId, companyId)
+        return {
+          status: 201,
+          json: {
+            ...held,
+            user: member.user,
+            createdBy: this.me?.user.id ?? null,
+          } satisfies CompanyRoleAssignment,
+        }
+      }),
+    )
+    this.on('DELETE', '/api/v1/role-assignments/:id', (request) =>
+      tenant(request, 'iam.role_assignment.manage', (companyId) => {
+        const members = this.companyRoles.get(companyId) ?? []
+        const member = members.find((candidate) =>
+          candidate.roles.some((held) => held.id === request.params.id),
+        )
+        const role = member?.roles.find((held) => held.id === request.params.id)
+        if (!member || !role) return problemResponse(404, 'NOT_FOUND')
+        const admins = members.filter((candidate) =>
+          candidate.roles.some((held) => held.roleCode === 'company_admin'),
+        )
+        if (
+          role.roleCode === 'company_admin' &&
+          admins.length === 1 &&
+          !this.me?.groupRoles.includes('group_super_admin')
+        ) {
+          return problemResponse(409, 'LAST_COMPANY_ADMIN')
+        }
+        member.roles = member.roles.filter((held) => held.id !== role.id)
+        syncAccount(member.user.id, companyId)
+        return { status: 204 }
+      }),
+    )
   }
 
   /** Mirrors a Company Admin assignment into the account's /me, as the API does. */

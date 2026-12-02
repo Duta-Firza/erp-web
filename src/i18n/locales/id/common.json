@@ -27,7 +27,8 @@
       "backToApp": "Aplikasi",
       "groupAdmins": "Admin",
       "groupCompanies": "Perusahaan",
-      "companyProfile": "Perusahaan saya"
+      "companyProfile": "Perusahaan saya",
+      "companyAccess": "Akses"
     }
   },
   "pages": {
@@ -63,7 +64,8 @@
       "groupAreaDescription": "Perusahaan, admin, audit, dan pengaturan grup",
       "companyAdmin": "Perusahaan ini",
       "companyProfileDescription": "Profil resmi perusahaan",
-      "company": "Perusahaan aktif"
+      "company": "Perusahaan aktif",
+      "companyAccessDescription": "Siapa memegang peran admin di perusahaan ini"
     }
   },
   "states": {

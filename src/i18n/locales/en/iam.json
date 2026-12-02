@@ -48,5 +48,44 @@
       "since": "Since",
       "actions": "Actions"
     }
+  },
+  "companyAccess": {
+    "title": "Company access",
+    "description": "People who hold the Company Admin or HR Admin role in this company.",
+    "add": "Add role",
+    "role": "Role",
+    "roleChip": "Role: {{role}}",
+    "list": "People with roles",
+    "empty": "Nobody holds a role in this company yet.",
+    "noResults": "Nobody holds this role.",
+    "readOnly": "You can see who holds roles but cannot change them.",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "roles": "Roles",
+      "since": "Since",
+      "actions": "Actions"
+    },
+    "manage": "Manage roles",
+    "manageLabel": "Manage the roles of {{name}}",
+    "sheetTitle": "Roles of {{name}}",
+    "sheetDescription": "Add or remove roles in {{company}}.",
+    "grant": "Add",
+    "grantLabel": "Add the {{role}} role",
+    "revoke": "Remove",
+    "revokeLabel": "Remove the {{role}} role",
+    "granted": "{{user}} is now {{role}}.",
+    "revoked": "The {{role}} role was removed from {{user}}.",
+    "revokeTitle": "Remove the {{role}} role?",
+    "revokeDescription": "{{user}} will no longer hold the {{role}} role in {{company}}.",
+    "revokeSelfDescription": "You will no longer hold the {{role}} role in {{company}} and may lose access to this page.",
+    "pickTitle": "Choose a person",
+    "pickDescription": "Only members of the company can receive a role.",
+    "pickMembers": "Members",
+    "roleDescriptions": {
+      "company_admin": "Manages the company's settings, structure and access.",
+      "hr_admin": "Manages employees, attendance and leave."
+    },
+    "held": "Held"
   }
 }

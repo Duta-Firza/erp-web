@@ -27,7 +27,8 @@
       "backToApp": "App",
       "groupAdmins": "Admins",
       "groupCompanies": "Companies",
-      "companyProfile": "My company"
+      "companyProfile": "My company",
+      "companyAccess": "Access"
     }
   },
   "pages": {
@@ -63,7 +64,8 @@
       "groupAreaDescription": "Companies, admins, audit and group settings",
       "companyAdmin": "This company",
       "companyProfileDescription": "The company’s official profile",
-      "company": "Active company"
+      "company": "Active company",
+      "companyAccessDescription": "Who holds an admin role in this company"
     }
   },
   "states": {

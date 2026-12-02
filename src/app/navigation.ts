@@ -7,6 +7,7 @@ import {
   ClipboardListIcon,
   ClockIcon,
   HouseIcon,
+  KeyRoundIcon,
   ListChecksIcon,
   MenuIcon,
   SettingsIcon,
@@ -23,6 +24,7 @@ export type NavItemId =
   | 'requests'
   | 'approvals'
   | 'companyProfile'
+  | 'companyAccess'
   | 'more'
   | 'groupArea'
   | 'groupCompanies'
@@ -38,6 +40,7 @@ type CompanyPath =
   | '/$company/approvals'
   | '/$company/more'
   | '/$company/settings/company'
+  | '/$company/settings/access'
 type PlainPath = '/' | '/group' | '/group/companies' | '/group/admins' | '/group/settings'
 
 interface NavItemBase {
@@ -94,6 +97,14 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: BuildingIcon,
     group: 'company',
     permission: 'org.company.read',
+    desktopOnly: true,
+  },
+  {
+    id: 'companyAccess',
+    to: '/$company/settings/access',
+    icon: KeyRoundIcon,
+    group: 'company',
+    permission: 'iam.role_assignment.read',
     desktopOnly: true,
   },
   { id: 'more', to: '/$company/more', icon: MenuIcon, group: 'account' },

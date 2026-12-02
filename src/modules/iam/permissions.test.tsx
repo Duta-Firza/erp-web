@@ -45,6 +45,7 @@ describe('role-aware navigation', () => {
       'requests',
       'approvals',
       'companyProfile',
+      'companyAccess',
       'groupArea',
       'more',
     ])
@@ -73,7 +74,15 @@ describe('role-aware navigation', () => {
   it('keeps Approvals and My company for a company admin, without the group area', () => {
     expect(
       idsOf(companyNavItems(meFixtures.companyAdmin, meFixtures.companyAdmin.companies[1])),
-    ).toEqual(['home', 'attendance', 'requests', 'approvals', 'companyProfile', 'more'])
+    ).toEqual([
+      'home',
+      'attendance',
+      'requests',
+      'approvals',
+      'companyProfile',
+      'companyAccess',
+      'more',
+    ])
   })
 
   it('shows four tabs to a member without roles', async () => {

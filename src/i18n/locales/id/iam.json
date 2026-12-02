@@ -48,5 +48,44 @@
       "since": "Sejak",
       "actions": "Tindakan"
     }
+  },
+  "companyAccess": {
+    "title": "Akses perusahaan",
+    "description": "Orang yang memegang peran Admin Perusahaan atau Admin HR di perusahaan ini.",
+    "add": "Tambah peran",
+    "role": "Peran",
+    "roleChip": "Peran: {{role}}",
+    "list": "Orang dengan peran",
+    "empty": "Belum ada yang memegang peran di perusahaan ini.",
+    "noResults": "Tidak ada orang dengan peran ini.",
+    "readOnly": "Anda dapat melihat siapa memegang peran, tetapi tidak dapat mengubahnya.",
+    "columns": {
+      "name": "Nama",
+      "email": "Email",
+      "roles": "Peran",
+      "since": "Sejak",
+      "actions": "Tindakan"
+    },
+    "manage": "Atur peran",
+    "manageLabel": "Atur peran {{name}}",
+    "sheetTitle": "Peran {{name}}",
+    "sheetDescription": "Tambahkan atau cabut peran di {{company}}.",
+    "grant": "Tambahkan",
+    "grantLabel": "Tambahkan peran {{role}}",
+    "revoke": "Cabut",
+    "revokeLabel": "Cabut peran {{role}}",
+    "granted": "{{user}} sekarang {{role}}.",
+    "revoked": "Peran {{role}} dicabut dari {{user}}.",
+    "revokeTitle": "Cabut peran {{role}}?",
+    "revokeDescription": "{{user}} tidak akan lagi memegang peran {{role}} di {{company}}.",
+    "revokeSelfDescription": "Anda tidak akan lagi memegang peran {{role}} di {{company}}, dan dapat kehilangan akses ke halaman ini.",
+    "pickTitle": "Pilih orang",
+    "pickDescription": "Hanya anggota perusahaan yang dapat menerima peran.",
+    "pickMembers": "Anggota",
+    "roleDescriptions": {
+      "company_admin": "Mengelola pengaturan, struktur, dan akses perusahaan.",
+      "hr_admin": "Mengelola karyawan, absensi, dan cuti."
+    },
+    "held": "Dipegang"
   }
 }

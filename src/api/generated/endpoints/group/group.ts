@@ -26,8 +26,10 @@ import type {
   CreateGroupRoleAssignmentRequest,
   GroupRoleAssignment,
   GroupRoleAssignmentList,
+  GroupSettings,
   ListGroupRoleAssignmentsParams,
-  Problem
+  Problem,
+  UpdateGroupSettingsRequest
 } from '../../model';
 
 import { apiFetch } from '../../../client';
@@ -321,4 +323,179 @@ export const useDeleteGroupRoleAssignment = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getDeleteGroupRoleAssignmentMutationOptions(options), queryClient);
+    }
+    export const getGetGroupSettingsUrl = () => {
+
+
+
+
+  return `/api/v1/group/settings`
+}
+
+/**
+ * @summary Read the group settings
+ */
+export const getGroupSettings = async ( options?: Parameters<typeof apiFetch>[1]): Promise<GroupSettings> => {
+
+  return apiFetch<GroupSettings>(getGetGroupSettingsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGroupSettingsQueryKey = () => {
+    return [
+    `/api/v1/group/settings`
+    ] as const;
+    }
+
+
+export const getGetGroupSettingsQueryOptions = <TData = Awaited<ReturnType<typeof getGroupSettings>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupSettings>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGroupSettingsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGroupSettings>>> = ({ signal }) => getGroupSettings({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGroupSettings>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetGroupSettingsQueryResult = NonNullable<Awaited<ReturnType<typeof getGroupSettings>>>
+export type GetGroupSettingsQueryError = ErrorType<Problem>
+
+
+/** @summary Read the group settings */
+export function useGetGroupSettings<TData = Awaited<ReturnType<typeof getGroupSettings>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupSettings>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGroupSettings>>,
+          TError,
+          Awaited<ReturnType<typeof getGroupSettings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read the group settings */
+export function useGetGroupSettings<TData = Awaited<ReturnType<typeof getGroupSettings>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupSettings>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGroupSettings>>,
+          TError,
+          Awaited<ReturnType<typeof getGroupSettings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read the group settings */
+export function useGetGroupSettings<TData = Awaited<ReturnType<typeof getGroupSettings>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupSettings>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read the group settings */
+export function useGetGroupSettings<TData = Awaited<ReturnType<typeof getGroupSettings>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupSettings>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetGroupSettingsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getUpdateGroupSettingsUrl = () => {
+
+
+
+
+  return `/api/v1/group/settings`
+}
+
+/**
+ * Changes the name, default timezone or default language. Existing companies keep their timezone. Audited with before and after values.
+ * @summary Update the group settings
+ */
+export const updateGroupSettings = async (updateGroupSettingsRequest: UpdateGroupSettingsRequest, options?: Parameters<typeof apiFetch>[1]): Promise<GroupSettings> => {
+
+  return apiFetch<GroupSettings>(getUpdateGroupSettingsUrl(),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateGroupSettingsRequest)
+  }
+);}
+
+
+
+
+
+export const getUpdateGroupSettingsMutationKey = () => ['updateGroupSettings'] as const;
+
+export const getUpdateGroupSettingsMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateGroupSettings>>, TError,UpdateGroupSettingsMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateGroupSettings>>, TError,UpdateGroupSettingsMutationVariables, TContext> => {
+
+const mutationKey = getUpdateGroupSettingsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateGroupSettings>>, UpdateGroupSettingsMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  updateGroupSettings(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateGroupSettingsMutationResult = NonNullable<Awaited<ReturnType<typeof updateGroupSettings>>>
+    export type UpdateGroupSettingsMutationBody = UpdateGroupSettingsRequest
+    export type UpdateGroupSettingsMutationError = ErrorType<Problem>
+    export type UpdateGroupSettingsMutationVariables = {data: UpdateGroupSettingsRequest}
+
+    /**
+ * Changes the name, default timezone or default language. Existing companies keep their timezone. Audited with before and after values.
+ * @summary Update the group settings
+ */
+export const useUpdateGroupSettings = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateGroupSettings>>, TError,UpdateGroupSettingsMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateGroupSettings>>,
+        TError,
+        UpdateGroupSettingsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateGroupSettingsMutationOptions(options), queryClient);
     }

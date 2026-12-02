@@ -1,0 +1,23 @@
+{
+  "groupSettings": {
+    "title": "Group settings",
+    "description": "The group profile and the defaults for new companies.",
+    "sections": {
+      "profile": "Group profile",
+      "defaults": "Defaults"
+    },
+    "sectionNav": "Settings sections",
+    "name": "Group name",
+    "nameHint": "Shown on the sign-in page and throughout the app.",
+    "nameRequired": "Enter the group name.",
+    "nameLength": "The group name must be 2–100 characters.",
+    "logo": "Logo",
+    "logoHint": "Until a logo is uploaded, the group's initials are shown. Logo upload comes with file storage.",
+    "defaultTimezone": "Default timezone",
+    "defaultTimezoneHint": "Used for new companies. Existing companies keep theirs.",
+    "defaultLocale": "Default language",
+    "defaultLocaleHint": "The language of the sign-in page and of new users.",
+    "saved": "Group settings saved.",
+    "readOnly": "You can view these settings but not change them."
+  }
+}

@@ -22,9 +22,11 @@ interface AppShellProps {
   children: ReactNode
   /** The signed-in user's menu at the bottom of the sidebar or rail (tablet and desktop). */
   account?: (props: { expanded: boolean }) => ReactNode
+  /** Trailing actions of the mobile top app bar, for example the user menu. */
+  topBarActions?: ReactNode
 }
 
-export function AppShell({ children, account }: AppShellProps) {
+export function AppShell({ children, account, topBarActions }: AppShellProps) {
   const { t } = useTranslation()
   const router = useRouter()
   const items = useNavItems()
@@ -84,7 +86,7 @@ export function AppShell({ children, account }: AppShellProps) {
           !desktopCollapsed && 'lg:pl-(--sidebar-width)',
         )}
       >
-        <TopAppBar />
+        <TopAppBar actions={topBarActions} />
         <OfflineBanner />
         <main
           id={MAIN_CONTENT_ID}

@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import type { NavItem } from '@/app/navigation'
 
 /** Mobile primary navigation (< 768px): fixed to the bottom, above the home indicator. */
-export function BottomTabBar({ items }: { items: readonly NavItem[] }) {
+export function BottomTabBar({ items: allItems }: { items: readonly NavItem[] }) {
   const { t } = useTranslation()
+  const items = allItems.filter((item) => !item.desktopOnly)
 
   return (
     <nav

@@ -4,6 +4,7 @@
  * Duta Firza ERP API 1.0.0
  */
 
+export * from './branding';
 export * from './createGroupRoleAssignmentRequest';
 export * from './createGroupRoleAssignmentRequestRoleCode';
 export * from './dependencyCheck';
@@ -11,10 +12,12 @@ export * from './dependencyCheckStatus';
 export * from './groupRoleAssignment';
 export * from './groupRoleAssignmentList';
 export * from './groupRoleAssignmentRoleCode';
+export * from './groupSettings';
 export * from './healthResponse';
 export * from './healthResponseStatus';
 export * from './listGroupRoleAssignmentsParams';
 export * from './listGroupRoleAssignmentsRoleCode';
+export * from './locale';
 export * from './loginRequest';
 export * from './loginResponse';
 export * from './meCompany';
@@ -28,7 +31,8 @@ export * from './readinessProblem';
 export * from './readinessResponse';
 export * from './readinessResponseStatus';
 export * from './roleCode';
+export * from './timezone';
+export * from './updateGroupSettingsRequest';
 export * from './userRef';
 export * from './userRefStatus';
 export * from './userSummary';
-export * from './userSummaryLocale';

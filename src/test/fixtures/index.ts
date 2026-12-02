@@ -4,6 +4,8 @@
  * project has no `@/` alias.
  */
 import {
+  type Branding,
+  type GroupSettings,
   type MeCompany,
   type MeResponse,
   PermissionCode,
@@ -117,4 +119,20 @@ export function problem(status: number, code: string, detail = code): Problem {
     instance: '/api',
     requestId: '01938000-0000-7000-8000-00000000beef',
   }
+}
+
+export const brandingFixture: Branding = {
+  groupName: 'Duta Firza Group',
+  logoUrl: null,
+  defaultLocale: 'id',
+}
+
+export const groupSettingsFixture: GroupSettings = {
+  name: 'Duta Firza Group',
+  logoFileId: null,
+  logoUrl: null,
+  defaultTimezone: 'Asia/Jakarta',
+  defaultLocale: 'id',
+  updatedAt: '2026-12-01T02:30:00Z',
+  updatedBy: null,
 }

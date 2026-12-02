@@ -1,6 +1,12 @@
 import { type AnyHandler, HttpResponse, http } from 'msw'
-import type { HealthResponse, LoginResponse, MeResponse } from '@/api/generated/model'
-import { meFixtures, problem } from '@/test/fixtures'
+import type {
+  Branding,
+  GroupSettings,
+  HealthResponse,
+  LoginResponse,
+  MeResponse,
+} from '@/api/generated/model'
+import { brandingFixture, groupSettingsFixture, meFixtures, problem } from '@/test/fixtures'
 
 /** A problem+json response, as the API sends errors. */
 export function problemResponse(status: number, code: string, headers?: Record<string, string>) {
@@ -30,4 +36,6 @@ export const handlers: AnyHandler[] = [
     HttpResponse.json<LoginResponse>({ user: meFixtures.superAdmin.user }),
   ),
   http.post('/api/v1/auth/logout', () => new HttpResponse(null, { status: 204 })),
+  http.get('/api/v1/branding', () => HttpResponse.json<Branding>(brandingFixture)),
+  http.get('/api/v1/group/settings', () => HttpResponse.json<GroupSettings>(groupSettingsFixture)),
 ]

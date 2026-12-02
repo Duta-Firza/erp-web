@@ -1,6 +1,8 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import { useEffect } from 'react'
 import { AppShell } from '@/components/shell/app-shell'
-import { loadSession } from '@/modules/iam/session'
+import { followSuggestedLanguage } from '@/i18n'
+import { loadSession, useMe } from '@/modules/iam/session'
 import { SessionErrorPage } from '@/modules/iam/session-error-page'
 import { UserMenu } from '@/modules/iam/user-menu'
 
@@ -16,9 +18,20 @@ export const Route = createFileRoute('/_app')({
     return { me }
   },
   errorComponent: SessionErrorPage,
-  component: () => (
-    <AppShell account={({ expanded }) => <UserMenu expanded={expanded} />}>
+  component: AppLayout,
+})
+
+function AppLayout() {
+  const locale = useMe()?.user.locale
+  // The user's own language applies until they pick one on this device.
+  useEffect(() => followSuggestedLanguage(locale), [locale])
+
+  return (
+    <AppShell
+      account={({ expanded }) => <UserMenu expanded={expanded} />}
+      topBarActions={<UserMenu variant="topBar" />}
+    >
       <Outlet />
     </AppShell>
-  ),
-})
+  )
+}

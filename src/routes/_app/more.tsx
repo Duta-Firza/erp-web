@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { InfoIcon, LayoutGridIcon } from 'lucide-react'
+import { Building2Icon, InfoIcon, LayoutGridIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { showcaseEnabled } from '@/app/dev/showcase'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -8,6 +8,8 @@ import { PageHeader } from '@/components/page-header'
 import { ThemeSwitcher } from '@/components/theme-switcher'
 import { Card, CardContent } from '@/components/ui/card'
 import { AccountSection } from '@/modules/iam/account-section'
+import { hasGroupArea } from '@/modules/iam/permissions'
+import { useMe } from '@/modules/iam/session'
 import { ServerStatusItem } from '@/modules/platform/server-status-item'
 
 export const Route = createFileRoute('/_app/more')({
@@ -20,12 +22,28 @@ export const Route = createFileRoute('/_app/more')({
  */
 function MorePage() {
   const { t } = useTranslation()
+  const me = useMe()
 
   return (
     <>
       <PageHeader title={t('pages.more.title')} description={t('pages.more.description')} />
       <div className="grid max-w-2xl gap-8">
         <AccountSection />
+        {hasGroupArea(me) && (
+          <section aria-labelledby="more-admin" className="grid gap-3">
+            <h2 id="more-admin" className="text-base font-semibold">
+              {t('pages.more.admin')}
+            </h2>
+            <List>
+              <ListItem
+                leading={<Building2Icon />}
+                title={t('nav.items.groupArea')}
+                description={t('pages.more.groupAreaDescription')}
+                to="/group"
+              />
+            </List>
+          </section>
+        )}
         <section aria-labelledby="more-preferences" className="grid gap-3">
           <h2 id="more-preferences" className="text-base font-semibold">
             {t('pages.more.preferences')}

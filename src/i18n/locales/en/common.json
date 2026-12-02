@@ -1,16 +1,90 @@
 {
   "app": {
     "name": "Duta Firza ERP",
+    "shortName": "DF ERP",
     "tagline": "Attendance and leave for every Duta Firza Group company."
   },
-  "home": {
-    "title": "Welcome",
-    "description": "The app foundation is ready. Attendance and leave features are being prepared for you."
+  "nav": {
+    "label": "Main navigation",
+    "skipToContent": "Skip to main content",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "groups": {
+      "main": "Main menu",
+      "account": "Account"
+    },
+    "items": {
+      "home": "Home",
+      "attendance": "Attendance",
+      "requests": "Requests",
+      "approvals": "Approvals",
+      "more": "More"
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Home",
+      "description": "Today at a glance.",
+      "comingSoon": "A summary of your attendance and requests will appear here."
+    },
+    "attendance": {
+      "title": "Attendance",
+      "description": "Your attendance and its history.",
+      "comingSoon": "Your attendance history will appear here once attendance launches."
+    },
+    "requests": {
+      "title": "Requests",
+      "description": "Leave and attendance corrections.",
+      "comingSoon": "Your leave and attendance correction requests will appear here."
+    },
+    "approvals": {
+      "title": "Approvals",
+      "description": "Requests that need your review.",
+      "comingSoon": "Requests waiting for your approval will appear here."
+    },
+    "more": {
+      "title": "More",
+      "description": "Settings and app information.",
+      "preferences": "Preferences",
+      "about": "About the app",
+      "version": "Version {{version}}",
+      "showcase": "Component gallery",
+      "showcaseDescription": "Development only"
+    }
+  },
+  "states": {
+    "comingSoon": "Coming soon",
+    "errorTitle": "Something went wrong",
+    "errorDescription": "The data could not be loaded. Please try again.",
+    "offline": "You are offline. The data shown may be out of date.",
+    "loading": "Loading…"
+  },
+  "actions": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "reload": "Reload",
+    "retry": "Try again",
+    "save": "Save"
+  },
+  "form": {
+    "required": "required"
+  },
+  "theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
   },
   "language": {
     "label": "Language",
     "id": "Bahasa Indonesia",
     "en": "English"
+  },
+  "pwa": {
+    "updateAvailable": "A new version of the app is available.",
+    "updateDescription": "Reload to use the latest version."
   },
   "notFound": {
     "title": "Page not found",

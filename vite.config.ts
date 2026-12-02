@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
@@ -7,6 +8,12 @@ import { defineConfig, loadEnv, type ProxyOptions } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 const DEFAULT_API_PROXY_TARGET = 'http://localhost:3000'
+
+const { version } = JSON.parse(
+  readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
+) as {
+  version: string
+}
 
 export default defineConfig(({ mode }) => {
   // The empty prefix loads every variable, including non-VITE_ ones. They are only used here, in
@@ -19,6 +26,9 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    define: {
+      __APP_VERSION__: JSON.stringify(version),
+    },
     plugins: [
       // Must run before the React plugin.
       tanstackRouter({
@@ -35,7 +45,8 @@ export default defineConfig(({ mode }) => {
         registerType: 'prompt',
         // Registration happens in src/app/pwa.ts.
         injectRegister: false,
-        includeAssets: ['favicon.ico', 'favicon.svg', 'apple-touch-icon-180x180.png'],
+        // public/ is covered by the precache glob below.
+        includeManifestIcons: false,
         manifest: {
           id: '/',
           name: 'Duta Firza ERP',
@@ -63,6 +74,8 @@ export default defineConfig(({ mode }) => {
         workbox: {
           // App shell precache.
           globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}'],
+          // Inter: precache the Latin subsets only. Others load on demand if a page needs them.
+          globIgnores: ['**/inter-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
           cleanupOutdatedCaches: true,
           // SPA: unknown navigations get the app shell, but never API calls.
           navigateFallback: '/index.html',
@@ -73,6 +86,30 @@ export default defineConfig(({ mode }) => {
     ],
     resolve: {
       alias: { '@': path.resolve(import.meta.dirname, 'src') },
+    },
+    build: {
+      rolldownOptions: {
+        output: {
+          // Libraries change less often than app code: separate chunks stay cached (browser and
+          // service worker) across app releases.
+          codeSplitting: {
+            groups: [
+              {
+                name: 'react',
+                test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                priority: 30,
+              },
+              { name: 'tanstack', test: /node_modules[\\/]@tanstack[\\/]/, priority: 20 },
+              { name: 'i18n', test: /node_modules[\\/](i18next|react-i18next)[\\/]/, priority: 10 },
+              {
+                name: 'ui',
+                test: /node_modules[\\/](radix-ui|@radix-ui|sonner|lucide-react|cn|class-variance-authority)[\\/]/,
+                priority: 10,
+              },
+            ],
+          },
+        },
+      },
     },
     server: {
       port: 5173,

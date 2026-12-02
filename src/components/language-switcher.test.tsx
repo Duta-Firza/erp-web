@@ -8,11 +8,8 @@ describe('LanguageSwitcher', () => {
     render(<LanguageSwitcher />)
 
     expect(screen.getByRole('group', { name: 'Bahasa' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Bahasa Indonesia' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
-    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('radio', { name: 'Bahasa Indonesia' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'English' })).not.toBeChecked()
     expect(document.documentElement.lang).toBe('id')
   })
 
@@ -20,10 +17,10 @@ describe('LanguageSwitcher', () => {
     const user = userEvent.setup()
     render(<LanguageSwitcher />)
 
-    await user.click(screen.getByRole('button', { name: 'English' }))
+    await user.click(screen.getByRole('radio', { name: 'English' }))
 
     expect(await screen.findByRole('group', { name: 'Language' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('radio', { name: 'English' })).toBeChecked()
     expect(document.documentElement.lang).toBe('en')
     expect(window.localStorage.getItem('erp.language')).toBe('en')
   })

@@ -1,13 +1,15 @@
 import enCommon from './locales/en/common.json'
+import enDev from './locales/en/dev.json'
 import idCommon from './locales/id/common.json'
+import idDev from './locales/id/dev.json'
 
 /**
  * Translation resources, bundled with the app. Each module adds its own namespace here, with one
  * JSON file per language in `locales/<lang>/<namespace>.json`.
  */
 export const resources = {
-  id: { common: idCommon },
-  en: { common: enCommon },
+  id: { common: idCommon, dev: idDev },
+  en: { common: enCommon, dev: enDev },
 } as const
 
 export const defaultNS = 'common'

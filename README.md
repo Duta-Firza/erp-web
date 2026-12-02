@@ -10,7 +10,8 @@ superproject, not this repo alone:
 git clone --recurse-submodules https://github.com/Duta-Firza/erp.git
 ```
 
-**Status:** web skeleton (FND-06). The design foundation and app shell arrive in FND-08.
+**Status:** web skeleton (FND-06) and design foundation with the responsive app shell (FND-08). CI
+(FND-09) and the generated API client (FND-07) come next.
 
 ## Stack
 
@@ -35,7 +36,8 @@ pnpm dev                     # http://localhost:5173
 The dev server proxies `/api` to the API at `http://localhost:3000`, so the browser always talks to its
 own origin, as it will behind the production reverse proxy. Set `API_PROXY_TARGET` in `.env.local` to
 point it elsewhere. Variables prefixed with `VITE_` end up in the browser bundle: never put secrets in
-them.
+them. `VITE_ENABLE_SHOWCASE=true` turns on the component gallery in a production build (the e2e build
+does this; `pnpm dev` always has it).
 
 ## Scripts
 
@@ -79,9 +81,27 @@ e2e/              # Playwright specs; routes.ts lists every route for the respon
 - **Responsive.** No horizontal scrolling at any width. `e2e/responsive.spec.ts` checks every route in
   `e2e/routes.ts` at the three widths and saves screenshots to `test-results/screenshots/`.
 
+## Design system
+
+The rules live in the superproject's `docs/03-design/`. In this repo:
+
+- **Tokens** are CSS variables in `src/index.css` (light in `:root`, dark in `.dark`), mapped to Tailwind
+  utilities with `@theme`. Use `bg-primary`, `text-muted-foreground`, `bg-success/12` and so on, never
+  raw palette colors.
+- **Theme**: light, dark or system (`src/app/theme/`). `public/theme-init.js` applies the saved theme
+  before the first paint; keep it in step with `src/app/theme/theme.ts` (a test runs it).
+- **App shell** (`src/components/shell/`): top app bar and bottom tab bar on mobile, icon rail on tablet,
+  grouped sidebar on desktop. Navigation items are in `src/app/navigation.ts`.
+- **Components** (`src/components/`): PageHeader, List/ListItem, StatCard, StatusBadge, FormField,
+  StickyActionBar, ResponsiveDialog, ConfirmSheet, EmptyState, ErrorState, OfflineBanner,
+  SegmentedControl, and the shadcn primitives in `ui/`.
+- **Gallery**: `/dev/components` shows every component. It is linked from the More page when enabled.
+
 ## PWA
 
-The app is installable (manifest, icons) and precaches the app shell with Workbox. Unknown navigations
-fall back to `index.html`, but `/api/*` is never served from the service worker. Updates use the
-"prompt" strategy: a new version waits until the user accepts it, so a reload never interrupts a form.
+The app is installable (manifest, icons) and precaches the app shell with Workbox, including the Latin
+subsets of the self-hosted Inter font. Unknown navigations fall back to `index.html`, but `/api/*` is
+never served from the service worker. Updates use the "prompt" strategy: when a new version is
+waiting, a toast offers "Muat ulang" (reload), and until then the current version keeps running, so a
+reload never interrupts a form.
 The icons are generated from a placeholder mark until the owner supplies a logo.

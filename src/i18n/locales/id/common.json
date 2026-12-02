@@ -1,16 +1,90 @@
 {
   "app": {
     "name": "Duta Firza ERP",
+    "shortName": "DF ERP",
     "tagline": "Absensi dan cuti untuk seluruh perusahaan Duta Firza Group."
   },
-  "home": {
-    "title": "Selamat datang",
-    "description": "Fondasi aplikasi sudah siap. Fitur absensi dan cuti sedang disiapkan untuk Anda."
+  "nav": {
+    "label": "Navigasi utama",
+    "skipToContent": "Lewati ke konten utama",
+    "collapse": "Ciutkan menu",
+    "expand": "Perluas menu",
+    "groups": {
+      "main": "Menu utama",
+      "account": "Akun"
+    },
+    "items": {
+      "home": "Beranda",
+      "attendance": "Absensi",
+      "requests": "Pengajuan",
+      "approvals": "Persetujuan",
+      "more": "Lainnya"
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Beranda",
+      "description": "Ringkasan hari ini.",
+      "comingSoon": "Ringkasan absensi dan pengajuan Anda akan tampil di sini."
+    },
+    "attendance": {
+      "title": "Absensi",
+      "description": "Kehadiran dan riwayat absensi Anda.",
+      "comingSoon": "Riwayat absensi Anda akan tersedia di sini setelah fitur absensi diluncurkan."
+    },
+    "requests": {
+      "title": "Pengajuan",
+      "description": "Cuti dan koreksi absensi.",
+      "comingSoon": "Pengajuan cuti dan koreksi absensi Anda akan tampil di sini."
+    },
+    "approvals": {
+      "title": "Persetujuan",
+      "description": "Pengajuan yang perlu Anda tinjau.",
+      "comingSoon": "Pengajuan yang menunggu persetujuan Anda akan tampil di sini."
+    },
+    "more": {
+      "title": "Lainnya",
+      "description": "Pengaturan dan informasi aplikasi.",
+      "preferences": "Preferensi",
+      "about": "Tentang aplikasi",
+      "version": "Versi {{version}}",
+      "showcase": "Galeri komponen",
+      "showcaseDescription": "Khusus pengembangan"
+    }
+  },
+  "states": {
+    "comingSoon": "Segera hadir",
+    "errorTitle": "Terjadi kesalahan",
+    "errorDescription": "Data tidak dapat dimuat. Silakan coba lagi.",
+    "offline": "Anda sedang offline. Data yang tampil mungkin belum terbaru.",
+    "loading": "Memuat…"
+  },
+  "actions": {
+    "back": "Kembali",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "confirm": "Konfirmasi",
+    "reload": "Muat ulang",
+    "retry": "Coba lagi",
+    "save": "Simpan"
+  },
+  "form": {
+    "required": "wajib diisi"
+  },
+  "theme": {
+    "label": "Tampilan",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem"
   },
   "language": {
     "label": "Bahasa",
     "id": "Bahasa Indonesia",
     "en": "English"
+  },
+  "pwa": {
+    "updateAvailable": "Versi baru aplikasi tersedia.",
+    "updateDescription": "Muat ulang untuk menggunakan versi terbaru."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

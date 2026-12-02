@@ -1,0 +1,93 @@
+import { act, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it } from 'vitest'
+import { ThemeSwitcher } from '@/components/theme-switcher'
+import { setPrefersDark } from '@/test/media'
+import initScript from '../../../public/theme-init.js?raw'
+import { ThemeProvider } from './theme-provider'
+
+function renderSwitcher() {
+  return render(
+    <ThemeProvider>
+      <ThemeSwitcher />
+    </ThemeProvider>,
+  )
+}
+
+const root = document.documentElement
+
+describe('theme', () => {
+  it('follows the system setting by default, live', () => {
+    renderSwitcher()
+
+    expect(screen.getByRole('radio', { name: 'Sistem' })).toBeChecked()
+    expect(root).not.toHaveClass('dark')
+    expect(root.style.colorScheme).toBe('light')
+
+    act(() => setPrefersDark(true))
+
+    expect(root).toHaveClass('dark')
+    expect(root.style.colorScheme).toBe('dark')
+  })
+
+  it('applies and remembers a manual choice, which overrides the system', async () => {
+    const user = userEvent.setup()
+    setPrefersDark(true)
+    renderSwitcher()
+
+    await user.click(screen.getByRole('radio', { name: 'Terang' }))
+
+    expect(root).not.toHaveClass('dark')
+    expect(window.localStorage.getItem('erp.theme')).toBe('light')
+
+    await user.click(screen.getByRole('radio', { name: 'Gelap' }))
+
+    expect(root).toHaveClass('dark')
+    expect(window.localStorage.getItem('erp.theme')).toBe('dark')
+  })
+
+  it('restores the saved choice on start', () => {
+    window.localStorage.setItem('erp.theme', 'dark')
+    renderSwitcher()
+
+    expect(screen.getByRole('radio', { name: 'Gelap' })).toBeChecked()
+    expect(root).toHaveClass('dark')
+  })
+
+  it('updates the theme-color meta to match', async () => {
+    const meta = document.createElement('meta')
+    meta.name = 'theme-color'
+    meta.content = '#ffffff'
+    document.head.append(meta)
+    const user = userEvent.setup()
+    renderSwitcher()
+
+    await user.click(screen.getByRole('radio', { name: 'Gelap' }))
+
+    expect(meta.content).toBe('#09090b')
+    meta.remove()
+  })
+})
+
+describe('public/theme-init.js (runs before the app, to avoid a flash)', () => {
+  const runInitScript = () => {
+    // The script is a static file from public/, under our control.
+    new Function(initScript)()
+  }
+
+  it.each([
+    ['dark', false, true],
+    ['light', true, false],
+    [null, true, true],
+    [null, false, false],
+    ['bogus', true, true],
+  ])('saved %s with system dark %s gives dark=%s', (saved, systemDark, expectDark) => {
+    if (saved) window.localStorage.setItem('erp.theme', saved)
+    setPrefersDark(systemDark)
+
+    runInitScript()
+
+    expect(root.classList.contains('dark')).toBe(expectDark)
+    expect(root.style.colorScheme).toBe(expectDark ? 'dark' : 'light')
+  })
+})

@@ -1,0 +1,245 @@
+import {
+  CalendarCheckIcon,
+  CalendarDaysIcon,
+  ClockAlertIcon,
+  ClockIcon,
+  DownloadIcon,
+  FileTextIcon,
+  PlusIcon,
+} from 'lucide-react'
+import type { ReactNode } from 'react'
+import { useId } from 'react'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+import { ConfirmSheet } from '@/components/confirm-sheet'
+import { EmptyState } from '@/components/empty-state'
+import { ErrorState } from '@/components/error-state'
+import { FormField } from '@/components/form-field'
+import { List, ListItem } from '@/components/list'
+import { PageHeader } from '@/components/page-header'
+import { ResponsiveDialog } from '@/components/responsive-dialog'
+import { TopAppBar } from '@/components/shell/top-app-bar'
+import { StatCard } from '@/components/stat-card'
+import { StatusBadge } from '@/components/status-badge'
+import { StickyActionBar } from '@/components/sticky-action-bar'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Textarea } from '@/components/ui/textarea'
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  const id = useId()
+  return (
+    <section aria-labelledby={id} className="grid gap-4">
+      <h2 id={id} className="text-xl font-semibold tracking-tight">
+        {title}
+      </h2>
+      {children}
+    </section>
+  )
+}
+
+/** Every shared component on one page, for development and the responsive e2e check. */
+export function ComponentShowcase() {
+  const { t } = useTranslation('dev')
+  const { t: tc } = useTranslation()
+
+  return (
+    <>
+      <PageHeader
+        title={t('showcase.title')}
+        description={t('showcase.description')}
+        actions={
+          <Button variant="outline">
+            <DownloadIcon />
+            {t('showcase.buttons.outline')}
+          </Button>
+        }
+      />
+
+      <div className="grid gap-10">
+        <Section title={t('showcase.sections.buttons')}>
+          <div className="flex flex-wrap gap-2">
+            <Button>
+              <PlusIcon />
+              {t('showcase.buttons.primary')}
+            </Button>
+            <Button variant="secondary">{t('showcase.buttons.secondary')}</Button>
+            <Button variant="outline">{t('showcase.buttons.outline')}</Button>
+            <Button variant="ghost">{t('showcase.buttons.ghost')}</Button>
+            <Button variant="destructive">{t('showcase.buttons.destructive')}</Button>
+            <Button variant="link">{t('showcase.buttons.link')}</Button>
+            <Button size="icon" variant="outline" aria-label={t('showcase.buttons.primary')}>
+              <PlusIcon />
+            </Button>
+          </div>
+        </Section>
+
+        <Section title={t('showcase.sections.status')}>
+          <div className="flex flex-wrap gap-2">
+            <StatusBadge status="success">{t('showcase.status.approved')}</StatusBadge>
+            <StatusBadge status="warning">{t('showcase.status.pending')}</StatusBadge>
+            <StatusBadge status="danger">{t('showcase.status.rejected')}</StatusBadge>
+            <StatusBadge status="info">{t('showcase.status.info')}</StatusBadge>
+            <StatusBadge status="neutral">{t('showcase.status.draft')}</StatusBadge>
+          </div>
+        </Section>
+
+        <Section title={t('showcase.sections.cards')}>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <StatCard
+              label={t('showcase.stats.present')}
+              value={t('showcase.stats.presentValue')}
+              hint={t('showcase.stats.hint')}
+              icon={CalendarCheckIcon}
+            />
+            <StatCard
+              label={t('showcase.stats.late')}
+              value={t('showcase.stats.lateValue')}
+              hint={t('showcase.stats.hint')}
+              icon={ClockAlertIcon}
+            />
+            <StatCard
+              label={t('showcase.stats.leave')}
+              value={t('showcase.stats.leaveValue')}
+              hint={t('showcase.stats.hint')}
+              icon={CalendarDaysIcon}
+            />
+          </div>
+        </Section>
+
+        <Section title={t('showcase.sections.list')}>
+          <List>
+            <ListItem
+              leading={<CalendarDaysIcon />}
+              title={t('showcase.list.leaveTitle')}
+              description={t('showcase.list.leaveMeta')}
+              trailing={<StatusBadge status="warning">{t('showcase.status.pending')}</StatusBadge>}
+              onClick={() => toast(t('showcase.list.leaveTitle'))}
+            />
+            <ListItem
+              leading={<ClockIcon />}
+              title={t('showcase.list.correctionTitle')}
+              description={t('showcase.list.correctionMeta')}
+              trailing={<StatusBadge status="success">{t('showcase.status.approved')}</StatusBadge>}
+            />
+            <ListItem
+              leading={<FileTextIcon />}
+              title={t('showcase.list.sickTitle')}
+              description={t('showcase.list.sickMeta')}
+              trailing={<StatusBadge status="danger">{t('showcase.status.rejected')}</StatusBadge>}
+            />
+          </List>
+        </Section>
+
+        <Section title={t('showcase.sections.form')}>
+          <form
+            noValidate
+            className="grid max-w-xl gap-5"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <FormField label={t('showcase.form.type')} required>
+              <NativeSelect defaultValue="">
+                <NativeSelectOption value="" disabled>
+                  {t('showcase.form.typePlaceholder')}
+                </NativeSelectOption>
+                <NativeSelectOption value="annual">
+                  {t('showcase.form.typeAnnual')}
+                </NativeSelectOption>
+                <NativeSelectOption value="sick">{t('showcase.form.typeSick')}</NativeSelectOption>
+              </NativeSelect>
+            </FormField>
+            <FormField
+              label={t('showcase.form.start')}
+              description={t('showcase.form.startHint')}
+              error={t('showcase.form.startError')}
+              required
+            >
+              <Input type="date" defaultValue="2026-01-05" />
+            </FormField>
+            <FormField
+              label={t('showcase.form.reason')}
+              description={t('showcase.form.reasonHint')}
+            >
+              <Textarea maxLength={500} />
+            </FormField>
+            <StickyActionBar>
+              <Button type="submit">{t('showcase.form.submit')}</Button>
+            </StickyActionBar>
+          </form>
+        </Section>
+
+        <Section title={t('showcase.sections.states')}>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <EmptyState
+              title={t('showcase.empty.title')}
+              description={t('showcase.empty.description')}
+              action={
+                <Button>
+                  <PlusIcon />
+                  {t('showcase.empty.action')}
+                </Button>
+              }
+            />
+            <ErrorState onRetry={() => toast(tc('actions.retry'))} />
+          </div>
+          <div role="status" aria-busy="true" className="grid gap-3">
+            <span className="sr-only">{t('showcase.skeleton')}</span>
+            {[0, 1, 2].map((row) => (
+              <div key={row} className="flex items-center gap-3">
+                <Skeleton className="size-10 rounded-full" />
+                <div className="grid flex-1 gap-2">
+                  <Skeleton className="h-4 w-2/3" />
+                  <Skeleton className="h-3 w-1/3" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section title={t('showcase.sections.overlays')}>
+          <div className="flex flex-wrap gap-2">
+            <ResponsiveDialog
+              title={t('showcase.overlays.dialogTitle')}
+              description={t('showcase.overlays.dialogDescription')}
+              trigger={<Button variant="outline">{t('showcase.overlays.openDialog')}</Button>}
+            >
+              <List>
+                <ListItem
+                  leading={<CalendarDaysIcon />}
+                  title={t('showcase.list.leaveTitle')}
+                  description={t('showcase.list.leaveMeta')}
+                />
+              </List>
+            </ResponsiveDialog>
+            <ConfirmSheet
+              title={t('showcase.overlays.confirmTitle')}
+              description={t('showcase.overlays.confirmDescription')}
+              confirmLabel={t('showcase.overlays.confirmAction')}
+              destructive
+              onConfirm={() => toast.success(t('showcase.overlays.confirmAction'))}
+              trigger={<Button variant="outline">{t('showcase.overlays.openConfirm')}</Button>}
+            />
+            <Button
+              variant="outline"
+              onClick={() => toast.success(t('showcase.overlays.toastMessage'))}
+            >
+              {t('showcase.overlays.toast')}
+            </Button>
+          </div>
+        </Section>
+
+        <Section title={t('showcase.sections.topBar')}>
+          <div className="overflow-hidden rounded-xl border">
+            <TopAppBar
+              className="static block pt-0 md:block"
+              title={t('showcase.topBar.detailTitle')}
+              backTo="/dev/components"
+            />
+          </div>
+        </Section>
+      </div>
+    </>
+  )
+}

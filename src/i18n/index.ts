@@ -1,33 +1,19 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import { readStorage, storageKeys, writeStorage } from '@/lib/storage'
 import { defaultNS, namespaces, resources } from './resources'
 
 export const supportedLanguages = ['id', 'en'] as const
 export type Language = (typeof supportedLanguages)[number]
 export const defaultLanguage: Language = 'id'
 
-const STORAGE_KEY = 'erp.language'
-
 export function isLanguage(value: unknown): value is Language {
   return typeof value === 'string' && (supportedLanguages as readonly string[]).includes(value)
 }
 
 function readStoredLanguage(): Language | undefined {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    return isLanguage(stored) ? stored : undefined
-  } catch {
-    // Storage can be unavailable (private mode, blocked cookies). Fall back to the default.
-    return undefined
-  }
-}
-
-function storeLanguage(language: Language): void {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, language)
-  } catch {
-    // Not persisting is acceptable: the choice still applies to this session.
-  }
+  const stored = readStorage(storageKeys.language)
+  return isLanguage(stored) ? stored : undefined
 }
 
 function syncDocumentLanguage(language: string | undefined): void {
@@ -55,7 +41,7 @@ export function currentLanguage(): Language {
 
 /** Switches the UI language and remembers the user's choice. */
 export async function changeLanguage(language: Language): Promise<void> {
-  storeLanguage(language)
+  writeStorage(storageKeys.language, language)
   await i18n.changeLanguage(language)
 }
 

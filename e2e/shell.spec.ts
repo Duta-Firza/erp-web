@@ -1,0 +1,266 @@
+import { expect, type Page, test } from '@playwright/test'
+
+const navLabels = ['Beranda', 'Absensi', 'Pengajuan', 'Persetujuan', 'Lainnya']
+
+function viewportWidth(page: Page): number {
+  return page.viewportSize()?.width ?? 0
+}
+
+/** Segmented controls use visually hidden radios: click the visible label, as a user does. */
+async function chooseOption(page: Page, label: string) {
+  await page.locator('label').filter({ hasText: label }).click()
+}
+
+test.describe('mobile shell (< 768px)', () => {
+  test.beforeEach(({ page }) => {
+    test.skip(viewportWidth(page) >= 768, 'mobile only')
+  })
+
+  test('has a top app bar and a bottom tab bar with 44px targets, and no sidebar', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const tabBar = page.getByRole('navigation', { name: 'Navigasi utama' })
+
+    await expect(page.getByRole('banner')).toBeVisible()
+    await expect(tabBar).toBeVisible()
+    await expect(page.locator('aside')).toBeHidden()
+    await expect(tabBar.getByRole('link')).toHaveText(navLabels)
+
+    const viewport = page.viewportSize()
+    const bar = await tabBar.boundingBox()
+    expect(bar && Math.round(bar.y + bar.height)).toBe(viewport?.height)
+    for (const link of await tabBar.getByRole('link').all()) {
+      const target = await link.boundingBox()
+      expect(target?.height).toBeGreaterThanOrEqual(44)
+      expect(target?.width).toBeGreaterThanOrEqual(44)
+    }
+  })
+
+  test('navigates with the tab bar and marks the active tab', async ({ page }) => {
+    await page.goto('/')
+    const tabBar = page.getByRole('navigation', { name: 'Navigasi utama' })
+
+    await tabBar.getByRole('link', { name: 'Absensi' }).click()
+
+    await expect(page).toHaveURL('/attendance')
+    await expect(page.getByRole('heading', { level: 1, name: 'Absensi' })).toBeVisible()
+    await expect(tabBar.getByRole('link', { name: 'Absensi' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+  })
+
+  test('keeps the sticky action bar above the tab bar, and content clear of both', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/dev/components')
+    const tabBar = await page.getByRole('navigation', { name: 'Navigasi utama' }).boundingBox()
+    if (!tabBar) throw new Error('the tab bar is not visible')
+    const submit = page.getByRole('button', { name: 'Kirim pengajuan' })
+    await expect(submit).toBeVisible()
+    const actionBar = await submit.locator('..').boundingBox()
+
+    expect(actionBar).not.toBeNull()
+    expect(Math.round((actionBar?.y ?? 0) + (actionBar?.height ?? 0))).toBeLessThanOrEqual(
+      Math.round(tabBar.y),
+    )
+    const paddingBottom = await page
+      .getByRole('main')
+      .evaluate((main) => Number.parseFloat(getComputedStyle(main).paddingBottom))
+    expect(paddingBottom).toBeGreaterThanOrEqual(tabBar.height)
+
+    await page.screenshot({
+      path: `test-results/screenshots/${testInfo.project.name}/sticky-action-bar.png`,
+    })
+  })
+
+  test('opens dialogs as bottom sheets', async ({ page }, testInfo) => {
+    await page.goto('/dev/components')
+    await page.getByRole('button', { name: 'Buka lembar' }).click()
+
+    const sheet = page.getByRole('dialog', { name: 'Detail pengajuan' })
+    await expect(sheet).toBeVisible()
+    await page.waitForTimeout(300) // let the slide-in finish before measuring
+    const bounds = await sheet.boundingBox()
+    const viewport = page.viewportSize()
+    expect(Math.round(bounds?.width ?? 0)).toBe(viewport?.width)
+    expect(Math.round((bounds?.y ?? 0) + (bounds?.height ?? 0))).toBe(viewport?.height)
+    await page.screenshot({
+      path: `test-results/screenshots/${testInfo.project.name}/bottom-sheet.png`,
+    })
+
+    await page.keyboard.press('Escape')
+    await expect(sheet).toBeHidden()
+  })
+
+  test('shows toasts at the top, below the app bar', async ({ page }) => {
+    await page.goto('/dev/components')
+    await page.getByRole('button', { name: 'Tampilkan notifikasi' }).click()
+
+    const toast = page.getByText('Pengajuan berhasil dikirim.')
+    await expect(toast).toBeVisible()
+    const bounds = await toast.boundingBox()
+    expect(bounds?.y ?? 1000).toBeLessThan(200)
+  })
+})
+
+test.describe('tablet shell (768-1023px)', () => {
+  test.beforeEach(({ page }) => {
+    const width = viewportWidth(page)
+    test.skip(width < 768 || width >= 1024, 'tablet only')
+  })
+
+  test('shows the icon rail, which expands over the content and closes on Escape', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const rail = page.locator('aside')
+
+    await expect(rail).toBeVisible()
+    await expect(page.getByRole('banner')).toBeHidden()
+    expect((await rail.boundingBox())?.width).toBe(72)
+    const mainLeft = (await page.getByRole('main').boundingBox())?.x
+
+    await page.getByRole('button', { name: 'Perluas menu' }).click()
+    await expect(rail).toHaveAttribute('data-expanded', 'true')
+    await expect.poll(async () => (await rail.boundingBox())?.width).toBe(256)
+    // Over the content, not beside it.
+    expect((await page.getByRole('main').boundingBox())?.x).toBe(mainLeft)
+
+    await page.keyboard.press('Escape')
+    await expect(rail).toHaveAttribute('data-expanded', 'false')
+  })
+
+  test('navigates from the rail', async ({ page }) => {
+    await page.goto('/')
+    await page.locator('aside').getByRole('link', { name: 'Pengajuan' }).click()
+
+    await expect(page).toHaveURL('/requests')
+    await expect(page.locator('aside').getByRole('link', { name: 'Pengajuan' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+  })
+})
+
+test.describe('desktop shell (>= 1024px)', () => {
+  test.beforeEach(({ page }) => {
+    test.skip(viewportWidth(page) < 1024, 'desktop only')
+  })
+
+  test('shows the grouped sidebar, which collapses to the rail and remembers it', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const sidebar = page.locator('aside')
+
+    await expect(sidebar).toBeVisible()
+    await expect(sidebar.getByText('Menu utama')).toBeVisible()
+    await expect(sidebar.getByText('Akun')).toBeVisible()
+    expect((await sidebar.boundingBox())?.width).toBe(256)
+    expect((await page.getByRole('main').boundingBox())?.x).toBe(256)
+
+    await page.getByRole('button', { name: 'Ciutkan menu' }).click()
+    await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(72)
+
+    await page.reload()
+    await expect(sidebar).toHaveAttribute('data-expanded', 'false')
+    expect((await page.getByRole('main').boundingBox())?.x).toBe(72)
+  })
+
+  test('opens dialogs centred and shows toasts at the bottom right', async ({ page }) => {
+    await page.goto('/dev/components')
+    await page.getByRole('button', { name: 'Buka lembar' }).click()
+
+    const dialog = page.getByRole('dialog', { name: 'Detail pengajuan' })
+    await expect(dialog).toBeVisible()
+    await page.waitForTimeout(300)
+    const bounds = await dialog.boundingBox()
+    const viewport = page.viewportSize()
+    const centreX = (bounds?.x ?? 0) + (bounds?.width ?? 0) / 2
+    expect(Math.abs(centreX - (viewport?.width ?? 0) / 2)).toBeLessThan(2)
+    expect((bounds?.y ?? 0) + (bounds?.height ?? 0)).toBeLessThan(viewport?.height ?? 0)
+    await page.keyboard.press('Escape')
+
+    await page.getByRole('button', { name: 'Tampilkan notifikasi' }).click()
+    const toast = await page.getByText('Pengajuan berhasil dikirim.').boundingBox()
+    expect(toast?.y ?? 0).toBeGreaterThan((viewport?.height ?? 0) / 2)
+    expect(toast?.x ?? 0).toBeGreaterThan((viewport?.width ?? 0) / 2)
+  })
+})
+
+test('the keyboard reaches the skip link first and every nav item, with a visible focus ring', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
+
+  await page.keyboard.press('Tab')
+  const skipLink = page.getByRole('link', { name: 'Lewati ke konten utama' })
+  await expect(skipLink).toBeFocused()
+  await expect(skipLink).toBeVisible()
+
+  const reached = new Map<string, boolean>()
+  for (let press = 0; press < 30 && reached.size < navLabels.length; press++) {
+    await page.keyboard.press('Tab')
+    const focused = await page.evaluate(() => {
+      const element = document.activeElement as HTMLElement | null
+      if (!element?.closest('nav')) return null
+      const style = getComputedStyle(element)
+      const outlined = style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) >= 2
+      return { label: element.textContent?.trim() ?? '', outlined }
+    })
+    if (focused && navLabels.includes(focused.label)) reached.set(focused.label, focused.outlined)
+  }
+
+  expect([...reached.keys()].sort()).toEqual([...navLabels].sort())
+  for (const [label, outlined] of reached) expect(outlined, `${label} focus ring`).toBe(true)
+})
+
+test('the skip link moves focus to the main content', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Enter')
+
+  await expect(page.getByRole('main')).toBeFocused()
+})
+
+test.describe('theme', () => {
+  test('follows the system, and a manual choice overrides it and persists', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto('/more')
+    await expect(page.locator('html')).toHaveClass(/dark/)
+
+    await chooseOption(page, 'Terang')
+    await expect(page.locator('html')).not.toHaveClass(/dark/)
+
+    await page.reload()
+    await expect(page.locator('html')).not.toHaveClass(/dark/)
+    await expect(page.getByRole('radio', { name: 'Terang' })).toBeChecked()
+  })
+
+  test('applies the saved theme before the app runs (no flash)', async ({ page }) => {
+    await page.addInitScript(() => window.localStorage.setItem('erp.theme', 'dark'))
+    // Block the app bundle: only index.html, the stylesheet and theme-init.js load.
+    await page.route(/\/assets\/.*\.js$/, (route) => route.abort())
+
+    await page.goto('/')
+
+    await expect(page.locator('html')).toHaveClass(/dark/)
+    const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+    expect(background).not.toBe('rgb(255, 255, 255)')
+  })
+})
+
+test('shows the offline banner while the network is down', async ({ page, context }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
+
+  await context.setOffline(true)
+  await expect(page.getByText('Anda sedang offline')).toBeVisible()
+
+  await context.setOffline(false)
+  await expect(page.getByText('Anda sedang offline')).toBeHidden()
+})

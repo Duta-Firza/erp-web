@@ -94,7 +94,7 @@ export function registerDepartments(api: MockApi): void {
         const head = changes.headEmployeeId
           ? api.employees.get(companyId)?.find((employee) => employee.id === changes.headEmployeeId)
           : undefined
-        if (changes.headEmployeeId && (!head || head.status !== 'active')) {
+        if (changes.headEmployeeId && head?.status !== 'active') {
           return fieldProblem('DEPARTMENT_HEAD_INVALID', 'headEmployeeId')
         }
         department.head = head

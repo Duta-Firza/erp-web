@@ -1,0 +1,80 @@
+{
+  "showcase": {
+    "title": "Galeri komponen",
+    "description": "Komponen sistem desain dalam satu halaman, untuk pengembangan dan pengujian.",
+    "sections": {
+      "buttons": "Tombol",
+      "status": "Status",
+      "cards": "Kartu",
+      "list": "Daftar",
+      "form": "Formulir",
+      "states": "Keadaan sistem",
+      "overlays": "Lembar dan dialog",
+      "topBar": "Bilah atas"
+    },
+    "buttons": {
+      "primary": "Ajukan Cuti",
+      "secondary": "Lihat riwayat",
+      "outline": "Ekspor",
+      "ghost": "Lewati",
+      "destructive": "Hapus",
+      "link": "Pelajari lebih lanjut"
+    },
+    "status": {
+      "approved": "Disetujui",
+      "pending": "Menunggu",
+      "rejected": "Ditolak",
+      "info": "Informasi",
+      "draft": "Draf"
+    },
+    "stats": {
+      "present": "Hadir bulan ini",
+      "presentValue": "18 hari",
+      "late": "Terlambat",
+      "lateValue": "2 kali",
+      "leave": "Sisa cuti",
+      "leaveValue": "9,5 hari",
+      "hint": "Contoh data"
+    },
+    "list": {
+      "leaveTitle": "Cuti tahunan",
+      "leaveMeta": "12–14 Des 2026 · 3 hari",
+      "correctionTitle": "Koreksi absensi",
+      "correctionMeta": "3 Des 2026 · 08:02 WITA",
+      "sickTitle": "Cuti sakit",
+      "sickMeta": "20 Nov 2026 · 1 hari"
+    },
+    "form": {
+      "type": "Jenis cuti",
+      "typePlaceholder": "Pilih jenis cuti",
+      "typeAnnual": "Cuti tahunan",
+      "typeSick": "Cuti sakit",
+      "start": "Tanggal mulai",
+      "startHint": "Tanggal mulai tidak boleh di masa lalu.",
+      "startError": "Tanggal mulai harus di masa depan.",
+      "reason": "Alasan",
+      "reasonHint": "Opsional. Maksimal 500 karakter.",
+      "submit": "Kirim pengajuan"
+    },
+    "empty": {
+      "title": "Belum ada pengajuan",
+      "description": "Pengajuan yang Anda buat akan tampil di sini.",
+      "action": "Ajukan Cuti"
+    },
+    "overlays": {
+      "openDialog": "Buka lembar",
+      "dialogTitle": "Detail pengajuan",
+      "dialogDescription": "Di ponsel, ini tampil sebagai lembar dari bawah. Di layar lebar, sebagai dialog.",
+      "openConfirm": "Batalkan pengajuan",
+      "confirmTitle": "Batalkan pengajuan ini?",
+      "confirmDescription": "Pengajuan yang dibatalkan tidak dapat dikembalikan.",
+      "confirmAction": "Ya, batalkan",
+      "toast": "Tampilkan notifikasi",
+      "toastMessage": "Pengajuan berhasil dikirim."
+    },
+    "topBar": {
+      "detailTitle": "Detail pengajuan"
+    },
+    "skeleton": "Memuat contoh"
+  }
+}

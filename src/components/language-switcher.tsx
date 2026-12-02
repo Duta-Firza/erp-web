@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui/button'
+import { SegmentedControl, type SegmentedOption } from '@/components/segmented-control'
 import {
   changeLanguage,
   defaultLanguage,
@@ -13,24 +13,18 @@ export function LanguageSwitcher() {
   const current: Language = isLanguage(i18n.resolvedLanguage)
     ? i18n.resolvedLanguage
     : defaultLanguage
+  const options: SegmentedOption<Language>[] = supportedLanguages.map((language) => ({
+    value: language,
+    label: t(`language.${language}`),
+    lang: language,
+  }))
 
   return (
-    <fieldset className="flex flex-wrap items-center gap-2">
-      <legend className="mb-2 text-sm font-medium text-muted-foreground">
-        {t('language.label')}
-      </legend>
-      {supportedLanguages.map((language) => (
-        <Button
-          key={language}
-          type="button"
-          variant={language === current ? 'default' : 'outline'}
-          aria-pressed={language === current}
-          lang={language}
-          onClick={() => void changeLanguage(language)}
-        >
-          {t(`language.${language}`)}
-        </Button>
-      ))}
-    </fieldset>
+    <SegmentedControl
+      label={t('language.label')}
+      value={current}
+      options={options}
+      onValueChange={(language) => void changeLanguage(language)}
+    />
   )
 }

@@ -3,7 +3,6 @@ import './index.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from '@/app/app'
-import { registerServiceWorker } from '@/app/pwa'
 
 const rootElement = document.getElementById('root')
 if (!rootElement) throw new Error('The #root element is missing from index.html')
@@ -13,5 +12,3 @@ createRoot(rootElement).render(
     <App />
   </StrictMode>,
 )
-
-registerServiceWorker()

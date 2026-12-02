@@ -1,0 +1,80 @@
+{
+  "showcase": {
+    "title": "Component gallery",
+    "description": "The design system components on one page, for development and testing.",
+    "sections": {
+      "buttons": "Buttons",
+      "status": "Status",
+      "cards": "Cards",
+      "list": "List",
+      "form": "Form",
+      "states": "System states",
+      "overlays": "Sheets and dialogs",
+      "topBar": "Top bar"
+    },
+    "buttons": {
+      "primary": "Request leave",
+      "secondary": "View history",
+      "outline": "Export",
+      "ghost": "Skip",
+      "destructive": "Delete",
+      "link": "Learn more"
+    },
+    "status": {
+      "approved": "Approved",
+      "pending": "Pending",
+      "rejected": "Rejected",
+      "info": "Information",
+      "draft": "Draft"
+    },
+    "stats": {
+      "present": "Present this month",
+      "presentValue": "18 days",
+      "late": "Late",
+      "lateValue": "2 times",
+      "leave": "Leave balance",
+      "leaveValue": "9.5 days",
+      "hint": "Sample data"
+    },
+    "list": {
+      "leaveTitle": "Annual leave",
+      "leaveMeta": "12–14 Dec 2026 · 3 days",
+      "correctionTitle": "Attendance correction",
+      "correctionMeta": "3 Dec 2026 · 08:02 WITA",
+      "sickTitle": "Sick leave",
+      "sickMeta": "20 Nov 2026 · 1 day"
+    },
+    "form": {
+      "type": "Leave type",
+      "typePlaceholder": "Choose a leave type",
+      "typeAnnual": "Annual leave",
+      "typeSick": "Sick leave",
+      "start": "Start date",
+      "startHint": "The start date cannot be in the past.",
+      "startError": "The start date must be in the future.",
+      "reason": "Reason",
+      "reasonHint": "Optional. Up to 500 characters.",
+      "submit": "Submit request"
+    },
+    "empty": {
+      "title": "No requests yet",
+      "description": "Requests you create will appear here.",
+      "action": "Request leave"
+    },
+    "overlays": {
+      "openDialog": "Open sheet",
+      "dialogTitle": "Request details",
+      "dialogDescription": "On phones this shows as a bottom sheet. On wide screens, as a dialog.",
+      "openConfirm": "Cancel request",
+      "confirmTitle": "Cancel this request?",
+      "confirmDescription": "A cancelled request cannot be restored.",
+      "confirmAction": "Yes, cancel it",
+      "toast": "Show a notification",
+      "toastMessage": "The request was submitted."
+    },
+    "topBar": {
+      "detailTitle": "Request details"
+    },
+    "skeleton": "Loading example"
+  }
+}

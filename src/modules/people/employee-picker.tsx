@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
+import { refetchOnImageError } from '@/lib/presigned-image'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { cn } from '@/lib/utils'
 
@@ -133,7 +134,14 @@ export function EmployeeSearchDialog({
               {items.map((employee) => (
                 <ListItem
                   key={employee.id}
-                  leading={<Avatar name={employee.person.fullName} decorative />}
+                  leading={
+                    <Avatar
+                      name={employee.person.fullName}
+                      src={employee.person.avatarUrl}
+                      onImageError={refetchOnImageError(employees)}
+                      decorative
+                    />
+                  }
                   title={employee.person.fullName}
                   description={[employee.employeeNo, employee.primaryPosition?.title]
                     .filter(Boolean)

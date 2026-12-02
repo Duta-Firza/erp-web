@@ -177,6 +177,7 @@ export function registerEmployees(api: MockApi): void {
               email,
               fullName: existingUser.fullName,
               phone: null,
+              avatarUrl: null,
               accountStatus: 'active' as const,
             }
           : undefined)
@@ -226,6 +227,7 @@ export function registerEmployees(api: MockApi): void {
           email,
           fullName: input.fullName,
           phone: input.phone ?? null,
+          avatarUrl: null,
           accountStatus: 'active',
         },
         personDataEditable: !linkedPerson,

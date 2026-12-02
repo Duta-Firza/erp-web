@@ -1,12 +1,11 @@
-import { CircleAlertIcon, ImageUpIcon, Trash2Icon, XIcon } from 'lucide-react'
+import { CircleAlertIcon, ImageUpIcon, Trash2Icon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { FilePurpose } from '@/api/generated/model'
-import { isApiProblem } from '@/api/problem'
-import { problemMessage } from '@/api/problem-message'
 import { Avatar } from '@/components/avatar'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { UploadProgress, useImageUploadErrorMessage } from './upload-progress'
 import { acceptOf, formatMegabytes, uploadRules } from './upload-rules'
 import { useFileUpload } from './use-file-upload'
 
@@ -52,7 +51,7 @@ export function LogoField({
   error,
 }: LogoFieldProps) {
   const { t } = useTranslation('platform')
-  const { t: tc } = useTranslation()
+  const uploadErrorMessage = useImageUploadErrorMessage(purpose)
   const input = useRef<HTMLInputElement>(null)
   const { state, upload, cancel, reset } = useFileUpload({ purpose, companyId })
   // A local preview of the file just uploaded, until the form is saved.
@@ -86,23 +85,6 @@ export function LogoField({
 
   const failure = state.status === 'failed' ? state.error : undefined
   const message = failure ? uploadErrorMessage(failure) : error
-  function uploadErrorMessage(problem: unknown): string {
-    if (!isApiProblem(problem)) return problemMessage(tc, problem)
-    switch (problem.code) {
-      case 'FILE_TYPE_NOT_ALLOWED':
-        return t('logo.typeNotAllowed')
-      case 'FILE_TOO_LARGE':
-        return t('logo.tooLarge', { size: formatMegabytes(rule.maxBytes) })
-      case 'FILE_EMPTY':
-        return t('logo.empty')
-      case 'FILE_CONTENT_MISMATCH':
-        return t('logo.contentMismatch')
-      case 'UPLOAD_FAILED':
-        return t('logo.uploadFailed')
-      default:
-        return problemMessage(tc, problem)
-    }
-  }
 
   return (
     <fieldset className="grid min-w-0 gap-3">
@@ -160,33 +142,12 @@ export function LogoField({
         </div>
       </div>
       {uploading && (
-        <div className="flex items-center gap-3">
-          <div
-            role="progressbar"
-            aria-label={t('logo.uploading')}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(state.progress * 100)}
-            className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-muted"
-          >
-            <div
-              className="h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none"
-              style={{ width: `${Math.round(state.progress * 100)}%` }}
-            />
-          </div>
-          <span className="w-10 text-right text-sm text-muted-foreground tabular-nums">
-            {Math.round(state.progress * 100)}%
-          </span>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label={t('logo.cancel')}
-            onClick={cancel}
-          >
-            <XIcon aria-hidden="true" />
-          </Button>
-        </div>
+        <UploadProgress
+          progress={state.progress}
+          label={t('logo.uploading')}
+          cancelLabel={t('logo.cancel')}
+          onCancel={cancel}
+        />
       )}
       <p className={cn('text-sm text-muted-foreground', message && 'sr-only')}>
         {t('logo.hint', { size: formatMegabytes(rule.maxBytes) })}

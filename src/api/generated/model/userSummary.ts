@@ -10,7 +10,7 @@ import type { Locale } from './locale';
  */
 export interface UserSummary {
   /**
-     * Null until file storage exists.
+     * Presigned profile photo URL, valid for 5 minutes (refetch on an image error). Null without a photo: show initials.
      * @nullable
      */
   avatarUrl: string | null;

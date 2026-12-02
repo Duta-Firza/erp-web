@@ -40,15 +40,23 @@ export function currentLanguage(): Language {
 }
 
 /**
- * Follows a suggested language (the group's default on the login page, the user's own afterwards)
- * unless the user picked one on this device, which always wins. Nothing is stored.
+ * Public pages (sign in, password reset, activation): the language picked on this device wins,
+ * otherwise the suggested one (the group's default). Nothing is stored.
  */
 export function followSuggestedLanguage(language: unknown): void {
-  if (!isLanguage(language) || readStoredLanguage() !== undefined) return
-  if (currentLanguage() !== language) void i18n.changeLanguage(language)
+  const target = readStoredLanguage() ?? (isLanguage(language) ? language : undefined)
+  if (target && currentLanguage() !== target) void i18n.changeLanguage(target)
 }
 
-/** Switches the UI language and remembers the user's choice. */
+/**
+ * Signed in (PPL-05): the user's own language (`users.locale`) applies, whatever was picked on
+ * this device for the public pages. Nothing is stored on the device.
+ */
+export function applyUserLanguage(language: unknown): void {
+  if (isLanguage(language) && currentLanguage() !== language) void i18n.changeLanguage(language)
+}
+
+/** Switches the UI language and remembers the choice on this device (public pages). */
 export async function changeLanguage(language: Language): Promise<void> {
   writeStorage(storageKeys.language, language)
   await i18n.changeLanguage(language)

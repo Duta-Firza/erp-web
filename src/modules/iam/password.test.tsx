@@ -218,6 +218,24 @@ describe('change password', () => {
     expect(bodies.at(-1)).toEqual({ currentPassword: 'rahasia-123', newPassword: NEW_PASSWORD })
   })
 
+  it('says when too many wrong current passwords locked the change', async () => {
+    server.use(
+      http.post('/api/v1/me/password', () =>
+        problemResponse(429, 'TOO_MANY_ATTEMPTS', { 'Retry-After': '900' }),
+      ),
+    )
+    const user = userEvent.setup()
+    renderRoute('/account/password')
+    await user.type(await screen.findByLabelText(/^Kata sandi saat ini/), 'salah-sekali')
+    await user.type(screen.getByLabelText(/^Kata sandi baru/), NEW_PASSWORD)
+    await user.type(screen.getByLabelText(/^Ulangi kata sandi baru/), NEW_PASSWORD)
+    await user.click(screen.getByRole('button', { name: 'Simpan' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /Terlalu banyak kata sandi saat ini yang salah\. Silakan coba lagi setelah pukul/,
+    )
+  })
+
   it('refuses the email as the new password', async () => {
     const user = userEvent.setup()
     renderRoute('/account/password')

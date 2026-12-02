@@ -23,6 +23,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { refetchOnImageError } from '@/lib/presigned-image'
 import { useDocumentTitle } from '@/lib/use-document-title'
 import { EmployeeAccountCard } from '@/modules/iam/invitations/employee-account-card'
 import { useCan } from '@/modules/iam/permissions'
@@ -77,6 +78,7 @@ export function EmployeeDetailPage({ employeeId, tab, onTabChange }: EmployeeDet
           canInvite={can('iam.invitation.manage', company.id)}
           tab={tab}
           onTabChange={onTabChange}
+          onImageError={refetchOnImageError(employee)}
         />
       </>
     )
@@ -114,6 +116,8 @@ interface EmployeeDetailProps {
   canInvite: boolean
   tab: EmployeeTab
   onTabChange: (tab: EmployeeTab) => void
+  /** The photo failed to load (its presigned URL expired): refetch the employee. */
+  onImageError: () => void
 }
 
 function EmployeeDetail({
@@ -123,6 +127,7 @@ function EmployeeDetail({
   canInvite,
   tab,
   onTabChange,
+  onImageError,
 }: EmployeeDetailProps) {
   const { t, i18n } = useTranslation('people')
   const [ending, setEnding] = useState(false)
@@ -158,7 +163,13 @@ function EmployeeDetail({
     <>
       <div className="mb-6 flex min-w-0 flex-col gap-4 md:mb-8 md:flex-row md:items-center md:justify-between">
         <div className="flex min-w-0 items-center gap-4">
-          <Avatar name={employee.person.fullName} size="lg" decorative />
+          <Avatar
+            name={employee.person.fullName}
+            src={employee.person.avatarUrl}
+            onImageError={onImageError}
+            size="lg"
+            decorative
+          />
           <div className="min-w-0 space-y-1">
             <h1 className="text-2xl font-semibold tracking-tight break-words md:text-3xl">
               {employee.person.fullName}

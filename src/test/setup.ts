@@ -8,10 +8,16 @@ import { resetActiveCompany } from '@/modules/org/active-company'
 import { installMatchMedia, resetMedia } from './media'
 import { server } from './msw/server'
 
-// jsdom has no matchMedia (used by the shell and the theme) and does not implement scrolling (the
-// router's scroll restoration calls it). Both are installed before any test renders.
+// jsdom has no matchMedia (used by the shell and the theme), does not implement scrolling (the
+// router's scroll restoration calls it) and has no ResizeObserver (Radix's switch measures its
+// thumb). They are installed before any test renders.
 installMatchMedia()
 window.scrollTo = () => {}
+window.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
 
 beforeAll(() => {
   server.listen({ onUnhandledFrame: 'error' })

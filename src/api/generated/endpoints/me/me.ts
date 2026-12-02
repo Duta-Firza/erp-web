@@ -26,7 +26,9 @@ import type {
   ChangePasswordRequest,
   Employee,
   MeResponse,
-  Problem
+  MeUser,
+  Problem,
+  UpdateMeRequest
 } from '../../model';
 
 import { apiFetch } from '../../../client';
@@ -185,7 +187,82 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Err
 
 
 
-export const getGetMyEmploymentUrl = () => {
+export const getUpdateMeUrl = () => {
+
+
+
+
+  return `/api/v1/me`
+}
+
+/**
+ * Name, phone, language, photo and the directory phone setting, shared by every company (PPL-05). Returns the same user object as `GET /me`.
+ * @summary Update my profile
+ */
+export const updateMe = async (updateMeRequest: UpdateMeRequest, options?: Parameters<typeof apiFetch>[1]): Promise<MeUser> => {
+
+  return apiFetch<MeUser>(getUpdateMeUrl(),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateMeRequest)
+  }
+);}
+
+
+
+
+
+export const getUpdateMeMutationKey = () => ['updateMe'] as const;
+
+export const getUpdateMeMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMe>>, TError,UpdateMeMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateMe>>, TError,UpdateMeMutationVariables, TContext> => {
+
+const mutationKey = getUpdateMeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateMe>>, UpdateMeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  updateMe(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateMeMutationResult = NonNullable<Awaited<ReturnType<typeof updateMe>>>
+    export type UpdateMeMutationBody = UpdateMeRequest
+    export type UpdateMeMutationError = ErrorType<Problem>
+    export type UpdateMeMutationVariables = {data: UpdateMeRequest}
+
+    /**
+ * Name, phone, language, photo and the directory phone setting, shared by every company (PPL-05). Returns the same user object as `GET /me`.
+ * @summary Update my profile
+ */
+export const useUpdateMe = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMe>>, TError,UpdateMeMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateMe>>,
+        TError,
+        UpdateMeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateMeMutationOptions(options), queryClient);
+    }
+    export const getGetMyEmploymentUrl = () => {
 
 
 
@@ -307,7 +384,7 @@ export const getChangeMyPasswordUrl = () => {
 }
 
 /**
- * Checks the current password, sets the new one and signs out every **other** session. This session stays signed in.
+ * Checks the current password, sets the new one and signs out every **other** session. This session stays signed in. After 5 wrong current passwords within 15 minutes, changes are locked for 15 minutes.
  * @summary Change my password
  */
 export const changeMyPassword = async (changePasswordRequest: ChangePasswordRequest, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
@@ -360,7 +437,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type ChangeMyPasswordMutationVariables = {data: ChangePasswordRequest}
 
     /**
- * Checks the current password, sets the new one and signs out every **other** session. This session stays signed in.
+ * Checks the current password, sets the new one and signs out every **other** session. This session stays signed in. After 5 wrong current passwords within 15 minutes, changes are locked for 15 minutes.
  * @summary Change my password
  */
 export const useChangeMyPassword = <TError = ErrorType<Problem>,

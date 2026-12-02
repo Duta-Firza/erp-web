@@ -10,6 +10,11 @@ import type { EmployeePersonAccountStatus } from './employeePersonAccountStatus'
  */
 export interface EmployeePerson {
   accountStatus: EmployeePersonAccountStatus;
+  /**
+     * Presigned profile photo URL, valid for 5 minutes. Null: show initials.
+     * @nullable
+     */
+  avatarUrl: string | null;
   email: string;
   fullName: string;
   /**

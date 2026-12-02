@@ -16,11 +16,13 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppCompanyRouteRouteImport } from './routes/_app/$company/route'
+import { Route as AppAccountRouteRouteImport } from './routes/_app/account/route'
 import { Route as AppGroupRouteRouteImport } from './routes/_app/group/route'
 import { Route as AppCompanyIndexRouteImport } from './routes/_app/$company/index'
 import { Route as AppCompanyApprovalsRouteImport } from './routes/_app/$company/approvals'
 import { Route as AppCompanyAttendanceRouteImport } from './routes/_app/$company/attendance'
 import { Route as AppCompanyRequestsRouteImport } from './routes/_app/$company/requests'
+import { Route as AppAccountIndexRouteImport } from './routes/_app/account/index'
 import { Route as AppAccountPasswordRouteImport } from './routes/_app/account/password'
 import { Route as AppDevComponentsRouteImport } from './routes/_app/dev/components'
 import { Route as AppGroupIndexRouteImport } from './routes/_app/group/index'
@@ -77,6 +79,11 @@ const AppCompanyRouteRoute = AppCompanyRouteRouteImport.update({
   path: '/$company',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAccountRouteRoute = AppAccountRouteRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppGroupRouteRoute = AppGroupRouteRouteImport.update({
   id: '/group',
   path: '/group',
@@ -102,10 +109,15 @@ const AppCompanyRequestsRoute = AppCompanyRequestsRouteImport.update({
   path: '/requests',
   getParentRoute: () => AppCompanyRouteRoute,
 } as any)
+const AppAccountIndexRoute = AppAccountIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppAccountRouteRoute,
+} as any)
 const AppAccountPasswordRoute = AppAccountPasswordRouteImport.update({
-  id: '/account/password',
-  path: '/account/password',
-  getParentRoute: () => AppRoute,
+  id: '/password',
+  path: '/password',
+  getParentRoute: () => AppAccountRouteRoute,
 } as any)
 const AppDevComponentsRoute = AppDevComponentsRouteImport.update({
   id: '/dev/components',
@@ -225,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
   '/$company': typeof AppCompanyRouteRouteWithChildren
+  '/account': typeof AppAccountRouteRouteWithChildren
   '/group': typeof AppGroupRouteRouteWithChildren
   '/$company/approvals': typeof AppCompanyApprovalsRoute
   '/$company/attendance': typeof AppCompanyAttendanceRoute
@@ -235,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/group/audit': typeof AppGroupAuditRoute
   '/group/settings': typeof AppGroupSettingsRoute
   '/$company/': typeof AppCompanyIndexRoute
+  '/account/': typeof AppAccountIndexRoute
   '/group/': typeof AppGroupIndexRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
   '/$company/people/new': typeof AppCompanyPeopleNewRoute
@@ -267,6 +281,7 @@ export interface FileRoutesByTo {
   '/group/audit': typeof AppGroupAuditRoute
   '/group/settings': typeof AppGroupSettingsRoute
   '/$company': typeof AppCompanyIndexRoute
+  '/account': typeof AppAccountIndexRoute
   '/group': typeof AppGroupIndexRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
   '/$company/people/new': typeof AppCompanyPeopleNewRoute
@@ -292,6 +307,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_app/$company': typeof AppCompanyRouteRouteWithChildren
+  '/_app/account': typeof AppAccountRouteRouteWithChildren
   '/_app/group': typeof AppGroupRouteRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/$company/approvals': typeof AppCompanyApprovalsRoute
@@ -303,6 +319,7 @@ export interface FileRoutesById {
   '/_app/group/audit': typeof AppGroupAuditRoute
   '/_app/group/settings': typeof AppGroupSettingsRoute
   '/_app/$company/': typeof AppCompanyIndexRoute
+  '/_app/account/': typeof AppAccountIndexRoute
   '/_app/group/': typeof AppGroupIndexRoute
   '/_app/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
   '/_app/$company/people/new': typeof AppCompanyPeopleNewRoute
@@ -329,6 +346,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/reset-password'
     | '/$company'
+    | '/account'
     | '/group'
     | '/$company/approvals'
     | '/$company/attendance'
@@ -339,6 +357,7 @@ export interface FileRouteTypes {
     | '/group/audit'
     | '/group/settings'
     | '/$company/'
+    | '/account/'
     | '/group/'
     | '/$company/more/employment'
     | '/$company/people/new'
@@ -371,6 +390,7 @@ export interface FileRouteTypes {
     | '/group/audit'
     | '/group/settings'
     | '/$company'
+    | '/account'
     | '/group'
     | '/$company/more/employment'
     | '/$company/people/new'
@@ -395,6 +415,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/reset-password'
     | '/_app/$company'
+    | '/_app/account'
     | '/_app/group'
     | '/_app/'
     | '/_app/$company/approvals'
@@ -406,6 +427,7 @@ export interface FileRouteTypes {
     | '/_app/group/audit'
     | '/_app/group/settings'
     | '/_app/$company/'
+    | '/_app/account/'
     | '/_app/group/'
     | '/_app/$company/more/employment'
     | '/_app/$company/people/new'
@@ -483,6 +505,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanyRouteRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/account': {
+      id: '/_app/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AppAccountRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/group': {
       id: '/_app/group'
       path: '/group'
@@ -518,12 +547,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanyRequestsRouteImport
       parentRoute: typeof AppCompanyRouteRoute
     }
+    '/_app/account/': {
+      id: '/_app/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AppAccountIndexRouteImport
+      parentRoute: typeof AppAccountRouteRoute
+    }
     '/_app/account/password': {
       id: '/_app/account/password'
-      path: '/account/password'
+      path: '/password'
       fullPath: '/account/password'
       preLoaderRoute: typeof AppAccountPasswordRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppAccountRouteRoute
     }
     '/_app/dev/components': {
       id: '/_app/dev/components'
@@ -712,6 +748,20 @@ const AppCompanyRouteRouteWithChildren = AppCompanyRouteRoute._addFileChildren(
   AppCompanyRouteRouteChildren,
 )
 
+interface AppAccountRouteRouteChildren {
+  AppAccountPasswordRoute: typeof AppAccountPasswordRoute
+  AppAccountIndexRoute: typeof AppAccountIndexRoute
+}
+
+const AppAccountRouteRouteChildren: AppAccountRouteRouteChildren = {
+  AppAccountPasswordRoute: AppAccountPasswordRoute,
+  AppAccountIndexRoute: AppAccountIndexRoute,
+}
+
+const AppAccountRouteRouteWithChildren = AppAccountRouteRoute._addFileChildren(
+  AppAccountRouteRouteChildren,
+)
+
 interface AppGroupRouteRouteChildren {
   AppGroupAdminsRoute: typeof AppGroupAdminsRoute
   AppGroupAuditRoute: typeof AppGroupAuditRoute
@@ -736,17 +786,17 @@ const AppGroupRouteRouteWithChildren = AppGroupRouteRoute._addFileChildren(
 
 interface AppRouteChildren {
   AppCompanyRouteRoute: typeof AppCompanyRouteRouteWithChildren
+  AppAccountRouteRoute: typeof AppAccountRouteRouteWithChildren
   AppGroupRouteRoute: typeof AppGroupRouteRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
-  AppAccountPasswordRoute: typeof AppAccountPasswordRoute
   AppDevComponentsRoute: typeof AppDevComponentsRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppCompanyRouteRoute: AppCompanyRouteRouteWithChildren,
+  AppAccountRouteRoute: AppAccountRouteRouteWithChildren,
   AppGroupRouteRoute: AppGroupRouteRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
-  AppAccountPasswordRoute: AppAccountPasswordRoute,
   AppDevComponentsRoute: AppDevComponentsRoute,
 }
 

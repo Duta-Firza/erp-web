@@ -51,6 +51,7 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'requests', path: '/df/requests', heading: 'Pengajuan' },
   { name: 'approvals', path: '/df/approvals', heading: 'Persetujuan' },
   { name: 'more', path: '/df/more', heading: 'Lainnya' },
+  { name: 'account', path: '/account', heading: 'Akun saya' },
   { name: 'change-password', path: '/account/password', heading: 'Ubah kata sandi' },
   { name: 'my-employment', path: '/df18/more/employment', heading: 'Data kepegawaian saya' },
   { name: 'my-employment-none', path: '/df/more/employment', heading: 'Data kepegawaian saya' },

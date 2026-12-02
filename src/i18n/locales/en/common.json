@@ -38,6 +38,18 @@
       "people": "Employees"
     }
   },
+  "accountArea": {
+    "title": "My account",
+    "sections": "Account sections",
+    "items": {
+      "profile": "Profile",
+      "password": "Password"
+    },
+    "descriptions": {
+      "profile": "Photo, name, phone and language",
+      "password": "Change the password you sign in with"
+    }
+  },
   "pages": {
     "home": {
       "title": "Home",
@@ -62,7 +74,6 @@
     "more": {
       "title": "More",
       "description": "Settings and app information.",
-      "preferences": "Preferences",
       "about": "About the app",
       "version": "Version {{version}}",
       "showcase": "Component gallery",

@@ -176,6 +176,12 @@ export const userFixtures = {
     fullName: 'Budi Santoso',
     status: 'active',
   },
+  member: {
+    id: ids.member,
+    email: 'rina@example.test',
+    fullName: 'Rina Wulandari',
+    status: 'active',
+  },
 } satisfies Record<string, UserRef>
 
 /** A Group Super Admin role assignment. */

@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Building2Icon, BuildingIcon, InfoIcon, LayoutGridIcon } from 'lucide-react'
+import { Building2Icon, BuildingIcon, InfoIcon, KeyRoundIcon, LayoutGridIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { showcaseEnabled } from '@/app/dev/showcase'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -25,7 +25,9 @@ function MorePage() {
   const me = useMe()
   const { company: code } = Route.useParams()
   const company = me?.companies.find((candidate) => candidate.code.toLowerCase() === code)
-  const companyLinks = company && can(me, 'org.company.read', company.id)
+  const companyProfile = company && can(me, 'org.company.read', company.id)
+  const companyAccess = company && can(me, 'iam.role_assignment.read', company.id)
+  const companyLinks = companyProfile || companyAccess
 
   return (
     <>
@@ -38,12 +40,21 @@ function MorePage() {
               {t('pages.more.admin')}
             </h2>
             <List>
-              {companyLinks && (
+              {companyProfile && (
                 <ListItem
                   leading={<BuildingIcon />}
                   title={t('nav.items.companyProfile')}
                   description={t('pages.more.companyProfileDescription')}
                   to="/$company/settings/company"
+                  params={{ company: code }}
+                />
+              )}
+              {companyAccess && (
+                <ListItem
+                  leading={<KeyRoundIcon />}
+                  title={t('nav.items.companyAccess')}
+                  description={t('pages.more.companyAccessDescription')}
+                  to="/$company/settings/access"
                   params={{ company: code }}
                 />
               )}

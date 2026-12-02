@@ -4,8 +4,9 @@ import { deactivateCompany, lastCompanyCode, resolveHome } from '@/modules/org/a
 import { HomeChooser } from '@/modules/org/home-chooser'
 
 /**
- * `/` (ORG-03): the company last used on this device, the only company, a picker for several, the
- * group area for a super admin without companies, or the "no company yet" state.
+ * `/` (ORG-03, PPL-02): the company last used on this device, the user's default company, the only
+ * company, a picker for several, the group area for a super admin without companies, or the "no
+ * company yet" state.
  */
 export const Route = createFileRoute('/_app/')({
   beforeLoad: ({ context }) => {

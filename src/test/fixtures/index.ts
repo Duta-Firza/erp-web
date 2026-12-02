@@ -90,6 +90,7 @@ export const meFixtures = {
       phone: null,
       showPhoneInDirectory: false,
     },
+    defaultCompanyId: null,
     groupRoles: ['group_super_admin'],
     groupPermissions: allPermissions,
     companies: [
@@ -109,6 +110,7 @@ export const meFixtures = {
       phone: null,
       showPhoneInDirectory: false,
     },
+    defaultCompanyId: null,
     groupRoles: [],
     groupPermissions: [],
     companies: [
@@ -134,6 +136,7 @@ export const meFixtures = {
       phone: null,
       showPhoneInDirectory: false,
     },
+    defaultCompanyId: null,
     groupRoles: [],
     groupPermissions: [],
     companies: [company(ids.df18, 'DF18', 'Duta Firza 18', '#16a34a', [], [])],
@@ -149,6 +152,7 @@ export const meFixtures = {
       phone: null,
       showPhoneInDirectory: false,
     },
+    defaultCompanyId: null,
     groupRoles: [],
     groupPermissions: [],
     companies: [],

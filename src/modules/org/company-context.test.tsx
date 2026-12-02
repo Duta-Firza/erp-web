@@ -108,7 +108,9 @@ describe('my company', () => {
     server.use(signedInAs(meFixtures.companyAdmin))
     renderRoute('/df18/settings/company')
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Perusahaan saya' })).toBeVisible()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Profil perusahaan' }),
+    ).toBeVisible()
     expect(await screen.findByText('PT Duta Firza Delapan Belas')).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Ubah' })).toBeNull()
   })
@@ -119,7 +121,7 @@ describe('my company', () => {
 
     await screen.findByRole('heading', { level: 1, name: 'Lainnya' })
     expect(
-      within(screen.getByRole('main')).getByRole('link', { name: /Perusahaan saya/ }),
+      within(screen.getByRole('main')).getByRole('link', { name: /Profil perusahaan/ }),
     ).toHaveAttribute('href', '/df18/settings/company')
   })
 

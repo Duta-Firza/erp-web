@@ -33,7 +33,7 @@ async function openSwitcher(page: Page) {
 test('a user with two companies switches between them', async ({ page, api }) => {
   api.signOut()
   await signInAs(page, meFixtures.companyAdmin.user.email, '/df18/settings/company')
-  await expect(page.getByRole('heading', { level: 1, name: 'Perusahaan saya' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Profil perusahaan' })).toBeVisible()
   await expect(page.getByText('PT Duta Firza Delapan Belas')).toBeVisible()
 
   await openSwitcher(page)

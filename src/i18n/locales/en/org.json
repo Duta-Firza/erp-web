@@ -139,7 +139,7 @@
   },
   "archivedBanner": "This company is archived. Only Group Super Admins can open it.",
   "myCompany": {
-    "title": "My company",
+    "title": "Company profile",
     "description": "This company's official profile. Only Group Super Admins can change it."
   },
   "companySettings": {

@@ -23,6 +23,7 @@ import { Route as AppCompanyApprovalsRouteImport } from './routes/_app/$company/
 import { Route as AppCompanyAttendanceRouteImport } from './routes/_app/$company/attendance'
 import { Route as AppCompanyRequestsRouteImport } from './routes/_app/$company/requests'
 import { Route as AppAccountIndexRouteImport } from './routes/_app/account/index'
+import { Route as AppAccountCompaniesRouteImport } from './routes/_app/account/companies'
 import { Route as AppAccountPasswordRouteImport } from './routes/_app/account/password'
 import { Route as AppDevComponentsRouteImport } from './routes/_app/dev/components'
 import { Route as AppGroupIndexRouteImport } from './routes/_app/group/index'
@@ -112,6 +113,11 @@ const AppCompanyRequestsRoute = AppCompanyRequestsRouteImport.update({
 const AppAccountIndexRoute = AppAccountIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppAccountRouteRoute,
+} as any)
+const AppAccountCompaniesRoute = AppAccountCompaniesRouteImport.update({
+  id: '/companies',
+  path: '/companies',
   getParentRoute: () => AppAccountRouteRoute,
 } as any)
 const AppAccountPasswordRoute = AppAccountPasswordRouteImport.update({
@@ -242,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/$company/approvals': typeof AppCompanyApprovalsRoute
   '/$company/attendance': typeof AppCompanyAttendanceRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
+  '/account/companies': typeof AppAccountCompaniesRoute
   '/account/password': typeof AppAccountPasswordRoute
   '/dev/components': typeof AppDevComponentsRoute
   '/group/admins': typeof AppGroupAdminsRoute
@@ -275,6 +282,7 @@ export interface FileRoutesByTo {
   '/$company/approvals': typeof AppCompanyApprovalsRoute
   '/$company/attendance': typeof AppCompanyAttendanceRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
+  '/account/companies': typeof AppAccountCompaniesRoute
   '/account/password': typeof AppAccountPasswordRoute
   '/dev/components': typeof AppDevComponentsRoute
   '/group/admins': typeof AppGroupAdminsRoute
@@ -313,6 +321,7 @@ export interface FileRoutesById {
   '/_app/$company/approvals': typeof AppCompanyApprovalsRoute
   '/_app/$company/attendance': typeof AppCompanyAttendanceRoute
   '/_app/$company/requests': typeof AppCompanyRequestsRoute
+  '/_app/account/companies': typeof AppAccountCompaniesRoute
   '/_app/account/password': typeof AppAccountPasswordRoute
   '/_app/dev/components': typeof AppDevComponentsRoute
   '/_app/group/admins': typeof AppGroupAdminsRoute
@@ -351,6 +360,7 @@ export interface FileRouteTypes {
     | '/$company/approvals'
     | '/$company/attendance'
     | '/$company/requests'
+    | '/account/companies'
     | '/account/password'
     | '/dev/components'
     | '/group/admins'
@@ -384,6 +394,7 @@ export interface FileRouteTypes {
     | '/$company/approvals'
     | '/$company/attendance'
     | '/$company/requests'
+    | '/account/companies'
     | '/account/password'
     | '/dev/components'
     | '/group/admins'
@@ -421,6 +432,7 @@ export interface FileRouteTypes {
     | '/_app/$company/approvals'
     | '/_app/$company/attendance'
     | '/_app/$company/requests'
+    | '/_app/account/companies'
     | '/_app/account/password'
     | '/_app/dev/components'
     | '/_app/group/admins'
@@ -552,6 +564,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/account/'
       preLoaderRoute: typeof AppAccountIndexRouteImport
+      parentRoute: typeof AppAccountRouteRoute
+    }
+    '/_app/account/companies': {
+      id: '/_app/account/companies'
+      path: '/companies'
+      fullPath: '/account/companies'
+      preLoaderRoute: typeof AppAccountCompaniesRouteImport
       parentRoute: typeof AppAccountRouteRoute
     }
     '/_app/account/password': {
@@ -749,11 +768,13 @@ const AppCompanyRouteRouteWithChildren = AppCompanyRouteRoute._addFileChildren(
 )
 
 interface AppAccountRouteRouteChildren {
+  AppAccountCompaniesRoute: typeof AppAccountCompaniesRoute
   AppAccountPasswordRoute: typeof AppAccountPasswordRoute
   AppAccountIndexRoute: typeof AppAccountIndexRoute
 }
 
 const AppAccountRouteRouteChildren: AppAccountRouteRouteChildren = {
+  AppAccountCompaniesRoute: AppAccountCompaniesRoute,
   AppAccountPasswordRoute: AppAccountPasswordRoute,
   AppAccountIndexRoute: AppAccountIndexRoute,
 }

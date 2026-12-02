@@ -14,7 +14,7 @@ export type ResolvedTheme = 'light' | 'dark'
 /** Browser UI colour (status bar, title bar) per theme: the --background token. */
 export const themeColors: Record<ResolvedTheme, string> = {
   light: '#ffffff',
-  dark: '#09090b',
+  dark: '#1e1e21',
 }
 
 export function isThemePreference(value: unknown): value is ThemePreference {

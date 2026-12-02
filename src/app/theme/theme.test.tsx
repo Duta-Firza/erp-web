@@ -64,7 +64,7 @@ describe('theme', () => {
 
     await user.click(screen.getByRole('radio', { name: 'Gelap' }))
 
-    expect(meta.content).toBe('#09090b')
+    expect(meta.content).toBe('#1e1e21')
     meta.remove()
   })
 })

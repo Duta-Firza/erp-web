@@ -10,7 +10,9 @@
     "emailRequired": "Masukkan email Anda.",
     "emailInvalid": "Masukkan alamat email yang valid.",
     "passwordRequired": "Masukkan kata sandi Anda.",
-    "tooManyAttemptsUntil": "Terlalu banyak percobaan masuk. Silakan coba lagi setelah pukul {{time}}."
+    "tooManyAttemptsUntil": "Terlalu banyak percobaan masuk. Silakan coba lagi setelah pukul {{time}}.",
+    "forgotPassword": "Lupa kata sandi?",
+    "passwordResetNotice": "Kata sandi Anda telah diatur ulang. Silakan masuk dengan kata sandi baru."
   },
   "logout": {
     "action": "Keluar",
@@ -87,5 +89,58 @@
       "hr_admin": "Mengelola karyawan, absensi, dan cuti."
     },
     "held": "Dipegang"
+  },
+  "passwordPolicy": {
+    "label": "Syarat kata sandi",
+    "minLength": "Minimal {{count}} karakter",
+    "notEmail": "Tidak sama dengan alamat email Anda",
+    "notCommon": "Bukan kata sandi yang umum dipakai",
+    "met": "terpenuhi",
+    "unmet": "belum terpenuhi"
+  },
+  "newPassword": {
+    "password": "Kata sandi baru",
+    "confirm": "Ulangi kata sandi baru",
+    "show": "Tampilkan kata sandi baru",
+    "showConfirm": "Tampilkan ulangan kata sandi",
+    "required": "Masukkan kata sandi baru.",
+    "confirmRequired": "Ulangi kata sandi baru.",
+    "mismatch": "Kedua kata sandi tidak sama.",
+    "tooShort": "Kata sandi minimal {{count}} karakter.",
+    "tooLong": "Kata sandi maksimal {{count}} karakter.",
+    "sameAsEmail": "Kata sandi tidak boleh sama dengan alamat email.",
+    "tooCommon": "Kata sandi ini terlalu umum. Pilih kata sandi lain.",
+    "policy": "Kata sandi belum memenuhi syarat."
+  },
+  "forgotPassword": {
+    "title": "Lupa kata sandi",
+    "description": "Masukkan email akun Anda. Kami akan mengirim tautan untuk mengatur ulang kata sandi.",
+    "submit": "Kirim tautan",
+    "submitting": "Mengirim…",
+    "sentTitle": "Periksa email Anda",
+    "sentDescription": "Jika {{email}} terdaftar, kami telah mengirim tautan untuk mengatur ulang kata sandi. Tautan berlaku selama 30 menit.",
+    "sentHint": "Tidak menerima email? Periksa folder spam, atau coba lagi beberapa menit lagi.",
+    "tryAgain": "Gunakan email lain",
+    "backToLogin": "Kembali ke halaman masuk"
+  },
+  "resetPassword": {
+    "title": "Atur ulang kata sandi",
+    "description": "Buat kata sandi baru untuk akun Anda.",
+    "submit": "Simpan kata sandi",
+    "submitting": "Menyimpan…",
+    "invalidTitle": "Tautan tidak berlaku",
+    "invalidDescription": "Tautan ini sudah kedaluwarsa, sudah dipakai, atau tidak valid. Minta tautan baru untuk mengatur ulang kata sandi.",
+    "missingTitle": "Tautan tidak lengkap",
+    "missingDescription": "Buka kembali tautan dari email Anda, atau minta tautan baru.",
+    "requestNew": "Minta tautan baru"
+  },
+  "changePassword": {
+    "title": "Ubah kata sandi",
+    "description": "Ganti kata sandi yang Anda gunakan untuk masuk.",
+    "current": "Kata sandi saat ini",
+    "showCurrent": "Tampilkan kata sandi saat ini",
+    "currentRequired": "Masukkan kata sandi saat ini.",
+    "sessionsHint": "Setelah kata sandi diubah, Anda tetap masuk di perangkat ini dan dikeluarkan dari perangkat lain.",
+    "saved": "Kata sandi Anda telah diubah. Perangkat lain telah dikeluarkan."
   }
 }

@@ -1,6 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CircleAlertIcon } from 'lucide-react'
-import { useMemo, useRef, useState } from 'react'
+import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
@@ -12,6 +11,7 @@ import { PasswordInput } from '@/components/password-input'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { currentLanguage } from '@/i18n'
+import { FormAlert, useFormAlert } from './form-alert'
 
 interface LoginFormProps {
   /** Called after the API accepted the credentials and set the session cookie. */
@@ -22,8 +22,7 @@ interface LoginFormProps {
 export function LoginForm({ onSignedIn }: LoginFormProps) {
   const { t } = useTranslation('iam')
   const { t: tc } = useTranslation()
-  const [formError, setFormError] = useState<string>()
-  const errorRef = useRef<HTMLDivElement>(null)
+  const alert = useFormAlert()
   const login = useLogin()
 
   const schema = useMemo(
@@ -50,21 +49,15 @@ export function LoginForm({ onSignedIn }: LoginFormProps) {
     defaultValues: { email: '', password: '' },
   })
 
-  const showFormError = (message: string) => {
-    setFormError(message)
-    // Move focus to the message so screen-reader users hear it right away.
-    requestAnimationFrame(() => errorRef.current?.focus())
-  }
-
   const onSubmit = handleSubmit(async (values) => {
-    setFormError(undefined)
+    alert.clear()
     try {
       await login.mutateAsync({ data: values })
     } catch (error) {
       if (isApiProblem(error) && error.code === 'INVALID_CREDENTIALS') {
         resetField('password')
         setFocus('password')
-        setFormError(problemMessage(tc, error))
+        alert.show(problemMessage(tc, error), { focus: false })
         return
       }
       if (isApiProblem(error) && error.code === 'TOO_MANY_ATTEMPTS' && error.retryAfterSeconds) {
@@ -73,10 +66,10 @@ export function LoginForm({ onSignedIn }: LoginFormProps) {
           hour: '2-digit',
           minute: '2-digit',
         }).format(until)
-        showFormError(t('login.tooManyAttemptsUntil', { time }))
+        alert.show(t('login.tooManyAttemptsUntil', { time }))
         return
       }
-      showFormError(problemMessage(tc, error))
+      alert.show(problemMessage(tc, error))
       return
     }
     await onSignedIn()
@@ -84,17 +77,7 @@ export function LoginForm({ onSignedIn }: LoginFormProps) {
 
   return (
     <form noValidate onSubmit={onSubmit} className="grid gap-5">
-      {formError && (
-        <div
-          ref={errorRef}
-          role="alert"
-          tabIndex={-1}
-          className="flex items-start gap-2 rounded-lg bg-destructive/12 px-3 py-2.5 text-sm font-medium text-destructive outline-none"
-        >
-          <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <span>{formError}</span>
-        </div>
-      )}
+      {alert.message && <FormAlert ref={alert.ref} message={alert.message} />}
       <FormField label={t('login.email')} error={errors.email?.message} required>
         <Input
           type="email"

@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppCompanyRouteRouteImport } from './routes/_app/$company/route'
 import { Route as AppGroupRouteRouteImport } from './routes/_app/group/route'
@@ -18,6 +20,7 @@ import { Route as AppCompanyIndexRouteImport } from './routes/_app/$company/inde
 import { Route as AppCompanyApprovalsRouteImport } from './routes/_app/$company/approvals'
 import { Route as AppCompanyAttendanceRouteImport } from './routes/_app/$company/attendance'
 import { Route as AppCompanyRequestsRouteImport } from './routes/_app/$company/requests'
+import { Route as AppAccountPasswordRouteImport } from './routes/_app/account/password'
 import { Route as AppDevComponentsRouteImport } from './routes/_app/dev/components'
 import { Route as AppGroupIndexRouteImport } from './routes/_app/group/index'
 import { Route as AppGroupAdminsRouteImport } from './routes/_app/group/admins'
@@ -43,9 +46,19 @@ const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -82,6 +95,11 @@ const AppCompanyRequestsRoute = AppCompanyRequestsRouteImport.update({
   id: '/requests',
   path: '/requests',
   getParentRoute: () => AppCompanyRouteRoute,
+} as any)
+const AppAccountPasswordRoute = AppAccountPasswordRouteImport.update({
+  id: '/account/password',
+  path: '/account/password',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppDevComponentsRoute = AppDevComponentsRouteImport.update({
   id: '/dev/components',
@@ -196,12 +214,15 @@ const AppCompanyPeopleEmployeeIdEditRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/$company': typeof AppCompanyRouteRouteWithChildren
   '/group': typeof AppGroupRouteRouteWithChildren
   '/$company/approvals': typeof AppCompanyApprovalsRoute
   '/$company/attendance': typeof AppCompanyAttendanceRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
+  '/account/password': typeof AppAccountPasswordRoute
   '/dev/components': typeof AppDevComponentsRoute
   '/group/admins': typeof AppGroupAdminsRoute
   '/group/audit': typeof AppGroupAuditRoute
@@ -225,11 +246,14 @@ export interface FileRoutesByFullPath {
   '/$company/people/$employeeId/': typeof AppCompanyPeopleEmployeeIdIndexRoute
 }
 export interface FileRoutesByTo {
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/': typeof AppIndexRoute
   '/$company/approvals': typeof AppCompanyApprovalsRoute
   '/$company/attendance': typeof AppCompanyAttendanceRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
+  '/account/password': typeof AppAccountPasswordRoute
   '/dev/components': typeof AppDevComponentsRoute
   '/group/admins': typeof AppGroupAdminsRoute
   '/group/audit': typeof AppGroupAuditRoute
@@ -255,13 +279,16 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/_app/$company': typeof AppCompanyRouteRouteWithChildren
   '/_app/group': typeof AppGroupRouteRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/$company/approvals': typeof AppCompanyApprovalsRoute
   '/_app/$company/attendance': typeof AppCompanyAttendanceRoute
   '/_app/$company/requests': typeof AppCompanyRequestsRoute
+  '/_app/account/password': typeof AppAccountPasswordRoute
   '/_app/dev/components': typeof AppDevComponentsRoute
   '/_app/group/admins': typeof AppGroupAdminsRoute
   '/_app/group/audit': typeof AppGroupAuditRoute
@@ -288,12 +315,15 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/forgot-password'
     | '/login'
+    | '/reset-password'
     | '/$company'
     | '/group'
     | '/$company/approvals'
     | '/$company/attendance'
     | '/$company/requests'
+    | '/account/password'
     | '/dev/components'
     | '/group/admins'
     | '/group/audit'
@@ -317,11 +347,14 @@ export interface FileRouteTypes {
     | '/$company/people/$employeeId/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/forgot-password'
     | '/login'
+    | '/reset-password'
     | '/'
     | '/$company/approvals'
     | '/$company/attendance'
     | '/$company/requests'
+    | '/account/password'
     | '/dev/components'
     | '/group/admins'
     | '/group/audit'
@@ -346,13 +379,16 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_app'
+    | '/forgot-password'
     | '/login'
+    | '/reset-password'
     | '/_app/$company'
     | '/_app/group'
     | '/_app/'
     | '/_app/$company/approvals'
     | '/_app/$company/attendance'
     | '/_app/$company/requests'
+    | '/_app/account/password'
     | '/_app/dev/components'
     | '/_app/group/admins'
     | '/_app/group/audit'
@@ -378,7 +414,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -390,11 +428,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/': {
@@ -445,6 +497,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/$company/requests'
       preLoaderRoute: typeof AppCompanyRequestsRouteImport
       parentRoute: typeof AppCompanyRouteRoute
+    }
+    '/_app/account/password': {
+      id: '/_app/account/password'
+      path: '/account/password'
+      fullPath: '/account/password'
+      preLoaderRoute: typeof AppAccountPasswordRouteImport
+      parentRoute: typeof AppRoute
     }
     '/_app/dev/components': {
       id: '/_app/dev/components'
@@ -659,6 +718,7 @@ interface AppRouteChildren {
   AppCompanyRouteRoute: typeof AppCompanyRouteRouteWithChildren
   AppGroupRouteRoute: typeof AppGroupRouteRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
+  AppAccountPasswordRoute: typeof AppAccountPasswordRoute
   AppDevComponentsRoute: typeof AppDevComponentsRoute
 }
 
@@ -666,6 +726,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCompanyRouteRoute: AppCompanyRouteRouteWithChildren,
   AppGroupRouteRoute: AppGroupRouteRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
+  AppAccountPasswordRoute: AppAccountPasswordRoute,
   AppDevComponentsRoute: AppDevComponentsRoute,
 }
 
@@ -673,7 +734,9 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

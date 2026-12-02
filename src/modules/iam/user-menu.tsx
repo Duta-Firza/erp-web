@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ArrowLeftIcon, Building2Icon, LogOutIcon } from 'lucide-react'
+import { ArrowLeftIcon, Building2Icon, KeyRoundIcon, LogOutIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { navAreaOf } from '@/app/navigation'
@@ -26,8 +26,8 @@ interface UserMenuProps {
 }
 
 /**
- * The signed-in user's menu: who is signed in, the way into or out of the group area, and "Sign
- * out" with a confirmation. Renders nothing without a session (for example on the not-found page
+ * The signed-in user's menu: who is signed in, the way into or out of the group area, "Change
+ * password" (IAM-02) and "Sign out" with a confirmation. Renders nothing without a session (for example on the not-found page
  * of a visitor).
  */
 export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProps) {
@@ -97,6 +97,12 @@ export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProp
               </DropdownMenuItem>
             )
           )}
+          <DropdownMenuItem asChild>
+            <Link to="/account/password">
+              <KeyRoundIcon aria-hidden="true" />
+              {t('changePassword.title')}
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirmOpen(true)}>
             <LogOutIcon aria-hidden="true" />
             {t('logout.action')}

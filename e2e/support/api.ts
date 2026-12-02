@@ -52,6 +52,7 @@ import { departmentFixtures } from '../../src/test/fixtures/departments'
 import { dewiAccount, employeeFixtures } from '../../src/test/fixtures/employees'
 import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/positions'
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
+import { type MockEmail, registerAccount } from './mock-account'
 import { registerDepartments } from './mock-departments'
 import { registerEmployees } from './mock-employees'
 import { registerPositions } from './mock-positions'
@@ -177,6 +178,12 @@ export class MockApi {
    * `employees` for the in-use checks of departments, positions and job levels.
    */
   activeEmployeeCounts = new Map<string, number>()
+  /** Passwords changed in this test, by email; every other account accepts MOCK_PASSWORD. */
+  passwords: Record<string, string> = {}
+  /** Password reset tokens (IAM-02) and the email they belong to. */
+  resetTokens = new Map<string, string>()
+  /** Emails the API "sent" (PLT-03), oldest first. */
+  outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
   readonly requests: { method: string; path: string; search: string; body: unknown }[] = []
   private readonly handlers: RegisteredHandler[] = []
@@ -195,8 +202,11 @@ export class MockApi {
     )
     this.on('POST', '/api/v1/auth/login', ({ body }) => {
       const { email, password } = body as LoginRequest
-      const account = this.accounts[email.trim().toLowerCase()]
-      if (!account || password !== MOCK_PASSWORD) return problemResponse(401, 'INVALID_CREDENTIALS')
+      const key = email.trim().toLowerCase()
+      const account = this.accounts[key]
+      if (!account || password !== (this.passwords[key] ?? MOCK_PASSWORD)) {
+        return problemResponse(401, 'INVALID_CREDENTIALS')
+      }
       this.me = account
       return { json: { user: account.user } satisfies LoginResponse }
     })
@@ -238,6 +248,7 @@ export class MockApi {
     registerDepartments(this)
     registerPositions(this)
     registerEmployees(this)
+    registerAccount(this)
   }
 
   /** How many active employees a department, position or job level has (in-use checks). */

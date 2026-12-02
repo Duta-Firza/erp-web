@@ -282,5 +282,86 @@
       "created": "{{name}} added.",
       "saved": "Changes to {{name}} saved."
     }
+  },
+  "masterData": {
+    "required": "Required.",
+    "code": "Code",
+    "codeHint": "2–20 capital letters, digits or hyphens. A code cannot be reused, not even an archived item's.",
+    "codeInvalid": "Use 2–20 capital letters, digits or hyphens.",
+    "status": "Status",
+    "statusActive": "Active",
+    "statusAll": "Including archived",
+    "archivedBadge": "Archived",
+    "archivedOption": "{{name}} (archived)",
+    "archive": "Archive",
+    "restore": "Restore",
+    "archiveTitle": "Archive {{name}}?",
+    "archived": "{{name}} archived.",
+    "restored": "{{name}} restored.",
+    "created": "{{name}} added.",
+    "saved": "Changes to {{name}} saved.",
+    "actions": "Actions",
+    "view": "View",
+    "viewLabel": "View {{name}}",
+    "editLabel": "Edit {{name}}"
+  },
+  "positions": {
+    "title": "Positions and levels",
+    "description": "Job titles and seniority levels for employee records.",
+    "readOnly": "You can view positions and levels but cannot change them.",
+    "view": "View",
+    "tabPositions": "Positions",
+    "tabLevels": "Levels",
+    "add": "Add position",
+    "search": "Search positions",
+    "searchPlaceholder": "Title or code",
+    "list": "Positions",
+    "empty": "No positions yet",
+    "emptyDescription": "Add the job titles used in this company, for example HR Manager or Warehouse Staff.",
+    "noResults": "No positions match.",
+    "columns": {
+      "title": "Position",
+      "department": "Department",
+      "jobLevel": "Level"
+    },
+    "archiveDescription": "An archived position no longer appears in pickers. Employee history keeps it, and you can restore it at any time.",
+    "inUse_one": "{{count}} active employee still holds this position. End or change their position first.",
+    "inUse_other": "{{count}} active employees still hold this position. End or change their positions first.",
+    "form": {
+      "createTitle": "Add position",
+      "editTitle": "Edit {{name}}",
+      "title": "Position title",
+      "titleLength": "The position title must be 2–100 characters.",
+      "department": "Department",
+      "departmentHint": "Optional. Leave empty for a cross-department role.",
+      "noDepartment": "No department",
+      "jobLevel": "Level",
+      "jobLevelHint": "Optional.",
+      "noJobLevel": "No level"
+    }
+  },
+  "jobLevels": {
+    "add": "Add level",
+    "list": "Levels",
+    "empty": "No levels yet",
+    "emptyDescription": "Levels are optional. Add them if the company uses grades or seniority levels.",
+    "rankValue": "Rank {{rank}}",
+    "option": "{{name}} (rank {{rank}})",
+    "columns": {
+      "rank": "Rank",
+      "name": "Level name"
+    },
+    "archiveDescription": "An archived level no longer appears in pickers, and you can restore it at any time.",
+    "inUse_one": "{{count}} active employee holds a position at this level. Change their position first.",
+    "inUse_other": "{{count}} active employees hold a position at this level. Change their positions first.",
+    "form": {
+      "createTitle": "Add level",
+      "editTitle": "Edit {{name}}",
+      "name": "Level name",
+      "nameLength": "The level name must be 2–100 characters.",
+      "rank": "Rank",
+      "rankHint": "{{min}}–{{max}}. A higher number means more senior.",
+      "rankInvalid": "The rank must be a whole number from {{min}} to {{max}}."
+    }
   }
 }

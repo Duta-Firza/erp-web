@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import {
+  BriefcaseIcon,
   Building2Icon,
   BuildingIcon,
   FolderTreeIcon,
@@ -39,6 +40,7 @@ function MorePage() {
   const companySettings = company && can(me, 'org.company_settings.read', company.id)
   const workLocations = company && can(me, 'org.work_location.read', company.id)
   const departments = company && can(me, 'org.department.read', company.id)
+  const positions = company && can(me, 'org.position.read', company.id)
   const companyAccess = company && can(me, 'iam.role_assignment.read', company.id)
   const companyAudit = company && can(me, 'platform.audit_log.read', company.id)
   const companyLinks =
@@ -46,6 +48,7 @@ function MorePage() {
     companySettings ||
     workLocations ||
     departments ||
+    positions ||
     companyAccess ||
     companyAudit
 
@@ -93,6 +96,15 @@ function MorePage() {
                   title={t('nav.items.departments')}
                   description={t('pages.more.departmentsDescription')}
                   to="/$company/settings/departments"
+                  params={{ company: code }}
+                />
+              )}
+              {positions && (
+                <ListItem
+                  leading={<BriefcaseIcon />}
+                  title={t('nav.items.positions')}
+                  description={t('pages.more.positionsDescription')}
+                  to="/$company/settings/positions"
                   params={{ company: code }}
                 />
               )}

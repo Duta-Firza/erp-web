@@ -20,10 +20,12 @@ import type {
   GroupRoleAssignment,
   GroupRoleAssignmentList,
   GroupSettings,
+  JobLevel,
   LoginRequest,
   LoginResponse,
   MeResponse,
   PermissionCode,
+  Position,
   UpdateCompanyRequest,
   UpdateCompanySettingsRequest,
   UpdateGroupSettingsRequest,
@@ -46,8 +48,10 @@ import {
   userFixtures,
 } from '../../src/test/fixtures'
 import { departmentFixtures } from '../../src/test/fixtures/departments'
+import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/positions'
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { registerDepartments } from './mock-departments'
+import { registerPositions } from './mock-positions'
 import { registerWorkLocations } from './mock-work-locations'
 
 /*
@@ -157,6 +161,9 @@ export class MockApi {
   workLocations: Map<string, WorkLocation[]> = workLocationFixtures()
   /** Departments (ORG-05) by company ID. */
   departments: Map<string, Department[]> = departmentFixtures()
+  /** Job levels and positions (ORG-06) by company ID. */
+  jobLevels: Map<string, JobLevel[]> = jobLevelFixtures()
+  positions: Map<string, Position[]> = positionFixtures()
   /**
    * Active employees per company and placement, for the in-use checks of departments, positions
    * and job levels. Tests set it until the employees mock (PPL-01) replaces it.
@@ -221,6 +228,7 @@ export class MockApi {
     this.registerAudit()
     registerWorkLocations(this)
     registerDepartments(this)
+    registerPositions(this)
   }
 
   /** How many active employees a department, position or job level has (in-use checks). */

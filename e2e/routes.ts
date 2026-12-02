@@ -32,6 +32,12 @@ export const appRoutes: readonly AppRoute[] = [
     path: '/df/settings/departments?status=all',
     heading: 'Departemen',
   },
+  { name: 'positions', path: '/df/settings/positions', heading: 'Jabatan dan level' },
+  {
+    name: 'job-levels',
+    path: '/df/settings/positions?tab=levels&status=all',
+    heading: 'Jabatan dan level',
+  },
   {
     name: 'work-locations-archived',
     path: '/df18/settings/locations?status=all',

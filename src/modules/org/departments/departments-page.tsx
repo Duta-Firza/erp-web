@@ -18,7 +18,7 @@ import {
   useRestoreDepartment,
 } from '@/api/generated/endpoints/departments/departments'
 import type { Department, MeCompany } from '@/api/generated/model'
-import { isApiProblem } from '@/api/problem'
+import { isApiProblem, problemNumber } from '@/api/problem'
 import { problemMessage } from '@/api/problem-message'
 import { useActiveCompany } from '@/app/navigation'
 import { ConfirmSheet } from '@/components/confirm-sheet'
@@ -65,13 +65,6 @@ export function DepartmentsPage(props: DepartmentsPageProps) {
     )
   }
   return <Departments company={company} {...props} />
-}
-
-/** A number from the problem document's extension members (for example DEPARTMENT_IN_USE counts). */
-function problemCount(error: unknown, key: string): number {
-  if (!isApiProblem(error) || typeof error.body !== 'object' || error.body === null) return 0
-  const value: unknown = Reflect.get(error.body, key)
-  return typeof value === 'number' ? value : 0
 }
 
 function Departments({
@@ -301,8 +294,8 @@ function DepartmentDetail({
     } catch (error) {
       if (isApiProblem(error) && error.code === 'DEPARTMENT_IN_USE') {
         setBlocked({
-          children: problemCount(error, 'activeChildren'),
-          employees: problemCount(error, 'activeEmployees'),
+          children: problemNumber(error, 'activeChildren'),
+          employees: problemNumber(error, 'activeEmployees'),
         })
       } else {
         toast.error(problemMessage(tc, error))

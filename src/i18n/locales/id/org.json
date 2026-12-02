@@ -282,5 +282,86 @@
       "created": "{{name}} ditambahkan.",
       "saved": "Perubahan {{name}} disimpan."
     }
+  },
+  "masterData": {
+    "required": "Wajib diisi.",
+    "code": "Kode",
+    "codeHint": "2–20 huruf kapital, angka, atau tanda hubung. Kode tidak dapat dipakai ulang, termasuk oleh data yang diarsipkan.",
+    "codeInvalid": "Gunakan 2–20 huruf kapital, angka, atau tanda hubung.",
+    "status": "Status",
+    "statusActive": "Aktif",
+    "statusAll": "Termasuk yang diarsipkan",
+    "archivedBadge": "Diarsipkan",
+    "archivedOption": "{{name}} (diarsipkan)",
+    "archive": "Arsipkan",
+    "restore": "Pulihkan",
+    "archiveTitle": "Arsipkan {{name}}?",
+    "archived": "{{name}} diarsipkan.",
+    "restored": "{{name}} dipulihkan.",
+    "created": "{{name}} ditambahkan.",
+    "saved": "Perubahan {{name}} disimpan.",
+    "actions": "Tindakan",
+    "view": "Lihat",
+    "viewLabel": "Lihat {{name}}",
+    "editLabel": "Ubah {{name}}"
+  },
+  "positions": {
+    "title": "Jabatan dan level",
+    "description": "Nama jabatan dan tingkat senioritas untuk data pegawai.",
+    "readOnly": "Anda dapat melihat jabatan dan level, tetapi tidak dapat mengubahnya.",
+    "view": "Tampilan",
+    "tabPositions": "Jabatan",
+    "tabLevels": "Level",
+    "add": "Tambah jabatan",
+    "search": "Cari jabatan",
+    "searchPlaceholder": "Nama jabatan atau kode",
+    "list": "Daftar jabatan",
+    "empty": "Belum ada jabatan",
+    "emptyDescription": "Tambahkan jabatan yang dipakai di perusahaan ini, misalnya Manajer HR atau Staf Gudang.",
+    "noResults": "Tidak ada jabatan yang cocok.",
+    "columns": {
+      "title": "Jabatan",
+      "department": "Departemen",
+      "jobLevel": "Level"
+    },
+    "archiveDescription": "Jabatan yang diarsipkan tidak muncul lagi di pilihan. Riwayat pegawai tetap menyimpannya, dan Anda dapat memulihkannya kapan saja.",
+    "inUse_one": "Jabatan ini masih dipegang {{count}} pegawai aktif. Akhiri atau ganti jabatan mereka terlebih dahulu.",
+    "inUse_other": "Jabatan ini masih dipegang {{count}} pegawai aktif. Akhiri atau ganti jabatan mereka terlebih dahulu.",
+    "form": {
+      "createTitle": "Tambah jabatan",
+      "editTitle": "Ubah {{name}}",
+      "title": "Nama jabatan",
+      "titleLength": "Nama jabatan harus 2–100 karakter.",
+      "department": "Departemen",
+      "departmentHint": "Opsional. Kosongkan untuk jabatan lintas departemen.",
+      "noDepartment": "Tanpa departemen",
+      "jobLevel": "Level",
+      "jobLevelHint": "Opsional.",
+      "noJobLevel": "Tanpa level"
+    }
+  },
+  "jobLevels": {
+    "add": "Tambah level",
+    "list": "Daftar level",
+    "empty": "Belum ada level",
+    "emptyDescription": "Level bersifat opsional. Tambahkan jika perusahaan memakai golongan atau tingkat senioritas.",
+    "rankValue": "Peringkat {{rank}}",
+    "option": "{{name}} (peringkat {{rank}})",
+    "columns": {
+      "rank": "Peringkat",
+      "name": "Nama level"
+    },
+    "archiveDescription": "Level yang diarsipkan tidak muncul lagi di pilihan, dan Anda dapat memulihkannya kapan saja.",
+    "inUse_one": "Masih ada {{count}} pegawai aktif dengan jabatan di level ini. Ganti jabatan mereka terlebih dahulu.",
+    "inUse_other": "Masih ada {{count}} pegawai aktif dengan jabatan di level ini. Ganti jabatan mereka terlebih dahulu.",
+    "form": {
+      "createTitle": "Tambah level",
+      "editTitle": "Ubah {{name}}",
+      "name": "Nama level",
+      "nameLength": "Nama level harus 2–100 karakter.",
+      "rank": "Peringkat",
+      "rankHint": "{{min}}–{{max}}. Angka lebih tinggi berarti lebih senior.",
+      "rankInvalid": "Peringkat harus bilangan bulat {{min}}–{{max}}."
+    }
   }
 }

@@ -2,6 +2,7 @@ import { useParams, useRouterState } from '@tanstack/react-router'
 import type { LucideIcon } from 'lucide-react'
 import {
   ArrowLeftIcon,
+  BriefcaseIcon,
   Building2Icon,
   BuildingIcon,
   ClipboardListIcon,
@@ -31,6 +32,7 @@ export type NavItemId =
   | 'companySettings'
   | 'workLocations'
   | 'departments'
+  | 'positions'
   | 'companyAccess'
   | 'companyAudit'
   | 'more'
@@ -52,6 +54,7 @@ type CompanyPath =
   | '/$company/settings/general'
   | '/$company/settings/locations'
   | '/$company/settings/departments'
+  | '/$company/settings/positions'
   | '/$company/settings/access'
   | '/$company/settings/audit'
 type PlainPath =
@@ -140,6 +143,14 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: FolderTreeIcon,
     group: 'company',
     permission: 'org.department.read',
+    desktopOnly: true,
+  },
+  {
+    id: 'positions',
+    to: '/$company/settings/positions',
+    icon: BriefcaseIcon,
+    group: 'company',
+    permission: 'org.position.read',
     desktopOnly: true,
   },
   {

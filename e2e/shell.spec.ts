@@ -20,7 +20,7 @@ test.describe('mobile shell (< 768px)', () => {
   test('has a top app bar and a bottom tab bar with 44px targets, and no sidebar', async ({
     page,
   }) => {
-    await page.goto('/')
+    await page.goto('/df')
     const tabBar = page.getByRole('navigation', { name: 'Navigasi utama' })
 
     await expect(page.getByRole('banner')).toBeVisible()
@@ -39,12 +39,12 @@ test.describe('mobile shell (< 768px)', () => {
   })
 
   test('navigates with the tab bar and marks the active tab', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/df')
     const tabBar = page.getByRole('navigation', { name: 'Navigasi utama' })
 
     await tabBar.getByRole('link', { name: 'Absensi' }).click()
 
-    await expect(page).toHaveURL('/attendance')
+    await expect(page).toHaveURL('/df/attendance')
     await expect(page.getByRole('heading', { level: 1, name: 'Absensi' })).toBeVisible()
     await expect(tabBar.getByRole('link', { name: 'Absensi' })).toHaveAttribute(
       'aria-current',
@@ -115,7 +115,7 @@ test.describe('tablet shell (768-1023px)', () => {
   test('shows the icon rail, which expands over the content and closes on Escape', async ({
     page,
   }) => {
-    await page.goto('/')
+    await page.goto('/df')
     const rail = page.locator('aside')
 
     await expect(rail).toBeVisible()
@@ -134,10 +134,10 @@ test.describe('tablet shell (768-1023px)', () => {
   })
 
   test('navigates from the rail', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/df')
     await page.locator('aside').getByRole('link', { name: 'Pengajuan' }).click()
 
-    await expect(page).toHaveURL('/requests')
+    await expect(page).toHaveURL('/df/requests')
     await expect(page.locator('aside').getByRole('link', { name: 'Pengajuan' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -153,7 +153,7 @@ test.describe('desktop shell (>= 1024px)', () => {
   test('shows the grouped sidebar, which collapses to the rail and remembers it', async ({
     page,
   }) => {
-    await page.goto('/')
+    await page.goto('/df')
     const sidebar = page.locator('aside')
 
     await expect(sidebar).toBeVisible()
@@ -194,7 +194,7 @@ test.describe('desktop shell (>= 1024px)', () => {
 test('the keyboard reaches the skip link first and every nav item, with a visible focus ring', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/df')
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
 
   await page.keyboard.press('Tab')
@@ -220,7 +220,7 @@ test('the keyboard reaches the skip link first and every nav item, with a visibl
 })
 
 test('the skip link moves focus to the main content', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/df')
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
@@ -231,7 +231,7 @@ test('the skip link moves focus to the main content', async ({ page }) => {
 test.describe('theme', () => {
   test('follows the system, and a manual choice overrides it and persists', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' })
-    await page.goto('/more')
+    await page.goto('/df/more')
     await expect(page.locator('html')).toHaveClass(/dark/)
 
     await chooseOption(page, 'Terang')
@@ -247,7 +247,7 @@ test.describe('theme', () => {
     // Block the app bundle: only index.html, the stylesheet and theme-init.js load.
     await page.route(/\/assets\/.*\.js$/, (route) => route.abort())
 
-    await page.goto('/')
+    await page.goto('/df')
 
     await expect(page.locator('html')).toHaveClass(/dark/)
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
@@ -256,7 +256,7 @@ test.describe('theme', () => {
 })
 
 test('shows the offline banner while the network is down', async ({ page, context }) => {
-  await page.goto('/')
+  await page.goto('/df')
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
 
   await context.setOffline(true)

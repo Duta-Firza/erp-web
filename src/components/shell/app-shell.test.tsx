@@ -21,7 +21,7 @@ function sidebar() {
 
 describe('AppShell', () => {
   it('shows the five primary destinations in the bottom tab bar, with the active one marked', async () => {
-    renderRoute('/')
+    renderRoute('/df')
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 
     const links = within(bottomTabBar()).getAllByRole('link')
@@ -43,13 +43,13 @@ describe('AppShell', () => {
 
   it('navigates with the bottom tab bar and moves the active state', async () => {
     const user = userEvent.setup()
-    const { router } = renderRoute('/')
+    const { router } = renderRoute('/df')
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 
     await user.click(within(bottomTabBar()).getByRole('link', { name: 'Persetujuan' }))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Persetujuan' })).toBeVisible()
-    expect(router.state.location.pathname).toBe('/approvals')
+    expect(router.state.location.pathname).toBe('/df/approvals')
     expect(within(bottomTabBar()).getByRole('link', { name: 'Persetujuan' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -62,7 +62,7 @@ describe('AppShell', () => {
   it('shows the grouped, expanded sidebar on desktop and remembers when it is collapsed', async () => {
     setViewportWidth(1280)
     const user = userEvent.setup()
-    renderRoute('/more')
+    renderRoute('/df/more')
     await screen.findByRole('heading', { level: 1, name: 'Lainnya' })
 
     expect(sidebar()).toHaveAttribute('data-expanded', 'true')
@@ -88,7 +88,7 @@ describe('AppShell', () => {
   it('shows the icon rail on tablet, which expands over the content and closes on Escape', async () => {
     setViewportWidth(800)
     const user = userEvent.setup()
-    renderRoute('/')
+    renderRoute('/df')
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 
     expect(sidebar()).toHaveAttribute('data-expanded', 'false')
@@ -102,7 +102,7 @@ describe('AppShell', () => {
   it('closes the expanded tablet rail after navigating', async () => {
     setViewportWidth(800)
     const user = userEvent.setup()
-    renderRoute('/')
+    renderRoute('/df')
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 
     await user.click(within(sidebar()).getByRole('button', { name: 'Perluas menu' }))
@@ -114,7 +114,7 @@ describe('AppShell', () => {
 
   it('offers a skip link as the first focusable element, which focuses the main content', async () => {
     const user = userEvent.setup()
-    renderRoute('/')
+    renderRoute('/df')
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 
     await user.tab()

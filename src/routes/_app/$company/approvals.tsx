@@ -3,7 +3,7 @@ import { ListChecksIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ComingSoonPage } from '@/components/coming-soon-page'
 
-export const Route = createFileRoute('/_app/approvals')({
+export const Route = createFileRoute('/_app/$company/approvals')({
   component: ApprovalsPage,
 })
 

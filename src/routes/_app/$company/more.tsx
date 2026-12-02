@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Building2Icon, InfoIcon, LayoutGridIcon } from 'lucide-react'
+import { Building2Icon, BuildingIcon, InfoIcon, LayoutGridIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { showcaseEnabled } from '@/app/dev/showcase'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -8,11 +8,11 @@ import { PageHeader } from '@/components/page-header'
 import { ThemeSwitcher } from '@/components/theme-switcher'
 import { Card, CardContent } from '@/components/ui/card'
 import { AccountSection } from '@/modules/iam/account-section'
-import { hasGroupArea } from '@/modules/iam/permissions'
+import { can, hasGroupArea } from '@/modules/iam/permissions'
 import { useMe } from '@/modules/iam/session'
 import { ServerStatusItem } from '@/modules/platform/server-status-item'
 
-export const Route = createFileRoute('/_app/more')({
+export const Route = createFileRoute('/_app/$company/more')({
   component: MorePage,
 })
 
@@ -23,24 +23,38 @@ export const Route = createFileRoute('/_app/more')({
 function MorePage() {
   const { t } = useTranslation()
   const me = useMe()
+  const { company: code } = Route.useParams()
+  const company = me?.companies.find((candidate) => candidate.code.toLowerCase() === code)
+  const companyLinks = company && can(me, 'org.company.read', company.id)
 
   return (
     <>
       <PageHeader title={t('pages.more.title')} description={t('pages.more.description')} />
       <div className="grid max-w-2xl gap-8">
         <AccountSection />
-        {hasGroupArea(me) && (
+        {(companyLinks || hasGroupArea(me)) && (
           <section aria-labelledby="more-admin" className="grid gap-3">
             <h2 id="more-admin" className="text-base font-semibold">
               {t('pages.more.admin')}
             </h2>
             <List>
-              <ListItem
-                leading={<Building2Icon />}
-                title={t('nav.items.groupArea')}
-                description={t('pages.more.groupAreaDescription')}
-                to="/group"
-              />
+              {companyLinks && (
+                <ListItem
+                  leading={<BuildingIcon />}
+                  title={t('nav.items.companyProfile')}
+                  description={t('pages.more.companyProfileDescription')}
+                  to="/$company/settings/company"
+                  params={{ company: code }}
+                />
+              )}
+              {hasGroupArea(me) && (
+                <ListItem
+                  leading={<Building2Icon />}
+                  title={t('nav.items.groupArea')}
+                  description={t('pages.more.groupAreaDescription')}
+                  to="/group"
+                />
+              )}
             </List>
           </section>
         )}

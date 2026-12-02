@@ -16,11 +16,15 @@ export interface AppRoute {
 
 export const appRoutes: readonly AppRoute[] = [
   { name: 'login', path: '/login', heading: 'Masuk', signedOut: true, noShell: true },
-  { name: 'home', path: '/', heading: 'Beranda' },
-  { name: 'attendance', path: '/attendance', heading: 'Absensi' },
-  { name: 'requests', path: '/requests', heading: 'Pengajuan' },
-  { name: 'approvals', path: '/approvals', heading: 'Persetujuan' },
-  { name: 'more', path: '/more', heading: 'Lainnya' },
+  // The default persona (Group Super Admin) has several companies: `/` is the company picker.
+  { name: 'company-picker', path: '/', heading: 'Pilih perusahaan' },
+  { name: 'home', path: '/df', heading: 'Beranda' },
+  { name: 'attendance', path: '/df/attendance', heading: 'Absensi' },
+  { name: 'requests', path: '/df/requests', heading: 'Pengajuan' },
+  { name: 'approvals', path: '/df/approvals', heading: 'Persetujuan' },
+  { name: 'more', path: '/df/more', heading: 'Lainnya' },
+  { name: 'my-company', path: '/df/settings/company', heading: 'Perusahaan saya' },
+  { name: 'company-not-found', path: '/xyz', heading: 'Perusahaan tidak ditemukan' },
   { name: 'group-companies', path: '/group/companies', heading: 'Perusahaan' },
   {
     name: 'group-company',

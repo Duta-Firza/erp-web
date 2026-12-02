@@ -5,6 +5,7 @@ import { NoAccessState } from '@/components/query-states'
 import { Button } from '@/components/ui/button'
 import { hasGroupArea } from '@/modules/iam/permissions'
 import { useMe } from '@/modules/iam/session'
+import { deactivateCompany } from '@/modules/org/active-company'
 
 /**
  * The group area (`/group/...`): platform administration for group admins, with its own
@@ -12,6 +13,8 @@ import { useMe } from '@/modules/iam/session'
  * state; the API refuses their requests anyway.
  */
 export const Route = createFileRoute('/_app/group')({
+  // Group endpoints need no tenant context.
+  beforeLoad: () => deactivateCompany(),
   component: GroupLayout,
 })
 

@@ -114,5 +114,31 @@
       "removeLastWarning": "{{user}} is the last Company Admin. Once removed, {{company}} has no Company Admin until you assign a new one.",
       "removed": "The Company Admin role was removed from {{user}}."
     }
+  },
+  "switcher": {
+    "label": "Switch company",
+    "current": "Active company",
+    "title": "Switch company",
+    "list": "Your companies"
+  },
+  "picker": {
+    "title": "Choose a company",
+    "description": "You have access to several companies. Choose the one to open."
+  },
+  "noCompany": {
+    "title": "No company yet",
+    "description": "Your account is not linked to any company yet. Contact your company administrator."
+  },
+  "unavailable": {
+    "notFoundTitle": "Company not found",
+    "notFoundDescription": "There is no company with the code {{code}}.",
+    "noAccessTitle": "No access to this company",
+    "noAccessDescription": "You do not have access to the company with the code {{code}}, or it does not exist.",
+    "switch": "Switch company"
+  },
+  "archivedBanner": "This company is archived. Only Group Super Admins can open it.",
+  "myCompany": {
+    "title": "My company",
+    "description": "This company's official profile. Only Group Super Admins can change it."
   }
 }

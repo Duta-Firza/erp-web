@@ -275,7 +275,14 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 
 /** The company's profile, read-only. Shared with "My company" (ORG-03). */
-export function CompanyProfile({ company }: { company: Company }) {
+export function CompanyProfile({
+  company,
+  linkRelated = true,
+}: {
+  company: Company
+  /** Link the parent and child companies to their group pages (group admins only). */
+  linkRelated?: boolean
+}) {
   const { t } = useTranslation('org')
   const { t: tc } = useTranslation()
   const format = useFormat()
@@ -294,7 +301,15 @@ export function CompanyProfile({ company }: { company: Company }) {
             <CompanyStatusBadge status={company.status} />
           </Field>
           <Field label={t('companies.form.parent')}>
-            {company.parent ? (
+            {company.parent && !linkRelated ? (
+              company.parent.status === 'archived' ? (
+                t('companies.parentArchived', {
+                  name: `${company.parent.code} · ${company.parent.displayName}`,
+                })
+              ) : (
+                `${company.parent.code} · ${company.parent.displayName}`
+              )
+            ) : company.parent ? (
               <Link
                 to="/group/companies/$companyId"
                 params={{ companyId: company.parent.id }}
@@ -315,13 +330,17 @@ export function CompanyProfile({ company }: { company: Company }) {
               <ul className="grid gap-1">
                 {company.children.map((child) => (
                   <li key={child.id}>
-                    <Link
-                      to="/group/companies/$companyId"
-                      params={{ companyId: child.id }}
-                      className="text-primary underline-offset-4 hover:underline"
-                    >
-                      {child.code} · {child.displayName}
-                    </Link>
+                    {!linkRelated ? (
+                      `${child.code} · ${child.displayName}`
+                    ) : (
+                      <Link
+                        to="/group/companies/$companyId"
+                        params={{ companyId: child.id }}
+                        className="text-primary underline-offset-4 hover:underline"
+                      >
+                        {child.code} · {child.displayName}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

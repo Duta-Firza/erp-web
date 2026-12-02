@@ -21,6 +21,7 @@ export function BottomTabBar({ items: allItems }: { items: readonly NavItem[] })
           <li key={item.id} className="flex min-w-0">
             <Link
               to={item.to}
+              params={item.params}
               activeOptions={{ exact: item.exact }}
               className="group flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg text-xs font-medium text-muted-foreground transition-colors focus-visible:outline-offset-[-2px] data-[status=active]:text-primary"
             >

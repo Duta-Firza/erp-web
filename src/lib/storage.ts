@@ -23,4 +23,6 @@ export const storageKeys = {
   language: 'erp.language',
   theme: 'erp.theme',
   sidebarCollapsed: 'erp.sidebar.collapsed',
+  /** Code (lower case) of the company last opened on this device, for `/` (ORG-03). */
+  lastCompany: 'erp.company.last',
 } as const

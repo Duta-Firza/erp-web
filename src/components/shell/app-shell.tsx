@@ -24,9 +24,19 @@ interface AppShellProps {
   account?: (props: { expanded: boolean }) => ReactNode
   /** Trailing actions of the mobile top app bar, for example the user menu. */
   topBarActions?: ReactNode
+  /** Replaces the app identity in the top app bar (mobile), for example the company switcher. */
+  topBarIdentity?: ReactNode
+  /** Replaces the app identity at the top of the sidebar or rail (tablet, desktop). */
+  sidebarHeader?: (props: { expanded: boolean }) => ReactNode
 }
 
-export function AppShell({ children, account, topBarActions }: AppShellProps) {
+export function AppShell({
+  children,
+  account,
+  topBarActions,
+  topBarIdentity,
+  sidebarHeader,
+}: AppShellProps) {
   const { t } = useTranslation()
   const router = useRouter()
   const items = useNavItems()
@@ -70,6 +80,7 @@ export function AppShell({ children, account, topBarActions }: AppShellProps) {
         overlay={overlay}
         onToggle={toggleSidebar}
         account={account}
+        header={sidebarHeader}
       />
       {overlay && (
         <button
@@ -86,7 +97,7 @@ export function AppShell({ children, account, topBarActions }: AppShellProps) {
           !desktopCollapsed && 'lg:pl-(--sidebar-width)',
         )}
       >
-        <TopAppBar actions={topBarActions} />
+        <TopAppBar actions={topBarActions} identity={topBarIdentity} />
         <OfflineBanner />
         <main
           id={MAIN_CONTENT_ID}

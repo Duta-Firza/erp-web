@@ -58,13 +58,13 @@ test('the group language becomes the login page language', async ({ page, api })
 
 test('the group area is reachable from the app and has a way back', async ({ page }) => {
   if (viewportWidth(page) < 768) {
-    await page.goto('/more')
+    await page.goto('/df/more')
     await page
       .getByRole('main')
       .getByRole('link', { name: /Kelola grup/ })
       .click()
   } else {
-    await page.goto('/')
+    await page.goto('/df')
     await page.locator('aside').getByRole('link', { name: 'Kelola grup' }).click()
   }
   await expect(page.getByRole('heading', { level: 1, name: 'Perusahaan' })).toBeVisible()
@@ -73,7 +73,8 @@ test('the group area is reachable from the app and has a way back', async ({ pag
     .getByRole('navigation', { name: 'Navigasi utama' })
     .getByRole('link', { name: 'Aplikasi' })
     .click()
-  await expect(page).toHaveURL('/')
+  // Back to the company used last on this device.
+  await expect(page).toHaveURL('/df')
 })
 
 test('a company admin cannot open the group area', async ({ page, api }) => {

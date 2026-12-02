@@ -1,20 +1,20 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { HouseIcon } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
-import { ComingSoonPage } from '@/components/coming-soon-page'
+import { createFileRoute, redirect } from '@tanstack/react-router'
+import { hasGroupArea } from '@/modules/iam/permissions'
+import { deactivateCompany, lastCompanyCode, resolveHome } from '@/modules/org/active-company'
+import { HomeChooser } from '@/modules/org/home-chooser'
 
+/**
+ * `/` (ORG-03): the company last used on this device, the only company, a picker for several, the
+ * group area for a super admin without companies, or the "no company yet" state.
+ */
 export const Route = createFileRoute('/_app/')({
-  component: HomePage,
+  beforeLoad: ({ context }) => {
+    deactivateCompany()
+    const target = resolveHome(context.me, lastCompanyCode(), hasGroupArea(context.me))
+    if (target.kind === 'company') {
+      throw redirect({ to: '/$company', params: { company: target.code }, replace: true })
+    }
+    if (target.kind === 'group') throw redirect({ to: '/group', replace: true })
+  },
+  component: HomeChooser,
 })
-
-function HomePage() {
-  const { t } = useTranslation()
-  return (
-    <ComingSoonPage
-      title={t('pages.home.title')}
-      description={t('pages.home.description')}
-      message={t('pages.home.comingSoon')}
-      icon={HouseIcon}
-    />
-  )
-}

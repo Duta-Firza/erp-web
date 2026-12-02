@@ -3,7 +3,7 @@ import { expect, test } from './support/test'
 // The More page shows whether the API answers, through the generated health query.
 test('shows the server as connected when the health check succeeds', async ({ page }) => {
   await page.route('**/api/health', (route) => route.fulfill({ json: { status: 'ok' } }))
-  await page.goto('/more')
+  await page.goto('/df/more')
 
   await expect(page.getByText('Terhubung')).toBeVisible()
   await expect(page.getByText('Layanan berjalan normal.')).toBeVisible()
@@ -27,7 +27,7 @@ test('shows the server as unavailable, with the translated reason, on a problem 
       }),
     }),
   )
-  await page.goto('/more')
+  await page.goto('/df/more')
 
   // The query retries server errors twice (about 3 seconds) before giving up.
   await expect(page.getByText('Tidak terhubung')).toBeVisible({ timeout: 15_000 })
@@ -39,7 +39,7 @@ test('shows the server as unavailable, with the translated reason, on a problem 
 test('sends a request ID and the language with each API call', async ({ page }) => {
   const request = page.waitForRequest('**/api/health')
   await page.route('**/api/health', (route) => route.fulfill({ json: { status: 'ok' } }))
-  await page.goto('/more')
+  await page.goto('/df/more')
 
   const headers = (await request).headers()
   expect(headers['x-request-id']).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-/)

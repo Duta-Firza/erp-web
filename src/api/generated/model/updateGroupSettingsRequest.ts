@@ -7,11 +7,17 @@ import type { Locale } from './locale';
 import type { Timezone } from './timezone';
 
 /**
- * Only the fields to change. `logoFileId` is accepted once file storage exists.
+ * Only the fields to change.
  */
 export interface UpdateGroupSettingsRequest {
   defaultLocale?: Locale;
   defaultTimezone?: Timezone;
+  /**
+     * A completed group_logo upload (FILE_NOT_FOUND), or null to remove the logo. The previous logo is deleted.
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  logoFileId?: string | null;
   /**
      * @minLength 2
      * @maxLength 100

@@ -6,8 +6,9 @@ import type { MeCompany } from '@/api/generated/model'
 import { Avatar } from '@/components/avatar'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { refetchOnImageError } from '@/lib/presigned-image'
 import { cn } from '@/lib/utils'
-import { useMe } from '@/modules/iam/session'
+import { useMeQuery } from '@/modules/iam/session'
 
 /** A company's brand colour as a small dot: an identity cue only (design-principles.md). */
 export function BrandDot({ color, className }: { color: string | null; className?: string }) {
@@ -20,6 +21,26 @@ export function BrandDot({ color, className }: { color: string | null; className
         className,
       )}
       style={color ? { backgroundColor: color } : undefined}
+    />
+  )
+}
+
+/**
+ * A company's small identity mark: its logo (PLT-02) when it has one, otherwise the brand-colour
+ * dot. Logo URLs come with `/me` and expire, so a broken one refetches `/me`.
+ */
+export function CompanyMark({ company, className }: { company: MeCompany; className?: string }) {
+  const me = useMeQuery()
+  if (!company.logoUrl) return <BrandDot color={company.brandColor} className={className} />
+  return (
+    <Avatar
+      name={company.displayName}
+      initials={company.code.slice(0, 2)}
+      src={company.logoUrl}
+      ringColor={company.brandColor}
+      size="xs"
+      decorative
+      onImageError={refetchOnImageError(me)}
     />
   )
 }
@@ -61,7 +82,7 @@ function CompanyOptions({ companies, activeId, onPick }: CompanyOptionsProps) {
                 active && 'bg-primary/10',
               )}
             >
-              <BrandDot color={company.brandColor} />
+              <CompanyMark company={company} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium">{company.displayName}</span>
                 <span className="block truncate text-sm text-muted-foreground">
@@ -93,7 +114,8 @@ interface CompanySwitcherProps {
  */
 export function CompanySwitcher({ company, variant, expanded = false }: CompanySwitcherProps) {
   const { t } = useTranslation('org')
-  const me = useMe()
+  const meQuery = useMeQuery()
+  const me = meQuery.data
   const navigate = useNavigate()
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const [open, setOpen] = useState(false)
@@ -115,7 +137,7 @@ export function CompanySwitcher({ company, variant, expanded = false }: CompanyS
             type="button"
             className="-ml-2 flex h-11 min-w-0 items-center gap-2 rounded-md px-2 text-base font-semibold hover:bg-accent"
           >
-            <BrandDot color={company.brandColor} />
+            <CompanyMark company={company} />
             <span className="sr-only">{t('switcher.label')}: </span>
             <span className="truncate">
               {company.code}{' '}
@@ -148,9 +170,11 @@ export function CompanySwitcher({ company, variant, expanded = false }: CompanyS
           <Avatar
             name={company.displayName}
             initials={company.code.slice(0, 4)}
+            src={company.logoUrl}
             ringColor={company.brandColor}
             size="sm"
             decorative
+            onImageError={refetchOnImageError(meQuery)}
           />
           <span className={cn('min-w-0 flex-1 text-left', !expanded && 'sr-only')}>
             <span className="sr-only">{t('switcher.label')}: </span>

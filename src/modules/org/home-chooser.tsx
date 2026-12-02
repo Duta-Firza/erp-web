@@ -7,7 +7,7 @@ import { PageHeader } from '@/components/page-header'
 import { Button } from '@/components/ui/button'
 import { useMe } from '@/modules/iam/session'
 import { SignOutConfirm } from '@/modules/iam/sign-out'
-import { BrandDot, useRoleLabels } from './company-switcher'
+import { CompanyMark, useRoleLabels } from './company-switcher'
 
 /** `/` when no company is chosen yet: the company picker, or the "no company yet" state. */
 export function HomeChooser() {
@@ -47,7 +47,7 @@ export function HomeChooser() {
           return (
             <ListItem
               key={company.id}
-              leading={<BrandDot color={company.brandColor} className="size-3.5" />}
+              leading={<CompanyMark company={company} className="size-3.5" />}
               title={company.displayName}
               description={roles ? `${company.code} · ${roles}` : company.code}
               to="/$company"

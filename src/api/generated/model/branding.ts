@@ -12,7 +12,7 @@ export interface Branding {
   defaultLocale: Locale;
   groupName: string;
   /**
-     * Null until logos can be uploaded.
+     * Presigned image URL of the group logo, valid for 5 minutes. Null without one.
      * @nullable
      */
   logoUrl: string | null;

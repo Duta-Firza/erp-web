@@ -226,7 +226,15 @@
     "INVITATION_NOT_PENDING": "This invitation is no longer waiting for activation. Reload the page.",
     "ACCOUNT_ALREADY_ACTIVE": "This person’s account is already active, so no invitation is needed.",
     "USER_DISABLED": "This person’s account is disabled.",
-    "ALREADY_INVITED": "A newer invitation is still waiting for activation."
+    "ALREADY_INVITED": "A newer invitation is still waiting for activation.",
+    "FILE_TYPE_NOT_ALLOWED": "This file type is not allowed.",
+    "FILE_TOO_LARGE": "The file is too large.",
+    "FILE_CONTENT_MISMATCH": "The file’s content does not match its type.",
+    "FILE_NOT_FOUND": "The file was not found. Upload it again, then save again.",
+    "UPLOAD_NOT_FOUND": "The upload has expired. Please upload again.",
+    "UPLOAD_INCOMPLETE": "The upload did not finish. Please upload again.",
+    "STORAGE_UNAVAILABLE": "File storage is not available right now. Please try again later.",
+    "COMPANY_REQUIRED": "The company for this file is missing."
   },
   "notFound": {
     "title": "Page not found",

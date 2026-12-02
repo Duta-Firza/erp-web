@@ -12,7 +12,6 @@
     "nameRequired": "Enter the group name.",
     "nameLength": "The group name must be 2–100 characters.",
     "logo": "Logo",
-    "logoHint": "Until a logo is uploaded, the group's initials are shown. Logo upload comes with file storage.",
     "defaultTimezone": "Default timezone",
     "defaultTimezoneHint": "Used for new companies. Existing companies keep theirs.",
     "defaultLocale": "Default language",
@@ -70,7 +69,9 @@
       "taxIdInvalid": "The NPWP must be 15 or 16 digits.",
       "addressLength": "The address can be at most 500 characters.",
       "created": "{{name}} was added.",
-      "saved": "Changes saved."
+      "saved": "Changes saved.",
+      "logo": "Logo",
+      "logoLater": "You can upload a logo once the company is created."
     },
     "detail": {
       "profile": "Profile",

@@ -29,6 +29,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { mediaQueries } from '@/lib/media'
+import { refetchOnImageError } from '@/lib/presigned-image'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { useCan } from '@/modules/iam/permissions'
@@ -50,9 +51,12 @@ const PAGE_SIZE = 20
 export function CompanyAvatar({
   company,
   size = 'md',
+  onImageError,
 }: {
   company: Pick<CompanySummary, 'code' | 'displayName' | 'brandColor' | 'logoUrl'>
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'xs' | 'sm' | 'md' | 'lg'
+  /** The logo's presigned URL expired (PLT-02): refetch the data that carries it. */
+  onImageError?: () => void
 }) {
   return (
     <Avatar
@@ -62,6 +66,7 @@ export function CompanyAvatar({
       ringColor={company.brandColor}
       size={size}
       decorative
+      onImageError={onImageError}
     />
   )
 }
@@ -245,7 +250,11 @@ export function CompaniesPage({ search, onSearchChange }: CompaniesPageProps) {
           )
         ) : (
           <div className="grid gap-4">
-            {isDesktop ? <CompanyTable items={items} /> : <CompanyCards items={items} />}
+            {isDesktop ? (
+              <CompanyTable items={items} onLogoError={refetchOnImageError(companies)} />
+            ) : (
+              <CompanyCards items={items} onLogoError={refetchOnImageError(companies)} />
+            )}
             {companies.hasNextPage && (
               <Button
                 type="button"
@@ -273,14 +282,20 @@ export function CompaniesPage({ search, onSearchChange }: CompaniesPageProps) {
   )
 }
 
-function CompanyCards({ items }: { items: CompanySummary[] }) {
+interface CompanyRowsProps {
+  items: CompanySummary[]
+  /** A logo's presigned URL expired (PLT-02): refetch the list. */
+  onLogoError: () => void
+}
+
+function CompanyCards({ items, onLogoError }: CompanyRowsProps) {
   const { t } = useTranslation('org')
   return (
     <List aria-label={t('companies.list')}>
       {items.map((company) => (
         <ListItem
           key={company.id}
-          leading={<CompanyAvatar company={company} />}
+          leading={<CompanyAvatar company={company} onImageError={onLogoError} />}
           title={company.displayName}
           description={company.code}
           trailing={<CompanyStatusBadge status={company.status} />}
@@ -292,7 +307,7 @@ function CompanyCards({ items }: { items: CompanySummary[] }) {
   )
 }
 
-function CompanyTable({ items }: { items: CompanySummary[] }) {
+function CompanyTable({ items, onLogoError }: CompanyRowsProps) {
   const { t } = useTranslation('org')
   const { t: tc } = useTranslation()
   const navigate = useNavigate()
@@ -326,7 +341,7 @@ function CompanyTable({ items }: { items: CompanySummary[] }) {
             >
               <TableCell className="px-4">
                 <div className="flex min-w-0 items-center gap-3">
-                  <CompanyAvatar company={company} size="sm" />
+                  <CompanyAvatar company={company} size="sm" onImageError={onLogoError} />
                   <span className="truncate font-mono font-medium">{company.code}</span>
                 </div>
               </TableCell>

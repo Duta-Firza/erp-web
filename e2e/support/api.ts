@@ -16,6 +16,7 @@ import type {
   CreateCompanyRequest,
   CreateCompanyRoleAssignmentRequest,
   CreateGroupRoleAssignmentRequest,
+  Department,
   GroupRoleAssignment,
   GroupRoleAssignmentList,
   GroupSettings,
@@ -44,7 +45,9 @@ import {
   superAdminAssignment,
   userFixtures,
 } from '../../src/test/fixtures'
+import { departmentFixtures } from '../../src/test/fixtures/departments'
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
+import { registerDepartments } from './mock-departments'
 import { registerWorkLocations } from './mock-work-locations'
 
 /*
@@ -152,6 +155,13 @@ export class MockApi {
   companySettings = new Map<string, Omit<CompanySettings, 'timezone'>>()
   /** Work locations (ORG-04) by company ID. */
   workLocations: Map<string, WorkLocation[]> = workLocationFixtures()
+  /** Departments (ORG-05) by company ID. */
+  departments: Map<string, Department[]> = departmentFixtures()
+  /**
+   * Active employees per company and placement, for the in-use checks of departments, positions
+   * and job levels. Tests set it until the employees mock (PPL-01) replaces it.
+   */
+  activeEmployeeCounts = new Map<string, number>()
   /** Every request the page sent to the API, in order. */
   readonly requests: { method: string; path: string; search: string; body: unknown }[] = []
   private readonly handlers: RegisteredHandler[] = []
@@ -210,6 +220,16 @@ export class MockApi {
     this.registerCompanyRoles()
     this.registerAudit()
     registerWorkLocations(this)
+    registerDepartments(this)
+  }
+
+  /** How many active employees a department, position or job level has (in-use checks). */
+  activeEmployeesIn(
+    companyId: string,
+    placement: { departmentId?: string; positionId?: string; jobLevelId?: string },
+  ): number {
+    const key = `${companyId}:${placement.departmentId ?? placement.positionId ?? placement.jobLevelId ?? ''}`
+    return this.activeEmployeeCounts.get(key) ?? 0
   }
 
   private registerGroupAdmins(): void {

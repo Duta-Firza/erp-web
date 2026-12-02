@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import {
   Building2Icon,
   BuildingIcon,
+  FolderTreeIcon,
   HistoryIcon,
   InfoIcon,
   KeyRoundIcon,
@@ -37,10 +38,16 @@ function MorePage() {
   const companyProfile = company && can(me, 'org.company.read', company.id)
   const companySettings = company && can(me, 'org.company_settings.read', company.id)
   const workLocations = company && can(me, 'org.work_location.read', company.id)
+  const departments = company && can(me, 'org.department.read', company.id)
   const companyAccess = company && can(me, 'iam.role_assignment.read', company.id)
   const companyAudit = company && can(me, 'platform.audit_log.read', company.id)
   const companyLinks =
-    companyProfile || companySettings || workLocations || companyAccess || companyAudit
+    companyProfile ||
+    companySettings ||
+    workLocations ||
+    departments ||
+    companyAccess ||
+    companyAudit
 
   return (
     <>
@@ -77,6 +84,15 @@ function MorePage() {
                   title={t('nav.items.workLocations')}
                   description={t('pages.more.workLocationsDescription')}
                   to="/$company/settings/locations"
+                  params={{ company: code }}
+                />
+              )}
+              {departments && (
+                <ListItem
+                  leading={<FolderTreeIcon />}
+                  title={t('nav.items.departments')}
+                  description={t('pages.more.departmentsDescription')}
+                  to="/$company/settings/departments"
                   params={{ company: code }}
                 />
               )}

@@ -8,7 +8,7 @@ import {
   PlusIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Avatar } from '@/components/avatar'
@@ -29,6 +29,7 @@ import { Input } from '@/components/ui/input'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
+import { WeekdayPicker } from '@/components/weekday-picker'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = useId()
@@ -46,6 +47,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export function ComponentShowcase() {
   const { t } = useTranslation('dev')
   const { t: tc } = useTranslation()
+  const [workWeek, setWorkWeek] = useState<number[]>([1, 2, 3, 4, 5])
 
   return (
     <>
@@ -175,6 +177,12 @@ export function ComponentShowcase() {
             >
               <Textarea maxLength={500} />
             </FormField>
+            <WeekdayPicker
+              label={t('showcase.form.workWeek')}
+              description={t('showcase.form.workWeekHint')}
+              value={workWeek}
+              onChange={setWorkWeek}
+            />
             <FormField label={t('showcase.form.password')}>
               <PasswordInput
                 autoComplete="new-password"

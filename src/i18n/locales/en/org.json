@@ -140,5 +140,22 @@
   "myCompany": {
     "title": "My company",
     "description": "This company's official profile. Only Group Super Admins can change it."
+  },
+  "companySettings": {
+    "title": "Company settings",
+    "description": "Work week, timezone and default language of this company.",
+    "sections": {
+      "workWeek": "Work week",
+      "region": "Timezone and language"
+    },
+    "sectionNav": "Settings sections",
+    "workWeek": "Working days of the week",
+    "workWeekHint": "Used for work schedules and leave day counts, unless a schedule says otherwise.",
+    "timezone": "Timezone",
+    "timezoneHint": "Changes apply to future calculations only. Recorded data does not change.",
+    "defaultLocale": "Default language",
+    "defaultLocaleHint": "Used for new accounts in this company. Existing users keep their own language.",
+    "saved": "Company settings saved.",
+    "readOnly": "You can view these settings but cannot change them."
   }
 }

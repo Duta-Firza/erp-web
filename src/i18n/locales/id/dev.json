@@ -57,7 +57,9 @@
       "reasonHint": "Opsional. Maksimal 500 karakter.",
       "submit": "Kirim pengajuan",
       "password": "Kata sandi baru",
-      "showPassword": "Tampilkan kata sandi"
+      "showPassword": "Tampilkan kata sandi",
+      "workWeek": "Hari kerja",
+      "workWeekHint": "Pilih minimal satu hari."
     },
     "empty": {
       "title": "Belum ada pengajuan",

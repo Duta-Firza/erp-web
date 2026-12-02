@@ -30,7 +30,8 @@
       "companyProfile": "My company",
       "companyAccess": "Access",
       "companyAudit": "Audit log",
-      "groupAudit": "Audit"
+      "groupAudit": "Audit",
+      "companySettings": "Settings"
     }
   },
   "pages": {
@@ -68,7 +69,8 @@
       "companyProfileDescription": "The company’s official profile",
       "company": "Active company",
       "companyAccessDescription": "Who holds an admin role in this company",
-      "companyAuditDescription": "The change history of this company"
+      "companyAuditDescription": "The change history of this company",
+      "companySettingsDescription": "Work week, timezone and language"
     }
   },
   "states": {
@@ -165,7 +167,8 @@
     "TENANT_FORBIDDEN": "You do not have access to this company.",
     "AUDIT_RANGE_INVALID": "The start date must be before the end date.",
     "AUDIT_RANGE_TOO_LONG": "The date range can be at most 1 year.",
-    "INVALID_CURSOR": "The list has changed. Reload, then try again."
+    "INVALID_CURSOR": "The list has changed. Reload, then try again.",
+    "WORK_WEEK_EMPTY": "Pick at least one working day."
   },
   "notFound": {
     "title": "Page not found",
@@ -207,5 +210,26 @@
     "Asia/Jakarta": "WIB",
     "Asia/Makassar": "WITA",
     "Asia/Jayapura": "WIT"
+  },
+  "weekdays": {
+    "short": {
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat",
+      "7": "Sun"
+    },
+    "long": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "range": "{{from}}–{{to}}"
   }
 }

@@ -57,7 +57,9 @@
       "reasonHint": "Optional. Up to 500 characters.",
       "submit": "Submit request",
       "password": "New password",
-      "showPassword": "Show password"
+      "showPassword": "Show password",
+      "workWeek": "Work week",
+      "workWeekHint": "Pick at least one day."
     },
     "empty": {
       "title": "No requests yet",

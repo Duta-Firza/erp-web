@@ -140,5 +140,22 @@
   "myCompany": {
     "title": "Perusahaan saya",
     "description": "Profil resmi perusahaan ini. Hanya Super Admin Grup yang dapat mengubahnya."
+  },
+  "companySettings": {
+    "title": "Pengaturan perusahaan",
+    "description": "Hari kerja, zona waktu, dan bahasa bawaan perusahaan ini.",
+    "sections": {
+      "workWeek": "Hari kerja",
+      "region": "Zona waktu dan bahasa"
+    },
+    "sectionNav": "Bagian pengaturan",
+    "workWeek": "Hari kerja dalam seminggu",
+    "workWeekHint": "Dipakai untuk jadwal kerja dan perhitungan hari cuti, kecuali jadwal menentukan lain.",
+    "timezone": "Zona waktu",
+    "timezoneHint": "Perubahan hanya berlaku untuk perhitungan berikutnya. Data yang sudah tercatat tidak berubah.",
+    "defaultLocale": "Bahasa bawaan",
+    "defaultLocaleHint": "Dipakai untuk akun baru di perusahaan ini. Pengguna yang sudah ada tetap memakai bahasa pilihannya.",
+    "saved": "Pengaturan perusahaan disimpan.",
+    "readOnly": "Anda dapat melihat pengaturan ini, tetapi tidak dapat mengubahnya."
   }
 }

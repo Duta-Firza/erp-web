@@ -24,6 +24,7 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'approvals', path: '/df/approvals', heading: 'Persetujuan' },
   { name: 'more', path: '/df/more', heading: 'Lainnya' },
   { name: 'my-company', path: '/df/settings/company', heading: 'Perusahaan saya' },
+  { name: 'company-settings', path: '/df/settings/general', heading: 'Pengaturan perusahaan' },
   { name: 'company-access', path: '/df18/settings/access', heading: 'Akses perusahaan' },
   { name: 'company-audit', path: '/df18/settings/audit', heading: 'Log audit' },
   {

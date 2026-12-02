@@ -6,6 +6,7 @@ import {
   InfoIcon,
   KeyRoundIcon,
   LayoutGridIcon,
+  SlidersHorizontalIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { showcaseEnabled } from '@/app/dev/showcase'
@@ -33,9 +34,10 @@ function MorePage() {
   const { company: code } = Route.useParams()
   const company = me?.companies.find((candidate) => candidate.code.toLowerCase() === code)
   const companyProfile = company && can(me, 'org.company.read', company.id)
+  const companySettings = company && can(me, 'org.company_settings.read', company.id)
   const companyAccess = company && can(me, 'iam.role_assignment.read', company.id)
   const companyAudit = company && can(me, 'platform.audit_log.read', company.id)
-  const companyLinks = companyProfile || companyAccess || companyAudit
+  const companyLinks = companyProfile || companySettings || companyAccess || companyAudit
 
   return (
     <>
@@ -54,6 +56,15 @@ function MorePage() {
                   title={t('nav.items.companyProfile')}
                   description={t('pages.more.companyProfileDescription')}
                   to="/$company/settings/company"
+                  params={{ company: code }}
+                />
+              )}
+              {companySettings && (
+                <ListItem
+                  leading={<SlidersHorizontalIcon />}
+                  title={t('nav.items.companySettings')}
+                  description={t('pages.more.companySettingsDescription')}
+                  to="/$company/settings/general"
                   params={{ company: code }}
                 />
               )}

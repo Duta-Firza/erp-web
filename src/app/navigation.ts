@@ -13,6 +13,7 @@ import {
   MenuIcon,
   SettingsIcon,
   ShieldCheckIcon,
+  SlidersHorizontalIcon,
 } from 'lucide-react'
 import type { MeCompany, MeResponse, PermissionCode } from '@/api/generated/model'
 import { can, hasGroupArea } from '@/modules/iam/permissions'
@@ -25,6 +26,7 @@ export type NavItemId =
   | 'requests'
   | 'approvals'
   | 'companyProfile'
+  | 'companySettings'
   | 'companyAccess'
   | 'companyAudit'
   | 'more'
@@ -43,6 +45,7 @@ type CompanyPath =
   | '/$company/approvals'
   | '/$company/more'
   | '/$company/settings/company'
+  | '/$company/settings/general'
   | '/$company/settings/access'
   | '/$company/settings/audit'
 type PlainPath =
@@ -107,6 +110,14 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: BuildingIcon,
     group: 'company',
     permission: 'org.company.read',
+    desktopOnly: true,
+  },
+  {
+    id: 'companySettings',
+    to: '/$company/settings/general',
+    icon: SlidersHorizontalIcon,
+    group: 'company',
+    permission: 'org.company_settings.read',
     desktopOnly: true,
   },
   {

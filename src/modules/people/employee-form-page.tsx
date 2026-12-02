@@ -1,8 +1,16 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowLeftIcon, InfoIcon, LockIcon, PlusIcon, Trash2Icon } from 'lucide-react'
-import { useEffect, useId, useMemo } from 'react'
+import {
+  ArrowLeftIcon,
+  InfoIcon,
+  LoaderCircleIcon,
+  LockIcon,
+  PlusIcon,
+  Trash2Icon,
+  UserCheckIcon,
+} from 'lucide-react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { Controller, useFieldArray, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -42,6 +50,7 @@ import { useCan } from '@/modules/iam/permissions'
 import { buildTree, flattenTree } from '@/modules/org/departments/tree'
 import { isDay, todayIn, useCompanyTimezone } from './dates'
 import { EmployeePickerField, type PickedEmployee } from './employee-picker'
+import { emailLookupKey, useEmailLookup } from './use-email-lookup'
 
 const FORM_ID = 'employee-form'
 const CONTRACT_TYPES: readonly EmploymentType[] = ['contract', 'probation', 'intern']
@@ -124,6 +133,18 @@ function EmployeeForm({ code, employee }: EmployeeFormProps) {
   const locations = useListWorkLocations({ limit: 100 })
   const positions = useListPositions({ limit: 100 }, { query: { enabled: !editing } })
 
+  // The email lookup (create only) needs the typed email, which lives in the form below; a state
+  // mirror lets the schema know whether the person fields count.
+  const [emailValue, setEmailValue] = useState(employee?.person.email ?? '')
+  const lookup = useEmailLookup(emailValue, { enabled: !editing })
+  const linkedName =
+    lookup.result?.status === 'existing_account' ? lookup.result.fullName : undefined
+  const linking = lookup.result?.status === 'existing_account'
+  const alreadyActive =
+    lookup.result?.status === 'already_active'
+      ? t('form.alreadyActive', { name: lookup.result.fullName ?? emailValue.trim() })
+      : undefined
+
   const schema = useMemo(() => {
     const required = t('form.required')
     const optionalDay = z
@@ -136,18 +157,23 @@ function EmployeeForm({ code, employee }: EmployeeFormProps) {
           .trim()
           .min(1, { error: required })
           .pipe(z.email({ error: t('form.emailInvalid') })),
-        fullName: z
-          .string()
-          .trim()
-          .min(1, { error: required })
-          .min(2, { error: t('form.fullNameLength') })
-          .max(200, { error: t('form.fullNameLength') }),
-        phone: z
-          .string()
-          .trim()
-          .refine((value) => value === '' || /^\+?[0-9 ()-]{6,20}$/.test(value), {
-            error: t('form.phoneInvalid'),
-          }),
+        // Linking an existing account ignores the name and phone sent (the account's are kept).
+        fullName: linking
+          ? z.string()
+          : z
+              .string()
+              .trim()
+              .min(1, { error: required })
+              .min(2, { error: t('form.fullNameLength') })
+              .max(200, { error: t('form.fullNameLength') }),
+        phone: linking
+          ? z.string()
+          : z
+              .string()
+              .trim()
+              .refine((value) => value === '' || /^\+?[0-9 ()-]{6,20}$/.test(value), {
+                error: t('form.phoneInvalid'),
+              }),
         employeeNo: z
           .string()
           .trim()
@@ -172,7 +198,7 @@ function EmployeeForm({ code, employee }: EmployeeFormProps) {
           values.contractEndDate >= values.joinDate,
         { error: t('form.contractEndBeforeJoin'), path: ['contractEndDate'] },
       )
-  }, [t])
+  }, [t, linking])
 
   const defaults = useMemo(
     () => ({
@@ -221,6 +247,10 @@ function EmployeeForm({ code, employee }: EmployeeFormProps) {
   const showContractEnd = CONTRACT_TYPES.includes(employmentType) || watch('contractEndDate') !== ''
 
   const onSubmit = handleSubmit(async (values) => {
+    if (alreadyActive) {
+      setError('email', { message: alreadyActive }, { shouldFocus: true })
+      return
+    }
     const departmentId = emptyToNull(values.departmentId)
     const workLocationId = emptyToNull(values.workLocationId)
     const contractEndDate = emptyToNull(values.contractEndDate)
@@ -249,8 +279,9 @@ function EmployeeForm({ code, employee }: EmployeeFormProps) {
       }
       const body: CreateEmployeeRequest = {
         email: values.email,
-        fullName: values.fullName,
-        phone: emptyToNull(values.phone),
+        // Ignored by the API when it links an existing account; send the account's own name.
+        fullName: linking ? (linkedName ?? values.fullName) : values.fullName,
+        phone: linking ? null : emptyToNull(values.phone),
         employeeNo: values.employeeNo,
         employmentType: values.employmentType,
         workArrangement: values.workArrangement,
@@ -272,7 +303,11 @@ function EmployeeForm({ code, employee }: EmployeeFormProps) {
       } else {
         toast.success(t('form.created', { name: created.person.fullName }))
       }
-      await queryClient.invalidateQueries({ queryKey: getListEmployeesQueryKey() })
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: getListEmployeesQueryKey() }),
+        // The email now has an active employment here.
+        queryClient.invalidateQueries({ queryKey: emailLookupKey }),
+      ])
       await navigate({
         to: '/$company/people/$employeeId',
         params: { company: code, employeeId: created.id },
@@ -353,42 +388,90 @@ function EmployeeForm({ code, employee }: EmployeeFormProps) {
                     {t('form.personLocked')}
                   </p>
                 )}
+                <div className="grid gap-3">
+                  <FormField
+                    label={t('form.email')}
+                    description={editing ? t('form.emailFixed') : t('form.emailHint')}
+                    error={errors.email?.message ?? alreadyActive}
+                    required
+                  >
+                    <Input
+                      type="email"
+                      inputMode="email"
+                      autoComplete="off"
+                      spellCheck={false}
+                      readOnly={editing}
+                      {...register('email', {
+                        onChange: (event: { target: { value: string } }) =>
+                          setEmailValue(event.target.value),
+                        onBlur: lookup.flush,
+                      })}
+                    />
+                  </FormField>
+                  {/* Announces the lookup's outcome; empty for a new email. */}
+                  <div aria-live="polite" className="empty:hidden">
+                    {lookup.checking && !lookup.result && (
+                      <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <LoaderCircleIcon
+                          className="size-4 shrink-0 animate-spin motion-reduce:animate-none"
+                          aria-hidden="true"
+                        />
+                        {t('form.lookupChecking')}
+                      </p>
+                    )}
+                    {linking && (
+                      <div className="grid gap-1 rounded-lg bg-info/12 px-3 py-2.5 text-sm text-info">
+                        <p className="flex items-start gap-2 font-semibold">
+                          <UserCheckIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                          <span className="min-w-0 break-words">
+                            {t('form.linkedTitleWithName', { name: linkedName ?? '' })}
+                          </span>
+                        </p>
+                        <p className="pl-6 font-medium">{t('form.linkedHint')}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
                 <FormField
-                  label={t('form.email')}
-                  description={editing ? t('form.emailFixed') : t('form.emailHint')}
-                  error={errors.email?.message}
-                  required
+                  label={t('form.fullName')}
+                  description={linking ? t('form.linkedField') : undefined}
+                  error={linking ? undefined : errors.fullName?.message}
+                  required={!linking}
                 >
-                  <Input
-                    type="email"
-                    inputMode="email"
-                    autoComplete="off"
-                    spellCheck={false}
-                    readOnly={editing}
-                    {...register('email')}
-                  />
-                </FormField>
-                <FormField label={t('form.fullName')} error={errors.fullName?.message} required>
-                  <Input
-                    autoComplete="off"
-                    maxLength={200}
-                    disabled={personLocked}
-                    {...register('fullName')}
-                  />
+                  {linking ? (
+                    <Input value={linkedName ?? ''} disabled readOnly />
+                  ) : (
+                    <Input
+                      autoComplete="off"
+                      maxLength={200}
+                      disabled={personLocked}
+                      {...register('fullName')}
+                    />
+                  )}
                 </FormField>
                 <FormField
                   label={t('form.phone')}
-                  description={t('form.phoneHint')}
-                  error={errors.phone?.message}
+                  description={linking ? t('form.linkedField') : t('form.phoneHint')}
+                  error={linking ? undefined : errors.phone?.message}
                 >
-                  <Input
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="off"
-                    maxLength={20}
-                    disabled={personLocked}
-                    {...register('phone')}
-                  />
+                  {linking ? (
+                    <Input
+                      type="tel"
+                      value=""
+                      placeholder={t('form.linkedPlaceholder')}
+                      disabled
+                      readOnly
+                    />
+                  ) : (
+                    <Input
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="off"
+                      maxLength={20}
+                      disabled={personLocked}
+                      {...register('phone')}
+                    />
+                  )}
                 </FormField>
               </CardContent>
             </Card>

@@ -28,7 +28,9 @@
       "groupAdmins": "Admin",
       "groupCompanies": "Perusahaan",
       "companyProfile": "Perusahaan saya",
-      "companyAccess": "Akses"
+      "companyAccess": "Akses",
+      "companyAudit": "Log audit",
+      "groupAudit": "Audit"
     }
   },
   "pages": {
@@ -65,7 +67,8 @@
       "companyAdmin": "Perusahaan ini",
       "companyProfileDescription": "Profil resmi perusahaan",
       "company": "Perusahaan aktif",
-      "companyAccessDescription": "Siapa memegang peran admin di perusahaan ini"
+      "companyAccessDescription": "Siapa memegang peran admin di perusahaan ini",
+      "companyAuditDescription": "Riwayat perubahan di perusahaan ini"
     }
   },
   "states": {
@@ -159,7 +162,10 @@
     "COMPANY_NOT_ARCHIVED": "Perusahaan ini tidak sedang diarsipkan.",
     "COMPANY_ARCHIVED": "Perusahaan ini telah diarsipkan.",
     "TENANT_REQUIRED": "Pilih perusahaan terlebih dahulu.",
-    "TENANT_FORBIDDEN": "Anda tidak memiliki akses ke perusahaan ini."
+    "TENANT_FORBIDDEN": "Anda tidak memiliki akses ke perusahaan ini.",
+    "AUDIT_RANGE_INVALID": "Tanggal mulai harus sebelum tanggal akhir.",
+    "AUDIT_RANGE_TOO_LONG": "Rentang tanggal paling lama 1 tahun.",
+    "INVALID_CURSOR": "Daftar telah berubah. Muat ulang, lalu coba lagi."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

@@ -2,6 +2,8 @@ import type { BrowserContext, Request, Route } from '@playwright/test'
 import type {
   ArchiveCompanyRequest,
   AssignCompanyAdminRequest,
+  AuditLogEntry,
+  AuditLogList,
   Branding,
   Company,
   CompanyAdmin,
@@ -26,6 +28,7 @@ import type {
   UserRef,
 } from '../../src/api/generated/model'
 import {
+  auditFixtures,
   companyAdmin,
   companyAdminPermissions,
   companyFixtures,
@@ -107,6 +110,8 @@ export class MockApi {
   companyAdmins = new Map<string, CompanyAdmin[]>([
     [ids.df18, [companyAdmin(userFixtures.companyAdmin, 'ca-1')]],
   ])
+  /** Audit entries (PLT-01), newest first. Company updates add one, as the API does. */
+  auditEntries: AuditLogEntry[] = auditFixtures()
   /** Company role assignments (IAM-05) by company ID: the tenant view of the roles. */
   companyRoles = new Map<string, CompanyMemberRoles[]>([
     [
@@ -187,6 +192,7 @@ export class MockApi {
     this.registerCompanies()
     this.registerTenant()
     this.registerCompanyRoles()
+    this.registerAudit()
   }
 
   private registerGroupAdmins(): void {
@@ -338,6 +344,88 @@ export class MockApi {
     )
   }
 
+  private recordAudit(input: {
+    company: Company | null
+    entityType: string
+    entityId: string
+    action: string
+    changes: Record<string, unknown>
+  }): void {
+    const actor = this.me
+      ? { id: this.me.user.id, fullName: this.me.user.fullName, email: this.me.user.email }
+      : null
+    this.auditEntries = [
+      {
+        id: `01938000-0000-7000-8000-${String(Date.now()).slice(-12).padStart(12, '0')}`,
+        occurredAt: new Date().toISOString(),
+        actorType: 'user',
+        actor,
+        company: input.company
+          ? {
+              id: input.company.id,
+              code: input.company.code,
+              displayName: input.company.displayName,
+              status: input.company.status,
+            }
+          : null,
+        entityType: input.entityType,
+        entityId: input.entityId,
+        action: input.action,
+        changes: input.changes,
+        metadata: null,
+        requestId: 'e2e-request',
+        ip: '127.0.0.1',
+        userAgent: 'Playwright',
+      },
+      ...this.auditEntries,
+    ]
+  }
+
+  private registerAudit(): void {
+    const filter = (url: URL, entries: AuditLogEntry[]) => {
+      const get = (name: string) => url.searchParams.get(name)
+      return entries.filter(
+        (entry) =>
+          (!get('entityType') || entry.entityType === get('entityType')) &&
+          (!get('action') || entry.action === get('action')) &&
+          (!get('actorUserId') || entry.actor?.id === get('actorUserId')) &&
+          (!get('companyId') ||
+            (get('companyId') === 'none'
+              ? entry.company === null
+              : entry.company?.id === get('companyId'))),
+      )
+    }
+    this.on('GET', '/api/v1/audit-logs', (request) => {
+      if (!this.me) return problemResponse(401, 'UNAUTHENTICATED')
+      const companyId = request.request.headers()['x-company-id']
+      const company = this.me.companies.find((candidate) => candidate.id === companyId)
+      if (!company) return problemResponse(403, companyId ? 'TENANT_FORBIDDEN' : 'TENANT_REQUIRED')
+      if (!company.permissions.includes('platform.audit_log.read')) {
+        return problemResponse(403, 'FORBIDDEN')
+      }
+      const data = filter(
+        request.url,
+        this.auditEntries.filter((entry) => entry.company?.id === companyId),
+      )
+      return { json: { data, nextCursor: null } satisfies AuditLogList }
+    })
+    this.on('GET', '/api/v1/audit-logs/:id', ({ params }) => {
+      const entry = this.auditEntries.find((candidate) => candidate.id === params.id)
+      return entry ? { json: entry } : problemResponse(404, 'NOT_FOUND')
+    })
+    this.on('GET', '/api/v1/group/audit-logs', ({ url }) =>
+      this.requireGroup('platform.audit_log.read', () => ({
+        json: { data: filter(url, this.auditEntries), nextCursor: null } satisfies AuditLogList,
+      })),
+    )
+    this.on('GET', '/api/v1/group/audit-logs/:id', ({ params }) =>
+      this.requireGroup('platform.audit_log.read', () => {
+        const entry = this.auditEntries.find((candidate) => candidate.id === params.id)
+        return entry ? { json: entry } : problemResponse(404, 'NOT_FOUND')
+      }),
+    )
+  }
+
   /** Mirrors a Company Admin assignment into the account's /me, as the API does. */
   private syncCompanyAdmin(userId: string, companyId: string, assigned: boolean): void {
     const account = Object.values(this.accounts).find((candidate) => candidate.user.id === userId)
@@ -427,7 +515,19 @@ export class MockApi {
         const company = find(params.id)
         if (!company) return problemResponse(404, 'NOT_FOUND')
         const { code: _code, ...fields } = body as UpdateCompanyRequest
+        const changes = Object.fromEntries(
+          Object.entries(fields)
+            .filter(([key, value]) => company[key as keyof Company] !== value)
+            .map(([key, value]) => [key, { from: company[key as keyof Company], to: value }]),
+        )
         Object.assign(company, fields, { updatedAt: new Date().toISOString() })
+        this.recordAudit({
+          company,
+          entityType: 'company',
+          entityId: company.id,
+          action: 'update',
+          changes,
+        })
         return { json: company }
       }),
     )

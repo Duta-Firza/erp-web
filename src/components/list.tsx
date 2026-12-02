@@ -31,6 +31,8 @@ interface ListItemProps {
   onClick?: () => void
   /** Let the description wrap instead of truncating it (for messages that must be read in full). */
   wrapDescription?: boolean
+  /** Let the title wrap instead of truncating it (for sentences, such as audit entries). */
+  wrapTitle?: boolean
   className?: string
 }
 
@@ -44,6 +46,7 @@ export function ListItem({
   params,
   onClick,
   wrapDescription = false,
+  wrapTitle = false,
   className,
 }: ListItemProps) {
   const interactive = Boolean(to ?? onClick)
@@ -60,7 +63,7 @@ export function ListItem({
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium">{title}</p>
+        <p className={cn('text-sm font-medium', wrapTitle ? 'text-pretty' : 'truncate')}>{title}</p>
         {description && (
           <p
             className={cn(

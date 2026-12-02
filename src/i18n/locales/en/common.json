@@ -28,7 +28,9 @@
       "groupAdmins": "Admins",
       "groupCompanies": "Companies",
       "companyProfile": "My company",
-      "companyAccess": "Access"
+      "companyAccess": "Access",
+      "companyAudit": "Audit log",
+      "groupAudit": "Audit"
     }
   },
   "pages": {
@@ -65,7 +67,8 @@
       "companyAdmin": "This company",
       "companyProfileDescription": "The company’s official profile",
       "company": "Active company",
-      "companyAccessDescription": "Who holds an admin role in this company"
+      "companyAccessDescription": "Who holds an admin role in this company",
+      "companyAuditDescription": "The change history of this company"
     }
   },
   "states": {
@@ -159,7 +162,10 @@
     "COMPANY_NOT_ARCHIVED": "This company is not archived.",
     "COMPANY_ARCHIVED": "This company has been archived.",
     "TENANT_REQUIRED": "Choose a company first.",
-    "TENANT_FORBIDDEN": "You do not have access to this company."
+    "TENANT_FORBIDDEN": "You do not have access to this company.",
+    "AUDIT_RANGE_INVALID": "The start date must be before the end date.",
+    "AUDIT_RANGE_TOO_LONG": "The date range can be at most 1 year.",
+    "INVALID_CURSOR": "The list has changed. Reload, then try again."
   },
   "notFound": {
     "title": "Page not found",

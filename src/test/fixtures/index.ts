@@ -4,6 +4,7 @@
  * project has no `@/` alias.
  */
 import {
+  type AuditLogEntry,
   type Branding,
   type Company,
   type CompanyAdmin,
@@ -293,4 +294,61 @@ export function companySummary(company: Company): CompanySummary {
 /** A Company Admin assignment. */
 export function companyAdmin(user: UserRef, assignmentId: string): CompanyAdmin {
   return { assignmentId, user, createdAt: '2026-12-01T03:00:00Z', createdBy: ids.superAdmin }
+}
+
+/** Audit entries (PLT-01), newest first: a company update, a group settings update, a login. */
+export function auditFixtures(): AuditLogEntry[] {
+  const admin = { id: ids.superAdmin, fullName: 'Admin Grup', email: 'admin@example.test' }
+  const df18 = {
+    id: ids.df18,
+    code: 'DF18',
+    displayName: 'Duta Firza 18',
+    status: 'active' as const,
+  }
+  const base = {
+    actorType: 'user' as const,
+    actor: admin,
+    metadata: null,
+    requestId: '01938000-0000-7000-8000-00000000aaaa',
+    ip: '203.0.113.7',
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',
+  }
+  return [
+    {
+      ...base,
+      id: '01938000-0000-7000-8000-0000000a0003',
+      occurredAt: '2026-12-02T02:30:00Z',
+      company: df18,
+      entityType: 'company',
+      entityId: ids.df18,
+      action: 'update',
+      changes: {
+        displayName: { from: 'Duta Firza 18', to: 'DF Delapan Belas' },
+        taxId: { from: '[redacted]', to: '[redacted]' },
+      },
+    },
+    {
+      ...base,
+      id: '01938000-0000-7000-8000-0000000a0002',
+      occurredAt: '2026-12-01T09:00:00Z',
+      company: null,
+      entityType: 'group_settings',
+      entityId: '1',
+      action: 'update',
+      changes: { defaultTimezone: { from: 'Asia/Jakarta', to: 'Asia/Makassar' } },
+    },
+    {
+      ...base,
+      id: '01938000-0000-7000-8000-0000000a0001',
+      occurredAt: '2026-11-30T01:00:00Z',
+      actorType: 'cli',
+      actor: null,
+      company: df18,
+      entityType: 'role_assignment',
+      entityId: '01938000-0000-7000-8000-0000000b0001',
+      action: 'create',
+      changes: { roleCode: 'company_admin', userId: ids.companyAdmin },
+      metadata: { source: 'db:seed' },
+    },
+  ]
 }

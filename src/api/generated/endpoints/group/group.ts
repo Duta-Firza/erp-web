@@ -25,6 +25,8 @@ import type {
 import type {
   ArchiveCompanyRequest,
   AssignCompanyAdminRequest,
+  AuditLogEntry,
+  AuditLogList,
   Company,
   CompanyAdmin,
   CompanyAdminList,
@@ -36,6 +38,7 @@ import type {
   GroupSettings,
   ListCompaniesParams,
   ListCompanyAdminsParams,
+  ListGroupAuditLogsParams,
   ListGroupRoleAssignmentsParams,
   ListGroupUsersParams,
   Problem,
@@ -86,6 +89,226 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export const getListGroupAuditLogsUrl = (params?: ListGroupAuditLogsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/group/audit-logs?${stringifiedParams}` : `/api/v1/group/audit-logs`
+}
+
+/**
+ * Newest first. Defaults to the last 30 days; `companyId=none` for group-level entries.
+ * @summary List audit entries across the group
+ */
+export const listGroupAuditLogs = async (params?: ListGroupAuditLogsParams, options?: Parameters<typeof apiFetch>[1]): Promise<AuditLogList> => {
+
+  return apiFetch<AuditLogList>(getListGroupAuditLogsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListGroupAuditLogsQueryKey = (params?: ListGroupAuditLogsParams,) => {
+    return [
+    `/api/v1/group/audit-logs`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListGroupAuditLogsQueryOptions = <TData = Awaited<ReturnType<typeof listGroupAuditLogs>>, TError = ErrorType<Problem>>(params?: ListGroupAuditLogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupAuditLogs>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListGroupAuditLogsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listGroupAuditLogs>>> = ({ signal }) => listGroupAuditLogs(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listGroupAuditLogs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListGroupAuditLogsQueryResult = NonNullable<Awaited<ReturnType<typeof listGroupAuditLogs>>>
+export type ListGroupAuditLogsQueryError = ErrorType<Problem>
+
+
+/**
+ * Newest first. Defaults to the last 30 days; `companyId=none` for group-level entries.
+ * @summary List audit entries across the group
+ */
+export function useListGroupAuditLogs<TData = Awaited<ReturnType<typeof listGroupAuditLogs>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListGroupAuditLogsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupAuditLogs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listGroupAuditLogs>>,
+          TError,
+          Awaited<ReturnType<typeof listGroupAuditLogs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first. Defaults to the last 30 days; `companyId=none` for group-level entries.
+ * @summary List audit entries across the group
+ */
+export function useListGroupAuditLogs<TData = Awaited<ReturnType<typeof listGroupAuditLogs>>, TError = ErrorType<Problem>>(
+ params?: ListGroupAuditLogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupAuditLogs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listGroupAuditLogs>>,
+          TError,
+          Awaited<ReturnType<typeof listGroupAuditLogs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first. Defaults to the last 30 days; `companyId=none` for group-level entries.
+ * @summary List audit entries across the group
+ */
+export function useListGroupAuditLogs<TData = Awaited<ReturnType<typeof listGroupAuditLogs>>, TError = ErrorType<Problem>>(
+ params?: ListGroupAuditLogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupAuditLogs>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first. Defaults to the last 30 days; `companyId=none` for group-level entries.
+ * @summary List audit entries across the group
+ */
+export function useListGroupAuditLogs<TData = Awaited<ReturnType<typeof listGroupAuditLogs>>, TError = ErrorType<Problem>>(
+ params?: ListGroupAuditLogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupAuditLogs>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListGroupAuditLogsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetGroupAuditLogUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/audit-logs/${id}`
+}
+
+/**
+ * @summary Get one audit entry
+ */
+export const getGroupAuditLog = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<AuditLogEntry> => {
+
+  return apiFetch<AuditLogEntry>(getGetGroupAuditLogUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGroupAuditLogQueryKey = (id: string,) => {
+    return [
+    `/api/v1/group/audit-logs/${id}`
+    ] as const;
+    }
+
+
+export const getGetGroupAuditLogQueryOptions = <TData = Awaited<ReturnType<typeof getGroupAuditLog>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupAuditLog>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGroupAuditLogQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGroupAuditLog>>> = ({ signal }) => getGroupAuditLog(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGroupAuditLog>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetGroupAuditLogQueryResult = NonNullable<Awaited<ReturnType<typeof getGroupAuditLog>>>
+export type GetGroupAuditLogQueryError = ErrorType<Problem>
+
+
+/** @summary Get one audit entry */
+export function useGetGroupAuditLog<TData = Awaited<ReturnType<typeof getGroupAuditLog>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupAuditLog>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGroupAuditLog>>,
+          TError,
+          Awaited<ReturnType<typeof getGroupAuditLog>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get one audit entry */
+export function useGetGroupAuditLog<TData = Awaited<ReturnType<typeof getGroupAuditLog>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupAuditLog>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGroupAuditLog>>,
+          TError,
+          Awaited<ReturnType<typeof getGroupAuditLog>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get one audit entry */
+export function useGetGroupAuditLog<TData = Awaited<ReturnType<typeof getGroupAuditLog>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupAuditLog>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get one audit entry */
+export function useGetGroupAuditLog<TData = Awaited<ReturnType<typeof getGroupAuditLog>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupAuditLog>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetGroupAuditLogQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
 
 export const getListCompaniesUrl = (params?: ListCompaniesParams,) => {
   const normalizedParams = new URLSearchParams();

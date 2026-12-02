@@ -25,6 +25,12 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'more', path: '/df/more', heading: 'Lainnya' },
   { name: 'my-company', path: '/df/settings/company', heading: 'Perusahaan saya' },
   { name: 'company-access', path: '/df18/settings/access', heading: 'Akses perusahaan' },
+  { name: 'company-audit', path: '/df18/settings/audit', heading: 'Log audit' },
+  {
+    name: 'company-audit-entry',
+    path: '/df18/settings/audit?entry=01938000-0000-7000-8000-0000000a0003',
+    heading: 'Log audit',
+  },
   { name: 'company-not-found', path: '/xyz', heading: 'Perusahaan tidak ditemukan' },
   { name: 'group-companies', path: '/group/companies', heading: 'Perusahaan' },
   {
@@ -38,6 +44,7 @@ export const appRoutes: readonly AppRoute[] = [
     heading: 'Duta Firza 18',
   },
   { name: 'group-admins', path: '/group/admins', heading: 'Admin grup' },
+  { name: 'group-audit', path: '/group/audit', heading: 'Log audit grup' },
   { name: 'group-settings', path: '/group/settings', heading: 'Pengaturan grup' },
   // Development showcase; enabled in the e2e build (VITE_ENABLE_SHOWCASE=true).
   { name: 'dev-components', path: '/dev/components', heading: 'Galeri komponen' },

@@ -288,7 +288,7 @@
     "code": "Kode",
     "codeHint": "2–20 huruf kapital, angka, atau tanda hubung. Kode tidak dapat dipakai ulang, termasuk oleh data yang diarsipkan.",
     "codeInvalid": "Gunakan 2–20 huruf kapital, angka, atau tanda hubung.",
-    "status": "Tampilkan",
+    "status": "Status",
     "statusActive": "Aktif",
     "statusAll": "Termasuk yang diarsipkan",
     "archivedBadge": "Diarsipkan",

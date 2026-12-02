@@ -288,7 +288,7 @@
     "code": "Code",
     "codeHint": "2–20 capital letters, digits or hyphens. A code cannot be reused, not even an archived item's.",
     "codeInvalid": "Use 2–20 capital letters, digits or hyphens.",
-    "status": "Show",
+    "status": "Status",
     "statusActive": "Active",
     "statusAll": "Including archived",
     "archivedBadge": "Archived",

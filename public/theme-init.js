@@ -13,7 +13,7 @@
     root.classList.toggle('dark', dark)
     root.style.colorScheme = theme
     var metas = document.querySelectorAll('meta[name="theme-color"]')
-    for (var i = 0; i < metas.length; i++) metas[i].content = dark ? '#09090b' : '#ffffff'
+    for (var i = 0; i < metas.length; i++) metas[i].content = dark ? '#1e1e21' : '#ffffff'
   } catch (_error) {
     // Storage or matchMedia unavailable: the light theme from the stylesheet applies.
   }

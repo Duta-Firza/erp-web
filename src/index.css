@@ -56,32 +56,38 @@
 }
 
 .dark {
-  --background: oklch(0.141 0.005 285.823); /* zinc-950, #09090b */
-  --foreground: oklch(0.985 0 0); /* zinc-50 */
-  --card: oklch(0.21 0.006 285.885); /* zinc-900 */
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  /* blue-400, #51a2ff, with dark text (white text on a mid blue fails AA). */
-  --primary: oklch(0.707 0.165 254.624);
-  --primary-foreground: oklch(0.141 0.005 285.823);
-  --secondary: oklch(0.274 0.006 286.033); /* zinc-800 */
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.75 0.015 286.067); /* #adadb7 */
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216); /* red-400, #ff6467 */
-  --destructive-foreground: oklch(0.141 0.005 285.823);
-  --success: oklch(0.792 0.209 151.711); /* green-400, #05df72 */
-  --success-foreground: oklch(0.141 0.005 285.823);
-  --warning: oklch(0.828 0.189 84.429); /* amber-400, #ffb900 */
-  --warning-foreground: oklch(0.141 0.005 285.823);
-  --info: oklch(0.746 0.16 232.661); /* sky-400, #00bcff */
-  --info-foreground: oklch(0.141 0.005 285.823);
+  /*
+   * A soft dark theme (owner request, 2026-12-02): dark gray surfaces instead of near-black, and
+   * off-white text instead of near-white, to cut glare. Surfaces step up in lightness:
+   * background < card < popover (sheets, menus) < muted/secondary/accent.
+   */
+  --background: oklch(0.235 0.006 286); /* #1e1e21 */
+  --foreground: oklch(0.905 0.004 286); /* #dfdfe2, between zinc-200 and zinc-300; 12.5:1 */
+  --card: oklch(0.268 0.006 286); /* #262629 */
+  --card-foreground: oklch(0.905 0.004 286);
+  --popover: oklch(0.295 0.007 286); /* #2c2c30 */
+  --popover-foreground: oklch(0.905 0.004 286);
+  /* A softened blue, #6aaafe, with dark text (white text on a mid blue fails AA). */
+  --primary: oklch(0.73 0.14 256);
+  --primary-foreground: oklch(0.235 0.006 286);
+  --secondary: oklch(0.325 0.007 286); /* #343438 */
+  --secondary-foreground: oklch(0.905 0.004 286);
+  --muted: oklch(0.325 0.007 286);
+  --muted-foreground: oklch(0.775 0.013 286); /* #b5b5be */
+  --accent: oklch(0.325 0.007 286);
+  --accent-foreground: oklch(0.905 0.004 286);
+  /* Status colours: less chroma than the Tailwind 400s, so they do not glow on gray. */
+  --destructive: oklch(0.745 0.145 22); /* #fb8482 */
+  --destructive-foreground: oklch(0.235 0.006 286);
+  --success: oklch(0.77 0.15 152); /* #5fcf83 */
+  --success-foreground: oklch(0.235 0.006 286);
+  --warning: oklch(0.8 0.14 78); /* #efb146 */
+  --warning-foreground: oklch(0.235 0.006 286);
+  --info: oklch(0.76 0.12 236); /* #5cbcf3 */
+  --info-foreground: oklch(0.235 0.006 286);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(0.552 0.016 285.938); /* zinc-500, #71717b */
-  --ring: oklch(0.707 0.165 254.624);
+  --input: oklch(0.6 0.014 286); /* #7f7f88, 3.5:1 on popover for field outlines */
+  --ring: oklch(0.73 0.14 256);
 }
 
 @theme inline {

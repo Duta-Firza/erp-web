@@ -11,12 +11,14 @@ import type { ReactNode } from 'react'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { Avatar } from '@/components/avatar'
 import { ConfirmSheet } from '@/components/confirm-sheet'
 import { EmptyState } from '@/components/empty-state'
 import { ErrorState } from '@/components/error-state'
 import { FormField } from '@/components/form-field'
 import { List, ListItem } from '@/components/list'
 import { PageHeader } from '@/components/page-header'
+import { PasswordInput } from '@/components/password-input'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { TopAppBar } from '@/components/shell/top-app-bar'
 import { StatCard } from '@/components/stat-card'
@@ -109,6 +111,15 @@ export function ComponentShowcase() {
           </div>
         </Section>
 
+        <Section title={t('showcase.sections.avatars')}>
+          <div className="flex flex-wrap items-center gap-4">
+            <Avatar name="Siti Rahma" size="sm" />
+            <Avatar name="Duta Firza Group" />
+            <Avatar name="Duta Firza 18" initials="DF18" ringColor="#16a34a" size="lg" />
+            <Avatar name="Budi Santoso" size="xl" />
+          </div>
+        </Section>
+
         <Section title={t('showcase.sections.list')}>
           <List>
             <ListItem
@@ -163,6 +174,12 @@ export function ComponentShowcase() {
               description={t('showcase.form.reasonHint')}
             >
               <Textarea maxLength={500} />
+            </FormField>
+            <FormField label={t('showcase.form.password')}>
+              <PasswordInput
+                autoComplete="new-password"
+                toggleLabel={t('showcase.form.showPassword')}
+              />
             </FormField>
             <StickyActionBar>
               <Button type="submit">{t('showcase.form.submit')}</Button>

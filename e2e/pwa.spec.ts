@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './support/test'
 
 // The service worker and the manifest do not depend on the viewport: check them once.
 test.beforeEach(() => {
@@ -41,6 +41,8 @@ test.describe('offline app shell', () => {
       .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
       .toBe(true)
 
+    // Drop the API mock: offline, nothing may answer /api.
+    await context.unrouteAll({ behavior: 'ignoreErrors' })
     await context.setOffline(true)
 
     await page.goto('/some/deep/link')

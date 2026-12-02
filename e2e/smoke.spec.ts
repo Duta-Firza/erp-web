@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './support/test'
 
 test('home page renders in Indonesian by default', async ({ page }) => {
   await page.goto('/')

@@ -1,7 +1,7 @@
 import { currentLanguage } from '@/i18n'
 import { uuidv7 } from '@/lib/uuid'
 import type { Problem } from './generated/model'
-import { ApiProblem, clientProblemCodes, isProblemDocument } from './problem'
+import { ApiProblem, clientProblemCodes, isProblemDocument, parseRetryAfter } from './problem'
 
 /*
  * The fetch wrapper ("mutator") behind every generated API call (src/api/generated). It:
@@ -91,7 +91,8 @@ export async function apiFetch<T>(url: string, options: RequestInit = {}): Promi
   const body = await readBody(response)
   if (response.ok) return body as T
 
-  if (isProblemDocument(body)) throw new ApiProblem(body, body)
+  const retryAfter = parseRetryAfter(response.headers.get('Retry-After'))
+  if (isProblemDocument(body)) throw new ApiProblem(body, body, retryAfter)
   throw new ApiProblem(
     syntheticProblem(
       clientProblemCodes.unexpectedResponse,
@@ -101,5 +102,6 @@ export async function apiFetch<T>(url: string, options: RequestInit = {}): Promi
       response.headers.get('X-Request-Id') ?? requestId,
     ),
     body,
+    retryAfter,
   )
 }

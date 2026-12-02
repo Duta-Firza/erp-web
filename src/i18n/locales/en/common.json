@@ -106,7 +106,11 @@
     "CONFLICT": "The data has changed. Reload, then try again.",
     "RATE_LIMITED": "Too many requests. Please wait a moment, then try again.",
     "INTERNAL_ERROR": "Something went wrong on the server. Please try again later.",
-    "SERVICE_UNAVAILABLE": "The service is unavailable. Please try again later."
+    "SERVICE_UNAVAILABLE": "The service is unavailable. Please try again later.",
+    "INVALID_CREDENTIALS": "The email or password is incorrect.",
+    "TOO_MANY_ATTEMPTS": "Too many sign-in attempts. Please wait a moment, then try again.",
+    "ACCOUNT_DISABLED": "Your account is disabled. Contact your administrator.",
+    "ORIGIN_NOT_ALLOWED": "The request was refused because it came from an unknown address. Reload the page, then try again."
   },
   "notFound": {
     "title": "Page not found",

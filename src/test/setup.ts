@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import '@/i18n'
 import { cleanup } from '@testing-library/react'
+import { toast } from 'sonner'
 import { afterAll, afterEach, beforeAll } from 'vitest'
 import { changeLanguage, defaultLanguage } from '@/i18n'
 import { installMatchMedia, resetMedia } from './media'
@@ -17,6 +18,8 @@ beforeAll(() => {
 
 afterEach(async () => {
   cleanup()
+  // Sonner keeps toasts in module state: drop them so they do not show up in the next test.
+  toast.dismiss()
   server.resetHandlers()
   await changeLanguage(defaultLanguage)
   window.localStorage.clear()

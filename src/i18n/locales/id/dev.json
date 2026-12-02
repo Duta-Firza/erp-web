@@ -6,6 +6,7 @@
       "buttons": "Tombol",
       "status": "Status",
       "cards": "Kartu",
+      "avatars": "Avatar",
       "list": "Daftar",
       "form": "Formulir",
       "states": "Keadaan sistem",
@@ -54,7 +55,9 @@
       "startError": "Tanggal mulai harus di masa depan.",
       "reason": "Alasan",
       "reasonHint": "Opsional. Maksimal 500 karakter.",
-      "submit": "Kirim pengajuan"
+      "submit": "Kirim pengajuan",
+      "password": "Kata sandi baru",
+      "showPassword": "Tampilkan kata sandi"
     },
     "empty": {
       "title": "Belum ada pengajuan",

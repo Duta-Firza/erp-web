@@ -43,8 +43,8 @@ When you add a route, add it to `e2e/routes.ts` so the responsive check covers i
 2. **No horizontal overflow** at any width. Playwright checks every route at 360, 768 and 1280 px.
 3. **Use the design system.** Reuse the shared components in `src/components/`. Add a new pattern to the
    component inventory before using it.
-4. **API types are generated.** Never hand-write API types. Regenerate from `../erp-api/openapi.json`.
-   Never edit generated files.
+4. **API types are generated.** Never hand-write API types. Regenerate with `pnpm gen:api`, which reads
+   erp-api's `origin/main`. Never edit generated files.
 5. **Tenant context comes from the URL.** Company-scoped routes live under `$company`, and the fetch
    wrapper adds `X-Company-Id`.
 6. **Text.** All user-facing text goes through i18n, with both `id` and `en` provided.

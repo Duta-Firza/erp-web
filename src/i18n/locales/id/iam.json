@@ -1,0 +1,29 @@
+{
+  "login": {
+    "title": "Masuk",
+    "description": "Masukkan email dan kata sandi akun Anda.",
+    "email": "Email",
+    "password": "Kata sandi",
+    "showPassword": "Tampilkan kata sandi",
+    "submit": "Masuk",
+    "submitting": "Sedang masuk…",
+    "emailRequired": "Masukkan email Anda.",
+    "emailInvalid": "Masukkan alamat email yang valid.",
+    "passwordRequired": "Masukkan kata sandi Anda.",
+    "tooManyAttemptsUntil": "Terlalu banyak percobaan masuk. Silakan coba lagi setelah pukul {{time}}."
+  },
+  "logout": {
+    "action": "Keluar",
+    "confirmTitle": "Keluar dari aplikasi?",
+    "confirmDescription": "Anda perlu masuk kembali untuk menggunakan aplikasi di perangkat ini.",
+    "done": "Anda telah keluar."
+  },
+  "session": {
+    "expired": "Sesi Anda telah berakhir. Silakan masuk kembali.",
+    "loadErrorTitle": "Aplikasi tidak dapat dimuat"
+  },
+  "account": {
+    "title": "Akun",
+    "menu": "Menu akun"
+  }
+}

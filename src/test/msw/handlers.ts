@@ -1,11 +1,33 @@
 import { type AnyHandler, HttpResponse, http } from 'msw'
-import type { HealthResponse } from '@/api/generated/model'
+import type { HealthResponse, LoginResponse, MeResponse } from '@/api/generated/model'
+import { meFixtures, problem } from '@/test/fixtures'
+
+/** A problem+json response, as the API sends errors. */
+export function problemResponse(status: number, code: string, headers?: Record<string, string>) {
+  return HttpResponse.json(problem(status, code), {
+    status,
+    headers: { 'Content-Type': 'application/problem+json', ...headers },
+  })
+}
+
+/** Makes `/me` answer 401: no session. */
+export const signedOut = http.get('/api/v1/me', () => problemResponse(401, 'UNAUTHENTICATED'))
+
+/** Makes `/me` answer with the given user. */
+export function signedInAs(me: MeResponse) {
+  return http.get('/api/v1/me', () => HttpResponse.json<MeResponse>(me))
+}
 
 /**
- * Default request handlers shared by every test: a healthy API. Tests add or override handlers
- * with `server.use(...)`. Unhandled requests fail the test (see setup.ts). Response bodies use the
- * generated API types, so they follow the contract.
+ * Default request handlers shared by every test: a healthy API and a signed-in Group Super Admin.
+ * Tests add or override handlers with `server.use(...)`. Unhandled requests fail the test (see
+ * setup.ts). Response bodies use the generated API types, so they follow the contract.
  */
 export const handlers: AnyHandler[] = [
   http.get('/api/health', () => HttpResponse.json<HealthResponse>({ status: 'ok' })),
+  signedInAs(meFixtures.superAdmin),
+  http.post('/api/v1/auth/login', () =>
+    HttpResponse.json<LoginResponse>({ user: meFixtures.superAdmin.user }),
+  ),
+  http.post('/api/v1/auth/logout', () => new HttpResponse(null, { status: 204 })),
 ]

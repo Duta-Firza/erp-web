@@ -1,17 +1,19 @@
-import { QueryClient } from '@tanstack/react-query'
+import type { QueryClient } from '@tanstack/react-query'
 import { createMemoryHistory, RouterProvider } from '@tanstack/react-router'
 import { render } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { AppProviders } from '@/app/providers'
+import { createQueryClient } from '@/app/query-client'
 import { createAppRouter } from '@/app/router'
 
-/** A query client for tests: no retries and no garbage-collection timers left running. */
+/**
+ * The app's query client (with its session-expiry handling), for tests: no retries and no
+ * garbage-collection timers left running.
+ */
 export function createTestQueryClient(): QueryClient {
-  return new QueryClient({
-    defaultOptions: {
-      queries: { retry: false, gcTime: Number.POSITIVE_INFINITY },
-      mutations: { retry: false },
-    },
+  return createQueryClient({
+    queries: { retry: false, gcTime: Number.POSITIVE_INFINITY },
+    mutations: { retry: false },
   })
 }
 

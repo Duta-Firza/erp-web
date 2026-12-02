@@ -5,7 +5,7 @@ import { server } from '@/test/msw/server'
 import { apiFetch, setCompanyIdProvider } from './client'
 import { getHealth } from './generated/endpoints/health/health'
 import type { Problem } from './generated/model'
-import { ApiProblem, isApiProblem } from './problem'
+import { ApiProblem, isApiProblem, parseRetryAfter } from './problem'
 
 const problem: Problem = {
   type: '/problems/forbidden',
@@ -104,6 +104,24 @@ describe('apiFetch', () => {
     expect((error as ApiProblem).message).toBe('You cannot do this.')
   })
 
+  it('reads Retry-After into retryAfterSeconds', async () => {
+    server.use(
+      http.get('/api/echo', () =>
+        HttpResponse.json(
+          { ...problem, status: 429, code: 'TOO_MANY_ATTEMPTS' },
+          {
+            status: 429,
+            headers: { 'Content-Type': 'application/problem+json', 'Retry-After': '900' },
+          },
+        ),
+      ),
+    )
+
+    const error = await apiFetch('/api/echo').catch((caught: unknown) => caught)
+
+    expect((error as ApiProblem).retryAfterSeconds).toBe(900)
+  })
+
   it('keeps fields beyond Problem in the body (for example readiness checks)', async () => {
     const readiness = {
       ...problem,
@@ -155,5 +173,16 @@ describe('apiFetch', () => {
 
     expect(isApiProblem(error)).toBe(false)
     expect(error).toMatchObject({ name: 'AbortError' })
+  })
+})
+
+describe('parseRetryAfter', () => {
+  it('reads delay seconds and HTTP dates, and ignores invalid values', () => {
+    const now = Date.parse('2026-12-02T01:00:00Z')
+    expect(parseRetryAfter('120', now)).toBe(120)
+    expect(parseRetryAfter('Wed, 02 Dec 2026 01:15:00 GMT', now)).toBe(900)
+    expect(parseRetryAfter('Wed, 02 Dec 2026 00:00:00 GMT', now)).toBe(0)
+    expect(parseRetryAfter(null, now)).toBeUndefined()
+    expect(parseRetryAfter('soon', now)).toBeUndefined()
   })
 })

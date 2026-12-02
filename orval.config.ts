@@ -1,7 +1,8 @@
 import { defineConfig } from 'orval'
 
 // Generates the typed API client from the committed copy of erp-api's OpenAPI document.
-// Run `pnpm gen:api` (copies ../erp-api/openapi.json first); CI runs `pnpm gen:api:check`.
+// Run `pnpm gen:api` (takes the spec from ../erp-api at origin/main first); CI runs
+// `pnpm gen:api:check`.
 export default defineConfig({
   erp: {
     input: { target: './openapi/openapi.json' },
@@ -20,7 +21,7 @@ export default defineConfig({
         ],
         mutator: { path: './src/api/client.ts', name: 'apiFetch' },
         fetch: { includeHttpResponseReturnType: false },
-        query: { useQuery: true, signal: true },
+        query: { signal: true },
       },
     },
   },

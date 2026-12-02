@@ -7,6 +7,7 @@ import { List, ListItem } from '@/components/list'
 import { PageHeader } from '@/components/page-header'
 import { ThemeSwitcher } from '@/components/theme-switcher'
 import { Card, CardContent } from '@/components/ui/card'
+import { AccountSection } from '@/modules/iam/account-section'
 import { ServerStatusItem } from '@/modules/platform/server-status-item'
 
 export const Route = createFileRoute('/_app/more')({
@@ -14,8 +15,8 @@ export const Route = createFileRoute('/_app/more')({
 })
 
 /**
- * Settings and app information. Seams: profile, company switch and logout (IAM-01, ORG-03), and
- * the admin areas on mobile (people, organisation, settings) are added here as they ship.
+ * Account, settings and app information. Seams: the company switch (ORG-03) and the admin areas on
+ * mobile (people, organisation, settings) are added here as they ship.
  */
 function MorePage() {
   const { t } = useTranslation()
@@ -24,6 +25,7 @@ function MorePage() {
     <>
       <PageHeader title={t('pages.more.title')} description={t('pages.more.description')} />
       <div className="grid max-w-2xl gap-8">
+        <AccountSection />
         <section aria-labelledby="more-preferences" className="grid gap-3">
           <h2 id="more-preferences" className="text-base font-semibold">
             {t('pages.more.preferences')}

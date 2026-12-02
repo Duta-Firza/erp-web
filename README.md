@@ -51,7 +51,7 @@ does this; `pnpm dev` always has it).
 | `pnpm typecheck` | `tsc -b` over the app, tests and config projects |
 | `pnpm test` | Unit and component tests (Vitest, jsdom, MSW) |
 | `pnpm test:e2e` | Builds, serves the build and runs Playwright at 360, 768 and 1280 px |
-| `pnpm gen:api` | Copies `../erp-api/openapi.json` to `openapi/openapi.json` and regenerates `src/api/generated/` |
+| `pnpm gen:api` | Takes `openapi.json` from `../erp-api` at `origin/main` into `openapi/openapi.json` and regenerates `src/api/generated/` |
 | `pnpm gen:api:check` | Regenerates from the committed spec and fails if `src/api/generated/` changes (CI) |
 | `pnpm gen:pwa-assets` | Regenerates the PWA icons in `public/` from `public/favicon.svg` |
 
@@ -69,7 +69,8 @@ src/
 ├── lib/          # utilities
 ├── i18n/         # i18next setup; locales/<lang>/<namespace>.json
 └── test/         # Vitest setup, MSW server and render helpers
-e2e/              # Playwright specs; routes.ts lists every route for the responsive check
+e2e/              # Playwright specs; routes.ts lists every route for the responsive check;
+                  # support/ holds the mock API every test runs against
 ```
 
 ## Conventions
@@ -82,6 +83,10 @@ e2e/              # Playwright specs; routes.ts lists every route for the respon
   `pnpm lint:fix`.
 - **Responsive.** No horizontal scrolling at any width. `e2e/responsive.spec.ts` checks every route in
   `e2e/routes.ts` at the three widths and saves screenshots to `test-results/screenshots/`.
+- **E2E without an API.** Import `test` and `expect` from `e2e/support/test.ts`: every test gets a
+  mock API (`e2e/support/api.ts`) that answers `/api/...` with data typed by the generated client,
+  signed in as the Group Super Admin by default. Change it per test (`api.signOut()`, `api.me = …`,
+  `api.on('GET', '/api/v1/…', handler)`).
 
 ## API client
 
@@ -93,6 +98,10 @@ types by hand.**
 - After an API change is merged in erp-api, run `pnpm gen:api` inside the superproject (it needs
   `../erp-api`), then commit `openapi/` and `src/api/generated/` together. CI runs `pnpm gen:api:check`
   and fails when they disagree.
+- `pnpm gen:api` reads the spec from a git ref of `../erp-api` (it fetches, then takes
+  `origin/main:openapi.json`), never from its working tree, so unmerged API work cannot leak into the
+  client. `API_SPEC_REF=<ref>` picks another ref, `API_SPEC_FILE=<path>` copies a file, and
+  `API_SPEC_SOURCE=committed` only regenerates from the committed copy.
 - Use the generated hooks, for example `useGetHealth()` from
   `src/api/generated/endpoints/health/health`.
 - Every request goes through `src/api/client.ts`: same-origin `/api`, `credentials: 'include'`, JSON, a
@@ -103,6 +112,22 @@ types by hand.**
   the common namespace, with a generic fallback. Network failures are `NETWORK_ERROR` (status 0), error
   responses without a problem body are `UNEXPECTED_RESPONSE`. Queries never retry 4xx responses.
 - In tests, MSW handlers (`src/test/msw/handlers.ts`) return bodies typed with the generated models.
+  Shared test data (users, companies, problem documents) lives in `src/test/fixtures/`.
+
+## Authentication
+
+Sessions are an `HttpOnly` cookie set by the API (IAM-01, ADR 0005); the web app never sees the token.
+
+- `GET /api/v1/me` is the session probe (`src/modules/iam/session.ts`). The pathless `_app` layout's
+  `beforeLoad` loads it and sends visitors without a session to `/login?redirect=<path>`. Only
+  same-origin paths are honoured as redirect targets (`src/lib/safe-redirect.ts`).
+- A `401 UNAUTHENTICATED` from any other call of a signed-in user raises the session-expired signal
+  (`src/app/query-client.ts`): the cache is cleared, a toast explains why, and the login page opens
+  with a redirect back.
+- Sign-out is in the More page and in the user menu at the bottom of the rail or sidebar, behind a
+  ConfirmSheet.
+- Forms use react-hook-form with zod schemas for client-side validation. API types still come only
+  from the generated client.
 
 ## CI
 

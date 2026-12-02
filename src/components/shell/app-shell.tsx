@@ -18,7 +18,13 @@ import { TopAppBar } from './top-app-bar'
  * - tablet (768-1023px): icon rail that expands over the content;
  * - desktop (>= 1024px): grouped sidebar that collapses to the rail (remembered).
  */
-export function AppShell({ children }: { children: ReactNode }) {
+interface AppShellProps {
+  children: ReactNode
+  /** The signed-in user's menu at the bottom of the sidebar or rail (tablet and desktop). */
+  account?: (props: { expanded: boolean }) => ReactNode
+}
+
+export function AppShell({ children, account }: AppShellProps) {
   const { t } = useTranslation()
   const router = useRouter()
   const items = useNavItems()
@@ -56,7 +62,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh">
       <SkipLink />
-      <Sidebar items={items} expanded={expanded} overlay={overlay} onToggle={toggleSidebar} />
+      <Sidebar
+        items={items}
+        expanded={expanded}
+        overlay={overlay}
+        onToggle={toggleSidebar}
+        account={account}
+      />
       {overlay && (
         <button
           type="button"

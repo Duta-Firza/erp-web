@@ -14,9 +14,12 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppApprovalsRouteImport } from './routes/_app/approvals'
 import { Route as AppAttendanceRouteImport } from './routes/_app/attendance'
+import { Route as AppGroupRouteRouteImport } from './routes/_app/group/route'
 import { Route as AppMoreRouteImport } from './routes/_app/more'
 import { Route as AppRequestsRouteImport } from './routes/_app/requests'
 import { Route as AppDevComponentsRouteImport } from './routes/_app/dev/components'
+import { Route as AppGroupIndexRouteImport } from './routes/_app/group/index'
+import { Route as AppGroupSettingsRouteImport } from './routes/_app/group/settings'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -42,6 +45,11 @@ const AppAttendanceRoute = AppAttendanceRouteImport.update({
   path: '/attendance',
   getParentRoute: () => AppRoute,
 } as any)
+const AppGroupRouteRoute = AppGroupRouteRouteImport.update({
+  id: '/group',
+  path: '/group',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppMoreRoute = AppMoreRouteImport.update({
   id: '/more',
   path: '/more',
@@ -57,15 +65,28 @@ const AppDevComponentsRoute = AppDevComponentsRouteImport.update({
   path: '/dev/components',
   getParentRoute: () => AppRoute,
 } as any)
+const AppGroupIndexRoute = AppGroupIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppGroupRouteRoute,
+} as any)
+const AppGroupSettingsRoute = AppGroupSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppGroupRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/login': typeof LoginRoute
+  '/group': typeof AppGroupRouteRouteWithChildren
   '/approvals': typeof AppApprovalsRoute
   '/attendance': typeof AppAttendanceRoute
   '/more': typeof AppMoreRoute
   '/requests': typeof AppRequestsRoute
   '/dev/components': typeof AppDevComponentsRoute
+  '/group/settings': typeof AppGroupSettingsRoute
+  '/group/': typeof AppGroupIndexRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -75,28 +96,36 @@ export interface FileRoutesByTo {
   '/requests': typeof AppRequestsRoute
   '/': typeof AppIndexRoute
   '/dev/components': typeof AppDevComponentsRoute
+  '/group/settings': typeof AppGroupSettingsRoute
+  '/group': typeof AppGroupIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/_app/group': typeof AppGroupRouteRouteWithChildren
   '/_app/approvals': typeof AppApprovalsRoute
   '/_app/attendance': typeof AppAttendanceRoute
   '/_app/more': typeof AppMoreRoute
   '/_app/requests': typeof AppRequestsRoute
   '/_app/': typeof AppIndexRoute
   '/_app/dev/components': typeof AppDevComponentsRoute
+  '/_app/group/settings': typeof AppGroupSettingsRoute
+  '/_app/group/': typeof AppGroupIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/login'
+    | '/group'
     | '/approvals'
     | '/attendance'
     | '/more'
     | '/requests'
     | '/dev/components'
+    | '/group/settings'
+    | '/group/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -106,16 +135,21 @@ export interface FileRouteTypes {
     | '/requests'
     | '/'
     | '/dev/components'
+    | '/group/settings'
+    | '/group'
   id:
     | '__root__'
     | '/_app'
     | '/login'
+    | '/_app/group'
     | '/_app/approvals'
     | '/_app/attendance'
     | '/_app/more'
     | '/_app/requests'
     | '/_app/'
     | '/_app/dev/components'
+    | '/_app/group/settings'
+    | '/_app/group/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -160,6 +194,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAttendanceRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/group': {
+      id: '/_app/group'
+      path: '/group'
+      fullPath: '/group'
+      preLoaderRoute: typeof AppGroupRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/more': {
       id: '/_app/more'
       path: '/more'
@@ -181,10 +222,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDevComponentsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/group/': {
+      id: '/_app/group/'
+      path: '/'
+      fullPath: '/group/'
+      preLoaderRoute: typeof AppGroupIndexRouteImport
+      parentRoute: typeof AppGroupRouteRoute
+    }
+    '/_app/group/settings': {
+      id: '/_app/group/settings'
+      path: '/settings'
+      fullPath: '/group/settings'
+      preLoaderRoute: typeof AppGroupSettingsRouteImport
+      parentRoute: typeof AppGroupRouteRoute
+    }
   }
 }
 
+interface AppGroupRouteRouteChildren {
+  AppGroupSettingsRoute: typeof AppGroupSettingsRoute
+  AppGroupIndexRoute: typeof AppGroupIndexRoute
+}
+
+const AppGroupRouteRouteChildren: AppGroupRouteRouteChildren = {
+  AppGroupSettingsRoute: AppGroupSettingsRoute,
+  AppGroupIndexRoute: AppGroupIndexRoute,
+}
+
+const AppGroupRouteRouteWithChildren = AppGroupRouteRoute._addFileChildren(
+  AppGroupRouteRouteChildren,
+)
+
 interface AppRouteChildren {
+  AppGroupRouteRoute: typeof AppGroupRouteRouteWithChildren
   AppApprovalsRoute: typeof AppApprovalsRoute
   AppAttendanceRoute: typeof AppAttendanceRoute
   AppMoreRoute: typeof AppMoreRoute
@@ -194,6 +264,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppGroupRouteRoute: AppGroupRouteRouteWithChildren,
   AppApprovalsRoute: AppApprovalsRoute,
   AppAttendanceRoute: AppAttendanceRoute,
   AppMoreRoute: AppMoreRoute,

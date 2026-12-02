@@ -3,7 +3,7 @@
  * Regenerate with `pnpm gen:api`.
  * Duta Firza ERP API 1.0.0
  */
-import type { UserSummaryLocale } from './userSummaryLocale';
+import type { Locale } from './locale';
 
 /**
  * The signed-in user.
@@ -18,5 +18,5 @@ export interface UserSummary {
   fullName: string;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   id: string;
-  locale: UserSummaryLocale;
+  locale: Locale;
 }

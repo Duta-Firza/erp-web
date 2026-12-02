@@ -39,6 +39,15 @@ export function currentLanguage(): Language {
   return isLanguage(i18n.resolvedLanguage) ? i18n.resolvedLanguage : defaultLanguage
 }
 
+/**
+ * Follows a suggested language (the group's default on the login page, the user's own afterwards)
+ * unless the user picked one on this device, which always wins. Nothing is stored.
+ */
+export function followSuggestedLanguage(language: unknown): void {
+  if (!isLanguage(language) || readStoredLanguage() !== undefined) return
+  if (currentLanguage() !== language) void i18n.changeLanguage(language)
+}
+
 /** Switches the UI language and remembers the user's choice. */
 export async function changeLanguage(language: Language): Promise<void> {
   writeStorage(storageKeys.language, language)

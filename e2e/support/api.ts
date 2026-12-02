@@ -1,6 +1,13 @@
 import type { BrowserContext, Request, Route } from '@playwright/test'
-import type { LoginRequest, LoginResponse, MeResponse } from '../../src/api/generated/model'
-import { meFixtures, problem } from '../../src/test/fixtures'
+import type {
+  Branding,
+  GroupSettings,
+  LoginRequest,
+  LoginResponse,
+  MeResponse,
+  UpdateGroupSettingsRequest,
+} from '../../src/api/generated/model'
+import { groupSettingsFixture, meFixtures, problem } from '../../src/test/fixtures'
 
 /*
  * A mock of the erp-api for Playwright. CI runs the e2e suite without a real API, so every
@@ -55,6 +62,8 @@ function compile(path: string): { pattern: RegExp; keys: string[] } {
 export class MockApi {
   /** The signed-in user, or `null` for no session (`/me` answers 401). */
   me: MeResponse | null = meFixtures.superAdmin
+  /** The group settings (ORG-01); `/branding` is derived from them. */
+  groupSettings: GroupSettings = { ...groupSettingsFixture }
   /** Every request the page sent to the API, in order. */
   readonly requests: { method: string; path: string; search: string; body: unknown }[] = []
   private readonly handlers: RegisteredHandler[] = []
@@ -78,6 +87,38 @@ export class MockApi {
       this.me = null
       return { status: 204 }
     })
+    this.on('GET', '/api/v1/branding', () => ({
+      json: {
+        groupName: this.groupSettings.name,
+        logoUrl: this.groupSettings.logoUrl,
+        defaultLocale: this.groupSettings.defaultLocale,
+      } satisfies Branding,
+    }))
+    this.on('GET', '/api/v1/group/settings', () =>
+      this.requireGroup('org.group_settings.read', () => ({
+        json: this.groupSettings satisfies GroupSettings,
+      })),
+    )
+    this.on('PATCH', '/api/v1/group/settings', ({ body }) =>
+      this.requireGroup('org.group_settings.update', () => {
+        this.groupSettings = {
+          ...this.groupSettings,
+          ...(body as UpdateGroupSettingsRequest),
+          updatedAt: new Date().toISOString(),
+          updatedBy: this.me?.user.id ?? null,
+        }
+        return { json: this.groupSettings satisfies GroupSettings }
+      }),
+    )
+  }
+
+  /** Answers like the API's guards: 401 without a session, 403 without the group permission. */
+  requireGroup(permission: string, respond: () => MockResponse): MockResponse {
+    if (!this.me) return problemResponse(401, 'UNAUTHENTICATED')
+    if (!(this.me.groupPermissions as string[]).includes(permission)) {
+      return problemResponse(403, 'FORBIDDEN')
+    }
+    return respond()
   }
 
   signOut(): void {

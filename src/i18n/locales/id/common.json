@@ -11,14 +11,18 @@
     "expand": "Perluas menu",
     "groups": {
       "main": "Menu utama",
-      "account": "Akun"
+      "account": "Akun",
+      "group": "Kelola grup"
     },
     "items": {
       "home": "Beranda",
       "attendance": "Absensi",
       "requests": "Pengajuan",
       "approvals": "Persetujuan",
-      "more": "Lainnya"
+      "more": "Lainnya",
+      "groupArea": "Kelola grup",
+      "groupSettings": "Pengaturan",
+      "backToApp": "Aplikasi"
     }
   },
   "pages": {
@@ -49,7 +53,9 @@
       "about": "Tentang aplikasi",
       "version": "Versi {{version}}",
       "showcase": "Galeri komponen",
-      "showcaseDescription": "Khusus pengembangan"
+      "showcaseDescription": "Khusus pengembangan",
+      "admin": "Administrasi",
+      "groupAreaDescription": "Perusahaan, admin, audit, dan pengaturan grup"
     }
   },
   "states": {
@@ -57,7 +63,12 @@
     "errorTitle": "Terjadi kesalahan",
     "errorDescription": "Data tidak dapat dimuat. Silakan coba lagi.",
     "offline": "Anda sedang offline. Data yang tampil mungkin belum terbaru.",
-    "loading": "Memuat…"
+    "loading": "Memuat…",
+    "noAccessTitle": "Tidak ada akses",
+    "noAccessDescription": "Anda tidak memiliki akses ke halaman ini. Hubungi administrator jika Anda memerlukannya.",
+    "offlineTitle": "Anda sedang offline",
+    "offlineDescription": "Data akan dimuat setelah perangkat kembali terhubung.",
+    "lastUpdated": "Terakhir diubah {{date}}"
   },
   "actions": {
     "back": "Kembali",
@@ -66,7 +77,9 @@
     "confirm": "Konfirmasi",
     "reload": "Muat ulang",
     "retry": "Coba lagi",
-    "save": "Simpan"
+    "save": "Simpan",
+    "saving": "Menyimpan…",
+    "backToApp": "Kembali ke aplikasi"
   },
   "form": {
     "required": "wajib diisi"
@@ -116,5 +129,16 @@
     "title": "Halaman tidak ditemukan",
     "description": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
     "backHome": "Kembali ke Beranda"
+  },
+  "roles": {
+    "group_super_admin": "Super Admin Grup",
+    "company_admin": "Admin Perusahaan",
+    "hr_admin": "Admin HR",
+    "employee": "Karyawan"
+  },
+  "timezones": {
+    "Asia/Jakarta": "WIB (Asia/Jakarta)",
+    "Asia/Makassar": "WITA (Asia/Makassar)",
+    "Asia/Jayapura": "WIT (Asia/Jayapura)"
   }
 }

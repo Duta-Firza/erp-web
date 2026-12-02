@@ -1,0 +1,23 @@
+{
+  "groupSettings": {
+    "title": "Pengaturan grup",
+    "description": "Profil grup dan nilai bawaan untuk perusahaan baru.",
+    "sections": {
+      "profile": "Profil grup",
+      "defaults": "Nilai bawaan"
+    },
+    "sectionNav": "Bagian pengaturan",
+    "name": "Nama grup",
+    "nameHint": "Tampil di halaman masuk dan di seluruh aplikasi.",
+    "nameRequired": "Masukkan nama grup.",
+    "nameLength": "Nama grup harus 2–100 karakter.",
+    "logo": "Logo",
+    "logoHint": "Selama logo belum diunggah, inisial nama grup ditampilkan. Unggah logo akan tersedia bersama fitur penyimpanan berkas.",
+    "defaultTimezone": "Zona waktu bawaan",
+    "defaultTimezoneHint": "Dipakai untuk perusahaan baru. Perusahaan yang sudah ada tidak berubah.",
+    "defaultLocale": "Bahasa bawaan",
+    "defaultLocaleHint": "Bahasa halaman masuk dan pengguna baru.",
+    "saved": "Pengaturan grup disimpan.",
+    "readOnly": "Anda dapat melihat pengaturan ini, tetapi tidak dapat mengubahnya."
+  }
+}

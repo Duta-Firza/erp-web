@@ -4,10 +4,10 @@
  * Duta Firza ERP API 1.0.0
  */
 
-export type UserSummaryLocale = typeof UserSummaryLocale[keyof typeof UserSummaryLocale];
+export type Locale = typeof Locale[keyof typeof Locale];
 
 
-export const UserSummaryLocale = {
+export const Locale = {
   id: 'id',
   en: 'en',
 } as const;

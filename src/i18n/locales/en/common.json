@@ -11,14 +11,18 @@
     "expand": "Expand menu",
     "groups": {
       "main": "Main menu",
-      "account": "Account"
+      "account": "Account",
+      "group": "Group admin"
     },
     "items": {
       "home": "Home",
       "attendance": "Attendance",
       "requests": "Requests",
       "approvals": "Approvals",
-      "more": "More"
+      "more": "More",
+      "groupArea": "Group admin",
+      "groupSettings": "Settings",
+      "backToApp": "App"
     }
   },
   "pages": {
@@ -49,7 +53,9 @@
       "about": "About the app",
       "version": "Version {{version}}",
       "showcase": "Component gallery",
-      "showcaseDescription": "Development only"
+      "showcaseDescription": "Development only",
+      "admin": "Administration",
+      "groupAreaDescription": "Companies, admins, audit and group settings"
     }
   },
   "states": {
@@ -57,7 +63,12 @@
     "errorTitle": "Something went wrong",
     "errorDescription": "The data could not be loaded. Please try again.",
     "offline": "You are offline. The data shown may be out of date.",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "noAccessTitle": "No access",
+    "noAccessDescription": "You do not have access to this page. Contact your administrator if you need it.",
+    "offlineTitle": "You are offline",
+    "offlineDescription": "The data will load once the device is back online.",
+    "lastUpdated": "Last changed {{date}}"
   },
   "actions": {
     "back": "Back",
@@ -66,7 +77,9 @@
     "confirm": "Confirm",
     "reload": "Reload",
     "retry": "Try again",
-    "save": "Save"
+    "save": "Save",
+    "saving": "Saving…",
+    "backToApp": "Back to the app"
   },
   "form": {
     "required": "required"
@@ -116,5 +129,16 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has been moved.",
     "backHome": "Back to Home"
+  },
+  "roles": {
+    "group_super_admin": "Group Super Admin",
+    "company_admin": "Company Admin",
+    "hr_admin": "HR Admin",
+    "employee": "Employee"
+  },
+  "timezones": {
+    "Asia/Jakarta": "WIB (Asia/Jakarta)",
+    "Asia/Makassar": "WITA (Asia/Makassar)",
+    "Asia/Jayapura": "WIT (Asia/Jayapura)"
   }
 }

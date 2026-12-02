@@ -32,7 +32,8 @@
       "companyAudit": "Log audit",
       "groupAudit": "Audit",
       "companySettings": "Pengaturan",
-      "workLocations": "Lokasi kerja"
+      "workLocations": "Lokasi kerja",
+      "departments": "Departemen"
     }
   },
   "pages": {
@@ -72,7 +73,8 @@
       "companyAccessDescription": "Siapa memegang peran admin di perusahaan ini",
       "companyAuditDescription": "Riwayat perubahan di perusahaan ini",
       "companySettingsDescription": "Hari kerja, zona waktu, dan bahasa",
-      "workLocationsDescription": "Kantor dan lokasi untuk absensi"
+      "workLocationsDescription": "Kantor dan lokasi untuk absensi",
+      "departmentsDescription": "Struktur departemen"
     }
   },
   "states": {
@@ -173,7 +175,16 @@
     "WORK_WEEK_EMPTY": "Pilih minimal satu hari kerja.",
     "WORK_LOCATION_CODE_TAKEN": "Kode ini sudah dipakai lokasi lain di perusahaan ini.",
     "WORK_LOCATION_ALREADY_ARCHIVED": "Lokasi ini sudah diarsipkan.",
-    "WORK_LOCATION_NOT_ARCHIVED": "Lokasi ini tidak sedang diarsipkan."
+    "WORK_LOCATION_NOT_ARCHIVED": "Lokasi ini tidak sedang diarsipkan.",
+    "DEPARTMENT_CODE_TAKEN": "Kode ini sudah dipakai departemen lain di perusahaan ini, termasuk yang diarsipkan.",
+    "DEPARTMENT_PARENT_CYCLE": "Departemen tidak dapat dipindahkan ke bawah dirinya sendiri atau ke bawah subdepartemennya.",
+    "DEPARTMENT_PARENT_NOT_FOUND": "Induk departemen tidak ditemukan.",
+    "DEPARTMENT_PARENT_ARCHIVED": "Induk departemen ini diarsipkan. Pulihkan induknya terlebih dahulu, atau pilih induk lain.",
+    "DEPARTMENT_IN_USE": "Departemen ini masih memiliki subdepartemen atau pegawai aktif. Pindahkan mereka terlebih dahulu.",
+    "DEPARTMENT_ALREADY_ARCHIVED": "Departemen ini sudah diarsipkan.",
+    "DEPARTMENT_NOT_ARCHIVED": "Departemen ini tidak sedang diarsipkan.",
+    "DEPARTMENT_NOT_FOUND": "Departemen tidak ditemukan.",
+    "DEPARTMENT_ARCHIVED": "Departemen ini diarsipkan. Pilih departemen yang aktif."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

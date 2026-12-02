@@ -6,6 +6,7 @@ import {
   BuildingIcon,
   ClipboardListIcon,
   ClockIcon,
+  FolderTreeIcon,
   HistoryIcon,
   HouseIcon,
   KeyRoundIcon,
@@ -29,6 +30,7 @@ export type NavItemId =
   | 'companyProfile'
   | 'companySettings'
   | 'workLocations'
+  | 'departments'
   | 'companyAccess'
   | 'companyAudit'
   | 'more'
@@ -49,6 +51,7 @@ type CompanyPath =
   | '/$company/settings/company'
   | '/$company/settings/general'
   | '/$company/settings/locations'
+  | '/$company/settings/departments'
   | '/$company/settings/access'
   | '/$company/settings/audit'
 type PlainPath =
@@ -129,6 +132,14 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: MapPinIcon,
     group: 'company',
     permission: 'org.work_location.read',
+    desktopOnly: true,
+  },
+  {
+    id: 'departments',
+    to: '/$company/settings/departments',
+    icon: FolderTreeIcon,
+    group: 'company',
+    permission: 'org.department.read',
     desktopOnly: true,
   },
   {

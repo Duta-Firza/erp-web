@@ -32,7 +32,8 @@
       "companyAudit": "Audit log",
       "groupAudit": "Audit",
       "companySettings": "Settings",
-      "workLocations": "Work locations"
+      "workLocations": "Work locations",
+      "departments": "Departments"
     }
   },
   "pages": {
@@ -72,7 +73,8 @@
       "companyAccessDescription": "Who holds an admin role in this company",
       "companyAuditDescription": "The change history of this company",
       "companySettingsDescription": "Work week, timezone and language",
-      "workLocationsDescription": "Offices and sites for attendance"
+      "workLocationsDescription": "Offices and sites for attendance",
+      "departmentsDescription": "Department structure"
     }
   },
   "states": {
@@ -173,7 +175,16 @@
     "WORK_WEEK_EMPTY": "Pick at least one working day.",
     "WORK_LOCATION_CODE_TAKEN": "Another location in this company already uses this code.",
     "WORK_LOCATION_ALREADY_ARCHIVED": "This location is already archived.",
-    "WORK_LOCATION_NOT_ARCHIVED": "This location is not archived."
+    "WORK_LOCATION_NOT_ARCHIVED": "This location is not archived.",
+    "DEPARTMENT_CODE_TAKEN": "Another department in this company already uses this code, archived ones included.",
+    "DEPARTMENT_PARENT_CYCLE": "A department cannot move under itself or under one of its sub-departments.",
+    "DEPARTMENT_PARENT_NOT_FOUND": "The parent department was not found.",
+    "DEPARTMENT_PARENT_ARCHIVED": "The parent department is archived. Restore the parent first, or choose another parent.",
+    "DEPARTMENT_IN_USE": "This department still has active sub-departments or employees. Move them first.",
+    "DEPARTMENT_ALREADY_ARCHIVED": "This department is already archived.",
+    "DEPARTMENT_NOT_ARCHIVED": "This department is not archived.",
+    "DEPARTMENT_NOT_FOUND": "The department was not found.",
+    "DEPARTMENT_ARCHIVED": "This department is archived. Choose an active department."
   },
   "notFound": {
     "title": "Page not found",

@@ -142,5 +142,57 @@
     "currentRequired": "Masukkan kata sandi saat ini.",
     "sessionsHint": "Setelah kata sandi diubah, Anda tetap masuk di perangkat ini dan dikeluarkan dari perangkat lain.",
     "saved": "Kata sandi Anda telah diubah. Perangkat lain telah dikeluarkan."
+  },
+  "invitations": {
+    "cardTitle": "Akses aplikasi",
+    "send": "Kirim undangan",
+    "resend": "Kirim ulang",
+    "revoke": "Batalkan undangan",
+    "keep": "Biarkan",
+    "invite": "Undang",
+    "inviting": "Mengundang…",
+    "sentOne": "Undangan terkirim ke {{email}}.",
+    "notifiedOne": "{{name}} sudah punya akun. Email pemberitahuan telah dikirim.",
+    "resent": "Undangan baru terkirim ke {{email}}. Tautan sebelumnya tidak berlaku lagi.",
+    "revoked": "Undangan untuk {{name}} dibatalkan.",
+    "revokeTitle": "Batalkan undangan?",
+    "revokeDescription": "Tautan aktivasi yang dikirim ke {{email}} tidak akan berlaku lagi. Anda dapat mengirim undangan baru untuk {{name}} nanti.",
+    "status": {
+      "notInvited": "{{name}} belum diundang. Kirim undangan agar ia dapat membuat kata sandi dan masuk ke aplikasi.",
+      "invited": "Undangan dikirim {{sent}} dan berlaku sampai {{expires}}.",
+      "invitedNoExpiry": "Undangan sudah dikirim dan menunggu aktivasi.",
+      "expired": "Undangan kedaluwarsa pada {{date}}. Kirim ulang untuk membuat tautan baru.",
+      "expiredNoDate": "Undangan sudah kedaluwarsa. Kirim ulang untuk membuat tautan baru.",
+      "active": "{{name}} sudah dapat masuk ke aplikasi."
+    },
+    "resultTitle": "Hasil undangan",
+    "resultSent_one": "{{count}} undangan aktivasi terkirim.",
+    "resultSent_other": "{{count}} undangan aktivasi terkirim.",
+    "resultNotified_one": "{{count}} orang sudah punya akun dan diberi tahu bahwa ia ditambahkan ke perusahaan ini.",
+    "resultNotified_other": "{{count}} orang sudah punya akun dan diberi tahu bahwa mereka ditambahkan ke perusahaan ini.",
+    "resultNone": "Tidak ada undangan yang dikirim.",
+    "skippedTitle": "Dilewati ({{count}})",
+    "unknownPerson": "Orang yang tidak dikenal",
+    "skipReasons": {
+      "not_member": "Bukan anggota perusahaan ini.",
+      "user_disabled": "Akunnya dinonaktifkan.",
+      "already_invited": "Undangan sebelumnya masih berlaku. Gunakan \"Kirim ulang\" di halaman pegawai.",
+      "rate_limited": "Sudah 5 undangan hari ini untuk orang ini. Coba lagi besok."
+    }
+  },
+  "activate": {
+    "title": "Aktifkan akun",
+    "description": "Anda diundang ke {{company}}. Buat kata sandi untuk mulai menggunakan aplikasi.",
+    "email": "Email",
+    "emailHint": "Email ini dipakai untuk masuk.",
+    "submit": "Aktifkan akun",
+    "submitting": "Mengaktifkan…",
+    "welcome": "Akun Anda aktif. Selamat datang di {{company}}!",
+    "invalidTitle": "Undangan tidak berlaku",
+    "invalidDescription": "Undangan ini sudah kedaluwarsa, sudah dipakai, atau dibatalkan. Minta HR di perusahaan Anda mengirim undangan baru.",
+    "invalidSignIn": "Jika akun Anda sudah aktif, silakan masuk.",
+    "missingTitle": "Tautan tidak lengkap",
+    "missingDescription": "Buka kembali tautan dari email undangan Anda.",
+    "signIn": "Masuk"
   }
 }

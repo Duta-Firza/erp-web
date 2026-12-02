@@ -21,6 +21,7 @@ import type {
   GroupRoleAssignment,
   GroupRoleAssignmentList,
   GroupSettings,
+  Invitation,
   JobLevel,
   LoginRequest,
   LoginResponse,
@@ -55,6 +56,7 @@ import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { type MockEmail, registerAccount } from './mock-account'
 import { registerDepartments } from './mock-departments'
 import { registerEmployees } from './mock-employees'
+import { type ActivationToken, registerInvitations } from './mock-invitations'
 import { registerPositions } from './mock-positions'
 import { registerWorkLocations } from './mock-work-locations'
 
@@ -182,6 +184,10 @@ export class MockApi {
   passwords: Record<string, string> = {}
   /** Password reset tokens (IAM-02) and the email they belong to. */
   resetTokens = new Map<string, string>()
+  /** Invitations (IAM-03) by company ID, newest first. */
+  invitations = new Map<string, Invitation[]>()
+  /** Activation links (IAM-03) that still work. */
+  activationTokens = new Map<string, ActivationToken>()
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -249,6 +255,7 @@ export class MockApi {
     registerPositions(this)
     registerEmployees(this)
     registerAccount(this)
+    registerInvitations(this)
   }
 
   /** How many active employees a department, position or job level has (in-use checks). */

@@ -142,5 +142,57 @@
     "currentRequired": "Enter your current password.",
     "sessionsHint": "After the change you stay signed in on this device and are signed out on other devices.",
     "saved": "Your password has been changed. Other devices have been signed out."
+  },
+  "invitations": {
+    "cardTitle": "App access",
+    "send": "Send invitation",
+    "resend": "Send again",
+    "revoke": "Cancel invitation",
+    "keep": "Keep it",
+    "invite": "Invite",
+    "inviting": "Inviting…",
+    "sentOne": "Invitation sent to {{email}}.",
+    "notifiedOne": "{{name}} already has an account. A notice email has been sent.",
+    "resent": "A new invitation was sent to {{email}}. The previous link no longer works.",
+    "revoked": "The invitation for {{name}} was cancelled.",
+    "revokeTitle": "Cancel the invitation?",
+    "revokeDescription": "The activation link sent to {{email}} will stop working. You can send {{name}} a new invitation later.",
+    "status": {
+      "notInvited": "{{name}} has not been invited yet. Send an invitation so they can create a password and sign in.",
+      "invited": "Invitation sent on {{sent}}, valid until {{expires}}.",
+      "invitedNoExpiry": "The invitation was sent and is waiting for activation.",
+      "expired": "The invitation expired on {{date}}. Send it again to create a new link.",
+      "expiredNoDate": "The invitation has expired. Send it again to create a new link.",
+      "active": "{{name}} can sign in to the app."
+    },
+    "resultTitle": "Invitation results",
+    "resultSent_one": "{{count}} activation invitation sent.",
+    "resultSent_other": "{{count}} activation invitations sent.",
+    "resultNotified_one": "{{count}} person already had an account and was told they were added to this company.",
+    "resultNotified_other": "{{count}} people already had an account and were told they were added to this company.",
+    "resultNone": "No invitations were sent.",
+    "skippedTitle": "Skipped ({{count}})",
+    "unknownPerson": "Unknown person",
+    "skipReasons": {
+      "not_member": "Not a member of this company.",
+      "user_disabled": "Their account is disabled.",
+      "already_invited": "An earlier invitation is still valid. Use \"Send again\" on the employee page.",
+      "rate_limited": "Already 5 invitations today for this person. Try again tomorrow."
+    }
+  },
+  "activate": {
+    "title": "Activate your account",
+    "description": "You were invited to {{company}}. Create a password to start using the app.",
+    "email": "Email",
+    "emailHint": "You sign in with this email.",
+    "submit": "Activate account",
+    "submitting": "Activating…",
+    "welcome": "Your account is active. Welcome to {{company}}!",
+    "invalidTitle": "This invitation no longer works",
+    "invalidDescription": "The invitation has expired, has been used, or was cancelled. Ask HR at your company to send a new one.",
+    "invalidSignIn": "If your account is already active, sign in.",
+    "missingTitle": "The link is incomplete",
+    "missingDescription": "Open the link from your invitation email again.",
+    "signIn": "Sign in"
   }
 }

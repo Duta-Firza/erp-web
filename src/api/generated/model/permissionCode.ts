@@ -9,6 +9,7 @@ export type PermissionCode = typeof PermissionCode[keyof typeof PermissionCode];
 
 export const PermissionCode = {
   iamgroup_role_assignmentmanage: 'iam.group_role_assignment.manage',
+  iaminvitationmanage: 'iam.invitation.manage',
   iamroleread: 'iam.role.read',
   iamrole_assignmentmanage: 'iam.role_assignment.manage',
   iamrole_assignmentread: 'iam.role_assignment.read',

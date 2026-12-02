@@ -50,11 +50,22 @@
       "department": "Departemen",
       "type": "Status kepegawaian",
       "status": "Status",
-      "actions": "Tindakan"
+      "actions": "Tindakan",
+      "account": "Akun",
+      "select": "Pilih",
+      "placement": "Jabatan dan departemen"
     },
     "open": "Buka",
     "openLabel": "Buka data {{name}}",
-    "noPosition": "Belum ada jabatan"
+    "noPosition": "Belum ada jabatan",
+    "filterAccount": "Status akun",
+    "allAccounts": "Semua status akun",
+    "chipAccount": "Akun: {{value}}",
+    "select": "Pilih",
+    "selectLabel": "Pilih {{name}}",
+    "selectAll": "Pilih semua yang dapat diundang",
+    "notSelectable": "{{name}} tidak dapat diundang",
+    "selectHint": "Pilih pegawai yang belum memiliki akun aktif, lalu undang mereka."
   },
   "form": {
     "createTitle": "Tambah pegawai",
@@ -192,5 +203,13 @@
     "none": "Belum ada data kepegawaian",
     "noneDescription": "Anda belum terdaftar sebagai pegawai di perusahaan ini. Hubungi HR jika ini tidak sesuai.",
     "correction": "Jika ada data yang tidak sesuai, hubungi HR perusahaan Anda."
+  },
+  "accountStatus": {
+    "label": "Status akun",
+    "not_invited": "Belum diundang",
+    "invited": "Undangan terkirim",
+    "invitedOn": "Undangan terkirim {{date}}",
+    "expired": "Kedaluwarsa",
+    "active": "Aktif"
   }
 }

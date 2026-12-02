@@ -3,6 +3,7 @@
  * Regenerate with `pnpm gen:api`.
  * Duta Firza ERP API 1.0.0
  */
+import type { AccountStatus } from './accountStatus';
 import type { EmploymentStatus } from './employmentStatus';
 import type { EmploymentType } from './employmentType';
 
@@ -21,6 +22,7 @@ export type ListEmployeesParams = {
    * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
    */
   managerEmployeeId?: string;
+  accountStatus?: AccountStatus;
   /**
    * Page size, 1 to 100.
    * @minimum 1

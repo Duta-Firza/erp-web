@@ -1,23 +1,34 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { SearchIcon, UserPlusIcon, UsersIcon } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
+import { ListChecksIcon, MailIcon, SearchIcon, UserPlusIcon, UsersIcon } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
 import { useListDepartments } from '@/api/generated/endpoints/departments/departments'
 import {
   getListEmployeesQueryKey,
   listEmployees,
 } from '@/api/generated/endpoints/employees/employees'
-import { type EmployeeSummary, EmploymentType, type MeCompany } from '@/api/generated/model'
+import { useSendInvitations } from '@/api/generated/endpoints/invitations/invitations'
+import {
+  AccountStatus,
+  type EmployeeSummary,
+  EmploymentType,
+  type MeCompany,
+  type SendInvitationsResponse,
+} from '@/api/generated/model'
+import { problemMessage } from '@/api/problem-message'
 import { useCursorList } from '@/api/use-cursor-list'
 import { useActiveCompany } from '@/app/navigation'
 import { Avatar } from '@/components/avatar'
 import { EmptyState } from '@/components/empty-state'
 import { type FilterChip, FilterChips, FilterSheet } from '@/components/filter-sheet'
 import { FormField } from '@/components/form-field'
-import { List, ListItem } from '@/components/list'
+import { List, ListCheckboxItem, ListItem } from '@/components/list'
 import { PageHeader } from '@/components/page-header'
 import { NoAccessState, QueryStates } from '@/components/query-states'
 import { SegmentedControl } from '@/components/segmented-control'
+import { SelectionBar } from '@/components/selection-bar'
 import { StickyActionBar } from '@/components/sticky-action-bar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -32,11 +43,14 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { useFormat } from '@/lib/format'
 import { mediaQueries } from '@/lib/media'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { InviteResultDialog } from '@/modules/iam/invitations/invite-result-dialog'
 import { useCan } from '@/modules/iam/permissions'
 import { buildTree, flattenTree } from '@/modules/org/departments/tree'
+import { AccountStatusBadge } from './account-status-badge'
 import { EmploymentStatusBadge } from './employment-status-badge'
 
 export type EmployeeStatusFilter = 'active' | 'ended' | 'all'
@@ -47,6 +61,8 @@ export interface EmployeesSearch {
   status?: 'ended' | 'all'
   departmentId?: string
   type?: EmploymentType
+  /** Account status (IAM-03). */
+  account?: AccountStatus
 }
 
 interface EmployeesPageProps {
@@ -55,6 +71,16 @@ interface EmployeesPageProps {
 }
 
 const PAGE_SIZE = 30
+/** The API takes at most this many people per invitation request. */
+const INVITE_BATCH = 100
+
+/** Whether HR can invite this person from the list: an active employee without a usable link. */
+function invitable(employee: EmployeeSummary): boolean {
+  return (
+    employee.status === 'active' &&
+    (employee.accountStatus === 'not_invited' || employee.accountStatus === 'expired')
+  )
+}
 
 /** Employees (PPL-01): the company's employment records, with search and filters. */
 export function EmployeesPage(props: EmployeesPageProps) {
@@ -76,6 +102,7 @@ interface Draft {
   status: EmployeeStatusFilter
   departmentId: string
   type: EmploymentType | ''
+  account: AccountStatus | ''
 }
 
 function Employees({
@@ -90,6 +117,18 @@ function Employees({
   const searchId = useId()
   const code = company.code.toLowerCase()
   const canManage = can('people.employee.manage', company.id)
+  const canInvite = can('iam.invitation.manage', company.id)
+  const { t: ti } = useTranslation('iam')
+  const queryClient = useQueryClient()
+  const invite = useSendInvitations()
+  // Selected employees by ID (IAM-03). On mobile, selecting is a mode the user turns on.
+  const [selected, setSelected] = useState<ReadonlyMap<string, EmployeeSummary>>(new Map())
+  const [selecting, setSelecting] = useState(false)
+  const [inviteResult, setInviteResult] = useState<{
+    response: SendInvitationsResponse
+    names: ReadonlyMap<string, string>
+  }>()
+  const [resultOpen, setResultOpen] = useState(false)
   const [text, setText] = useState(search.q ?? '')
   const debouncedText = useDebouncedValue(text.trim())
   const [filterOpen, setFilterOpen] = useState(false)
@@ -98,6 +137,7 @@ function Employees({
     status,
     departmentId: search.departmentId ?? '',
     type: search.type ?? '',
+    account: search.account ?? '',
   }
   const [draft, setDraft] = useState<Draft>(current)
 
@@ -118,6 +158,7 @@ function Employees({
     status: status === 'all' ? undefined : status,
     departmentId: search.departmentId,
     employmentType: search.type,
+    accountStatus: search.account,
     limit: PAGE_SIZE,
   }
   const employees = useCursorList({
@@ -125,7 +166,54 @@ function Employees({
     fetchPage: (cursor, signal) => listEmployees({ ...params, cursor }, { signal }),
   })
   const items = employees.items ?? []
-  const filtered = Boolean(search.q || search.status || search.departmentId || search.type)
+  const filtered = Boolean(
+    search.q || search.status || search.departmentId || search.type || search.account,
+  )
+
+  // A new search or filter shows other people: drop a selection they can no longer see.
+  const searchKey = JSON.stringify(search)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: clear when the search changes
+  useEffect(() => {
+    setSelected(new Map())
+  }, [searchKey])
+
+  const selectableItems = canInvite ? items.filter(invitable) : []
+  const toggle = (employee: EmployeeSummary, checked: boolean) =>
+    setSelected((previous) => {
+      const next = new Map(previous)
+      if (checked) next.set(employee.id, employee)
+      else next.delete(employee.id)
+      return next
+    })
+  const endSelection = () => {
+    setSelected(new Map())
+    setSelecting(false)
+  }
+
+  const onInvite = async () => {
+    const people = [...selected.values()]
+    const names = new Map(people.map((employee) => [employee.person.id, employee.person.fullName]))
+    const userIds = people.map((employee) => employee.person.id)
+    const response: SendInvitationsResponse = { sent: 0, notified: 0, skipped: [] }
+    try {
+      for (let start = 0; start < userIds.length; start += INVITE_BATCH) {
+        const batch = await invite.mutateAsync({
+          data: { userIds: userIds.slice(start, start + INVITE_BATCH) },
+        })
+        response.sent += batch.sent
+        response.notified += batch.notified
+        response.skipped.push(...batch.skipped)
+      }
+    } catch (error) {
+      toast.error(problemMessage(tc, error))
+      return
+    } finally {
+      await queryClient.invalidateQueries({ queryKey: getListEmployeesQueryKey() })
+    }
+    endSelection()
+    setInviteResult({ response, names })
+    setResultOpen(true)
+  }
 
   const apply = (next: Draft) =>
     onSearchChange({
@@ -133,6 +221,7 @@ function Employees({
       status: next.status === 'active' ? undefined : next.status,
       departmentId: next.departmentId || undefined,
       type: next.type || undefined,
+      account: next.account || undefined,
     })
   const statusLabel = (value: EmployeeStatusFilter) =>
     value === 'all' ? t('list.allStatuses') : t(`status.${value}`)
@@ -176,6 +265,21 @@ function Employees({
           ))}
         </NativeSelect>
       </FormField>
+      <FormField label={t('list.filterAccount')}>
+        <NativeSelect
+          value={value.account}
+          onChange={(event) =>
+            onChange({ ...value, account: event.target.value as AccountStatus | '' })
+          }
+        >
+          <NativeSelectOption value="">{t('list.allAccounts')}</NativeSelectOption>
+          {Object.values(AccountStatus).map((account) => (
+            <NativeSelectOption key={account} value={account}>
+              {t(`accountStatus.${account}`)}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      </FormField>
     </>
   )
 
@@ -204,6 +308,15 @@ function Employees({
             id: 'type',
             label: t('list.chipType', { value: t(`employmentType.${search.type}`) }),
             onRemove: () => apply({ ...current, type: '' }),
+          },
+        ]
+      : []),
+    ...(search.account
+      ? [
+          {
+            id: 'account',
+            label: t('list.chipAccount', { value: t(`accountStatus.${search.account}`) }),
+            onRemove: () => apply({ ...current, account: '' }),
           },
         ]
       : []),
@@ -261,14 +374,29 @@ function Employees({
                 apply(draft)
                 setFilterOpen(false)
               }}
-              onReset={() => setDraft({ status: 'active', departmentId: '', type: '' })}
+              onReset={() =>
+                setDraft({ status: 'active', departmentId: '', type: '', account: '' })
+              }
             >
               <div className="grid gap-5">{filterFields(draft, setDraft)}</div>
             </FilterSheet>
           )}
+          {!isDesktop && canInvite && (
+            <Button
+              type="button"
+              variant={selecting ? 'secondary' : 'outline'}
+              aria-pressed={selecting}
+              className="max-sm:w-11 max-sm:px-0"
+              onClick={() => (selecting ? endSelection() : setSelecting(true))}
+            >
+              <ListChecksIcon aria-hidden="true" />
+              {/* Icon only on phones, so the search field keeps its room. */}
+              <span className="max-sm:sr-only">{t('list.select')}</span>
+            </Button>
+          )}
         </div>
         {isDesktop ? (
-          <div className="grid grid-cols-[auto_minmax(0,16rem)_minmax(0,16rem)] items-end gap-4">
+          <div className="grid grid-cols-[auto_repeat(3,minmax(0,14rem))] items-end gap-4">
             {filterFields(current, apply)}
           </div>
         ) : (
@@ -296,7 +424,43 @@ function Employees({
         ) : (
           <div className="grid gap-4">
             {isDesktop ? (
-              <EmployeesTable items={items} code={code} />
+              <EmployeesTable
+                items={items}
+                code={code}
+                selection={
+                  canInvite
+                    ? {
+                        selected,
+                        selectable: selectableItems,
+                        onToggle: toggle,
+                        onSet: setSelected,
+                      }
+                    : undefined
+                }
+              />
+            ) : selecting ? (
+              <>
+                <p className="text-sm text-muted-foreground">{t('list.selectHint')}</p>
+                <List aria-label={t('list.listLabel')}>
+                  {items.map((employee) => (
+                    <ListCheckboxItem
+                      key={employee.id}
+                      leading={<Avatar name={employee.person.fullName} decorative />}
+                      title={employee.person.fullName}
+                      label={
+                        invitable(employee)
+                          ? t('list.selectLabel', { name: employee.person.fullName })
+                          : t('list.notSelectable', { name: employee.person.fullName })
+                      }
+                      description={employee.employeeNo}
+                      meta={<AccountStatusBadge employee={employee} />}
+                      checked={selected.has(employee.id)}
+                      disabled={!invitable(employee)}
+                      onCheckedChange={(checked) => toggle(employee, checked)}
+                    />
+                  ))}
+                </List>
+              </>
             ) : (
               <List aria-label={t('list.listLabel')}>
                 {items.map((employee) => (
@@ -308,7 +472,16 @@ function Employees({
                       employee.employeeNo,
                       employee.primaryPosition?.title ?? t('list.noPosition'),
                     ].join(' · ')}
-                    trailing={<EmploymentStatusBadge employee={employee} compact />}
+                    meta={
+                      <>
+                        {/* "Aktif" twice would be confusing: the employment badge shows only
+                            when the employment ended or is ending. */}
+                        {(employee.status !== 'active' || employee.endDate) && (
+                          <EmploymentStatusBadge employee={employee} compact />
+                        )}
+                        <AccountStatusBadge employee={employee} />
+                      </>
+                    }
                     to="/$company/people/$employeeId"
                     params={{ company: code, employeeId: employee.id }}
                   />
@@ -329,30 +502,119 @@ function Employees({
           </div>
         )}
       </QueryStates>
-      {!isDesktop && addButton && <StickyActionBar>{addButton}</StickyActionBar>}
+      {selected.size > 0 || (selecting && !isDesktop) ? (
+        <SelectionBar count={selected.size} onClear={endSelection}>
+          <Button
+            type="button"
+            disabled={selected.size === 0 || invite.isPending}
+            onClick={() => void onInvite()}
+          >
+            <MailIcon aria-hidden="true" />
+            {invite.isPending ? ti('invitations.inviting') : ti('invitations.invite')}
+          </Button>
+        </SelectionBar>
+      ) : (
+        !isDesktop && addButton && <StickyActionBar>{addButton}</StickyActionBar>
+      )}
+      <InviteResultDialog
+        open={resultOpen}
+        onOpenChange={setResultOpen}
+        result={inviteResult?.response}
+        names={inviteResult?.names ?? new Map()}
+      />
     </>
   )
 }
 
-function EmployeesTable({ items, code }: { items: EmployeeSummary[]; code: string }) {
+interface TableSelection {
+  selected: ReadonlyMap<string, EmployeeSummary>
+  /** The loaded rows that can be invited. */
+  selectable: readonly EmployeeSummary[]
+  onToggle: (employee: EmployeeSummary, checked: boolean) => void
+  onSet: (selected: ReadonlyMap<string, EmployeeSummary>) => void
+}
+
+/** "Select every invitable row": checked, unchecked, or mixed (indeterminate). */
+function SelectAllCheckbox({ selection }: { selection: TableSelection }) {
   const { t } = useTranslation('people')
+  const ref = useRef<HTMLInputElement>(null)
+  const count = selection.selectable.filter((row) => selection.selected.has(row.id)).length
+  const all = count > 0 && count === selection.selectable.length
+  useEffect(() => {
+    if (ref.current) ref.current.indeterminate = count > 0 && !all
+  }, [count, all])
+  return (
+    <input
+      ref={ref}
+      type="checkbox"
+      className="size-4 accent-primary"
+      aria-label={t('list.selectAll')}
+      checked={all}
+      disabled={selection.selectable.length === 0}
+      onChange={(event) =>
+        selection.onSet(
+          new Map(
+            event.target.checked ? selection.selectable.map((row) => [row.id, row] as const) : [],
+          ),
+        )
+      }
+    />
+  )
+}
+
+interface EmployeesTableProps {
+  items: EmployeeSummary[]
+  code: string
+  /** Row checkboxes for inviting (IAM-03), with `iam.invitation.manage` only. */
+  selection?: TableSelection
+}
+
+function EmployeesTable({ items, code, selection }: EmployeesTableProps) {
+  const { t } = useTranslation('people')
+  const format = useFormat()
   return (
     <div className="overflow-hidden rounded-xl border bg-card">
       <Table className="table-fixed">
         <TableHeader>
           <TableRow>
-            <TableHead className="px-4">{t('list.columns.name')}</TableHead>
-            <TableHead className="w-28">{t('list.columns.number')}</TableHead>
-            <TableHead>{t('list.columns.position')}</TableHead>
-            <TableHead>{t('list.columns.department')}</TableHead>
+            {selection && (
+              <TableHead className="w-12 pr-0 pl-4">
+                <SelectAllCheckbox selection={selection} />
+              </TableHead>
+            )}
+            <TableHead className={selection ? undefined : 'px-4'}>
+              {t('list.columns.name')}
+            </TableHead>
+            <TableHead className="w-24">{t('list.columns.number')}</TableHead>
+            <TableHead>{t('list.columns.placement')}</TableHead>
             <TableHead className="w-40">{t('list.columns.type')}</TableHead>
-            <TableHead className="w-36 px-4">{t('list.columns.status')}</TableHead>
+            <TableHead className="w-28">{t('list.columns.status')}</TableHead>
+            <TableHead className="w-44 px-4">{t('list.columns.account')}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {items.map((employee) => (
-            <TableRow key={employee.id}>
-              <TableCell className="px-4">
+            <TableRow
+              key={employee.id}
+              data-state={selection?.selected.has(employee.id) ? 'selected' : undefined}
+            >
+              {selection && (
+                <TableCell className="pr-0 pl-4">
+                  <input
+                    type="checkbox"
+                    className="size-4 accent-primary"
+                    aria-label={
+                      invitable(employee)
+                        ? t('list.selectLabel', { name: employee.person.fullName })
+                        : t('list.notSelectable', { name: employee.person.fullName })
+                    }
+                    checked={selection.selected.has(employee.id)}
+                    disabled={!invitable(employee)}
+                    onChange={(event) => selection.onToggle(employee, event.target.checked)}
+                  />
+                </TableCell>
+              )}
+              <TableCell className={selection ? undefined : 'px-4'}>
                 <div className="flex min-w-0 items-center gap-3">
                   <Avatar name={employee.person.fullName} size="sm" decorative />
                   <div className="grid min-w-0">
@@ -370,13 +632,29 @@ function EmployeesTable({ items, code }: { items: EmployeeSummary[]; code: strin
                 </div>
               </TableCell>
               <TableCell className="truncate tabular-nums">{employee.employeeNo}</TableCell>
-              <TableCell className="truncate">{employee.primaryPosition?.title ?? '—'}</TableCell>
-              <TableCell className="truncate">{employee.department?.name ?? '—'}</TableCell>
+              <TableCell>
+                <div className="grid min-w-0">
+                  <span className="truncate">{employee.primaryPosition?.title ?? '—'}</span>
+                  <span className="truncate text-xs text-muted-foreground">
+                    {employee.department?.name ?? '—'}
+                  </span>
+                </div>
+              </TableCell>
               <TableCell className="truncate">
                 {t(`employmentType.${employee.employmentType}`)}
               </TableCell>
-              <TableCell className="px-4">
+              <TableCell>
                 <EmploymentStatusBadge employee={employee} compact />
+              </TableCell>
+              <TableCell className="px-4">
+                <div className="grid justify-items-start gap-1">
+                  <AccountStatusBadge employee={employee} withDate={false} />
+                  {employee.accountStatus === 'invited' && employee.invitation && (
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {format.date(employee.invitation.sentAt)}
+                    </span>
+                  )}
+                </div>
               </TableCell>
             </TableRow>
           ))}

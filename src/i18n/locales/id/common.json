@@ -222,7 +222,11 @@
     "DEPARTMENT_HEAD_INVALID": "Kepala departemen harus pegawai aktif perusahaan ini.",
     "TOKEN_INVALID": "Tautan tidak berlaku lagi. Minta tautan baru.",
     "CURRENT_PASSWORD_INVALID": "Kata sandi saat ini salah.",
-    "PASSWORD_POLICY_VIOLATED": "Kata sandi baru belum memenuhi syarat."
+    "PASSWORD_POLICY_VIOLATED": "Kata sandi baru belum memenuhi syarat.",
+    "INVITATION_NOT_PENDING": "Undangan ini sudah tidak menunggu aktivasi. Muat ulang halaman.",
+    "ACCOUNT_ALREADY_ACTIVE": "Akun orang ini sudah aktif, jadi undangan tidak diperlukan.",
+    "USER_DISABLED": "Akun orang ini dinonaktifkan.",
+    "ALREADY_INVITED": "Ada undangan yang lebih baru dan masih menunggu aktivasi."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -294,5 +298,11 @@
     "offline": "Peta akan tampil kembali setelah perangkat terhubung.",
     "offlinePick": "Anda tetap dapat mengisi koordinat secara manual.",
     "tilesFailed": "Sebagian peta tidak dapat dimuat. Periksa koneksi Anda."
+  },
+  "selection": {
+    "label": "Pilihan",
+    "count_one": "{{count}} dipilih",
+    "count_other": "{{count}} dipilih",
+    "clear": "Batalkan pilihan"
   }
 }

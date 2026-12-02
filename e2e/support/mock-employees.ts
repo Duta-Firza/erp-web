@@ -119,6 +119,7 @@ export function registerEmployees(api: MockApi): void {
             (!get('employmentType') || employee.employmentType === get('employmentType')) &&
             (!get('managerEmployeeId') ||
               employee.managerEmployeeId === get('managerEmployeeId')) &&
+            (!get('accountStatus') || employee.accountStatus === get('accountStatus')) &&
             (!query ||
               [employee.person.fullName, employee.person.email, employee.employeeNo].some((value) =>
                 value.toLowerCase().includes(query),
@@ -235,6 +236,9 @@ export function registerEmployees(api: MockApi): void {
         workLocationId: null,
         workLocation: null,
         ...placed,
+        // A new account has no password until it is activated (IAM-03).
+        accountStatus: linkedPerson ? 'active' : 'not_invited',
+        invitation: null,
         joinDate: input.joinDate,
         contractEndDate: input.contractEndDate ?? null,
         endDate: null,

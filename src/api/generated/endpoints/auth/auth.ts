@@ -14,6 +14,10 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  ActivationCheck,
+  ActivationCheckRequest,
+  ActivationRequest,
+  ActivationResponse,
   LoginRequest,
   LoginResponse,
   PasswordResetConfirmRequest,
@@ -49,7 +53,157 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
 };
 
 
-export const getLoginUrl = () => {
+export const getActivateAccountUrl = () => {
+
+
+
+
+  return `/api/v1/auth/activation`
+}
+
+/**
+ * Sets the password, accepts the invitation and signs in (the `erp_session` cookie), so the web app can open the company. Requires the app `Origin`.
+ * @summary Activate an account
+ */
+export const activateAccount = async (activationRequest: ActivationRequest, options?: Parameters<typeof apiFetch>[1]): Promise<ActivationResponse> => {
+
+  return apiFetch<ActivationResponse>(getActivateAccountUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(activationRequest)
+  }
+);}
+
+
+
+
+
+export const getActivateAccountMutationKey = () => ['activateAccount'] as const;
+
+export const getActivateAccountMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activateAccount>>, TError,ActivateAccountMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof activateAccount>>, TError,ActivateAccountMutationVariables, TContext> => {
+
+const mutationKey = getActivateAccountMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof activateAccount>>, ActivateAccountMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  activateAccount(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ActivateAccountMutationResult = NonNullable<Awaited<ReturnType<typeof activateAccount>>>
+    export type ActivateAccountMutationBody = ActivationRequest
+    export type ActivateAccountMutationError = ErrorType<Problem>
+    export type ActivateAccountMutationVariables = {data: ActivationRequest}
+
+    /**
+ * Sets the password, accepts the invitation and signs in (the `erp_session` cookie), so the web app can open the company. Requires the app `Origin`.
+ * @summary Activate an account
+ */
+export const useActivateAccount = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activateAccount>>, TError,ActivateAccountMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof activateAccount>>,
+        TError,
+        ActivateAccountMutationVariables,
+        TContext
+      > => {
+      return useMutation(getActivateAccountMutationOptions(options), queryClient);
+    }
+    export const getCheckActivationUrl = () => {
+
+
+
+
+  return `/api/v1/auth/activation/check`
+}
+
+/**
+ * For the activation page: only the email and the company name. The token goes in the body, never in a URL. Requires the app `Origin`.
+ * @summary Check an activation token
+ */
+export const checkActivation = async (activationCheckRequest: ActivationCheckRequest, options?: Parameters<typeof apiFetch>[1]): Promise<ActivationCheck> => {
+
+  return apiFetch<ActivationCheck>(getCheckActivationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(activationCheckRequest)
+  }
+);}
+
+
+
+
+
+export const getCheckActivationMutationKey = () => ['checkActivation'] as const;
+
+export const getCheckActivationMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkActivation>>, TError,CheckActivationMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof checkActivation>>, TError,CheckActivationMutationVariables, TContext> => {
+
+const mutationKey = getCheckActivationMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof checkActivation>>, CheckActivationMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  checkActivation(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CheckActivationMutationResult = NonNullable<Awaited<ReturnType<typeof checkActivation>>>
+    export type CheckActivationMutationBody = ActivationCheckRequest
+    export type CheckActivationMutationError = ErrorType<Problem>
+    export type CheckActivationMutationVariables = {data: ActivationCheckRequest}
+
+    /**
+ * For the activation page: only the email and the company name. The token goes in the body, never in a URL. Requires the app `Origin`.
+ * @summary Check an activation token
+ */
+export const useCheckActivation = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkActivation>>, TError,CheckActivationMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof checkActivation>>,
+        TError,
+        CheckActivationMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCheckActivationMutationOptions(options), queryClient);
+    }
+    export const getLoginUrl = () => {
 
 
 

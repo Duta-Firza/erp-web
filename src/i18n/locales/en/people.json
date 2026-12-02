@@ -50,11 +50,22 @@
       "department": "Department",
       "type": "Employment type",
       "status": "Status",
-      "actions": "Actions"
+      "actions": "Actions",
+      "account": "Account",
+      "select": "Select",
+      "placement": "Position and department"
     },
     "open": "Open",
     "openLabel": "Open {{name}}",
-    "noPosition": "No position yet"
+    "noPosition": "No position yet",
+    "filterAccount": "Account status",
+    "allAccounts": "All account statuses",
+    "chipAccount": "Account: {{value}}",
+    "select": "Select",
+    "selectLabel": "Select {{name}}",
+    "selectAll": "Select everyone who can be invited",
+    "notSelectable": "{{name}} cannot be invited",
+    "selectHint": "Select employees without an active account, then invite them."
   },
   "form": {
     "createTitle": "Add employee",
@@ -192,5 +203,13 @@
     "none": "No employment record",
     "noneDescription": "You are not registered as an employee in this company. Contact HR if this is wrong.",
     "correction": "If anything is wrong, contact your company's HR."
+  },
+  "accountStatus": {
+    "label": "Account status",
+    "not_invited": "Not invited",
+    "invited": "Invitation sent",
+    "invitedOn": "Invitation sent {{date}}",
+    "expired": "Expired",
+    "active": "Active"
   }
 }

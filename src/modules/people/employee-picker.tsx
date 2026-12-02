@@ -7,7 +7,7 @@ import type { EmployeeSummary } from '@/api/generated/model'
 import { Avatar } from '@/components/avatar'
 import { EmptyState } from '@/components/empty-state'
 import { List, ListItem } from '@/components/list'
-import { QueryStates } from '@/components/query-states'
+import { type QueryLike, QueryStates } from '@/components/query-states'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -15,6 +15,22 @@ import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { cn } from '@/lib/utils'
+
+/** Two queries as one for QueryStates: loading until both loaded, failed if either failed. */
+function mergeStates(first: QueryLike, second: QueryLike): QueryLike {
+  return {
+    data: first.data !== undefined && second.data !== undefined ? first.data : undefined,
+    isPending: first.isPending || second.isPending,
+    error: first.error ?? second.error,
+    fetchStatus:
+      first.fetchStatus === 'paused' || second.fetchStatus === 'paused'
+        ? 'paused'
+        : first.fetchStatus === 'fetching' || second.fetchStatus === 'fetching'
+          ? 'fetching'
+          : 'idle',
+    refetch: () => Promise.all([first.refetch(), second.refetch()]),
+  }
+}
 
 /** An employee as the pickers show it. */
 export interface PickedEmployee {
@@ -34,6 +50,11 @@ interface EmployeeSearchDialogProps {
   description?: string
   /** Employees who cannot be picked (for example the employee themselves). */
   excludeIds?: readonly string[]
+  /**
+   * Leaves out this employee's direct reports too (the `managerEmployeeId` filter), for example
+   * when picking a new manager for them: one of them would create a reporting cycle.
+   */
+  excludeReportsOf?: string
   onSelect: (employee: PickedEmployee) => void
 }
 
@@ -44,6 +65,7 @@ export function EmployeeSearchDialog({
   title,
   description,
   excludeIds = [],
+  excludeReportsOf,
   onSelect,
 }: EmployeeSearchDialogProps) {
   const { t } = useTranslation('people')
@@ -54,7 +76,16 @@ export function EmployeeSearchDialog({
     { query: debouncedQuery || undefined, status: 'active', limit: 20 },
     { query: { enabled: open, placeholderData: keepPreviousData } },
   )
-  const items = (employees.data?.data ?? []).filter((employee) => !excludeIds.includes(employee.id))
+  const reports = useListEmployees(
+    { managerEmployeeId: excludeReportsOf, status: 'active', limit: 100 },
+    { query: { enabled: open && excludeReportsOf !== undefined } },
+  )
+  const reportIds = new Set((reports.data?.data ?? []).map((report) => report.id))
+  const items = (employees.data?.data ?? []).filter(
+    (employee) => !excludeIds.includes(employee.id) && !reportIds.has(employee.id),
+  )
+  // Until the reports are known, a report could still be offered: wait for both lists.
+  const results = excludeReportsOf === undefined ? employees : mergeStates(employees, reports)
 
   return (
     <ResponsiveDialog
@@ -87,7 +118,7 @@ export function EmployeeSearchDialog({
           </div>
         </div>
         <QueryStates
-          query={employees}
+          query={results}
           loading={
             <div className="grid gap-2" aria-busy="true">
               <Skeleton className="h-14 w-full" />
@@ -129,6 +160,10 @@ interface EmployeePickerFieldProps {
   value: PickedEmployee | null
   onChange: (employee: PickedEmployee | null) => void
   excludeIds?: readonly string[]
+  /** See EmployeeSearchDialog. */
+  excludeReportsOf?: string
+  /** Shown in the search dialog, for example why some people are not listed. */
+  searchDescription?: string
   disabled?: boolean
   required?: boolean
   className?: string
@@ -145,6 +180,8 @@ export function EmployeePickerField({
   value,
   onChange,
   excludeIds,
+  excludeReportsOf,
+  searchDescription,
   disabled,
   required,
   className,
@@ -228,7 +265,9 @@ export function EmployeePickerField({
         open={open}
         onOpenChange={setOpen}
         title={label}
+        description={searchDescription}
         excludeIds={excludeIds}
+        excludeReportsOf={excludeReportsOf}
         onSelect={(employee) => {
           onChange(employee)
           setOpen(false)

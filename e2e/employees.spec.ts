@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import type { CreateEmployeeRequest, MeResponse } from '../src/api/generated/model'
-import { ids, meFixtures } from '../src/test/fixtures'
+import { ids, meFixtures, problem } from '../src/test/fixtures'
 import { employeeIds } from '../src/test/fixtures/employees'
 import { positionIds } from '../src/test/fixtures/positions'
 import { expectNoHorizontalOverflow } from './support/overflow'
@@ -76,21 +76,63 @@ test('HR adds a new employee with a position', async ({ page, api }) => {
   await expectNoHorizontalOverflow(page)
 })
 
-test('linking an existing account says so and shows no other company', async ({ page }) => {
+test('the email lookup says an account exists before saving, and links it', async ({
+  page,
+  api,
+}) => {
   // Rina already works for DF18; DF adds her too.
   await page.goto('/df/people/new')
-  await page.getByLabel(/^Email/).fill('rina@example.test')
-  await page.getByLabel(/^Nama lengkap/).fill('Nama Lain')
+  await page.getByLabel(/^Email/).fill('Rina@Example.test')
+  await expect(page.getByText('Akun sudah ada: Rina Wulandari')).toBeVisible()
+  // The person fields are ignored when linking, so they are locked and show the account's name.
+  await expect(page.getByLabel(/^Nama lengkap/)).toBeDisabled()
+  await expect(page.getByLabel(/^Nama lengkap/)).toHaveValue('Rina Wulandari')
+  await expect(page.getByLabel(/^Nomor telepon/)).toBeDisabled()
   await page.getByLabel(/^Nomor pegawai/).fill('DF-011')
   await page.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText('Akun sudah ada')).toBeVisible()
+  // The notice after saving stays as the fallback.
   await expect(page.getByText(/rina@example\.test sudah memiliki akun/)).toBeVisible()
   await expect(page.getByRole('heading', { level: 1, name: 'Rina Wulandari' })).toBeVisible()
   await expect(page.getByText(/DF18/)).toHaveCount(0)
+  const created = api.requestsTo('POST', '/api/v1/employees').at(-1)?.body as CreateEmployeeRequest
+  expect(created.fullName).toBe('Rina Wulandari')
+  expect(created.phone).toBeNull()
+  // Only the email went to the lookup, in the body.
+  const lookups = api.requestsTo('POST', '/api/v1/employees/email-lookup')
+  expect(lookups.at(-1)?.body).toEqual({ email: 'rina@example.test' })
+  expect(lookups.every((entry) => entry.search === '')).toBe(true)
 })
 
-test('API errors are shown at their fields', async ({ page }) => {
+test('the email lookup flags an active employee and says nothing for a new email', async ({
+  page,
+  api,
+}) => {
+  await page.goto('/df/people/new')
+  await page.getByLabel(/^Email/).fill('siti@example.test')
+  const email = page.getByLabel(/^Email/)
+  await expect(
+    page.getByText('Siti Rahma sudah menjadi pegawai aktif di perusahaan ini.'),
+  ).toBeVisible()
+  await expect(email).toHaveAttribute('aria-invalid', 'true')
+  await page.getByLabel(/^Nama lengkap/).fill('Siti Rahma')
+  await page.getByLabel(/^Nomor pegawai/).fill('DF-099')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+  await expect(email).toBeFocused()
+  expect(api.requestsTo('POST', '/api/v1/employees')).toHaveLength(0)
+
+  // A new email: no notice, the person fields stay editable. Leaving the field looks it up at once.
+  await email.fill('orang.baru@example.test')
+  await email.blur()
+  await expect
+    .poll(() => api.requestsTo('POST', '/api/v1/employees/email-lookup').at(-1)?.body)
+    .toEqual({ email: 'orang.baru@example.test' })
+  await expect(page.getByText(/sudah menjadi pegawai aktif/)).toHaveCount(0)
+  await expect(page.getByText(/Akun sudah ada/)).toHaveCount(0)
+  await expect(page.getByLabel(/^Nama lengkap/)).toBeEnabled()
+})
+
+test('API errors are shown at their fields', async ({ page, api }) => {
   await page.goto('/df/people/new')
   await page.getByLabel(/^Email/).fill('baru@example.test')
   await page.getByLabel(/^Nama lengkap/).fill('Pegawai Baru')
@@ -98,6 +140,11 @@ test('API errors are shown at their fields', async ({ page }) => {
   await page.getByRole('button', { name: 'Simpan' }).click()
   await expect(page.getByText('Nomor pegawai ini sudah dipakai pegawai aktif lain.')).toBeVisible()
 
+  // Saved before the lookup answered: the API's 409 is still explained.
+  api.on('POST', '/api/v1/employees/email-lookup', () => ({
+    status: 503,
+    json: problem(503, 'SERVICE_UNAVAILABLE'),
+  }))
   await page.getByLabel(/^Email/).fill('siti@example.test')
   await page.getByLabel(/^Nomor pegawai/).fill('DF-099')
   await page.getByRole('button', { name: 'Simpan' }).click()
@@ -168,10 +215,17 @@ test('ending an employment reassigns the reports, and the person loses the compa
     .getByRole('group', { name: 'Atasan baru' })
     .getByRole('button', { name: 'Pilih pegawai' })
     .click()
-  await page
-    .getByRole('dialog', { name: 'Atasan baru' })
-    .getByRole('button', { name: /Andi Wijaya/ })
-    .click()
+  const picker = page.getByRole('dialog', { name: 'Atasan baru' })
+  await expect(picker).toContainText('Bawahan langsung Siti Rahma tidak ditampilkan')
+  // Dewi reports to Siti: picking her would create a cycle, so she is left out.
+  await expect(picker.getByRole('button', { name: /Andi Wijaya/ })).toBeVisible()
+  await expect(picker.getByRole('button', { name: /Dewi Lestari/ })).toHaveCount(0)
+  expect(
+    api
+      .requestsTo('GET', '/api/v1/employees')
+      .some((entry) => entry.search.includes(`managerEmployeeId=${employeeIds.siti}`)),
+  ).toBe(true)
+  await picker.getByRole('button', { name: /Andi Wijaya/ }).click()
   await sheet.getByRole('button', { name: 'Akhiri kepegawaian' }).click()
   await expect(page.getByText('Kepegawaian Siti Rahma diakhiri.')).toBeVisible()
   await expect(page.getByText(/Kepegawaian ini telah berakhir/)).toBeVisible()

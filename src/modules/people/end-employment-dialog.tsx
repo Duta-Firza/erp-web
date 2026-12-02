@@ -187,6 +187,8 @@ export function EndEmploymentDialog({ open, onOpenChange, employee }: EndEmploym
                   value={field.value ?? null}
                   onChange={field.onChange}
                   excludeIds={[employee.id]}
+                  excludeReportsOf={employee.id}
+                  searchDescription={t('end.newManagerSearchHint', { name })}
                   required
                 />
               )}

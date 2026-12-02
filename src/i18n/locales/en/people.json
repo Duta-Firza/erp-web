@@ -103,7 +103,13 @@
     "created": "{{name}} added as an employee.",
     "linkedTitle": "Account already exists",
     "linked": "{{email}} already has an account, so this employee was linked to it. The name and phone come from that account.",
-    "saved": "{{name}} saved."
+    "saved": "{{name}} saved.",
+    "lookupChecking": "Checking the email…",
+    "linkedTitleWithName": "An account already exists: {{name}}",
+    "linkedHint": "This employee will be linked to that account. The name and phone come from the account, so you do not need to fill them in.",
+    "linkedField": "Taken from the existing account.",
+    "linkedPlaceholder": "From the account",
+    "alreadyActive": "{{name}} is already an active employee of this company."
   },
   "picker": {
     "choose": "Choose an employee",
@@ -177,7 +183,8 @@
     "newManagerRequired": "Choose a new manager for the direct reports.",
     "confirm": "End employment",
     "done": "The employment of {{name}} ended.",
-    "scheduled": "The employment of {{name}} will end on {{date}}."
+    "scheduled": "The employment of {{name}} will end on {{date}}.",
+    "newManagerSearchHint": "{{name}}’s direct reports are not listed, because they are the ones being moved."
   },
   "mine": {
     "title": "My employment",

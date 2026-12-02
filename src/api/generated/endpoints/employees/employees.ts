@@ -27,6 +27,8 @@ import type {
   CreateEmployeeRequest,
   CreatedEmployee,
   Employee,
+  EmployeeEmailLookup,
+  EmployeeEmailLookupRequest,
   EmployeeList,
   EndEmployeePositionRequest,
   EndEmploymentRequest,
@@ -94,7 +96,7 @@ export const getListEmployeesUrl = (params?: ListEmployeesParams,) => {
 }
 
 /**
- * Ordered by name, with the department and the active primary position.
+ * Ordered by name, with the department and the active primary position. `managerEmployeeId` lists the direct reports of one employee.
  * @summary List employees
  */
 export const listEmployees = async (params?: ListEmployeesParams, options?: Parameters<typeof apiFetch>[1]): Promise<EmployeeList> => {
@@ -142,7 +144,7 @@ export type ListEmployeesQueryError = ErrorType<Problem>
 
 
 /**
- * Ordered by name, with the department and the active primary position.
+ * Ordered by name, with the department and the active primary position. `managerEmployeeId` lists the direct reports of one employee.
  * @summary List employees
  */
 export function useListEmployees<TData = Awaited<ReturnType<typeof listEmployees>>, TError = ErrorType<Problem>>(
@@ -156,7 +158,7 @@ export function useListEmployees<TData = Awaited<ReturnType<typeof listEmployees
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Ordered by name, with the department and the active primary position.
+ * Ordered by name, with the department and the active primary position. `managerEmployeeId` lists the direct reports of one employee.
  * @summary List employees
  */
 export function useListEmployees<TData = Awaited<ReturnType<typeof listEmployees>>, TError = ErrorType<Problem>>(
@@ -170,7 +172,7 @@ export function useListEmployees<TData = Awaited<ReturnType<typeof listEmployees
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Ordered by name, with the department and the active primary position.
+ * Ordered by name, with the department and the active primary position. `managerEmployeeId` lists the direct reports of one employee.
  * @summary List employees
  */
 export function useListEmployees<TData = Awaited<ReturnType<typeof listEmployees>>, TError = ErrorType<Problem>>(
@@ -178,7 +180,7 @@ export function useListEmployees<TData = Awaited<ReturnType<typeof listEmployees
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Ordered by name, with the department and the active primary position.
+ * Ordered by name, with the department and the active primary position. `managerEmployeeId` lists the direct reports of one employee.
  * @summary List employees
  */
 export function useListEmployees<TData = Awaited<ReturnType<typeof listEmployees>>, TError = ErrorType<Problem>>(
@@ -272,6 +274,81 @@ export const useCreateEmployee = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getCreateEmployeeMutationOptions(options), queryClient);
+    }
+    export const getLookupEmployeeEmailUrl = () => {
+
+
+
+
+  return `/api/v1/employees/email-lookup`
+}
+
+/**
+ * Whether the email has no account, an account that would be linked, or an active employment here already; with the account name for the last two. Never reveals other companies. The email goes in the body, so it stays out of access logs.
+ * @summary Check an email before adding an employee
+ */
+export const lookupEmployeeEmail = async (employeeEmailLookupRequest: EmployeeEmailLookupRequest, options?: Parameters<typeof apiFetch>[1]): Promise<EmployeeEmailLookup> => {
+
+  return apiFetch<EmployeeEmailLookup>(getLookupEmployeeEmailUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(employeeEmailLookupRequest)
+  }
+);}
+
+
+
+
+
+export const getLookupEmployeeEmailMutationKey = () => ['lookupEmployeeEmail'] as const;
+
+export const getLookupEmployeeEmailMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof lookupEmployeeEmail>>, TError,LookupEmployeeEmailMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof lookupEmployeeEmail>>, TError,LookupEmployeeEmailMutationVariables, TContext> => {
+
+const mutationKey = getLookupEmployeeEmailMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof lookupEmployeeEmail>>, LookupEmployeeEmailMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  lookupEmployeeEmail(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LookupEmployeeEmailMutationResult = NonNullable<Awaited<ReturnType<typeof lookupEmployeeEmail>>>
+    export type LookupEmployeeEmailMutationBody = EmployeeEmailLookupRequest
+    export type LookupEmployeeEmailMutationError = ErrorType<Problem>
+    export type LookupEmployeeEmailMutationVariables = {data: EmployeeEmailLookupRequest}
+
+    /**
+ * Whether the email has no account, an account that would be linked, or an active employment here already; with the account name for the last two. Never reveals other companies. The email goes in the body, so it stays out of access logs.
+ * @summary Check an email before adding an employee
+ */
+export const useLookupEmployeeEmail = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof lookupEmployeeEmail>>, TError,LookupEmployeeEmailMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof lookupEmployeeEmail>>,
+        TError,
+        LookupEmployeeEmailMutationVariables,
+        TContext
+      > => {
+      return useMutation(getLookupEmployeeEmailMutationOptions(options), queryClient);
     }
     export const getGetEmployeeUrl = (id: string,) => {
 

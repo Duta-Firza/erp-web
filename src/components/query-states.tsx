@@ -41,7 +41,8 @@ export function OfflineState({ className }: { className?: string }) {
   )
 }
 
-interface QueryLike {
+/** What QueryStates reads from a query (a TanStack Query result fits). */
+export interface QueryLike {
   data: unknown
   isPending: boolean
   error: unknown

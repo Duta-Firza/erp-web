@@ -103,7 +103,13 @@
     "created": "{{name}} ditambahkan sebagai pegawai.",
     "linkedTitle": "Akun sudah ada",
     "linked": "{{email}} sudah memiliki akun, jadi pegawai ini ditautkan ke akun tersebut. Nama dan telepon mengikuti data akun.",
-    "saved": "Data {{name}} disimpan."
+    "saved": "Data {{name}} disimpan.",
+    "lookupChecking": "Memeriksa email…",
+    "linkedTitleWithName": "Akun sudah ada: {{name}}",
+    "linkedHint": "Pegawai ini akan ditautkan ke akun tersebut. Nama dan nomor telepon mengikuti data akun, jadi tidak perlu diisi.",
+    "linkedField": "Mengikuti data akun yang sudah ada.",
+    "linkedPlaceholder": "Mengikuti data akun",
+    "alreadyActive": "{{name}} sudah menjadi pegawai aktif di perusahaan ini."
   },
   "picker": {
     "choose": "Pilih pegawai",
@@ -177,7 +183,8 @@
     "newManagerRequired": "Pilih atasan baru untuk bawahan langsungnya.",
     "confirm": "Akhiri kepegawaian",
     "done": "Kepegawaian {{name}} diakhiri.",
-    "scheduled": "Kepegawaian {{name}} akan berakhir pada {{date}}."
+    "scheduled": "Kepegawaian {{name}} akan berakhir pada {{date}}.",
+    "newManagerSearchHint": "Bawahan langsung {{name}} tidak ditampilkan, karena mereka yang akan dipindahkan."
   },
   "mine": {
     "title": "Data kepegawaian saya",

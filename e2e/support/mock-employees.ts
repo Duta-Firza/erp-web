@@ -3,6 +3,8 @@ import type {
   CreatedEmployee,
   CreateEmployeeRequest,
   Employee,
+  EmployeeEmailLookup,
+  EmployeeEmailLookupRequest,
   EmployeeList,
   EmployeePosition,
   EndEmployeePositionRequest,
@@ -115,6 +117,8 @@ export function registerEmployees(api: MockApi): void {
             (!get('status') || employee.status === get('status')) &&
             (!get('departmentId') || employee.departmentId === get('departmentId')) &&
             (!get('employmentType') || employee.employmentType === get('employmentType')) &&
+            (!get('managerEmployeeId') ||
+              employee.managerEmployeeId === get('managerEmployeeId')) &&
             (!query ||
               [employee.person.fullName, employee.person.email, employee.employeeNo].some((value) =>
                 value.toLowerCase().includes(query),
@@ -123,6 +127,33 @@ export function registerEmployees(api: MockApi): void {
         .sort((a, b) => a.person.fullName.localeCompare(b.person.fullName))
         .map(employeeSummary)
       return { json: { data, nextCursor: null } satisfies EmployeeList }
+    }),
+  )
+  api.on('POST', '/api/v1/employees/email-lookup', (request) =>
+    api.requireTenant(request, 'people.employee.manage', (companyId) => {
+      const email = (request.body as EmployeeEmailLookupRequest).email.trim().toLowerCase()
+      const active = listOf(companyId).find(
+        (employee) => employee.person.email === email && employee.status === 'active',
+      )
+      if (active) {
+        return {
+          json: {
+            status: 'already_active',
+            fullName: active.person.fullName,
+          } satisfies EmployeeEmailLookup,
+        }
+      }
+      // Any company's records, or the group's users: the account exists. Nothing else is told.
+      const person = [...api.employees.values()]
+        .flat()
+        .find((employee) => employee.person.email === email)?.person
+      const user = api.users.find((candidate) => candidate.email === email)
+      const fullName = person?.fullName ?? user?.fullName
+      return {
+        json: (fullName
+          ? { status: 'existing_account', fullName }
+          : { status: 'new' }) satisfies EmployeeEmailLookup,
+      }
     }),
   )
   api.on('GET', '/api/v1/employees/:id', (request) =>

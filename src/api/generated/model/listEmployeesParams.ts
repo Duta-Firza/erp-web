@@ -17,6 +17,11 @@ export type ListEmployeesParams = {
   departmentId?: string;
   employmentType?: EmploymentType;
   /**
+   * Only the direct reports of this employee.
+   * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+   */
+  managerEmployeeId?: string;
+  /**
    * Page size, 1 to 100.
    * @minimum 1
    * @maximum 100

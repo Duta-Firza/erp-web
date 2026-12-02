@@ -8,6 +8,10 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # @types/node follows the Node.js major in .node-version (24). Bump both together, by hand.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     # Conventional Commits, as AGENTS.md requires.
     commit-message:
       prefix: chore(deps)

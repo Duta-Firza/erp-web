@@ -34,6 +34,8 @@ export const companyAdminPermissions: PermissionCode[] = [
   'org.company.read',
   'org.company_settings.read',
   'org.company_settings.update',
+  'org.work_location.read',
+  'org.work_location.manage',
   'iam.role.read',
   'iam.role_assignment.read',
   'iam.role_assignment.manage',
@@ -44,6 +46,7 @@ export const companyAdminPermissions: PermissionCode[] = [
 export const hrAdminPermissions: PermissionCode[] = [
   'org.company.read',
   'org.company_settings.read',
+  'org.work_location.read',
   'iam.role.read',
   'iam.role_assignment.read',
 ]

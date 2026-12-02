@@ -42,6 +42,11 @@ describe('coordinates', () => {
       latitude: -6.175392,
       longitude: 106.827153,
     })
+    expect(parseCoordinatePair('-6.175392;106.827153')).toEqual({
+      latitude: -6.175392,
+      longitude: 106.827153,
+    })
+    expect(parseCoordinatePair('-6,2')).toBeUndefined()
     expect(parseCoordinatePair('-6.17')).toBeUndefined()
     expect(parseCoordinatePair('95, 10')).toBeUndefined()
   })

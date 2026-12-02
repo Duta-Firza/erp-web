@@ -146,7 +146,8 @@ export default function LeafletMap({ value, circles, onPick }: LocationMapProps)
             key={circle.id}
             center={[circle.latitude, circle.longitude]}
             radius={circle.radiusM}
-            pathOptions={{ className: 'location-radius' }}
+            // Leaflet applies className only when the path is created, so it is not in pathOptions.
+            className="location-radius"
           >
             <Tooltip>{circle.label}</Tooltip>
           </Circle>
@@ -157,7 +158,8 @@ export default function LeafletMap({ value, circles, onPick }: LocationMapProps)
             <Circle
               center={[value.latitude, value.longitude]}
               radius={value.radiusM}
-              pathOptions={{ className: 'location-radius', interactive: false }}
+              className="location-radius"
+              interactive={false}
             />
             <Marker
               position={[value.latitude, value.longitude]}

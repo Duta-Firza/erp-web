@@ -28,6 +28,7 @@ import { Route as AppCompanySettingsAccessRouteImport } from './routes/_app/$com
 import { Route as AppCompanySettingsAuditRouteImport } from './routes/_app/$company/settings/audit'
 import { Route as AppCompanySettingsCompanyRouteImport } from './routes/_app/$company/settings/company'
 import { Route as AppCompanySettingsGeneralRouteImport } from './routes/_app/$company/settings/general'
+import { Route as AppCompanySettingsLocationsRouteImport } from './routes/_app/$company/settings/locations'
 import { Route as AppGroupCompaniesIndexRouteImport } from './routes/_app/group/companies/index'
 import { Route as AppGroupCompaniesCompanyIdRouteImport } from './routes/_app/group/companies/$companyId'
 
@@ -128,6 +129,12 @@ const AppCompanySettingsGeneralRoute =
     path: '/settings/general',
     getParentRoute: () => AppCompanyRouteRoute,
   } as any)
+const AppCompanySettingsLocationsRoute =
+  AppCompanySettingsLocationsRouteImport.update({
+    id: '/settings/locations',
+    path: '/settings/locations',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
 const AppGroupCompaniesIndexRoute = AppGroupCompaniesIndexRouteImport.update({
   id: '/companies/',
   path: '/companies/',
@@ -159,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/$company/settings/audit': typeof AppCompanySettingsAuditRoute
   '/$company/settings/company': typeof AppCompanySettingsCompanyRoute
   '/$company/settings/general': typeof AppCompanySettingsGeneralRoute
+  '/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/group/companies/': typeof AppGroupCompaniesIndexRoute
 }
@@ -179,6 +187,7 @@ export interface FileRoutesByTo {
   '/$company/settings/audit': typeof AppCompanySettingsAuditRoute
   '/$company/settings/company': typeof AppCompanySettingsCompanyRoute
   '/$company/settings/general': typeof AppCompanySettingsGeneralRoute
+  '/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/group/companies': typeof AppGroupCompaniesIndexRoute
 }
@@ -203,6 +212,7 @@ export interface FileRoutesById {
   '/_app/$company/settings/audit': typeof AppCompanySettingsAuditRoute
   '/_app/$company/settings/company': typeof AppCompanySettingsCompanyRoute
   '/_app/$company/settings/general': typeof AppCompanySettingsGeneralRoute
+  '/_app/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/_app/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/_app/group/companies/': typeof AppGroupCompaniesIndexRoute
 }
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/$company/settings/audit'
     | '/$company/settings/company'
     | '/$company/settings/general'
+    | '/$company/settings/locations'
     | '/group/companies/$companyId'
     | '/group/companies/'
   fileRoutesByTo: FileRoutesByTo
@@ -247,6 +258,7 @@ export interface FileRouteTypes {
     | '/$company/settings/audit'
     | '/$company/settings/company'
     | '/$company/settings/general'
+    | '/$company/settings/locations'
     | '/group/companies/$companyId'
     | '/group/companies'
   id:
@@ -270,6 +282,7 @@ export interface FileRouteTypes {
     | '/_app/$company/settings/audit'
     | '/_app/$company/settings/company'
     | '/_app/$company/settings/general'
+    | '/_app/$company/settings/locations'
     | '/_app/group/companies/$companyId'
     | '/_app/group/companies/'
   fileRoutesById: FileRoutesById
@@ -414,6 +427,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanySettingsGeneralRouteImport
       parentRoute: typeof AppCompanyRouteRoute
     }
+    '/_app/$company/settings/locations': {
+      id: '/_app/$company/settings/locations'
+      path: '/settings/locations'
+      fullPath: '/$company/settings/locations'
+      preLoaderRoute: typeof AppCompanySettingsLocationsRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
     '/_app/group/companies/': {
       id: '/_app/group/companies/'
       path: '/companies'
@@ -441,6 +461,7 @@ interface AppCompanyRouteRouteChildren {
   AppCompanySettingsAuditRoute: typeof AppCompanySettingsAuditRoute
   AppCompanySettingsCompanyRoute: typeof AppCompanySettingsCompanyRoute
   AppCompanySettingsGeneralRoute: typeof AppCompanySettingsGeneralRoute
+  AppCompanySettingsLocationsRoute: typeof AppCompanySettingsLocationsRoute
 }
 
 const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
@@ -453,6 +474,7 @@ const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
   AppCompanySettingsAuditRoute: AppCompanySettingsAuditRoute,
   AppCompanySettingsCompanyRoute: AppCompanySettingsCompanyRoute,
   AppCompanySettingsGeneralRoute: AppCompanySettingsGeneralRoute,
+  AppCompanySettingsLocationsRoute: AppCompanySettingsLocationsRoute,
 }
 
 const AppCompanyRouteRouteWithChildren = AppCompanyRouteRoute._addFileChildren(

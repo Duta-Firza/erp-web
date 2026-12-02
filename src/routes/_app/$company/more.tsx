@@ -6,6 +6,7 @@ import {
   InfoIcon,
   KeyRoundIcon,
   LayoutGridIcon,
+  MapPinIcon,
   SlidersHorizontalIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -35,9 +36,11 @@ function MorePage() {
   const company = me?.companies.find((candidate) => candidate.code.toLowerCase() === code)
   const companyProfile = company && can(me, 'org.company.read', company.id)
   const companySettings = company && can(me, 'org.company_settings.read', company.id)
+  const workLocations = company && can(me, 'org.work_location.read', company.id)
   const companyAccess = company && can(me, 'iam.role_assignment.read', company.id)
   const companyAudit = company && can(me, 'platform.audit_log.read', company.id)
-  const companyLinks = companyProfile || companySettings || companyAccess || companyAudit
+  const companyLinks =
+    companyProfile || companySettings || workLocations || companyAccess || companyAudit
 
   return (
     <>
@@ -65,6 +68,15 @@ function MorePage() {
                   title={t('nav.items.companySettings')}
                   description={t('pages.more.companySettingsDescription')}
                   to="/$company/settings/general"
+                  params={{ company: code }}
+                />
+              )}
+              {workLocations && (
+                <ListItem
+                  leading={<MapPinIcon />}
+                  title={t('nav.items.workLocations')}
+                  description={t('pages.more.workLocationsDescription')}
+                  to="/$company/settings/locations"
                   params={{ company: code }}
                 />
               )}

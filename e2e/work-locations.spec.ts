@@ -91,7 +91,9 @@ test('a pasted coordinate pair fills both fields, and a taken code is explained'
 
   await form.getByLabel(/^Radius/).fill('200')
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(form.getByText('Kode ini sudah dipakai lokasi lain di perusahaan ini.')).toBeVisible()
+  await expect(
+    form.getByText('Kode ini sudah dipakai lokasi lain di perusahaan ini.'),
+  ).toBeVisible()
 })
 
 test('archives a location and restores it', async ({ page }) => {
@@ -115,7 +117,10 @@ test('archives a location and restores it', async ({ page }) => {
   }
   await expect(page).toHaveURL(/status=all/)
   await openLocation(page, 'Gudang Bekasi')
-  await page.getByRole('dialog', { name: 'Ubah Gudang Bekasi' }).getByRole('button', { name: 'Pulihkan' }).click()
+  await page
+    .getByRole('dialog', { name: 'Ubah Gudang Bekasi' })
+    .getByRole('button', { name: 'Pulihkan' })
+    .click()
   await expect(page.getByText('Gudang Bekasi dipulihkan.')).toBeVisible()
 })
 
@@ -123,7 +128,9 @@ test('an HR admin sees the locations read-only', async ({ page, api }) => {
   api.me = meFixtures.companyAdmin
   await page.goto('/df/settings/locations')
 
-  await expect(page.getByText('Anda dapat melihat lokasi kerja, tetapi tidak dapat mengubahnya.')).toBeVisible()
+  await expect(
+    page.getByText('Anda dapat melihat lokasi kerja, tetapi tidak dapat mengubahnya.'),
+  ).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tambah lokasi' })).toHaveCount(0)
   if (isDesktop(page)) {
     await page.getByRole('button', { name: 'Lihat Kantor Pusat Jakarta' }).click()

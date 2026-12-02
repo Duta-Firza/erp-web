@@ -129,7 +129,7 @@ export function LocationFormDialog({
         ),
       timezone: z.enum(Timezone),
     })
-  }, [t, tc])
+  }, [t])
 
   const defaults = useMemo(() => valuesOf(location, companyTimezone), [location, companyTimezone])
   const {

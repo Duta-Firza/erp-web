@@ -36,12 +36,13 @@ export function formatCoordinate(value: number): string {
 
 /**
  * A pasted pair such as "-6.175392, 106.827153" (as map apps copy it), split into latitude and
- * longitude. Undefined when the text is not a valid pair.
+ * longitude. The parts are separated by a comma and a space, a semicolon or spaces, so a single
+ * value with a decimal comma ("-6,2") is not mistaken for a pair. Undefined when not a valid pair.
  */
 export function parseCoordinatePair(
   text: string,
 ): { latitude: number; longitude: number } | undefined {
-  const match = /^\s*([-+]?\d+(?:\.\d+)?)\s*[,;\s]\s*([-+]?\d+(?:\.\d+)?)\s*$/.exec(text)
+  const match = /^\s*([-+]?\d+(?:\.\d+)?)\s*(?:,\s+|;\s*|\s+)([-+]?\d+(?:\.\d+)?)\s*$/.exec(text)
   if (!match?.[1] || !match[2]) return undefined
   const latitude = Number(match[1])
   const longitude = Number(match[2])

@@ -20,7 +20,11 @@ export const PermissionCode = {
   orgcompanyupdate: 'org.company.update',
   orgcompany_settingsread: 'org.company_settings.read',
   orgcompany_settingsupdate: 'org.company_settings.update',
+  orgdepartmentmanage: 'org.department.manage',
+  orgdepartmentread: 'org.department.read',
   orggroup_settingsread: 'org.group_settings.read',
   orggroup_settingsupdate: 'org.group_settings.update',
+  orgwork_locationmanage: 'org.work_location.manage',
+  orgwork_locationread: 'org.work_location.read',
   platformaudit_logread: 'platform.audit_log.read',
 } as const;

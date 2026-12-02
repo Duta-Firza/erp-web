@@ -125,7 +125,12 @@ describe('group settings', () => {
 })
 
 describe('group area', () => {
-  it('opens the first group page from /group', async () => {
+  it('opens the first group page the user may use from /group', async () => {
+    const settingsOnly: MeResponse = {
+      ...meFixtures.employee,
+      groupPermissions: ['org.group_settings.read'],
+    }
+    server.use(signedInAs(settingsOnly))
     const { router } = renderRoute('/group')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Pengaturan grup' })).toBeVisible()
@@ -143,7 +148,7 @@ describe('group area', () => {
       within(tabs)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['Pengaturan', 'Aplikasi'])
+    ).toEqual(['Admin', 'Pengaturan', 'Aplikasi'])
   })
 
   it('shows the no-access state to users without group permissions', async () => {

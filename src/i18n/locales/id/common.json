@@ -22,7 +22,8 @@
       "more": "Lainnya",
       "groupArea": "Kelola grup",
       "groupSettings": "Pengaturan",
-      "backToApp": "Aplikasi"
+      "backToApp": "Aplikasi",
+      "groupAdmins": "Admin"
     }
   },
   "pages": {
@@ -68,7 +69,10 @@
     "noAccessDescription": "Anda tidak memiliki akses ke halaman ini. Hubungi administrator jika Anda memerlukannya.",
     "offlineTitle": "Anda sedang offline",
     "offlineDescription": "Data akan dimuat setelah perangkat kembali terhubung.",
-    "lastUpdated": "Terakhir diubah {{date}}"
+    "lastUpdated": "Terakhir diubah {{date}}",
+    "you": "Anda",
+    "userDisabled": "Nonaktif",
+    "since": "Sejak {{date}}"
   },
   "actions": {
     "back": "Kembali",
@@ -79,7 +83,9 @@
     "retry": "Coba lagi",
     "save": "Simpan",
     "saving": "Menyimpan…",
-    "backToApp": "Kembali ke aplikasi"
+    "backToApp": "Kembali ke aplikasi",
+    "loadMore": "Muat lebih banyak",
+    "search": "Cari"
   },
   "form": {
     "required": "wajib diisi"
@@ -123,7 +129,12 @@
     "INVALID_CREDENTIALS": "Email atau kata sandi salah.",
     "TOO_MANY_ATTEMPTS": "Terlalu banyak percobaan masuk. Silakan tunggu sebentar, lalu coba lagi.",
     "ACCOUNT_DISABLED": "Akun Anda dinonaktifkan. Hubungi administrator.",
-    "ORIGIN_NOT_ALLOWED": "Permintaan ditolak karena berasal dari alamat yang tidak dikenal. Muat ulang halaman, lalu coba lagi."
+    "ORIGIN_NOT_ALLOWED": "Permintaan ditolak karena berasal dari alamat yang tidak dikenal. Muat ulang halaman, lalu coba lagi.",
+    "LAST_SUPER_ADMIN": "Super Admin Grup terakhir tidak dapat dicabut. Tambahkan admin lain terlebih dahulu.",
+    "LAST_COMPANY_ADMIN": "Admin Perusahaan terakhir tidak dapat dicabut. Tambahkan admin lain terlebih dahulu.",
+    "ROLE_ALREADY_ASSIGNED": "Pengguna ini sudah memegang peran tersebut.",
+    "USER_NOT_FOUND": "Pengguna tidak ditemukan.",
+    "USER_NOT_MEMBER": "Pengguna ini bukan anggota perusahaan."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -140,5 +151,11 @@
     "Asia/Jakarta": "WIB (Asia/Jakarta)",
     "Asia/Makassar": "WITA (Asia/Makassar)",
     "Asia/Jayapura": "WIT (Asia/Jayapura)"
+  },
+  "userSearch": {
+    "label": "Cari pengguna",
+    "placeholder": "Nama atau email",
+    "empty": "Tidak ada pengguna yang cocok.",
+    "results": "Hasil pencarian"
   }
 }

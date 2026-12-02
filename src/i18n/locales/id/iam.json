@@ -25,5 +25,28 @@
   "account": {
     "title": "Akun",
     "menu": "Menu akun"
+  },
+  "groupAdmins": {
+    "title": "Admin grup",
+    "description": "Orang yang memegang peran Super Admin Grup dan dapat mengelola seluruh platform.",
+    "add": "Tambah admin",
+    "addTitle": "Tambah Super Admin Grup",
+    "addDescription": "Pilih pengguna yang akan dapat mengelola seluruh grup dan perusahaannya.",
+    "alreadyAdmin": "Sudah admin",
+    "added": "{{name}} sekarang Super Admin Grup.",
+    "remove": "Cabut peran",
+    "removeLabel": "Cabut peran dari {{name}}",
+    "removeTitle": "Cabut peran Super Admin Grup?",
+    "removeDescription": "{{name}} tidak akan dapat lagi mengelola grup dan perusahaannya.",
+    "removeSelfDescription": "Anda akan kehilangan akses ke area grup.",
+    "removed": "Peran Super Admin Grup dicabut dari {{name}}.",
+    "lastAdmin": "Grup harus memiliki setidaknya satu Super Admin Grup, jadi admin terakhir tidak dapat dicabut.",
+    "empty": "Belum ada Super Admin Grup.",
+    "columns": {
+      "name": "Nama",
+      "email": "Email",
+      "since": "Sejak",
+      "actions": "Tindakan"
+    }
   }
 }

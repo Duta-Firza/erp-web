@@ -1,12 +1,21 @@
 import { type AnyHandler, HttpResponse, http } from 'msw'
 import type {
   Branding,
+  GroupRoleAssignmentList,
   GroupSettings,
   HealthResponse,
   LoginResponse,
   MeResponse,
+  UserList,
 } from '@/api/generated/model'
-import { brandingFixture, groupSettingsFixture, meFixtures, problem } from '@/test/fixtures'
+import {
+  brandingFixture,
+  groupSettingsFixture,
+  meFixtures,
+  problem,
+  superAdminAssignment,
+  userFixtures,
+} from '@/test/fixtures'
 
 /** A problem+json response, as the API sends errors. */
 export function problemResponse(status: number, code: string, headers?: Record<string, string>) {
@@ -38,4 +47,13 @@ export const handlers: AnyHandler[] = [
   http.post('/api/v1/auth/logout', () => new HttpResponse(null, { status: 204 })),
   http.get('/api/v1/branding', () => HttpResponse.json<Branding>(brandingFixture)),
   http.get('/api/v1/group/settings', () => HttpResponse.json<GroupSettings>(groupSettingsFixture)),
+  http.get('/api/v1/group/role-assignments', () =>
+    HttpResponse.json<GroupRoleAssignmentList>({
+      data: [superAdminAssignment(userFixtures.superAdmin, 'a-1')],
+      nextCursor: null,
+    }),
+  ),
+  http.get('/api/v1/group/users', () =>
+    HttpResponse.json<UserList>({ data: Object.values(userFixtures), nextCursor: null }),
+  ),
 ]

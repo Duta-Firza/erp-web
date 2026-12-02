@@ -1,13 +1,24 @@
 import type { BrowserContext, Request, Route } from '@playwright/test'
 import type {
   Branding,
+  CreateGroupRoleAssignmentRequest,
+  GroupRoleAssignment,
+  GroupRoleAssignmentList,
   GroupSettings,
   LoginRequest,
   LoginResponse,
   MeResponse,
   UpdateGroupSettingsRequest,
+  UserList,
+  UserRef,
 } from '../../src/api/generated/model'
-import { groupSettingsFixture, meFixtures, problem } from '../../src/test/fixtures'
+import {
+  groupSettingsFixture,
+  meFixtures,
+  problem,
+  superAdminAssignment,
+  userFixtures,
+} from '../../src/test/fixtures'
 
 /*
  * A mock of the erp-api for Playwright. CI runs the e2e suite without a real API, so every
@@ -64,6 +75,10 @@ export class MockApi {
   me: MeResponse | null = meFixtures.superAdmin
   /** The group settings (ORG-01); `/branding` is derived from them. */
   groupSettings: GroupSettings = { ...groupSettingsFixture }
+  /** Users of the group (`/group/users`). */
+  users: UserRef[] = Object.values(userFixtures)
+  /** Group Super Admin assignments (IAM-05). */
+  groupAdmins: GroupRoleAssignment[] = [superAdminAssignment(userFixtures.superAdmin, 'ga-1')]
   /** Every request the page sent to the API, in order. */
   readonly requests: { method: string; path: string; search: string; body: unknown }[] = []
   private readonly handlers: RegisteredHandler[] = []
@@ -108,6 +123,48 @@ export class MockApi {
           updatedBy: this.me?.user.id ?? null,
         }
         return { json: this.groupSettings satisfies GroupSettings }
+      }),
+    )
+    this.registerGroupAdmins()
+  }
+
+  private registerGroupAdmins(): void {
+    this.on('GET', '/api/v1/group/role-assignments', () =>
+      this.requireGroup('iam.group_role_assignment.manage', () => ({
+        json: { data: this.groupAdmins, nextCursor: null } satisfies GroupRoleAssignmentList,
+      })),
+    )
+    this.on('POST', '/api/v1/group/role-assignments', ({ body }) =>
+      this.requireGroup('iam.group_role_assignment.manage', () => {
+        const { userId } = body as CreateGroupRoleAssignmentRequest
+        const user = this.users.find((candidate) => candidate.id === userId)
+        if (!user) return problemResponse(422, 'USER_NOT_FOUND')
+        if (this.groupAdmins.some((item) => item.user.id === userId)) {
+          return problemResponse(409, 'ROLE_ALREADY_ASSIGNED')
+        }
+        const created = superAdminAssignment(user, `ga-${Date.now()}`)
+        this.groupAdmins = [...this.groupAdmins, created]
+        return { status: 201, json: created satisfies GroupRoleAssignment }
+      }),
+    )
+    this.on('DELETE', '/api/v1/group/role-assignments/:id', ({ params }) =>
+      this.requireGroup('iam.group_role_assignment.manage', () => {
+        if (!this.groupAdmins.some((item) => item.id === params.id)) {
+          return problemResponse(404, 'NOT_FOUND')
+        }
+        if (this.groupAdmins.length === 1) return problemResponse(409, 'LAST_SUPER_ADMIN')
+        this.groupAdmins = this.groupAdmins.filter((item) => item.id !== params.id)
+        return { status: 204 }
+      }),
+    )
+    this.on('GET', '/api/v1/group/users', ({ url }) =>
+      this.requireGroup('iam.user.read', () => {
+        const query = (url.searchParams.get('query') ?? '').toLowerCase()
+        const data = this.users.filter(
+          (user) =>
+            user.fullName.toLowerCase().includes(query) || user.email.toLowerCase().includes(query),
+        )
+        return { json: { data, nextCursor: null } satisfies UserList }
       }),
     )
   }

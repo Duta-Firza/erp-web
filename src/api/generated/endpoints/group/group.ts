@@ -23,13 +23,25 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  ArchiveCompanyRequest,
+  AssignCompanyAdminRequest,
+  Company,
+  CompanyAdmin,
+  CompanyAdminList,
+  CompanyList,
+  CreateCompanyRequest,
   CreateGroupRoleAssignmentRequest,
   GroupRoleAssignment,
   GroupRoleAssignmentList,
   GroupSettings,
+  ListCompaniesParams,
+  ListCompanyAdminsParams,
   ListGroupRoleAssignmentsParams,
+  ListGroupUsersParams,
   Problem,
-  UpdateGroupSettingsRequest
+  UpdateCompanyRequest,
+  UpdateGroupSettingsRequest,
+  UserList
 } from '../../model';
 
 import { apiFetch } from '../../../client';
@@ -75,7 +87,789 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export const getListGroupRoleAssignmentsUrl = (params?: ListGroupRoleAssignmentsParams,) => {
+export const getListCompaniesUrl = (params?: ListCompaniesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/group/companies?${stringifiedParams}` : `/api/v1/group/companies`
+}
+
+/**
+ * Ordered by code.
+ * @summary List companies
+ */
+export const listCompanies = async (params?: ListCompaniesParams, options?: Parameters<typeof apiFetch>[1]): Promise<CompanyList> => {
+
+  return apiFetch<CompanyList>(getListCompaniesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListCompaniesQueryKey = (params?: ListCompaniesParams,) => {
+    return [
+    `/api/v1/group/companies`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListCompaniesQueryOptions = <TData = Awaited<ReturnType<typeof listCompanies>>, TError = ErrorType<Problem>>(params?: ListCompaniesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCompanies>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListCompaniesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCompanies>>> = ({ signal }) => listCompanies(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCompanies>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListCompaniesQueryResult = NonNullable<Awaited<ReturnType<typeof listCompanies>>>
+export type ListCompaniesQueryError = ErrorType<Problem>
+
+
+/**
+ * Ordered by code.
+ * @summary List companies
+ */
+export function useListCompanies<TData = Awaited<ReturnType<typeof listCompanies>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListCompaniesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCompanies>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listCompanies>>,
+          TError,
+          Awaited<ReturnType<typeof listCompanies>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Ordered by code.
+ * @summary List companies
+ */
+export function useListCompanies<TData = Awaited<ReturnType<typeof listCompanies>>, TError = ErrorType<Problem>>(
+ params?: ListCompaniesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCompanies>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listCompanies>>,
+          TError,
+          Awaited<ReturnType<typeof listCompanies>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Ordered by code.
+ * @summary List companies
+ */
+export function useListCompanies<TData = Awaited<ReturnType<typeof listCompanies>>, TError = ErrorType<Problem>>(
+ params?: ListCompaniesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCompanies>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Ordered by code.
+ * @summary List companies
+ */
+export function useListCompanies<TData = Awaited<ReturnType<typeof listCompanies>>, TError = ErrorType<Problem>>(
+ params?: ListCompaniesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCompanies>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListCompaniesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getCreateCompanyUrl = () => {
+
+
+
+
+  return `/api/v1/group/companies`
+}
+
+/**
+ * @summary Create a company
+ */
+export const createCompany = async (createCompanyRequest: CreateCompanyRequest, options?: Parameters<typeof apiFetch>[1]): Promise<Company> => {
+
+  return apiFetch<Company>(getCreateCompanyUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createCompanyRequest)
+  }
+);}
+
+
+
+
+
+export const getCreateCompanyMutationKey = () => ['createCompany'] as const;
+
+export const getCreateCompanyMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCompany>>, TError,CreateCompanyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createCompany>>, TError,CreateCompanyMutationVariables, TContext> => {
+
+const mutationKey = getCreateCompanyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createCompany>>, CreateCompanyMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createCompany(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateCompanyMutationResult = NonNullable<Awaited<ReturnType<typeof createCompany>>>
+    export type CreateCompanyMutationBody = CreateCompanyRequest
+    export type CreateCompanyMutationError = ErrorType<Problem>
+    export type CreateCompanyMutationVariables = {data: CreateCompanyRequest}
+
+    /** @summary Create a company */
+export const useCreateCompany = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCompany>>, TError,CreateCompanyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createCompany>>,
+        TError,
+        CreateCompanyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateCompanyMutationOptions(options), queryClient);
+    }
+    export const getGetGroupCompanyUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/companies/${id}`
+}
+
+/**
+ * @summary Get a company with its parent and children
+ */
+export const getGroupCompany = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<Company> => {
+
+  return apiFetch<Company>(getGetGroupCompanyUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGroupCompanyQueryKey = (id: string,) => {
+    return [
+    `/api/v1/group/companies/${id}`
+    ] as const;
+    }
+
+
+export const getGetGroupCompanyQueryOptions = <TData = Awaited<ReturnType<typeof getGroupCompany>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupCompany>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGroupCompanyQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGroupCompany>>> = ({ signal }) => getGroupCompany(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGroupCompany>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetGroupCompanyQueryResult = NonNullable<Awaited<ReturnType<typeof getGroupCompany>>>
+export type GetGroupCompanyQueryError = ErrorType<Problem>
+
+
+/** @summary Get a company with its parent and children */
+export function useGetGroupCompany<TData = Awaited<ReturnType<typeof getGroupCompany>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupCompany>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGroupCompany>>,
+          TError,
+          Awaited<ReturnType<typeof getGroupCompany>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a company with its parent and children */
+export function useGetGroupCompany<TData = Awaited<ReturnType<typeof getGroupCompany>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupCompany>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGroupCompany>>,
+          TError,
+          Awaited<ReturnType<typeof getGroupCompany>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a company with its parent and children */
+export function useGetGroupCompany<TData = Awaited<ReturnType<typeof getGroupCompany>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupCompany>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a company with its parent and children */
+export function useGetGroupCompany<TData = Awaited<ReturnType<typeof getGroupCompany>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupCompany>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetGroupCompanyQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getUpdateCompanyUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/companies/${id}`
+}
+
+/**
+ * Any field except the code.
+ * @summary Update a company
+ */
+export const updateCompany = async (id: string,
+    updateCompanyRequest: UpdateCompanyRequest, options?: Parameters<typeof apiFetch>[1]): Promise<Company> => {
+
+  return apiFetch<Company>(getUpdateCompanyUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateCompanyRequest)
+  }
+);}
+
+
+
+
+
+export const getUpdateCompanyMutationKey = () => ['updateCompany'] as const;
+
+export const getUpdateCompanyMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCompany>>, TError,UpdateCompanyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateCompany>>, TError,UpdateCompanyMutationVariables, TContext> => {
+
+const mutationKey = getUpdateCompanyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateCompany>>, UpdateCompanyMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateCompany(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateCompanyMutationResult = NonNullable<Awaited<ReturnType<typeof updateCompany>>>
+    export type UpdateCompanyMutationBody = UpdateCompanyRequest
+    export type UpdateCompanyMutationError = ErrorType<Problem>
+    export type UpdateCompanyMutationVariables = {id: string;data: UpdateCompanyRequest}
+
+    /**
+ * Any field except the code.
+ * @summary Update a company
+ */
+export const useUpdateCompany = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCompany>>, TError,UpdateCompanyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateCompany>>,
+        TError,
+        UpdateCompanyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateCompanyMutationOptions(options), queryClient);
+    }
+    export const getListCompanyAdminsUrl = (id: string,
+    params?: ListCompanyAdminsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/group/companies/${id}/admins?${stringifiedParams}` : `/api/v1/group/companies/${id}/admins`
+}
+
+/**
+ * @summary List the Company Admins of a company
+ */
+export const listCompanyAdmins = async (id: string,
+    params?: ListCompanyAdminsParams, options?: Parameters<typeof apiFetch>[1]): Promise<CompanyAdminList> => {
+
+  return apiFetch<CompanyAdminList>(getListCompanyAdminsUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListCompanyAdminsQueryKey = (id: string,
+    params?: ListCompanyAdminsParams,) => {
+    return [
+    `/api/v1/group/companies/${id}/admins`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListCompanyAdminsQueryOptions = <TData = Awaited<ReturnType<typeof listCompanyAdmins>>, TError = ErrorType<Problem>>(id: string,
+    params?: ListCompanyAdminsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCompanyAdmins>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListCompanyAdminsQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCompanyAdmins>>> = ({ signal }) => listCompanyAdmins(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCompanyAdmins>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListCompanyAdminsQueryResult = NonNullable<Awaited<ReturnType<typeof listCompanyAdmins>>>
+export type ListCompanyAdminsQueryError = ErrorType<Problem>
+
+
+/** @summary List the Company Admins of a company */
+export function useListCompanyAdmins<TData = Awaited<ReturnType<typeof listCompanyAdmins>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: undefined |  ListCompanyAdminsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCompanyAdmins>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listCompanyAdmins>>,
+          TError,
+          Awaited<ReturnType<typeof listCompanyAdmins>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the Company Admins of a company */
+export function useListCompanyAdmins<TData = Awaited<ReturnType<typeof listCompanyAdmins>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListCompanyAdminsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCompanyAdmins>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listCompanyAdmins>>,
+          TError,
+          Awaited<ReturnType<typeof listCompanyAdmins>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the Company Admins of a company */
+export function useListCompanyAdmins<TData = Awaited<ReturnType<typeof listCompanyAdmins>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListCompanyAdminsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCompanyAdmins>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the Company Admins of a company */
+export function useListCompanyAdmins<TData = Awaited<ReturnType<typeof listCompanyAdmins>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListCompanyAdminsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCompanyAdmins>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListCompanyAdminsQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getAssignCompanyAdminUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/companies/${id}/admins`
+}
+
+/**
+ * The user must exist. Audited with the company.
+ * @summary Assign a Company Admin
+ */
+export const assignCompanyAdmin = async (id: string,
+    assignCompanyAdminRequest: AssignCompanyAdminRequest, options?: Parameters<typeof apiFetch>[1]): Promise<CompanyAdmin> => {
+
+  return apiFetch<CompanyAdmin>(getAssignCompanyAdminUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(assignCompanyAdminRequest)
+  }
+);}
+
+
+
+
+
+export const getAssignCompanyAdminMutationKey = () => ['assignCompanyAdmin'] as const;
+
+export const getAssignCompanyAdminMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof assignCompanyAdmin>>, TError,AssignCompanyAdminMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof assignCompanyAdmin>>, TError,AssignCompanyAdminMutationVariables, TContext> => {
+
+const mutationKey = getAssignCompanyAdminMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof assignCompanyAdmin>>, AssignCompanyAdminMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  assignCompanyAdmin(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AssignCompanyAdminMutationResult = NonNullable<Awaited<ReturnType<typeof assignCompanyAdmin>>>
+    export type AssignCompanyAdminMutationBody = AssignCompanyAdminRequest
+    export type AssignCompanyAdminMutationError = ErrorType<Problem>
+    export type AssignCompanyAdminMutationVariables = {id: string;data: AssignCompanyAdminRequest}
+
+    /**
+ * The user must exist. Audited with the company.
+ * @summary Assign a Company Admin
+ */
+export const useAssignCompanyAdmin = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof assignCompanyAdmin>>, TError,AssignCompanyAdminMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof assignCompanyAdmin>>,
+        TError,
+        AssignCompanyAdminMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAssignCompanyAdminMutationOptions(options), queryClient);
+    }
+    export const getRemoveCompanyAdminUrl = (id: string,
+    userId: string,) => {
+
+
+
+
+  return `/api/v1/group/companies/${id}/admins/${userId}`
+}
+
+/**
+ * A Group Super Admin may remove the last one (the UI warns first).
+ * @summary Remove a Company Admin
+ */
+export const removeCompanyAdmin = async (id: string,
+    userId: string, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+
+  return apiFetch<void>(getRemoveCompanyAdminUrl(id,userId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getRemoveCompanyAdminMutationKey = () => ['removeCompanyAdmin'] as const;
+
+export const getRemoveCompanyAdminMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeCompanyAdmin>>, TError,RemoveCompanyAdminMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof removeCompanyAdmin>>, TError,RemoveCompanyAdminMutationVariables, TContext> => {
+
+const mutationKey = getRemoveCompanyAdminMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeCompanyAdmin>>, RemoveCompanyAdminMutationVariables> = (props) => {
+          const {id,userId} = props ?? {};
+
+          return  removeCompanyAdmin(id,userId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RemoveCompanyAdminMutationResult = NonNullable<Awaited<ReturnType<typeof removeCompanyAdmin>>>
+
+    export type RemoveCompanyAdminMutationError = ErrorType<Problem>
+    export type RemoveCompanyAdminMutationVariables = {id: string;userId: string}
+
+    /**
+ * A Group Super Admin may remove the last one (the UI warns first).
+ * @summary Remove a Company Admin
+ */
+export const useRemoveCompanyAdmin = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeCompanyAdmin>>, TError,RemoveCompanyAdminMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof removeCompanyAdmin>>,
+        TError,
+        RemoveCompanyAdminMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRemoveCompanyAdminMutationOptions(options), queryClient);
+    }
+    export const getArchiveCompanyUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/companies/${id}/archive`
+}
+
+/**
+ * Members lose access; data is kept. Child companies stay active.
+ * @summary Archive a company
+ */
+export const archiveCompany = async (id: string,
+    archiveCompanyRequest: ArchiveCompanyRequest, options?: Parameters<typeof apiFetch>[1]): Promise<Company> => {
+
+  return apiFetch<Company>(getArchiveCompanyUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(archiveCompanyRequest)
+  }
+);}
+
+
+
+
+
+export const getArchiveCompanyMutationKey = () => ['archiveCompany'] as const;
+
+export const getArchiveCompanyMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof archiveCompany>>, TError,ArchiveCompanyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof archiveCompany>>, TError,ArchiveCompanyMutationVariables, TContext> => {
+
+const mutationKey = getArchiveCompanyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof archiveCompany>>, ArchiveCompanyMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  archiveCompany(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ArchiveCompanyMutationResult = NonNullable<Awaited<ReturnType<typeof archiveCompany>>>
+    export type ArchiveCompanyMutationBody = ArchiveCompanyRequest
+    export type ArchiveCompanyMutationError = ErrorType<Problem>
+    export type ArchiveCompanyMutationVariables = {id: string;data: ArchiveCompanyRequest}
+
+    /**
+ * Members lose access; data is kept. Child companies stay active.
+ * @summary Archive a company
+ */
+export const useArchiveCompany = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof archiveCompany>>, TError,ArchiveCompanyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof archiveCompany>>,
+        TError,
+        ArchiveCompanyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getArchiveCompanyMutationOptions(options), queryClient);
+    }
+    export const getUnarchiveCompanyUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/companies/${id}/unarchive`
+}
+
+/**
+ * @summary Unarchive a company
+ */
+export const unarchiveCompany = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<Company> => {
+
+  return apiFetch<Company>(getUnarchiveCompanyUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getUnarchiveCompanyMutationKey = () => ['unarchiveCompany'] as const;
+
+export const getUnarchiveCompanyMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unarchiveCompany>>, TError,UnarchiveCompanyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof unarchiveCompany>>, TError,UnarchiveCompanyMutationVariables, TContext> => {
+
+const mutationKey = getUnarchiveCompanyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof unarchiveCompany>>, UnarchiveCompanyMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  unarchiveCompany(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UnarchiveCompanyMutationResult = NonNullable<Awaited<ReturnType<typeof unarchiveCompany>>>
+
+    export type UnarchiveCompanyMutationError = ErrorType<Problem>
+    export type UnarchiveCompanyMutationVariables = {id: string}
+
+    /** @summary Unarchive a company */
+export const useUnarchiveCompany = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unarchiveCompany>>, TError,UnarchiveCompanyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof unarchiveCompany>>,
+        TError,
+        UnarchiveCompanyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUnarchiveCompanyMutationOptions(options), queryClient);
+    }
+    export const getListGroupRoleAssignmentsUrl = (params?: ListGroupRoleAssignmentsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -499,3 +1293,123 @@ export const useUpdateGroupSettings = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getUpdateGroupSettingsMutationOptions(options), queryClient);
     }
+    export const getListGroupUsersUrl = (params?: ListGroupUsersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/group/users?${stringifiedParams}` : `/api/v1/group/users`
+}
+
+/**
+ * By name or email, ordered by name. Used to pick a Company Admin.
+ * @summary Search users across the group
+ */
+export const listGroupUsers = async (params?: ListGroupUsersParams, options?: Parameters<typeof apiFetch>[1]): Promise<UserList> => {
+
+  return apiFetch<UserList>(getListGroupUsersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListGroupUsersQueryKey = (params?: ListGroupUsersParams,) => {
+    return [
+    `/api/v1/group/users`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListGroupUsersQueryOptions = <TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(params?: ListGroupUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupUsers>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListGroupUsersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listGroupUsers>>> = ({ signal }) => listGroupUsers(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listGroupUsers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListGroupUsersQueryResult = NonNullable<Awaited<ReturnType<typeof listGroupUsers>>>
+export type ListGroupUsersQueryError = ErrorType<Problem>
+
+
+/**
+ * By name or email, ordered by name. Used to pick a Company Admin.
+ * @summary Search users across the group
+ */
+export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListGroupUsersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupUsers>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listGroupUsers>>,
+          TError,
+          Awaited<ReturnType<typeof listGroupUsers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * By name or email, ordered by name. Used to pick a Company Admin.
+ * @summary Search users across the group
+ */
+export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
+ params?: ListGroupUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupUsers>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listGroupUsers>>,
+          TError,
+          Awaited<ReturnType<typeof listGroupUsers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * By name or email, ordered by name. Used to pick a Company Admin.
+ * @summary Search users across the group
+ */
+export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
+ params?: ListGroupUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupUsers>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * By name or email, ordered by name. Used to pick a Company Admin.
+ * @summary Search users across the group
+ */
+export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
+ params?: ListGroupUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupUsers>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListGroupUsersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

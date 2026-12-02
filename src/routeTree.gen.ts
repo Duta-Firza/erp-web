@@ -19,6 +19,7 @@ import { Route as AppMoreRouteImport } from './routes/_app/more'
 import { Route as AppRequestsRouteImport } from './routes/_app/requests'
 import { Route as AppDevComponentsRouteImport } from './routes/_app/dev/components'
 import { Route as AppGroupIndexRouteImport } from './routes/_app/group/index'
+import { Route as AppGroupAdminsRouteImport } from './routes/_app/group/admins'
 import { Route as AppGroupSettingsRouteImport } from './routes/_app/group/settings'
 
 const AppRoute = AppRouteImport.update({
@@ -70,6 +71,11 @@ const AppGroupIndexRoute = AppGroupIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppGroupRouteRoute,
 } as any)
+const AppGroupAdminsRoute = AppGroupAdminsRouteImport.update({
+  id: '/admins',
+  path: '/admins',
+  getParentRoute: () => AppGroupRouteRoute,
+} as any)
 const AppGroupSettingsRoute = AppGroupSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/more': typeof AppMoreRoute
   '/requests': typeof AppRequestsRoute
   '/dev/components': typeof AppDevComponentsRoute
+  '/group/admins': typeof AppGroupAdminsRoute
   '/group/settings': typeof AppGroupSettingsRoute
   '/group/': typeof AppGroupIndexRoute
 }
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/requests': typeof AppRequestsRoute
   '/': typeof AppIndexRoute
   '/dev/components': typeof AppDevComponentsRoute
+  '/group/admins': typeof AppGroupAdminsRoute
   '/group/settings': typeof AppGroupSettingsRoute
   '/group': typeof AppGroupIndexRoute
 }
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/_app/requests': typeof AppRequestsRoute
   '/_app/': typeof AppIndexRoute
   '/_app/dev/components': typeof AppDevComponentsRoute
+  '/_app/group/admins': typeof AppGroupAdminsRoute
   '/_app/group/settings': typeof AppGroupSettingsRoute
   '/_app/group/': typeof AppGroupIndexRoute
 }
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/more'
     | '/requests'
     | '/dev/components'
+    | '/group/admins'
     | '/group/settings'
     | '/group/'
   fileRoutesByTo: FileRoutesByTo
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
     | '/requests'
     | '/'
     | '/dev/components'
+    | '/group/admins'
     | '/group/settings'
     | '/group'
   id:
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '/_app/requests'
     | '/_app/'
     | '/_app/dev/components'
+    | '/_app/group/admins'
     | '/_app/group/settings'
     | '/_app/group/'
   fileRoutesById: FileRoutesById
@@ -229,6 +241,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGroupIndexRouteImport
       parentRoute: typeof AppGroupRouteRoute
     }
+    '/_app/group/admins': {
+      id: '/_app/group/admins'
+      path: '/admins'
+      fullPath: '/group/admins'
+      preLoaderRoute: typeof AppGroupAdminsRouteImport
+      parentRoute: typeof AppGroupRouteRoute
+    }
     '/_app/group/settings': {
       id: '/_app/group/settings'
       path: '/settings'
@@ -240,11 +259,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppGroupRouteRouteChildren {
+  AppGroupAdminsRoute: typeof AppGroupAdminsRoute
   AppGroupSettingsRoute: typeof AppGroupSettingsRoute
   AppGroupIndexRoute: typeof AppGroupIndexRoute
 }
 
 const AppGroupRouteRouteChildren: AppGroupRouteRouteChildren = {
+  AppGroupAdminsRoute: AppGroupAdminsRoute,
   AppGroupSettingsRoute: AppGroupSettingsRoute,
   AppGroupIndexRoute: AppGroupIndexRoute,
 }

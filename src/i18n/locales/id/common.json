@@ -106,7 +106,11 @@
     "CONFLICT": "Data telah berubah. Muat ulang, lalu coba lagi.",
     "RATE_LIMITED": "Terlalu banyak permintaan. Silakan tunggu sebentar, lalu coba lagi.",
     "INTERNAL_ERROR": "Terjadi kesalahan pada server. Silakan coba lagi nanti.",
-    "SERVICE_UNAVAILABLE": "Layanan sedang tidak tersedia. Silakan coba lagi nanti."
+    "SERVICE_UNAVAILABLE": "Layanan sedang tidak tersedia. Silakan coba lagi nanti.",
+    "INVALID_CREDENTIALS": "Email atau kata sandi salah.",
+    "TOO_MANY_ATTEMPTS": "Terlalu banyak percobaan masuk. Silakan tunggu sebentar, lalu coba lagi.",
+    "ACCOUNT_DISABLED": "Akun Anda dinonaktifkan. Hubungi administrator.",
+    "ORIGIN_NOT_ALLOWED": "Permintaan ditolak karena berasal dari alamat yang tidak dikenal. Muat ulang halaman, lalu coba lagi."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

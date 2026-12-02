@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './support/test'
 
 // The More page shows whether the API answers, through the generated health query.
 test('shows the server as connected when the health check succeeds', async ({ page }) => {

@@ -6,6 +6,7 @@
       "buttons": "Buttons",
       "status": "Status",
       "cards": "Cards",
+      "avatars": "Avatars",
       "list": "List",
       "form": "Form",
       "states": "System states",
@@ -54,7 +55,9 @@
       "startError": "The start date must be in the future.",
       "reason": "Reason",
       "reasonHint": "Optional. Up to 500 characters.",
-      "submit": "Submit request"
+      "submit": "Submit request",
+      "password": "New password",
+      "showPassword": "Show password"
     },
     "empty": {
       "title": "No requests yet",

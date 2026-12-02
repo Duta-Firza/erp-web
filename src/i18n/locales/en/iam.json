@@ -1,0 +1,29 @@
+{
+  "login": {
+    "title": "Sign in",
+    "description": "Enter your account email and password.",
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "emailRequired": "Enter your email.",
+    "emailInvalid": "Enter a valid email address.",
+    "passwordRequired": "Enter your password.",
+    "tooManyAttemptsUntil": "Too many sign-in attempts. Please try again after {{time}}."
+  },
+  "logout": {
+    "action": "Sign out",
+    "confirmTitle": "Sign out of the app?",
+    "confirmDescription": "You will need to sign in again to use the app on this device.",
+    "done": "You have signed out."
+  },
+  "session": {
+    "expired": "Your session has ended. Please sign in again.",
+    "loadErrorTitle": "The app could not be loaded"
+  },
+  "account": {
+    "title": "Account",
+    "menu": "Account menu"
+  }
+}

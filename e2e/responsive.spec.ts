@@ -1,14 +1,20 @@
-import { expect, test } from '@playwright/test'
 import { appRoutes } from './routes'
 import { expectNoHorizontalOverflow } from './support/overflow'
+import { expect, test } from './support/test'
 
 // Runs once per viewport project (360, 768 and 1280 px wide).
 for (const route of appRoutes) {
-  test(`${route.name} (${route.path}) has no horizontal overflow`, async ({ page }, testInfo) => {
+  test(`${route.name} (${route.path}) has no horizontal overflow`, async ({
+    page,
+    api,
+  }, testInfo) => {
+    if (route.signedOut) api.signOut()
     await page.goto(route.path)
     await expect(page.getByRole('main')).toBeVisible()
     await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible()
-    await expect(page.getByRole('navigation', { name: 'Navigasi utama' })).toBeVisible()
+    if (!route.noShell) {
+      await expect(page.getByRole('navigation', { name: 'Navigasi utama' })).toBeVisible()
+    }
 
     await expectNoHorizontalOverflow(page)
 

@@ -8,9 +8,14 @@ export interface AppRoute {
   path: string
   /** The page's h1, in Indonesian (the default language). */
   heading: string
+  /** Opened without a session (for example the login page). Defaults to signed in. */
+  signedOut?: boolean
+  /** Rendered without the app shell, so there is no primary navigation. */
+  noShell?: boolean
 }
 
 export const appRoutes: readonly AppRoute[] = [
+  { name: 'login', path: '/login', heading: 'Masuk', signedOut: true, noShell: true },
   { name: 'home', path: '/', heading: 'Beranda' },
   { name: 'attendance', path: '/attendance', heading: 'Absensi' },
   { name: 'requests', path: '/requests', heading: 'Pengajuan' },

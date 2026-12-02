@@ -1,11 +1,12 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
 import { appRoutes } from './routes'
+import { expect, test } from './support/test'
 
 // WCAG 2.2 AA (including colour contrast) on every route, in both themes, at every width.
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const route of appRoutes) {
-    test(`${route.name} meets WCAG AA in the ${colorScheme} theme`, async ({ page }) => {
+    test(`${route.name} meets WCAG AA in the ${colorScheme} theme`, async ({ page, api }) => {
+      if (route.signedOut) api.signOut()
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
       await page.goto(route.path)
       await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible()

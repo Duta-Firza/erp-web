@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { PanelLeftCloseIcon, PanelLeftOpenIcon } from 'lucide-react'
-import { useId } from 'react'
+import { type ReactNode, useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { NavGroupId, NavItem } from '@/app/navigation'
 import { BrandMark } from '@/components/brand-mark'
@@ -15,6 +15,8 @@ interface SidebarProps {
   /** Expanded over the content (tablet) rather than beside it (desktop). */
   overlay: boolean
   onToggle: () => void
+  /** The signed-in user's menu, above the collapse toggle. */
+  account?: (props: { expanded: boolean }) => ReactNode
 }
 
 function groupItems(items: readonly NavItem[]) {
@@ -31,7 +33,7 @@ function groupItems(items: readonly NavItem[]) {
  * Tablet and desktop primary navigation (>= 768px). Tablet shows the icon rail, which expands over
  * the content; desktop shows the grouped sidebar, which collapses to the rail.
  */
-export function Sidebar({ items, expanded, overlay, onToggle }: SidebarProps) {
+export function Sidebar({ items, expanded, overlay, onToggle, account }: SidebarProps) {
   const { t } = useTranslation()
   const navId = useId()
   const groupLabelId = useId()
@@ -83,7 +85,8 @@ export function Sidebar({ items, expanded, overlay, onToggle }: SidebarProps) {
         ))}
       </nav>
 
-      <div className={cn('shrink-0 border-t p-3', !expanded && 'flex justify-center')}>
+      <div className={cn('flex shrink-0 flex-col gap-1 border-t p-3', !expanded && 'items-center')}>
+        {account?.({ expanded })}
         <Button
           type="button"
           variant="ghost"

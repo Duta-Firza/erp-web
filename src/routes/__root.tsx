@@ -3,12 +3,14 @@ import { Devtools } from '@/app/devtools'
 import { NotFoundPage } from '@/app/not-found-page'
 import type { RouterContext } from '@/app/router-context'
 import { AppShell } from '@/components/shell/app-shell'
+import { SessionExpiryHandler } from '@/modules/iam/session-expiry-handler'
+import { UserMenu } from '@/modules/iam/user-menu'
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootLayout,
   // Unknown URLs keep the navigation, so the user can always get back.
   notFoundComponent: () => (
-    <AppShell>
+    <AppShell account={({ expanded }) => <UserMenu expanded={expanded} />}>
       <NotFoundPage />
     </AppShell>
   ),
@@ -17,6 +19,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function RootLayout() {
   return (
     <>
+      <SessionExpiryHandler />
       <Outlet />
       <Devtools />
     </>

@@ -29,10 +29,12 @@ import type {
   CompanyRoleAssignment,
   CompanyRoleAssignmentList,
   CompanyRoleList,
+  CompanySettings,
   CreateCompanyRoleAssignmentRequest,
   ListAuditLogsParams,
   ListRoleAssignmentsParams,
-  Problem
+  Problem,
+  UpdateCompanySettingsRequest
 } from '../../model';
 
 import { apiFetch } from '../../../client';
@@ -411,7 +413,182 @@ export function useGetCompany<TData = Awaited<ReturnType<typeof getCompany>>, TE
 
 
 
-export const getListRoleAssignmentsUrl = (params?: ListRoleAssignmentsParams,) => {
+export const getGetCompanySettingsUrl = () => {
+
+
+
+
+  return `/api/v1/company-settings`
+}
+
+/**
+ * @summary Read the active company's settings
+ */
+export const getCompanySettings = async ( options?: Parameters<typeof apiFetch>[1]): Promise<CompanySettings> => {
+
+  return apiFetch<CompanySettings>(getGetCompanySettingsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCompanySettingsQueryKey = () => {
+    return [
+    `/api/v1/company-settings`
+    ] as const;
+    }
+
+
+export const getGetCompanySettingsQueryOptions = <TData = Awaited<ReturnType<typeof getCompanySettings>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompanySettings>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCompanySettingsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCompanySettings>>> = ({ signal }) => getCompanySettings({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCompanySettings>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCompanySettingsQueryResult = NonNullable<Awaited<ReturnType<typeof getCompanySettings>>>
+export type GetCompanySettingsQueryError = ErrorType<Problem>
+
+
+/** @summary Read the active company's settings */
+export function useGetCompanySettings<TData = Awaited<ReturnType<typeof getCompanySettings>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompanySettings>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCompanySettings>>,
+          TError,
+          Awaited<ReturnType<typeof getCompanySettings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read the active company's settings */
+export function useGetCompanySettings<TData = Awaited<ReturnType<typeof getCompanySettings>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompanySettings>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCompanySettings>>,
+          TError,
+          Awaited<ReturnType<typeof getCompanySettings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read the active company's settings */
+export function useGetCompanySettings<TData = Awaited<ReturnType<typeof getCompanySettings>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompanySettings>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read the active company's settings */
+export function useGetCompanySettings<TData = Awaited<ReturnType<typeof getCompanySettings>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompanySettings>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCompanySettingsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getUpdateCompanySettingsUrl = () => {
+
+
+
+
+  return `/api/v1/company-settings`
+}
+
+/**
+ * Work week, timezone and default language. A timezone change affects future computations only and is audited as a company update.
+ * @summary Update the active company's settings
+ */
+export const updateCompanySettings = async (updateCompanySettingsRequest: UpdateCompanySettingsRequest, options?: Parameters<typeof apiFetch>[1]): Promise<CompanySettings> => {
+
+  return apiFetch<CompanySettings>(getUpdateCompanySettingsUrl(),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateCompanySettingsRequest)
+  }
+);}
+
+
+
+
+
+export const getUpdateCompanySettingsMutationKey = () => ['updateCompanySettings'] as const;
+
+export const getUpdateCompanySettingsMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCompanySettings>>, TError,UpdateCompanySettingsMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateCompanySettings>>, TError,UpdateCompanySettingsMutationVariables, TContext> => {
+
+const mutationKey = getUpdateCompanySettingsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateCompanySettings>>, UpdateCompanySettingsMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  updateCompanySettings(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateCompanySettingsMutationResult = NonNullable<Awaited<ReturnType<typeof updateCompanySettings>>>
+    export type UpdateCompanySettingsMutationBody = UpdateCompanySettingsRequest
+    export type UpdateCompanySettingsMutationError = ErrorType<Problem>
+    export type UpdateCompanySettingsMutationVariables = {data: UpdateCompanySettingsRequest}
+
+    /**
+ * Work week, timezone and default language. A timezone change affects future computations only and is audited as a company update.
+ * @summary Update the active company's settings
+ */
+export const useUpdateCompanySettings = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCompanySettings>>, TError,UpdateCompanySettingsMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateCompanySettings>>,
+        TError,
+        UpdateCompanySettingsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateCompanySettingsMutationOptions(options), queryClient);
+    }
+    export const getListRoleAssignmentsUrl = (params?: ListRoleAssignmentsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {

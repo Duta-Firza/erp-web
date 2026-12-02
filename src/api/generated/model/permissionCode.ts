@@ -18,6 +18,8 @@ export const PermissionCode = {
   orgcompanycreate: 'org.company.create',
   orgcompanyread: 'org.company.read',
   orgcompanyupdate: 'org.company.update',
+  orgcompany_settingsread: 'org.company_settings.read',
+  orgcompany_settingsupdate: 'org.company_settings.update',
   orggroup_settingsread: 'org.group_settings.read',
   orggroup_settingsupdate: 'org.group_settings.update',
   platformaudit_logread: 'platform.audit_log.read',

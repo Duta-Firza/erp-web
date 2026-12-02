@@ -231,5 +231,14 @@
       "7": "Sunday"
     },
     "range": "{{from}}–{{to}}"
+  },
+  "map": {
+    "attribution": "OpenStreetMap contributors",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "offlineTitle": "The map is not available offline",
+    "offline": "The map will come back once the device is online.",
+    "offlinePick": "You can still enter the coordinates by hand.",
+    "tilesFailed": "Parts of the map could not be loaded. Check your connection."
   }
 }

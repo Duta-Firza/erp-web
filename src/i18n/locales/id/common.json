@@ -231,5 +231,14 @@
       "7": "Minggu"
     },
     "range": "{{from}}–{{to}}"
+  },
+  "map": {
+    "attribution": "kontributor OpenStreetMap",
+    "zoomIn": "Perbesar peta",
+    "zoomOut": "Perkecil peta",
+    "offlineTitle": "Peta tidak tersedia saat offline",
+    "offline": "Peta akan tampil kembali setelah perangkat terhubung.",
+    "offlinePick": "Anda tetap dapat mengisi koordinat secara manual.",
+    "tilesFailed": "Sebagian peta tidak dapat dimuat. Periksa koneksi Anda."
   }
 }

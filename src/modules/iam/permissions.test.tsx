@@ -46,12 +46,14 @@ describe('role-aware navigation', () => {
       'approvals',
       'companyProfile',
       'companyAccess',
+      'companyAudit',
       'groupArea',
       'more',
     ])
     expect(idsOf(groupNavItems(meFixtures.superAdmin))).toEqual([
       'groupCompanies',
       'groupAdmins',
+      'groupAudit',
       'groupSettings',
       'backToApp',
     ])
@@ -81,6 +83,7 @@ describe('role-aware navigation', () => {
       'approvals',
       'companyProfile',
       'companyAccess',
+      'companyAudit',
       'more',
     ])
   })

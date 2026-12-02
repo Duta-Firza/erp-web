@@ -6,6 +6,7 @@ import {
   BuildingIcon,
   ClipboardListIcon,
   ClockIcon,
+  HistoryIcon,
   HouseIcon,
   KeyRoundIcon,
   ListChecksIcon,
@@ -25,10 +26,12 @@ export type NavItemId =
   | 'approvals'
   | 'companyProfile'
   | 'companyAccess'
+  | 'companyAudit'
   | 'more'
   | 'groupArea'
   | 'groupCompanies'
   | 'groupAdmins'
+  | 'groupAudit'
   | 'groupSettings'
   | 'backToApp'
 export type NavGroupId = 'main' | 'company' | 'admin' | 'group' | 'account'
@@ -41,7 +44,14 @@ type CompanyPath =
   | '/$company/more'
   | '/$company/settings/company'
   | '/$company/settings/access'
-type PlainPath = '/' | '/group' | '/group/companies' | '/group/admins' | '/group/settings'
+  | '/$company/settings/audit'
+type PlainPath =
+  | '/'
+  | '/group'
+  | '/group/companies'
+  | '/group/admins'
+  | '/group/audit'
+  | '/group/settings'
 
 interface NavItemBase {
   id: NavItemId
@@ -107,6 +117,14 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     permission: 'iam.role_assignment.read',
     desktopOnly: true,
   },
+  {
+    id: 'companyAudit',
+    to: '/$company/settings/audit',
+    icon: HistoryIcon,
+    group: 'company',
+    permission: 'platform.audit_log.read',
+    desktopOnly: true,
+  },
   { id: 'more', to: '/$company/more', icon: MenuIcon, group: 'account' },
 ]
 
@@ -125,6 +143,13 @@ const groupNavDefinitions: readonly GroupNavDefinition[] = [
     icon: ShieldCheckIcon,
     group: 'group',
     permission: 'iam.group_role_assignment.manage',
+  },
+  {
+    id: 'groupAudit',
+    to: '/group/audit',
+    icon: HistoryIcon,
+    group: 'group',
+    permission: 'platform.audit_log.read',
   },
   {
     id: 'groupSettings',

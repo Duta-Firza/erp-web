@@ -1,5 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Building2Icon, BuildingIcon, InfoIcon, KeyRoundIcon, LayoutGridIcon } from 'lucide-react'
+import {
+  Building2Icon,
+  BuildingIcon,
+  HistoryIcon,
+  InfoIcon,
+  KeyRoundIcon,
+  LayoutGridIcon,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { showcaseEnabled } from '@/app/dev/showcase'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -27,7 +34,8 @@ function MorePage() {
   const company = me?.companies.find((candidate) => candidate.code.toLowerCase() === code)
   const companyProfile = company && can(me, 'org.company.read', company.id)
   const companyAccess = company && can(me, 'iam.role_assignment.read', company.id)
-  const companyLinks = companyProfile || companyAccess
+  const companyAudit = company && can(me, 'platform.audit_log.read', company.id)
+  const companyLinks = companyProfile || companyAccess || companyAudit
 
   return (
     <>
@@ -55,6 +63,15 @@ function MorePage() {
                   title={t('nav.items.companyAccess')}
                   description={t('pages.more.companyAccessDescription')}
                   to="/$company/settings/access"
+                  params={{ company: code }}
+                />
+              )}
+              {companyAudit && (
+                <ListItem
+                  leading={<HistoryIcon />}
+                  title={t('nav.items.companyAudit')}
+                  description={t('pages.more.companyAuditDescription')}
+                  to="/$company/settings/audit"
                   params={{ company: code }}
                 />
               )}

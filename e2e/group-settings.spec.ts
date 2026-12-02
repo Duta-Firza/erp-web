@@ -29,8 +29,7 @@ test('a super admin renames the group and sees the new name on the login page', 
   page,
   api,
 }) => {
-  await page.goto('/group')
-  await expect(page).toHaveURL('/group/settings')
+  await page.goto('/group/settings')
   const name = page.getByLabel(/^Nama grup/)
   await expect(name).toHaveValue('Duta Firza Group')
 
@@ -68,7 +67,7 @@ test('the group area is reachable from the app and has a way back', async ({ pag
     await page.goto('/')
     await page.locator('aside').getByRole('link', { name: 'Kelola grup' }).click()
   }
-  await expect(page.getByRole('heading', { level: 1, name: 'Pengaturan grup' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Admin grup' })).toBeVisible()
 
   await page
     .getByRole('navigation', { name: 'Navigasi utama' })

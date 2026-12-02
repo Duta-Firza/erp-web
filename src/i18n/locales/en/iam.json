@@ -25,5 +25,28 @@
   "account": {
     "title": "Account",
     "menu": "Account menu"
+  },
+  "groupAdmins": {
+    "title": "Group admins",
+    "description": "People who hold the Group Super Admin role and can manage the whole platform.",
+    "add": "Add admin",
+    "addTitle": "Add a Group Super Admin",
+    "addDescription": "Choose the user who will be able to manage the whole group and its companies.",
+    "alreadyAdmin": "Already an admin",
+    "added": "{{name}} is now a Group Super Admin.",
+    "remove": "Remove role",
+    "removeLabel": "Remove the role from {{name}}",
+    "removeTitle": "Remove the Group Super Admin role?",
+    "removeDescription": "{{name}} will no longer be able to manage the group and its companies.",
+    "removeSelfDescription": "You will lose access to the group area.",
+    "removed": "The Group Super Admin role was removed from {{name}}.",
+    "lastAdmin": "The group needs at least one Group Super Admin, so the last admin cannot be removed.",
+    "empty": "There is no Group Super Admin yet.",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "since": "Since",
+      "actions": "Actions"
+    }
   }
 }

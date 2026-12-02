@@ -5,12 +5,14 @@
  */
 import {
   type Branding,
+  type GroupRoleAssignment,
   type GroupSettings,
   type MeCompany,
   type MeResponse,
   PermissionCode,
   type Problem,
   type RoleCode,
+  type UserRef,
 } from '../../api/generated/model'
 
 export const ids = {
@@ -135,4 +137,37 @@ export const groupSettingsFixture: GroupSettings = {
   defaultLocale: 'id',
   updatedAt: '2026-12-01T02:30:00Z',
   updatedBy: null,
+}
+
+/** Users of the group, as `/group/users` lists them. */
+export const userFixtures = {
+  superAdmin: {
+    id: ids.superAdmin,
+    email: 'admin@example.test',
+    fullName: 'Admin Grup',
+    status: 'active',
+  },
+  companyAdmin: {
+    id: ids.companyAdmin,
+    email: 'siti@example.test',
+    fullName: 'Siti Rahma',
+    status: 'active',
+  },
+  employee: {
+    id: ids.employee,
+    email: 'budi@example.test',
+    fullName: 'Budi Santoso',
+    status: 'active',
+  },
+} satisfies Record<string, UserRef>
+
+/** A Group Super Admin role assignment. */
+export function superAdminAssignment(user: UserRef, id: string): GroupRoleAssignment {
+  return {
+    id,
+    roleCode: 'group_super_admin',
+    user,
+    createdAt: '2026-12-01T02:00:00Z',
+    createdBy: null,
+  }
 }

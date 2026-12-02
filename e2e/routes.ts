@@ -21,6 +21,7 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'requests', path: '/requests', heading: 'Pengajuan' },
   { name: 'approvals', path: '/approvals', heading: 'Persetujuan' },
   { name: 'more', path: '/more', heading: 'Lainnya' },
+  { name: 'group-admins', path: '/group/admins', heading: 'Admin grup' },
   { name: 'group-settings', path: '/group/settings', heading: 'Pengaturan grup' },
   // Development showcase; enabled in the e2e build (VITE_ENABLE_SHOWCASE=true).
   { name: 'dev-components', path: '/dev/components', heading: 'Galeri komponen' },

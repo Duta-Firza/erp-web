@@ -9,6 +9,7 @@ import {
   ListChecksIcon,
   MenuIcon,
   SettingsIcon,
+  ShieldCheckIcon,
 } from 'lucide-react'
 import type { MeResponse, PermissionCode } from '@/api/generated/model'
 import { can, hasGroupArea } from '@/modules/iam/permissions'
@@ -21,13 +22,22 @@ export type NavItemId =
   | 'approvals'
   | 'more'
   | 'groupArea'
+  | 'groupAdmins'
   | 'groupSettings'
   | 'backToApp'
 export type NavGroupId = 'main' | 'group' | 'account'
 
 export interface NavItem {
   id: NavItemId
-  to: '/' | '/attendance' | '/requests' | '/approvals' | '/more' | '/group' | '/group/settings'
+  to:
+    | '/'
+    | '/attendance'
+    | '/requests'
+    | '/approvals'
+    | '/more'
+    | '/group'
+    | '/group/admins'
+    | '/group/settings'
   icon: LucideIcon
   /** Sidebar group on tablet and desktop. */
   group: NavGroupId
@@ -72,6 +82,13 @@ export const appNavItems: readonly NavItem[] = [
 
 /** The group area's navigation (`/group/...`), for group admins. */
 export const groupNavItems: readonly NavItem[] = [
+  {
+    id: 'groupAdmins',
+    to: '/group/admins',
+    icon: ShieldCheckIcon,
+    group: 'group',
+    permission: 'iam.group_role_assignment.manage',
+  },
   {
     id: 'groupSettings',
     to: '/group/settings',

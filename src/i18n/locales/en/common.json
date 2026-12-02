@@ -22,7 +22,8 @@
       "more": "More",
       "groupArea": "Group admin",
       "groupSettings": "Settings",
-      "backToApp": "App"
+      "backToApp": "App",
+      "groupAdmins": "Admins"
     }
   },
   "pages": {
@@ -68,7 +69,10 @@
     "noAccessDescription": "You do not have access to this page. Contact your administrator if you need it.",
     "offlineTitle": "You are offline",
     "offlineDescription": "The data will load once the device is back online.",
-    "lastUpdated": "Last changed {{date}}"
+    "lastUpdated": "Last changed {{date}}",
+    "you": "You",
+    "userDisabled": "Disabled",
+    "since": "Since {{date}}"
   },
   "actions": {
     "back": "Back",
@@ -79,7 +83,9 @@
     "retry": "Try again",
     "save": "Save",
     "saving": "Saving…",
-    "backToApp": "Back to the app"
+    "backToApp": "Back to the app",
+    "loadMore": "Load more",
+    "search": "Search"
   },
   "form": {
     "required": "required"
@@ -123,7 +129,12 @@
     "INVALID_CREDENTIALS": "The email or password is incorrect.",
     "TOO_MANY_ATTEMPTS": "Too many sign-in attempts. Please wait a moment, then try again.",
     "ACCOUNT_DISABLED": "Your account is disabled. Contact your administrator.",
-    "ORIGIN_NOT_ALLOWED": "The request was refused because it came from an unknown address. Reload the page, then try again."
+    "ORIGIN_NOT_ALLOWED": "The request was refused because it came from an unknown address. Reload the page, then try again.",
+    "LAST_SUPER_ADMIN": "The last Group Super Admin cannot be removed. Add another admin first.",
+    "LAST_COMPANY_ADMIN": "The last Company Admin cannot be removed. Add another admin first.",
+    "ROLE_ALREADY_ASSIGNED": "This user already holds that role.",
+    "USER_NOT_FOUND": "The user was not found.",
+    "USER_NOT_MEMBER": "This user is not a member of the company."
   },
   "notFound": {
     "title": "Page not found",
@@ -140,5 +151,11 @@
     "Asia/Jakarta": "WIB (Asia/Jakarta)",
     "Asia/Makassar": "WITA (Asia/Makassar)",
     "Asia/Jayapura": "WIT (Asia/Jayapura)"
+  },
+  "userSearch": {
+    "label": "Search users",
+    "placeholder": "Name or email",
+    "empty": "No matching users.",
+    "results": "Search results"
   }
 }

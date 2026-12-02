@@ -46,6 +46,7 @@ describe('role-aware navigation', () => {
       'more',
     ])
     expect(idsOf(navItemsFor('group', meFixtures.superAdmin))).toEqual([
+      'groupAdmins',
       'groupSettings',
       'backToApp',
     ])

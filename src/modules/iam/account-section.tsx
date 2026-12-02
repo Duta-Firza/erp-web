@@ -1,4 +1,5 @@
-import { LogOutIcon } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { KeyRoundIcon, LogOutIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Avatar } from '@/components/avatar'
@@ -7,7 +8,10 @@ import { Card, CardContent } from '@/components/ui/card'
 import { useMe } from './session'
 import { SignOutConfirm } from './sign-out'
 
-/** The More page's account card: who is signed in, and "Sign out" with a confirmation. */
+/**
+ * The More page's account card: who is signed in, "Change password" (IAM-02) and "Sign out" with a
+ * confirmation.
+ */
 export function AccountSection() {
   const { t } = useTranslation('iam')
   const me = useMe()
@@ -29,15 +33,23 @@ export function AccountSection() {
               <p className="truncate text-sm text-muted-foreground">{email}</p>
             </div>
           </div>
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full md:w-fit"
-            onClick={() => setConfirmOpen(true)}
-          >
-            <LogOutIcon aria-hidden="true" />
-            {t('logout.action')}
-          </Button>
+          <div className="grid gap-2 md:flex md:flex-wrap">
+            <Button variant="outline" className="w-full md:w-fit" asChild>
+              <Link to="/account/password">
+                <KeyRoundIcon aria-hidden="true" />
+                {t('changePassword.title')}
+              </Link>
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full md:w-fit"
+              onClick={() => setConfirmOpen(true)}
+            >
+              <LogOutIcon aria-hidden="true" />
+              {t('logout.action')}
+            </Button>
+          </div>
         </CardContent>
       </Card>
       <SignOutConfirm open={confirmOpen} onOpenChange={setConfirmOpen} />

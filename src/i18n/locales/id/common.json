@@ -219,7 +219,10 @@
     "PERSON_DATA_LOCKED": "Data pribadi ini dikelola oleh pemilik akun dan tidak dapat diubah di sini.",
     "WORK_LOCATION_NOT_FOUND": "Lokasi kerja tidak ditemukan.",
     "WORK_LOCATION_ARCHIVED": "Lokasi kerja ini diarsipkan. Pilih lokasi yang aktif.",
-    "DEPARTMENT_HEAD_INVALID": "Kepala departemen harus pegawai aktif perusahaan ini."
+    "DEPARTMENT_HEAD_INVALID": "Kepala departemen harus pegawai aktif perusahaan ini.",
+    "TOKEN_INVALID": "Tautan tidak berlaku lagi. Minta tautan baru.",
+    "CURRENT_PASSWORD_INVALID": "Kata sandi saat ini salah.",
+    "PASSWORD_POLICY_VIOLATED": "Kata sandi baru belum memenuhi syarat."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

@@ -16,6 +16,27 @@ export interface AppRoute {
 
 export const appRoutes: readonly AppRoute[] = [
   { name: 'login', path: '/login', heading: 'Masuk', signedOut: true, noShell: true },
+  {
+    name: 'forgot-password',
+    path: '/forgot-password',
+    heading: 'Lupa kata sandi',
+    signedOut: true,
+    noShell: true,
+  },
+  {
+    name: 'reset-password',
+    path: '/reset-password#token=e2e-reset-token',
+    heading: 'Atur ulang kata sandi',
+    signedOut: true,
+    noShell: true,
+  },
+  {
+    name: 'reset-password-no-token',
+    path: '/reset-password',
+    heading: 'Atur ulang kata sandi',
+    signedOut: true,
+    noShell: true,
+  },
   // The default persona (Group Super Admin) has several companies: `/` is the company picker.
   { name: 'company-picker', path: '/', heading: 'Pilih perusahaan' },
   { name: 'home', path: '/df', heading: 'Beranda' },
@@ -23,6 +44,7 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'requests', path: '/df/requests', heading: 'Pengajuan' },
   { name: 'approvals', path: '/df/approvals', heading: 'Persetujuan' },
   { name: 'more', path: '/df/more', heading: 'Lainnya' },
+  { name: 'change-password', path: '/account/password', heading: 'Ubah kata sandi' },
   { name: 'my-employment', path: '/df18/more/employment', heading: 'Data kepegawaian saya' },
   { name: 'my-employment-none', path: '/df/more/employment', heading: 'Data kepegawaian saya' },
   { name: 'people', path: '/df/people', heading: 'Pegawai' },

@@ -14,6 +14,8 @@ interface FormFieldProps {
   required?: boolean
   /** Defaults to a generated id. */
   id?: string
+  /** IDs of more help next to the field (for example a password checklist), read with it. */
+  describedBy?: string
   /** One control: Input, Textarea or NativeSelect. It receives the id and ARIA attributes. */
   children: ReactElement
   className?: string
@@ -30,6 +32,7 @@ export function FormField({
   error,
   required,
   id,
+  describedBy: extraDescribedBy,
   children,
   className,
 }: FormFieldProps) {
@@ -38,7 +41,8 @@ export function FormField({
   const fieldId = id ?? generatedId
   const descriptionId = description ? `${fieldId}-description` : undefined
   const errorId = error ? `${fieldId}-error` : undefined
-  const describedBy = [descriptionId, errorId].filter(Boolean).join(' ') || undefined
+  const describedBy =
+    [descriptionId, extraDescribedBy, errorId].filter(Boolean).join(' ') || undefined
 
   return (
     <div className={cn('grid gap-2', className)} data-invalid={error ? true : undefined}>

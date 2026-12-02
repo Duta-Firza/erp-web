@@ -219,7 +219,10 @@
     "PERSON_DATA_LOCKED": "The account owner manages this person data; it cannot be changed here.",
     "WORK_LOCATION_NOT_FOUND": "The work location was not found.",
     "WORK_LOCATION_ARCHIVED": "This work location is archived. Choose an active location.",
-    "DEPARTMENT_HEAD_INVALID": "The department head must be an active employee of this company."
+    "DEPARTMENT_HEAD_INVALID": "The department head must be an active employee of this company.",
+    "TOKEN_INVALID": "This link no longer works. Request a new one.",
+    "CURRENT_PASSWORD_INVALID": "The current password is wrong.",
+    "PASSWORD_POLICY_VIOLATED": "The new password does not meet the requirements."
   },
   "notFound": {
     "title": "Page not found",

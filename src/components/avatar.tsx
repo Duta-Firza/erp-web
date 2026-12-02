@@ -23,6 +23,11 @@ interface AvatarProps {
   name: string
   /** An image (photo or logo). Falls back to the initials when missing or broken. */
   src?: string | null
+  /**
+   * Called once when the image fails to load. Presigned image URLs (PLT-02) expire after five
+   * minutes: refetch the data that carries the URL here, and the new URL is tried again.
+   */
+  onImageError?: () => void
   /** Overrides the initials, for example a company code. */
   initials?: string
   /** A brand colour (`#RRGGBB`) shown as a ring: an identity cue only, never a fill. */
@@ -37,14 +42,16 @@ interface AvatarProps {
 export function Avatar({
   name,
   src,
+  onImageError,
   initials,
   ringColor,
   size = 'md',
   decorative = false,
   className,
 }: AvatarProps) {
-  const [broken, setBroken] = useState(false)
-  const showImage = Boolean(src) && !broken
+  // The URL that failed, so a new URL (for example a refreshed presigned one) is tried again.
+  const [brokenSrc, setBrokenSrc] = useState<string | null>(null)
+  const showImage = Boolean(src) && src !== brokenSrc
   // The whole avatar is one image named after its owner, unless it only decorates a visible name.
   const a11y = decorative
     ? ({ 'aria-hidden': true } as const)
@@ -68,7 +75,10 @@ export function Avatar({
           src={src ?? undefined}
           alt=""
           className="size-full object-cover"
-          onError={() => setBroken(true)}
+          onError={() => {
+            setBrokenSrc(src ?? null)
+            onImageError?.()
+          }}
         />
       ) : (
         <span aria-hidden="true">{initials ?? initialsOf(name)}</span>

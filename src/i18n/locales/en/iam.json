@@ -10,7 +10,9 @@
     "emailRequired": "Enter your email.",
     "emailInvalid": "Enter a valid email address.",
     "passwordRequired": "Enter your password.",
-    "tooManyAttemptsUntil": "Too many sign-in attempts. Please try again after {{time}}."
+    "tooManyAttemptsUntil": "Too many sign-in attempts. Please try again after {{time}}.",
+    "forgotPassword": "Forgot your password?",
+    "passwordResetNotice": "Your password has been reset. Sign in with your new password."
   },
   "logout": {
     "action": "Sign out",
@@ -87,5 +89,58 @@
       "hr_admin": "Manages employees, attendance and leave."
     },
     "held": "Held"
+  },
+  "passwordPolicy": {
+    "label": "Password requirements",
+    "minLength": "At least {{count}} characters",
+    "notEmail": "Not the same as your email address",
+    "notCommon": "Not a commonly used password",
+    "met": "met",
+    "unmet": "not met yet"
+  },
+  "newPassword": {
+    "password": "New password",
+    "confirm": "Repeat the new password",
+    "show": "Show the new password",
+    "showConfirm": "Show the repeated password",
+    "required": "Enter a new password.",
+    "confirmRequired": "Repeat the new password.",
+    "mismatch": "The two passwords do not match.",
+    "tooShort": "The password must have at least {{count}} characters.",
+    "tooLong": "The password must have at most {{count}} characters.",
+    "sameAsEmail": "The password must not be your email address.",
+    "tooCommon": "This password is too common. Choose another one.",
+    "policy": "The password does not meet the requirements."
+  },
+  "forgotPassword": {
+    "title": "Forgot password",
+    "description": "Enter your account email. We will send you a link to reset your password.",
+    "submit": "Send link",
+    "submitting": "Sending…",
+    "sentTitle": "Check your email",
+    "sentDescription": "If {{email}} is registered, we have sent a link to reset your password. The link is valid for 30 minutes.",
+    "sentHint": "No email? Check your spam folder, or try again in a few minutes.",
+    "tryAgain": "Use another email",
+    "backToLogin": "Back to sign in"
+  },
+  "resetPassword": {
+    "title": "Reset password",
+    "description": "Create a new password for your account.",
+    "submit": "Save password",
+    "submitting": "Saving…",
+    "invalidTitle": "This link no longer works",
+    "invalidDescription": "The link has expired, has been used, or is not valid. Request a new link to reset your password.",
+    "missingTitle": "The link is incomplete",
+    "missingDescription": "Open the link from your email again, or request a new one.",
+    "requestNew": "Request a new link"
+  },
+  "changePassword": {
+    "title": "Change password",
+    "description": "Change the password you use to sign in.",
+    "current": "Current password",
+    "showCurrent": "Show the current password",
+    "currentRequired": "Enter your current password.",
+    "sessionsHint": "After the change you stay signed in on this device and are signed out on other devices.",
+    "saved": "Your password has been changed. Other devices have been signed out."
   }
 }

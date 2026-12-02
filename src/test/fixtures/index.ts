@@ -22,6 +22,7 @@ export const ids = {
   superAdmin: '01938000-0000-7000-8000-000000000001',
   companyAdmin: '01938000-0000-7000-8000-000000000002',
   employee: '01938000-0000-7000-8000-000000000003',
+  member: '01938000-0000-7000-8000-000000000004',
   df: '01938000-0000-7000-8000-0000000000d1',
   df18: '01938000-0000-7000-8000-0000000000d2',
   dft: '01938000-0000-7000-8000-0000000000d3',
@@ -97,6 +98,19 @@ export const meFixtures = {
         companyAdminPermissions,
       ),
     ],
+  },
+  /** A member of DF18 without any role (an employee once PPL-01 exists). */
+  member: {
+    user: {
+      id: ids.member,
+      email: 'rina@example.test',
+      fullName: 'Rina Wulandari',
+      locale: 'id',
+      avatarUrl: null,
+    },
+    groupRoles: [],
+    groupPermissions: [],
+    companies: [company(ids.df18, 'DF18', 'Duta Firza 18', '#16a34a', [], [])],
   },
   /** A user with no roles and no company yet. */
   employee: {

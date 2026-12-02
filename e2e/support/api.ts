@@ -22,6 +22,7 @@ import type {
 } from '../../src/api/generated/model'
 import {
   companyAdmin,
+  companyAdminPermissions,
   companyFixtures,
   companySummary,
   groupSettingsFixture,
@@ -85,6 +86,10 @@ function compile(path: string): { pattern: RegExp; keys: string[] } {
 export class MockApi {
   /** The signed-in user, or `null` for no session (`/me` answers 401). */
   me: MeResponse | null = meFixtures.superAdmin
+  /** The accounts that can sign in, by email. Company Admin assignments update them. */
+  accounts: Record<string, MeResponse> = Object.fromEntries(
+    Object.values(meFixtures).map((account) => [account.user.email, structuredClone(account)]),
+  )
   /** The group settings (ORG-01); `/branding` is derived from them. */
   groupSettings: GroupSettings = { ...groupSettingsFixture }
   /** Users of the group (`/group/users`). */
@@ -107,9 +112,7 @@ export class MockApi {
     )
     this.on('POST', '/api/v1/auth/login', ({ body }) => {
       const { email, password } = body as LoginRequest
-      const account = Object.values(meFixtures).find(
-        (candidate) => candidate.user.email === email.trim().toLowerCase(),
-      )
+      const account = this.accounts[email.trim().toLowerCase()]
       if (!account || password !== MOCK_PASSWORD) return problemResponse(401, 'INVALID_CREDENTIALS')
       this.me = account
       return { json: { user: account.user } satisfies LoginResponse }
@@ -144,6 +147,7 @@ export class MockApi {
     )
     this.registerGroupAdmins()
     this.registerCompanies()
+    this.registerTenant()
   }
 
   private registerGroupAdmins(): void {
@@ -185,6 +189,39 @@ export class MockApi {
         return { json: { data, nextCursor: null } satisfies UserList }
       }),
     )
+  }
+
+  private registerTenant(): void {
+    this.on('GET', '/api/v1/company', ({ request }) => {
+      if (!this.me) return problemResponse(401, 'UNAUTHENTICATED')
+      const companyId = request.headers()['x-company-id']
+      if (!companyId) return problemResponse(403, 'TENANT_REQUIRED')
+      const member = this.me.companies.find((company) => company.id === companyId)
+      const company = this.companies.find((candidate) => candidate.id === companyId)
+      if (!member || !company) return problemResponse(403, 'TENANT_FORBIDDEN')
+      return { json: company satisfies Company }
+    })
+  }
+
+  /** Mirrors a Company Admin assignment into the account's /me, as the API does. */
+  private syncCompanyAdmin(userId: string, companyId: string, assigned: boolean): void {
+    const account = Object.values(this.accounts).find((candidate) => candidate.user.id === userId)
+    const company = this.companies.find((candidate) => candidate.id === companyId)
+    if (!account || !company) return
+    const existing = account.companies.find((candidate) => candidate.id === companyId)
+    if (assigned && !existing) {
+      account.companies.push({
+        id: company.id,
+        code: company.code,
+        displayName: company.displayName,
+        brandColor: company.brandColor,
+        status: company.status,
+        roles: ['company_admin'],
+        permissions: companyAdminPermissions,
+      })
+    } else if (!assigned && existing) {
+      account.companies = account.companies.filter((candidate) => candidate.id !== companyId)
+    }
   }
 
   private registerCompanies(): void {
@@ -298,6 +335,7 @@ export class MockApi {
         }
         const created = companyAdmin(user, `ca-${Date.now()}`)
         this.companyAdmins.set(params.id ?? '', [...list, created])
+        this.syncCompanyAdmin(user.id, params.id ?? '', true)
         return { status: 201, json: created satisfies CompanyAdmin }
       }),
     )
@@ -311,6 +349,7 @@ export class MockApi {
           params.id ?? '',
           list.filter((admin) => admin.user.id !== params.userId),
         )
+        this.syncCompanyAdmin(params.userId ?? '', params.id ?? '', false)
         return { status: 204 }
       }),
     )

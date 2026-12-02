@@ -13,11 +13,13 @@ interface TopAppBarProps {
   backTo?: LinkProps['to']
   /** Trailing actions, for example notifications and the avatar (later). */
   actions?: ReactNode
+  /** Replaces the app mark and name on top-level pages, for example with the company switcher. */
+  identity?: ReactNode
   className?: string
 }
 
 /** Mobile top app bar (< 768px). On larger screens the sidebar carries the app identity. */
-export function TopAppBar({ title, backTo, actions, className }: TopAppBarProps) {
+export function TopAppBar({ title, backTo, actions, identity, className }: TopAppBarProps) {
   const { t } = useTranslation()
 
   return (
@@ -37,8 +39,9 @@ export function TopAppBar({ title, backTo, actions, className }: TopAppBarProps)
             </Button>
             <span className="min-w-0 flex-1 truncate text-base font-semibold">{title}</span>
           </>
+        ) : identity ? (
+          <div className="flex min-w-0 flex-1 items-center">{identity}</div>
         ) : (
-          // Seam: the company switcher (ORG-03) replaces the app name here.
           <span className="flex min-w-0 flex-1 items-center gap-2">
             <BrandMark className="size-7" />
             <span className="truncate text-base font-semibold">{title ?? t('app.name')}</span>

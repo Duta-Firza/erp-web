@@ -3,7 +3,7 @@ import { ClipboardListIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ComingSoonPage } from '@/components/coming-soon-page'
 
-export const Route = createFileRoute('/_app/requests')({
+export const Route = createFileRoute('/_app/$company/requests')({
   component: RequestsPage,
 })
 

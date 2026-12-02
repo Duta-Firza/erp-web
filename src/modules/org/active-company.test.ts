@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest'
+import type { MeResponse } from '@/api/generated/model'
+import { meFixtures } from '@/test/fixtures'
+import { findCompany, isCompanyCode, resolveHome } from './active-company'
+
+const oneCompany: MeResponse = {
+  ...meFixtures.companyAdmin,
+  companies: meFixtures.companyAdmin.companies.slice(1),
+}
+
+describe('company codes', () => {
+  it('accepts codes in any letter case and rejects other segments', () => {
+    expect(isCompanyCode('df18')).toBe(true)
+    expect(isCompanyCode('DF18')).toBe(true)
+    expect(isCompanyCode('d')).toBe(false)
+    expect(isCompanyCode('1df')).toBe(false)
+    expect(isCompanyCode('this-page-does-not-exist')).toBe(false)
+  })
+
+  it('finds a company case-insensitively', () => {
+    expect(findCompany(meFixtures.companyAdmin, 'Df18')?.code).toBe('DF18')
+    expect(findCompany(meFixtures.companyAdmin, 'dft')).toBeUndefined()
+  })
+})
+
+describe('resolveHome', () => {
+  it('prefers the last company used on this device, if it can still be opened', () => {
+    expect(resolveHome(meFixtures.companyAdmin, 'df18', false)).toEqual({
+      kind: 'company',
+      code: 'df18',
+    })
+    expect(resolveHome(meFixtures.companyAdmin, 'dft', false)).toEqual({ kind: 'picker' })
+  })
+
+  it('opens the only company', () => {
+    expect(resolveHome(oneCompany, undefined, false)).toEqual({ kind: 'company', code: 'df18' })
+  })
+
+  it('shows the picker when there are several companies', () => {
+    expect(resolveHome(meFixtures.superAdmin, undefined, true)).toEqual({ kind: 'picker' })
+  })
+
+  it('opens the group area for a super admin without companies, else the empty state', () => {
+    const noCompanies = { ...meFixtures.superAdmin, companies: [] }
+    expect(resolveHome(noCompanies, undefined, true)).toEqual({ kind: 'group' })
+    expect(resolveHome(meFixtures.employee, undefined, false)).toEqual({ kind: 'empty' })
+  })
+})

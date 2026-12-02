@@ -1,6 +1,7 @@
 import { type AnyHandler, HttpResponse, http } from 'msw'
 import type {
   Branding,
+  Company,
   GroupRoleAssignmentList,
   GroupSettings,
   HealthResponse,
@@ -10,6 +11,7 @@ import type {
 } from '@/api/generated/model'
 import {
   brandingFixture,
+  companyFixtures,
   groupSettingsFixture,
   meFixtures,
   problem,
@@ -53,6 +55,18 @@ export const handlers: AnyHandler[] = [
       nextCursor: null,
     }),
   ),
+  // Tenant endpoint: the company comes from X-Company-Id (ORG-03).
+  http.get('/api/v1/company', ({ request }) => {
+    const company = companyFixtures().find(
+      (candidate) => candidate.id === request.headers.get('X-Company-Id'),
+    )
+    return company
+      ? HttpResponse.json<Company>(company)
+      : problemResponse(
+          403,
+          request.headers.has('X-Company-Id') ? 'TENANT_FORBIDDEN' : 'TENANT_REQUIRED',
+        )
+  }),
   http.get('/api/v1/group/users', () =>
     HttpResponse.json<UserList>({ data: Object.values(userFixtures), nextCursor: null }),
   ),

@@ -1,10 +1,12 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect, useRouterState } from '@tanstack/react-router'
 import { useEffect } from 'react'
+import { navAreaOf, useActiveCompany } from '@/app/navigation'
 import { AppShell } from '@/components/shell/app-shell'
 import { followSuggestedLanguage } from '@/i18n'
 import { loadSession, useMe } from '@/modules/iam/session'
 import { SessionErrorPage } from '@/modules/iam/session-error-page'
 import { UserMenu } from '@/modules/iam/user-menu'
+import { CompanySwitcher } from '@/modules/org/company-switcher'
 
 /**
  * Pathless layout for the signed-in app. The guard (IAM-01) loads `/me` and sends visitors without
@@ -23,13 +25,24 @@ export const Route = createFileRoute('/_app')({
 
 function AppLayout() {
   const locale = useMe()?.user.locale
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const company = useActiveCompany()
   // The user's own language applies until they pick one on this device.
   useEffect(() => followSuggestedLanguage(locale), [locale])
+  // Inside a company, the company switcher takes the place of the app name (ORG-03).
+  const switcher = navAreaOf(pathname) === 'app' ? company : undefined
 
   return (
     <AppShell
       account={({ expanded }) => <UserMenu expanded={expanded} />}
       topBarActions={<UserMenu variant="topBar" />}
+      topBarIdentity={switcher && <CompanySwitcher company={switcher} variant="topBar" />}
+      sidebarHeader={
+        switcher &&
+        (({ expanded }) => (
+          <CompanySwitcher company={switcher} variant="sidebar" expanded={expanded} />
+        ))
+      }
     >
       <Outlet />
     </AppShell>

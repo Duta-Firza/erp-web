@@ -114,5 +114,31 @@
       "removeLastWarning": "{{user}} adalah Admin Perusahaan terakhir. Setelah dicabut, {{company}} tidak memiliki Admin Perusahaan sampai Anda menetapkan yang baru.",
       "removed": "Peran Admin Perusahaan dicabut dari {{user}}."
     }
+  },
+  "switcher": {
+    "label": "Ganti perusahaan",
+    "current": "Perusahaan aktif",
+    "title": "Ganti perusahaan",
+    "list": "Perusahaan Anda"
+  },
+  "picker": {
+    "title": "Pilih perusahaan",
+    "description": "Anda memiliki akses ke beberapa perusahaan. Pilih yang ingin Anda buka."
+  },
+  "noCompany": {
+    "title": "Belum ada perusahaan",
+    "description": "Akun Anda belum terhubung ke perusahaan mana pun. Hubungi administrator perusahaan Anda."
+  },
+  "unavailable": {
+    "notFoundTitle": "Perusahaan tidak ditemukan",
+    "notFoundDescription": "Tidak ada perusahaan dengan kode {{code}}.",
+    "noAccessTitle": "Tidak ada akses ke perusahaan ini",
+    "noAccessDescription": "Anda tidak memiliki akses ke perusahaan dengan kode {{code}}, atau perusahaan itu tidak ada.",
+    "switch": "Ganti perusahaan"
+  },
+  "archivedBanner": "Perusahaan ini diarsipkan. Hanya Super Admin Grup yang dapat membukanya.",
+  "myCompany": {
+    "title": "Perusahaan saya",
+    "description": "Profil resmi perusahaan ini. Hanya Super Admin Grup yang dapat mengubahnya."
   }
 }

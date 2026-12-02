@@ -17,6 +17,8 @@ interface SidebarProps {
   onToggle: () => void
   /** The signed-in user's menu, above the collapse toggle. */
   account?: (props: { expanded: boolean }) => ReactNode
+  /** Replaces the app mark and name at the top, for example with the company switcher. */
+  header?: (props: { expanded: boolean }) => ReactNode
 }
 
 function groupItems(items: readonly NavItem[]) {
@@ -33,7 +35,7 @@ function groupItems(items: readonly NavItem[]) {
  * Tablet and desktop primary navigation (>= 768px). Tablet shows the icon rail, which expands over
  * the content; desktop shows the grouped sidebar, which collapses to the rail.
  */
-export function Sidebar({ items, expanded, overlay, onToggle, account }: SidebarProps) {
+export function Sidebar({ items, expanded, overlay, onToggle, account, header }: SidebarProps) {
   const { t } = useTranslation()
   const navId = useId()
   const groupLabelId = useId()
@@ -47,17 +49,22 @@ export function Sidebar({ items, expanded, overlay, onToggle, account }: Sidebar
         overlay && 'shadow-xl',
       )}
     >
-      {/* Seam: the company switcher (ORG-03) replaces the app name here. */}
       <div
         className={cn(
           'flex h-(--app-bar-height) shrink-0 items-center gap-3 border-b',
-          expanded ? 'px-5' : 'justify-center',
+          header ? (expanded ? 'px-3' : 'justify-center') : expanded ? 'px-5' : 'justify-center',
         )}
       >
-        <BrandMark />
-        <span className={cn('truncate text-base font-semibold', !expanded && 'sr-only')}>
-          {t('app.name')}
-        </span>
+        {header ? (
+          header({ expanded })
+        ) : (
+          <>
+            <BrandMark />
+            <span className={cn('truncate text-base font-semibold', !expanded && 'sr-only')}>
+              {t('app.name')}
+            </span>
+          </>
+        )}
       </div>
 
       <nav id={navId} aria-label={t('nav.label')} className="flex-1 overflow-y-auto p-3">
@@ -112,6 +119,7 @@ function SidebarLink({ item, expanded }: { item: NavItem; expanded: boolean }) {
   const link = (
     <Link
       to={item.to}
+      params={item.params}
       activeOptions={{ exact: item.exact }}
       className={cn(
         'flex h-11 items-center gap-3 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors not-data-[status=active]:hover:bg-accent not-data-[status=active]:hover:text-accent-foreground data-[status=active]:bg-primary/10 data-[status=active]:text-primary lg:h-10',

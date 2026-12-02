@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { navItemsFor } from '@/app/navigation'
+import { companyNavItems, groupNavItems } from '@/app/navigation'
 import { ids, meFixtures } from '@/test/fixtures'
 import { setViewportWidth } from '@/test/media'
 import { signedInAs } from '@/test/msw/handlers'
@@ -37,15 +37,18 @@ describe('role-aware navigation', () => {
   const idsOf = (items: { id: string }[]) => items.map((item) => item.id)
 
   it('gives the super admin every app item and the group area', () => {
-    expect(idsOf(navItemsFor('app', meFixtures.superAdmin))).toEqual([
+    expect(
+      idsOf(companyNavItems(meFixtures.superAdmin, meFixtures.superAdmin.companies[0])),
+    ).toEqual([
       'home',
       'attendance',
       'requests',
       'approvals',
+      'companyProfile',
       'groupArea',
       'more',
     ])
-    expect(idsOf(navItemsFor('group', meFixtures.superAdmin))).toEqual([
+    expect(idsOf(groupNavItems(meFixtures.superAdmin))).toEqual([
       'groupCompanies',
       'groupAdmins',
       'groupSettings',
@@ -53,8 +56,13 @@ describe('role-aware navigation', () => {
     ])
   })
 
-  it('hides Approvals and the group area from a user without roles', () => {
-    expect(idsOf(navItemsFor('app', meFixtures.employee))).toEqual([
+  it('gives a user without any company only the way home', () => {
+    expect(idsOf(companyNavItems(meFixtures.employee, undefined))).toEqual(['home'])
+  })
+
+  it('hides Approvals and the company settings from a member without roles', () => {
+    const member = meFixtures.member
+    expect(idsOf(companyNavItems(member, member.companies[0]))).toEqual([
       'home',
       'attendance',
       'requests',
@@ -62,19 +70,16 @@ describe('role-aware navigation', () => {
     ])
   })
 
-  it('keeps Approvals for a company admin, without the group area', () => {
-    expect(idsOf(navItemsFor('app', meFixtures.companyAdmin))).toEqual([
-      'home',
-      'attendance',
-      'requests',
-      'approvals',
-      'more',
-    ])
+  it('keeps Approvals and My company for a company admin, without the group area', () => {
+    expect(
+      idsOf(companyNavItems(meFixtures.companyAdmin, meFixtures.companyAdmin.companies[1])),
+    ).toEqual(['home', 'attendance', 'requests', 'approvals', 'companyProfile', 'more'])
   })
 
-  it('shows four tabs to a user without roles', async () => {
-    server.use(signedInAs(meFixtures.employee))
-    renderRoute('/')
+  it('shows four tabs to a member without roles', async () => {
+    const member = meFixtures.member
+    server.use(signedInAs(member))
+    renderRoute('/df18')
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 
     const tabs = screen
@@ -89,7 +94,7 @@ describe('role-aware navigation', () => {
 
   it('links the group area from the desktop sidebar and the More page of a group admin', async () => {
     setViewportWidth(1280)
-    renderRoute('/more')
+    renderRoute('/df/more')
     await screen.findByRole('heading', { level: 1, name: 'Lainnya' })
 
     const sidebar = document.querySelector('aside') as HTMLElement
@@ -105,7 +110,7 @@ describe('role-aware navigation', () => {
   it('does not offer the group area to a company admin', async () => {
     setViewportWidth(1280)
     server.use(signedInAs(meFixtures.companyAdmin))
-    renderRoute('/more')
+    renderRoute('/df/more')
     await screen.findByRole('heading', { level: 1, name: 'Lainnya' })
 
     expect(screen.queryByRole('link', { name: /Kelola grup/ })).toBeNull()

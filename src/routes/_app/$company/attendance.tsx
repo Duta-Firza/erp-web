@@ -3,7 +3,7 @@ import { ClockIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ComingSoonPage } from '@/components/coming-soon-page'
 
-export const Route = createFileRoute('/_app/attendance')({
+export const Route = createFileRoute('/_app/$company/attendance')({
   component: AttendancePage,
 })
 

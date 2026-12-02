@@ -12,7 +12,9 @@
     "groups": {
       "main": "Main menu",
       "account": "Account",
-      "group": "Group admin"
+      "group": "Group admin",
+      "company": "Company settings",
+      "admin": "Administration"
     },
     "items": {
       "home": "Home",
@@ -24,7 +26,8 @@
       "groupSettings": "Settings",
       "backToApp": "App",
       "groupAdmins": "Admins",
-      "groupCompanies": "Companies"
+      "groupCompanies": "Companies",
+      "companyProfile": "My company"
     }
   },
   "pages": {
@@ -57,7 +60,10 @@
       "showcase": "Component gallery",
       "showcaseDescription": "Development only",
       "admin": "Administration",
-      "groupAreaDescription": "Companies, admins, audit and group settings"
+      "groupAreaDescription": "Companies, admins, audit and group settings",
+      "companyAdmin": "This company",
+      "companyProfileDescription": "The company’s official profile",
+      "company": "Active company"
     }
   },
   "states": {
@@ -149,7 +155,9 @@
     "COMPANY_CONFIRM_CODE_MISMATCH": "The code you typed does not match the company code.",
     "COMPANY_ALREADY_ARCHIVED": "This company is already archived.",
     "COMPANY_NOT_ARCHIVED": "This company is not archived.",
-    "COMPANY_ARCHIVED": "This company has been archived."
+    "COMPANY_ARCHIVED": "This company has been archived.",
+    "TENANT_REQUIRED": "Choose a company first.",
+    "TENANT_FORBIDDEN": "You do not have access to this company."
   },
   "notFound": {
     "title": "Page not found",

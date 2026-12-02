@@ -46,11 +46,11 @@ async function fillLogin(email: string, password: string) {
 describe('route guard', () => {
   it('sends a visitor without a session to the login page, keeping the target', async () => {
     server.use(signedOut)
-    const { router } = renderRoute('/attendance?tab=history')
+    const { router } = renderRoute('/df/attendance?tab=history')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Masuk' })).toBeVisible()
     expect(router.state.location.pathname).toBe('/login')
-    expect(router.state.location.search).toEqual({ redirect: '/attendance?tab=history' })
+    expect(router.state.location.search).toEqual({ redirect: '/df/attendance?tab=history' })
     expect(screen.queryByText('Sesi Anda telah berakhir. Silakan masuk kembali.')).toBeNull()
   })
 
@@ -65,7 +65,7 @@ describe('route guard', () => {
       }),
     )
     const user = userEvent.setup()
-    renderRoute('/')
+    renderRoute('/df')
 
     expect(await screen.findByText('Aplikasi tidak dapat dimuat')).toBeVisible()
     expect(
@@ -79,25 +79,26 @@ describe('route guard', () => {
 describe('login page', () => {
   it('signs in and opens the page the user asked for', async () => {
     const api = fakeAuthApi()
-    const { router } = renderRoute('/login?redirect=%2Fattendance')
+    const { router } = renderRoute('/login?redirect=%2Fdf%2Fattendance')
     await screen.findByRole('heading', { level: 1, name: 'Masuk' })
 
     await fillLogin('  Admin@Example.test ', 'rahasia-123')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Absensi' })).toBeVisible()
-    expect(router.state.location.pathname).toBe('/attendance')
+    expect(router.state.location.pathname).toBe('/df/attendance')
     // The email is sent trimmed; the API matches it case-insensitively.
     expect(api.logins).toEqual([{ email: 'Admin@Example.test', password: 'rahasia-123' }])
   })
 
-  it('ignores a redirect to another origin and opens the home page instead', async () => {
+  it('ignores a redirect to another origin and opens / instead', async () => {
     fakeAuthApi()
     const { router } = renderRoute('/login?redirect=https%3A%2F%2Fevil.example%2F')
     await screen.findByRole('heading', { level: 1, name: 'Masuk' })
 
     await fillLogin('admin@example.test', 'rahasia-123')
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
+    // The super admin has several companies and none used before: the company picker.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Pilih perusahaan' })).toBeVisible()
     expect(router.state.location.pathname).toBe('/')
   })
 
@@ -189,17 +190,17 @@ describe('login page', () => {
   })
 
   it('skips the form for a user who is already signed in', async () => {
-    const { router } = renderRoute('/login?redirect=%2Frequests')
+    const { router } = renderRoute('/login?redirect=%2Fdf%2Frequests')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Pengajuan' })).toBeVisible()
-    expect(router.state.location.pathname).toBe('/requests')
+    expect(router.state.location.pathname).toBe('/df/requests')
   })
 })
 
 describe('session expiry', () => {
   it('shows a toast and opens the login page when the session ends during use', async () => {
     const api = fakeAuthApi({ signedIn: true })
-    const { router, queryClient } = renderRoute('/more')
+    const { router, queryClient } = renderRoute('/df/more')
     await screen.findByRole('heading', { level: 1, name: 'Lainnya' })
 
     api.signedIn = false
@@ -209,7 +210,7 @@ describe('session expiry', () => {
       await screen.findByText('Sesi Anda telah berakhir. Silakan masuk kembali.'),
     ).toBeVisible()
     expect(await screen.findByRole('heading', { level: 1, name: 'Masuk' })).toBeVisible()
-    expect(router.state.location.search).toEqual({ redirect: '/more' })
+    expect(router.state.location.search).toEqual({ redirect: '/df/more' })
   })
 })
 
@@ -217,7 +218,7 @@ describe('sign out', () => {
   it('asks for confirmation, signs out and opens the login page', async () => {
     const api = fakeAuthApi({ signedIn: true })
     const user = userEvent.setup()
-    const { router } = renderRoute('/more')
+    const { router } = renderRoute('/df/more')
     await screen.findByRole('heading', { level: 1, name: 'Lainnya' })
     expect(screen.getByText('admin@example.test')).toBeVisible()
 
@@ -236,7 +237,7 @@ describe('sign out', () => {
   it('keeps the user signed in when signing out fails', async () => {
     server.use(http.post('/api/v1/auth/logout', () => HttpResponse.error()))
     const user = userEvent.setup()
-    const { router } = renderRoute('/more')
+    const { router } = renderRoute('/df/more')
     await screen.findByRole('heading', { level: 1, name: 'Lainnya' })
 
     await user.click(screen.getByRole('button', { name: 'Keluar' }))
@@ -248,6 +249,6 @@ describe('sign out', () => {
         'Server tidak dapat dihubungi. Periksa koneksi Anda, lalu coba lagi.',
       ),
     ).toBeVisible()
-    await waitFor(() => expect(router.state.location.pathname).toBe('/more'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/df/more'))
   })
 })

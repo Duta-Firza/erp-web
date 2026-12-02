@@ -1,7 +1,7 @@
 import { expect, test } from './support/test'
 
 test('home page renders in Indonesian by default', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/df')
 
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'id')
@@ -9,7 +9,7 @@ test('home page renders in Indonesian by default', async ({ page }) => {
 })
 
 test('the language choice switches the UI and survives a reload', async ({ page }) => {
-  await page.goto('/more')
+  await page.goto('/df/more')
 
   // The segmented control's radio is visually hidden; click its label, as a user does.
   await page.locator('label').filter({ hasText: 'English' }).click()
@@ -28,6 +28,7 @@ test('an unknown route shows the not-found page with a way home', async ({ page 
     page.getByRole('heading', { level: 1, name: 'Halaman tidak ditemukan' }),
   ).toBeVisible()
   await page.getByRole('link', { name: 'Kembali ke Beranda' }).click()
+  // `/` leads to the company picker for a user with several companies.
   await expect(page).toHaveURL('/')
-  await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Pilih perusahaan' })).toBeVisible()
 })

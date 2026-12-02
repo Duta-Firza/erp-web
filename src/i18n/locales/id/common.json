@@ -12,7 +12,9 @@
     "groups": {
       "main": "Menu utama",
       "account": "Akun",
-      "group": "Kelola grup"
+      "group": "Kelola grup",
+      "company": "Pengaturan perusahaan",
+      "admin": "Administrasi"
     },
     "items": {
       "home": "Beranda",
@@ -24,7 +26,8 @@
       "groupSettings": "Pengaturan",
       "backToApp": "Aplikasi",
       "groupAdmins": "Admin",
-      "groupCompanies": "Perusahaan"
+      "groupCompanies": "Perusahaan",
+      "companyProfile": "Perusahaan saya"
     }
   },
   "pages": {
@@ -57,7 +60,10 @@
       "showcase": "Galeri komponen",
       "showcaseDescription": "Khusus pengembangan",
       "admin": "Administrasi",
-      "groupAreaDescription": "Perusahaan, admin, audit, dan pengaturan grup"
+      "groupAreaDescription": "Perusahaan, admin, audit, dan pengaturan grup",
+      "companyAdmin": "Perusahaan ini",
+      "companyProfileDescription": "Profil resmi perusahaan",
+      "company": "Perusahaan aktif"
     }
   },
   "states": {
@@ -149,7 +155,9 @@
     "COMPANY_CONFIRM_CODE_MISMATCH": "Kode yang Anda ketik tidak sama dengan kode perusahaan.",
     "COMPANY_ALREADY_ARCHIVED": "Perusahaan ini sudah diarsipkan.",
     "COMPANY_NOT_ARCHIVED": "Perusahaan ini tidak sedang diarsipkan.",
-    "COMPANY_ARCHIVED": "Perusahaan ini telah diarsipkan."
+    "COMPANY_ARCHIVED": "Perusahaan ini telah diarsipkan.",
+    "TENANT_REQUIRED": "Pilih perusahaan terlebih dahulu.",
+    "TENANT_FORBIDDEN": "Anda tidak memiliki akses ke perusahaan ini."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

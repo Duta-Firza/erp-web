@@ -16,13 +16,13 @@ function viewportWidth(page: Page): number {
 
 test('signs in, stays signed in after a reload, and signs out', async ({ page, api }) => {
   api.signOut()
-  await page.goto('/')
-  await expect(page).toHaveURL('/login?redirect=%2F')
+  await page.goto('/df')
+  await expect(page).toHaveURL('/login?redirect=%2Fdf')
   await expect(page.getByRole('heading', { level: 1, name: 'Masuk' })).toBeVisible()
 
   await signIn(page, 'admin@example.test')
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
-  await expect(page).toHaveURL('/')
+  await expect(page).toHaveURL('/df')
 
   await page.reload()
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
@@ -53,18 +53,18 @@ test('signs in, stays signed in after a reload, and signs out', async ({ page, a
   expect(api.requestsTo('POST', '/api/v1/auth/logout')).toHaveLength(1)
 
   // The old session is gone: the app asks to sign in again.
-  await page.goto('/more')
-  await expect(page).toHaveURL('/login?redirect=%2Fmore')
+  await page.goto('/df/more')
+  await expect(page).toHaveURL('/login?redirect=%2Fdf%2Fmore')
 })
 
 test('a deep link opens the requested page after signing in', async ({ page, api }) => {
   api.signOut()
-  await page.goto('/requests')
-  await expect(page).toHaveURL('/login?redirect=%2Frequests')
+  await page.goto('/df18/requests')
+  await expect(page).toHaveURL('/login?redirect=%2Fdf18%2Frequests')
 
   await signIn(page, 'Admin@Example.test')
 
-  await expect(page).toHaveURL('/requests')
+  await expect(page).toHaveURL('/df18/requests')
   await expect(page.getByRole('heading', { level: 1, name: 'Pengajuan' })).toBeVisible()
 })
 
@@ -74,7 +74,9 @@ test('never redirects to another origin after signing in', async ({ page, api })
 
   await signIn(page, 'admin@example.test')
 
+  // `/`: the company picker, since the super admin has several companies.
   await expect(page).toHaveURL('/')
+  await expect(page.getByRole('heading', { level: 1, name: 'Pilih perusahaan' })).toBeVisible()
 })
 
 test('shows the reason when signing in fails', async ({ page, api }) => {
@@ -98,7 +100,7 @@ test('ends an expired session with a toast and a way back', async ({ page, api }
   // Freeze the clock so the cached /me can be made stale on demand.
   const start = new Date('2026-12-02T01:00:00Z')
   await page.clock.setFixedTime(start)
-  await page.goto('/more')
+  await page.goto('/df/more')
   await expect(page.getByRole('heading', { level: 1, name: 'Lainnya' })).toBeVisible()
 
   api.signOut()
@@ -109,15 +111,15 @@ test('ends an expired session with a toast and a way back', async ({ page, api }
   )
 
   await expect(page.getByText('Sesi Anda telah berakhir. Silakan masuk kembali.')).toBeVisible()
-  await expect(page).toHaveURL('/login?redirect=%2Fmore')
+  await expect(page).toHaveURL('/login?redirect=%2Fdf%2Fmore')
 
   await signIn(page, 'admin@example.test')
-  await expect(page).toHaveURL('/more')
+  await expect(page).toHaveURL('/df/more')
 })
 
 test('a signed-in user who opens the login page goes straight to the app', async ({ page }) => {
-  await page.goto('/login')
-  await expect(page).toHaveURL('/')
+  await page.goto('/login?redirect=%2Fdf')
+  await expect(page).toHaveURL('/df')
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
 })
 

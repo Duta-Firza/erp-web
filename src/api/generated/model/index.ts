@@ -5,16 +5,23 @@
  */
 
 export * from './archiveCompanyRequest';
+export * from './assignableCompanyRoleCode';
 export * from './assignCompanyAdminRequest';
 export * from './branding';
 export * from './company';
 export * from './companyAdmin';
 export * from './companyAdminList';
 export * from './companyList';
+export * from './companyMemberRoles';
 export * from './companyRef';
+export * from './companyRole';
+export * from './companyRoleAssignment';
+export * from './companyRoleAssignmentList';
+export * from './companyRoleList';
 export * from './companyStatus';
 export * from './companySummary';
 export * from './createCompanyRequest';
+export * from './createCompanyRoleAssignmentRequest';
 export * from './createGroupRoleAssignmentRequest';
 export * from './createGroupRoleAssignmentRequestRoleCode';
 export * from './dependencyCheck';
@@ -25,11 +32,13 @@ export * from './groupRoleAssignmentRoleCode';
 export * from './groupSettings';
 export * from './healthResponse';
 export * from './healthResponseStatus';
+export * from './heldCompanyRole';
 export * from './listCompaniesParams';
 export * from './listCompanyAdminsParams';
 export * from './listGroupRoleAssignmentsParams';
 export * from './listGroupRoleAssignmentsRoleCode';
 export * from './listGroupUsersParams';
+export * from './listRoleAssignmentsParams';
 export * from './locale';
 export * from './loginRequest';
 export * from './loginResponse';

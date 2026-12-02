@@ -31,7 +31,8 @@
       "companyAccess": "Access",
       "companyAudit": "Audit log",
       "groupAudit": "Audit",
-      "companySettings": "Settings"
+      "companySettings": "Settings",
+      "workLocations": "Work locations"
     }
   },
   "pages": {
@@ -70,7 +71,8 @@
       "company": "Active company",
       "companyAccessDescription": "Who holds an admin role in this company",
       "companyAuditDescription": "The change history of this company",
-      "companySettingsDescription": "Work week, timezone and language"
+      "companySettingsDescription": "Work week, timezone and language",
+      "workLocationsDescription": "Offices and sites for attendance"
     }
   },
   "states": {
@@ -168,7 +170,10 @@
     "AUDIT_RANGE_INVALID": "The start date must be before the end date.",
     "AUDIT_RANGE_TOO_LONG": "The date range can be at most 1 year.",
     "INVALID_CURSOR": "The list has changed. Reload, then try again.",
-    "WORK_WEEK_EMPTY": "Pick at least one working day."
+    "WORK_WEEK_EMPTY": "Pick at least one working day.",
+    "WORK_LOCATION_CODE_TAKEN": "Another location in this company already uses this code.",
+    "WORK_LOCATION_ALREADY_ARCHIVED": "This location is already archived.",
+    "WORK_LOCATION_NOT_ARCHIVED": "This location is not archived."
   },
   "notFound": {
     "title": "Page not found",

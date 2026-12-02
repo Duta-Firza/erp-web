@@ -11,7 +11,8 @@
       "form": "Formulir",
       "states": "Keadaan sistem",
       "overlays": "Lembar dan dialog",
-      "topBar": "Bilah atas"
+      "topBar": "Bilah atas",
+      "map": "Peta"
     },
     "buttons": {
       "primary": "Ajukan Cuti",
@@ -80,6 +81,9 @@
     "topBar": {
       "detailTitle": "Detail pengajuan"
     },
-    "skeleton": "Memuat contoh"
+    "skeleton": "Memuat contoh",
+    "map": {
+      "label": "Contoh peta lokasi"
+    }
   }
 }

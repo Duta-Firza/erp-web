@@ -86,6 +86,28 @@
     "updateAvailable": "Versi baru aplikasi tersedia.",
     "updateDescription": "Muat ulang untuk menggunakan versi terbaru."
   },
+  "serverStatus": {
+    "label": "Status server",
+    "checking": "Memeriksa…",
+    "online": "Terhubung",
+    "unavailable": "Tidak terhubung",
+    "offline": "Perangkat offline",
+    "onlineDescription": "Layanan berjalan normal."
+  },
+  "errors": {
+    "default": "Terjadi kesalahan. Silakan coba lagi.",
+    "NETWORK_ERROR": "Server tidak dapat dihubungi. Periksa koneksi Anda, lalu coba lagi.",
+    "UNEXPECTED_RESPONSE": "Server memberikan respons yang tidak terduga. Silakan coba lagi.",
+    "BAD_REQUEST": "Permintaan tidak valid.",
+    "VALIDATION_FAILED": "Beberapa isian belum benar. Periksa kembali formulir Anda.",
+    "UNAUTHENTICATED": "Sesi Anda telah berakhir. Silakan masuk kembali.",
+    "FORBIDDEN": "Anda tidak memiliki akses untuk tindakan ini.",
+    "NOT_FOUND": "Data yang Anda cari tidak ditemukan.",
+    "CONFLICT": "Data telah berubah. Muat ulang, lalu coba lagi.",
+    "RATE_LIMITED": "Terlalu banyak permintaan. Silakan tunggu sebentar, lalu coba lagi.",
+    "INTERNAL_ERROR": "Terjadi kesalahan pada server. Silakan coba lagi nanti.",
+    "SERVICE_UNAVAILABLE": "Layanan sedang tidak tersedia. Silakan coba lagi nanti."
+  },
   "notFound": {
     "title": "Halaman tidak ditemukan",
     "description": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",

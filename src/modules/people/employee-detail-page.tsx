@@ -24,7 +24,9 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useDocumentTitle } from '@/lib/use-document-title'
+import { EmployeeAccountCard } from '@/modules/iam/invitations/employee-account-card'
 import { useCan } from '@/modules/iam/permissions'
+import { AccountStatusBadge } from './account-status-badge'
 import { formatDay } from './dates'
 import { EmployeePositions } from './employee-positions'
 import { EmploymentStatusBadge } from './employment-status-badge'
@@ -72,6 +74,7 @@ export function EmployeeDetailPage({ employeeId, tab, onTabChange }: EmployeeDet
           employee={employee.data}
           code={code}
           canManage={can('people.employee.manage', company.id)}
+          canInvite={can('iam.invitation.manage', company.id)}
           tab={tab}
           onTabChange={onTabChange}
         />
@@ -108,11 +111,19 @@ interface EmployeeDetailProps {
   employee: Employee
   code: string
   canManage: boolean
+  canInvite: boolean
   tab: EmployeeTab
   onTabChange: (tab: EmployeeTab) => void
 }
 
-function EmployeeDetail({ employee, code, canManage, tab, onTabChange }: EmployeeDetailProps) {
+function EmployeeDetail({
+  employee,
+  code,
+  canManage,
+  canInvite,
+  tab,
+  onTabChange,
+}: EmployeeDetailProps) {
   const { t, i18n } = useTranslation('people')
   const [ending, setEnding] = useState(false)
   const language = i18n.resolvedLanguage ?? 'id'
@@ -155,6 +166,7 @@ function EmployeeDetail({ employee, code, canManage, tab, onTabChange }: Employe
             <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <span className="tabular-nums">{employee.employeeNo}</span>
               <EmploymentStatusBadge employee={employee} />
+              <AccountStatusBadge employee={employee} />
               {employee.person.accountStatus === 'disabled' && (
                 <StatusBadge status="warning">{t('detail.accountDisabled')}</StatusBadge>
               )}
@@ -190,7 +202,8 @@ function EmployeeDetail({ employee, code, canManage, tab, onTabChange }: Employe
             {t('detail.positions')}
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="employment" className="pt-4">
+        <TabsContent value="employment" className="grid max-w-3xl gap-4 pt-4">
+          {active && <EmployeeAccountCard employee={employee} canManage={canInvite} />}
           <EmploymentRecord employee={employee} />
         </TabsContent>
         <TabsContent value="positions" className="pt-4">

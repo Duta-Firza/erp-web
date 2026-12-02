@@ -31,6 +31,13 @@ export const appRoutes: readonly AppRoute[] = [
     noShell: true,
   },
   {
+    name: 'activate',
+    path: '/activate#token=e2e-activation-token',
+    heading: 'Aktifkan akun',
+    signedOut: true,
+    noShell: true,
+  },
+  {
     name: 'reset-password-no-token',
     path: '/reset-password',
     heading: 'Atur ulang kata sandi',
@@ -49,6 +56,7 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'my-employment-none', path: '/df/more/employment', heading: 'Data kepegawaian saya' },
   { name: 'people', path: '/df/people', heading: 'Pegawai' },
   { name: 'people-ended', path: '/df/people?status=ended', heading: 'Pegawai' },
+  { name: 'people-not-invited', path: '/df/people?account=not_invited', heading: 'Pegawai' },
   { name: 'people-new', path: '/df/people/new', heading: 'Tambah pegawai' },
   {
     name: 'employee',

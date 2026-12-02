@@ -4,6 +4,7 @@ export * from './departments/departments';
 export * from './employees/employees';
 export * from './group/group';
 export * from './health/health';
+export * from './invitations/invitations';
 export * from './job-levels/job-levels';
 export * from './me/me';
 export * from './org/org';

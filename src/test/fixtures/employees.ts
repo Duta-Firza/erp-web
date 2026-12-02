@@ -117,6 +117,9 @@ export function employeeFixtures(): Map<string, Employee[]> {
     endDate: null,
     endReason: null,
     positions: [held('ep-a1', positions.director, true, '2020-01-06')],
+    // Every fixture person has signed in before (IAM-03).
+    accountStatus: 'active',
+    invitation: null,
     ...audit,
   }
   const siti: Employee = {
@@ -219,5 +222,7 @@ export function employeeSummary(employee: Employee): EmployeeSummary {
     primaryPosition: primary?.position ?? null,
     joinDate: employee.joinDate,
     endDate: employee.endDate,
+    accountStatus: employee.accountStatus,
+    invitation: employee.invitation,
   }
 }

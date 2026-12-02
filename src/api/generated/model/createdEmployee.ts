@@ -3,7 +3,9 @@
  * Regenerate with `pnpm gen:api`.
  * Duta Firza ERP API 1.0.0
  */
+import type { AccountStatus } from './accountStatus';
 import type { DepartmentRef } from './departmentRef';
+import type { EmployeeInvitation } from './employeeInvitation';
 import type { EmployeePerson } from './employeePerson';
 import type { EmployeePosition } from './employeePosition';
 import type { EmployeeRef } from './employeeRef';
@@ -14,6 +16,7 @@ import type { WorkArrangement } from './workArrangement';
 import type { WorkLocationRef } from './workLocationRef';
 
 export interface CreatedEmployee {
+  accountStatus: AccountStatus;
   /**
      * @nullable
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
@@ -43,6 +46,7 @@ export interface CreatedEmployee {
   endReason: EmploymentEndReason | null;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   id: string;
+  invitation: EmployeeInvitation | null;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$ */
   joinDate: string;
   /** True when the email already had an account, which was linked (no new account). */

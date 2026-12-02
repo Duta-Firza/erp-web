@@ -15,22 +15,26 @@ export interface MockEmail {
 }
 
 /** `422 PASSWORD_POLICY_VIOLATED` with the problem as the field error's code, as the API sends it. */
-function policyViolation(code: string): MockResponse {
+function policyViolation(code: string, path: string): MockResponse {
   return {
     status: 422,
     json: {
       ...problem(422, 'PASSWORD_POLICY_VIOLATED'),
-      errors: [{ path: 'newPassword', code, message: code }],
+      errors: [{ path, code, message: code }],
     },
   }
 }
 
 /** The policy checks the mock makes; a short common-password list stands in for the API's. */
-function policyProblem(password: string, email: string): MockResponse | undefined {
-  if (Array.from(password).length < 10) return policyViolation('too_short')
-  if (password.trim().toLowerCase() === email) return policyViolation('same_as_email')
+export function policyProblem(
+  password: string,
+  email: string,
+  path = 'newPassword',
+): MockResponse | undefined {
+  if (Array.from(password).length < 10) return policyViolation('too_short', path)
+  if (password.trim().toLowerCase() === email) return policyViolation('same_as_email', path)
   if (['password123', 'qwertyuiop'].includes(password.toLowerCase())) {
-    return policyViolation('too_common')
+    return policyViolation('too_common', path)
   }
   return undefined
 }

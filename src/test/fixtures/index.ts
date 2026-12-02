@@ -45,6 +45,7 @@ export const companyAdminPermissions: PermissionCode[] = [
   'iam.role.read',
   'iam.role_assignment.read',
   'iam.role_assignment.manage',
+  'iam.invitation.manage',
   'platform.audit_log.read',
 ]
 
@@ -60,6 +61,7 @@ export const hrAdminPermissions: PermissionCode[] = [
   'people.employee.manage',
   'iam.role.read',
   'iam.role_assignment.read',
+  'iam.invitation.manage',
 ]
 
 /** Every permission in the catalog (IAM-05), as the API lists it for a Group Super Admin. */

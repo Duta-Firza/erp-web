@@ -222,7 +222,11 @@
     "DEPARTMENT_HEAD_INVALID": "The department head must be an active employee of this company.",
     "TOKEN_INVALID": "This link no longer works. Request a new one.",
     "CURRENT_PASSWORD_INVALID": "The current password is wrong.",
-    "PASSWORD_POLICY_VIOLATED": "The new password does not meet the requirements."
+    "PASSWORD_POLICY_VIOLATED": "The new password does not meet the requirements.",
+    "INVITATION_NOT_PENDING": "This invitation is no longer waiting for activation. Reload the page.",
+    "ACCOUNT_ALREADY_ACTIVE": "This person’s account is already active, so no invitation is needed.",
+    "USER_DISABLED": "This person’s account is disabled.",
+    "ALREADY_INVITED": "A newer invitation is still waiting for activation."
   },
   "notFound": {
     "title": "Page not found",
@@ -294,5 +298,11 @@
     "offline": "The map will come back once the device is online.",
     "offlinePick": "You can still enter the coordinates by hand.",
     "tilesFailed": "Parts of the map could not be loaded. Check your connection."
+  },
+  "selection": {
+    "label": "Selection",
+    "count_one": "{{count}} selected",
+    "count_other": "{{count}} selected",
+    "clear": "Clear the selection"
   }
 }

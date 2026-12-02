@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!**/*.md", "!src/routeTree.gen.ts", "!public"]
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!src/routeTree.gen.ts",
+      "!src/api/generated",
+      "!openapi",
+      "!public"
+    ]
   },
   "formatter": {
     "enabled": true,

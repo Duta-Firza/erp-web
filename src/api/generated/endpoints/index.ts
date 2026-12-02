@@ -1,6 +1,7 @@
 export * from './auth/auth';
 export * from './company/company';
 export * from './departments/departments';
+export * from './employees/employees';
 export * from './group/group';
 export * from './health/health';
 export * from './job-levels/job-levels';

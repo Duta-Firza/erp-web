@@ -56,6 +56,8 @@ export function registerDepartments(api: MockApi): void {
         code,
         name: input.name,
         parentId: input.parentId ?? null,
+        headEmployeeId: null,
+        head: null,
         archivedAt: null,
         createdAt: now,
         createdBy: api.me?.user.id ?? null,
@@ -87,6 +89,22 @@ export function registerDepartments(api: MockApi): void {
         }
         const parentProblem = checkParent(companyId, changes.parentId)
         if (parentProblem) return parentProblem
+      }
+      if (changes.headEmployeeId !== undefined) {
+        const head = changes.headEmployeeId
+          ? api.employees.get(companyId)?.find((employee) => employee.id === changes.headEmployeeId)
+          : undefined
+        if (changes.headEmployeeId && (!head || head.status !== 'active')) {
+          return fieldProblem('DEPARTMENT_HEAD_INVALID', 'headEmployeeId')
+        }
+        department.head = head
+          ? {
+              id: head.id,
+              employeeNo: head.employeeNo,
+              fullName: head.person.fullName,
+              status: head.status,
+            }
+          : null
       }
       Object.assign(department, changes, { updatedAt: new Date().toISOString() })
       return { json: department satisfies Department }

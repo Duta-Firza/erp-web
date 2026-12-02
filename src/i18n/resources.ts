@@ -2,11 +2,13 @@ import enCommon from './locales/en/common.json'
 import enDev from './locales/en/dev.json'
 import enIam from './locales/en/iam.json'
 import enOrg from './locales/en/org.json'
+import enPeople from './locales/en/people.json'
 import enPlatform from './locales/en/platform.json'
 import idCommon from './locales/id/common.json'
 import idDev from './locales/id/dev.json'
 import idIam from './locales/id/iam.json'
 import idOrg from './locales/id/org.json'
+import idPeople from './locales/id/people.json'
 import idPlatform from './locales/id/platform.json'
 
 /**
@@ -14,8 +16,22 @@ import idPlatform from './locales/id/platform.json'
  * JSON file per language in `locales/<lang>/<namespace>.json`.
  */
 export const resources = {
-  id: { common: idCommon, dev: idDev, iam: idIam, org: idOrg, platform: idPlatform },
-  en: { common: enCommon, dev: enDev, iam: enIam, org: enOrg, platform: enPlatform },
+  id: {
+    common: idCommon,
+    dev: idDev,
+    iam: idIam,
+    org: idOrg,
+    people: idPeople,
+    platform: idPlatform,
+  },
+  en: {
+    common: enCommon,
+    dev: enDev,
+    iam: enIam,
+    org: enOrg,
+    people: enPeople,
+    platform: enPlatform,
+  },
 } as const
 
 export const defaultNS = 'common'

@@ -17,6 +17,7 @@ import type {
   CreateCompanyRoleAssignmentRequest,
   CreateGroupRoleAssignmentRequest,
   Department,
+  Employee,
   GroupRoleAssignment,
   GroupRoleAssignmentList,
   GroupSettings,
@@ -48,9 +49,11 @@ import {
   userFixtures,
 } from '../../src/test/fixtures'
 import { departmentFixtures } from '../../src/test/fixtures/departments'
+import { dewiAccount, employeeFixtures } from '../../src/test/fixtures/employees'
 import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/positions'
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { registerDepartments } from './mock-departments'
+import { registerEmployees } from './mock-employees'
 import { registerPositions } from './mock-positions'
 import { registerWorkLocations } from './mock-work-locations'
 
@@ -115,7 +118,10 @@ export class MockApi {
   me: MeResponse | null = meFixtures.superAdmin
   /** The accounts that can sign in, by email. Company Admin assignments update them. */
   accounts: Record<string, MeResponse> = Object.fromEntries(
-    Object.values(meFixtures).map((account) => [account.user.email, structuredClone(account)]),
+    [...Object.values(meFixtures), dewiAccount].map((account) => [
+      account.user.email,
+      structuredClone(account),
+    ]),
   )
   /** The group settings (ORG-01); `/branding` is derived from them. */
   groupSettings: GroupSettings = { ...groupSettingsFixture }
@@ -164,9 +170,11 @@ export class MockApi {
   /** Job levels and positions (ORG-06) by company ID. */
   jobLevels: Map<string, JobLevel[]> = jobLevelFixtures()
   positions: Map<string, Position[]> = positionFixtures()
+  /** Employees (PPL-01) by company ID. */
+  employees: Map<string, Employee[]> = employeeFixtures()
   /**
-   * Active employees per company and placement, for the in-use checks of departments, positions
-   * and job levels. Tests set it until the employees mock (PPL-01) replaces it.
+   * Extra active employees per company and placement (`<companyId>:<id>`), added to the ones in
+   * `employees` for the in-use checks of departments, positions and job levels.
    */
   activeEmployeeCounts = new Map<string, number>()
   /** Every request the page sent to the API, in order. */
@@ -229,6 +237,7 @@ export class MockApi {
     registerWorkLocations(this)
     registerDepartments(this)
     registerPositions(this)
+    registerEmployees(this)
   }
 
   /** How many active employees a department, position or job level has (in-use checks). */
@@ -236,8 +245,26 @@ export class MockApi {
     companyId: string,
     placement: { departmentId?: string; positionId?: string; jobLevelId?: string },
   ): number {
-    const key = `${companyId}:${placement.departmentId ?? placement.positionId ?? placement.jobLevelId ?? ''}`
-    return this.activeEmployeeCounts.get(key) ?? 0
+    const id = placement.departmentId ?? placement.positionId ?? placement.jobLevelId ?? ''
+    const levelPositions = new Set(
+      (this.positions.get(companyId) ?? [])
+        .filter((position) => position.jobLevelId === placement.jobLevelId)
+        .map((position) => position.id),
+    )
+    const holding = (this.employees.get(companyId) ?? []).filter(
+      (employee) =>
+        employee.status === 'active' &&
+        (placement.departmentId
+          ? employee.departmentId === placement.departmentId
+          : employee.positions.some(
+              (held) =>
+                held.active &&
+                (placement.positionId
+                  ? held.positionId === placement.positionId
+                  : levelPositions.has(held.positionId)),
+            )),
+    ).length
+    return holding + (this.activeEmployeeCounts.get(`${companyId}:${id}`) ?? 0)
   }
 
   private registerGroupAdmins(): void {

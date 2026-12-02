@@ -280,8 +280,12 @@
       "parentNone": "Tidak ada (departemen utama)",
       "parentMoveHint": "Ganti induk untuk memindahkan departemen ini beserta subdepartemennya.",
       "created": "{{name}} ditambahkan.",
-      "saved": "Perubahan {{name}} disimpan."
-    }
+      "saved": "Perubahan {{name}} disimpan.",
+      "head": "Kepala departemen",
+      "headHint": "Opsional dan hanya sebagai informasi. Pegawai aktif perusahaan ini."
+    },
+    "headLabel": "Kepala",
+    "noHead": "Belum ditentukan"
   },
   "masterData": {
     "required": "Wajib diisi.",

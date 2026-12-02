@@ -34,7 +34,8 @@
       "companySettings": "Settings",
       "workLocations": "Work locations",
       "departments": "Departments",
-      "positions": "Positions and levels"
+      "positions": "Positions and levels",
+      "people": "Employees"
     }
   },
   "pages": {
@@ -76,7 +77,10 @@
       "companySettingsDescription": "Work week, timezone and language",
       "workLocationsDescription": "Offices and sites for attendance",
       "departmentsDescription": "Department structure",
-      "positionsDescription": "Job titles and seniority levels"
+      "positionsDescription": "Job titles and seniority levels",
+      "peopleDescription": "Employment records in this company",
+      "myEmployment": "My employment",
+      "myEmploymentDescription": "Your employee number, positions and placement"
     }
   },
   "states": {
@@ -198,7 +202,24 @@
     "JOB_LEVEL_ALREADY_ARCHIVED": "This level is already archived.",
     "JOB_LEVEL_NOT_ARCHIVED": "This level is not archived.",
     "JOB_LEVEL_NOT_FOUND": "The level was not found.",
-    "JOB_LEVEL_ARCHIVED": "This level is archived. Choose an active level."
+    "JOB_LEVEL_ARCHIVED": "This level is archived. Choose an active level.",
+    "EMPLOYEE_ALREADY_ACTIVE": "This person already has an active employment in this company.",
+    "EMPLOYEE_NO_TAKEN": "Another active employee already has this employee number.",
+    "MANAGER_INVALID": "The manager must be an active employee of this company, other than the employee.",
+    "MANAGER_CYCLE": "This manager would make the reporting line go in a circle. Choose another manager.",
+    "CONTRACT_END_DATE_INVALID": "A contract end date is only for contract, probation or intern, and cannot be before the join date.",
+    "JOIN_DATE_INVALID": "The join date is not valid.",
+    "EMPLOYEE_END_DATE_INVALID": "The last working day cannot be before the join date.",
+    "EMPLOYEE_HAS_REPORTS": "This employee still has direct reports. Choose a new manager for them.",
+    "EMPLOYEE_ENDED": "This employment has already ended.",
+    "EMPLOYEE_POSITION_ALREADY_ENDED": "This position has already ended.",
+    "PRIMARY_POSITION_EXISTS": "This employee already has an active primary position. End it first, or add this one as a concurrent position.",
+    "POSITION_ALREADY_HELD": "This employee already holds that position.",
+    "POSITION_END_DATE_INVALID": "The end date cannot be before the start date.",
+    "PERSON_DATA_LOCKED": "The account owner manages this person data; it cannot be changed here.",
+    "WORK_LOCATION_NOT_FOUND": "The work location was not found.",
+    "WORK_LOCATION_ARCHIVED": "This work location is archived. Choose an active location.",
+    "DEPARTMENT_HEAD_INVALID": "The department head must be an active employee of this company."
   },
   "notFound": {
     "title": "Page not found",

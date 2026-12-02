@@ -34,7 +34,8 @@
       "companySettings": "Pengaturan",
       "workLocations": "Lokasi kerja",
       "departments": "Departemen",
-      "positions": "Jabatan dan level"
+      "positions": "Jabatan dan level",
+      "people": "Pegawai"
     }
   },
   "pages": {
@@ -76,7 +77,10 @@
       "companySettingsDescription": "Hari kerja, zona waktu, dan bahasa",
       "workLocationsDescription": "Kantor dan lokasi untuk absensi",
       "departmentsDescription": "Struktur departemen",
-      "positionsDescription": "Nama jabatan dan level senioritas"
+      "positionsDescription": "Nama jabatan dan level senioritas",
+      "peopleDescription": "Data kepegawaian di perusahaan ini",
+      "myEmployment": "Data kepegawaian saya",
+      "myEmploymentDescription": "Nomor pegawai, jabatan, dan penempatan Anda"
     }
   },
   "states": {
@@ -198,7 +202,24 @@
     "JOB_LEVEL_ALREADY_ARCHIVED": "Level ini sudah diarsipkan.",
     "JOB_LEVEL_NOT_ARCHIVED": "Level ini tidak sedang diarsipkan.",
     "JOB_LEVEL_NOT_FOUND": "Level tidak ditemukan.",
-    "JOB_LEVEL_ARCHIVED": "Level ini diarsipkan. Pilih level yang aktif."
+    "JOB_LEVEL_ARCHIVED": "Level ini diarsipkan. Pilih level yang aktif.",
+    "EMPLOYEE_ALREADY_ACTIVE": "Orang ini sudah memiliki kepegawaian aktif di perusahaan ini.",
+    "EMPLOYEE_NO_TAKEN": "Nomor pegawai ini sudah dipakai pegawai aktif lain.",
+    "MANAGER_INVALID": "Atasan harus pegawai aktif perusahaan ini dan bukan pegawai itu sendiri.",
+    "MANAGER_CYCLE": "Atasan ini akan membuat hubungan atasan yang berputar. Pilih atasan lain.",
+    "CONTRACT_END_DATE_INVALID": "Tanggal akhir kontrak hanya untuk kontrak, masa percobaan, atau magang, dan tidak boleh sebelum tanggal bergabung.",
+    "JOIN_DATE_INVALID": "Tanggal bergabung tidak valid.",
+    "EMPLOYEE_END_DATE_INVALID": "Hari kerja terakhir tidak boleh sebelum tanggal bergabung.",
+    "EMPLOYEE_HAS_REPORTS": "Pegawai ini masih memiliki bawahan langsung. Pilih atasan baru untuk mereka.",
+    "EMPLOYEE_ENDED": "Kepegawaian ini sudah berakhir.",
+    "EMPLOYEE_POSITION_ALREADY_ENDED": "Jabatan ini sudah diakhiri.",
+    "PRIMARY_POSITION_EXISTS": "Pegawai ini sudah memiliki jabatan utama yang aktif. Akhiri jabatan utama itu terlebih dahulu, atau tambahkan sebagai jabatan rangkap.",
+    "POSITION_ALREADY_HELD": "Pegawai ini sudah memegang jabatan tersebut.",
+    "POSITION_END_DATE_INVALID": "Tanggal berakhir tidak boleh sebelum tanggal mulai.",
+    "PERSON_DATA_LOCKED": "Data pribadi ini dikelola oleh pemilik akun dan tidak dapat diubah di sini.",
+    "WORK_LOCATION_NOT_FOUND": "Lokasi kerja tidak ditemukan.",
+    "WORK_LOCATION_ARCHIVED": "Lokasi kerja ini diarsipkan. Pilih lokasi yang aktif.",
+    "DEPARTMENT_HEAD_INVALID": "Kepala departemen harus pegawai aktif perusahaan ini."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

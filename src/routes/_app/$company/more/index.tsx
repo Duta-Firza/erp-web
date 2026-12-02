@@ -5,11 +5,13 @@ import {
   BuildingIcon,
   FolderTreeIcon,
   HistoryIcon,
+  IdCardIcon,
   InfoIcon,
   KeyRoundIcon,
   LayoutGridIcon,
   MapPinIcon,
   SlidersHorizontalIcon,
+  UsersIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { showcaseEnabled } from '@/app/dev/showcase'
@@ -23,7 +25,7 @@ import { can, hasGroupArea } from '@/modules/iam/permissions'
 import { useMe } from '@/modules/iam/session'
 import { ServerStatusItem } from '@/modules/platform/server-status-item'
 
-export const Route = createFileRoute('/_app/$company/more')({
+export const Route = createFileRoute('/_app/$company/more/')({
   component: MorePage,
 })
 
@@ -36,6 +38,7 @@ function MorePage() {
   const me = useMe()
   const { company: code } = Route.useParams()
   const company = me?.companies.find((candidate) => candidate.code.toLowerCase() === code)
+  const people = company && can(me, 'people.employee.read', company.id)
   const companyProfile = company && can(me, 'org.company.read', company.id)
   const companySettings = company && can(me, 'org.company_settings.read', company.id)
   const workLocations = company && can(me, 'org.work_location.read', company.id)
@@ -44,6 +47,7 @@ function MorePage() {
   const companyAccess = company && can(me, 'iam.role_assignment.read', company.id)
   const companyAudit = company && can(me, 'platform.audit_log.read', company.id)
   const companyLinks =
+    people ||
     companyProfile ||
     companySettings ||
     workLocations ||
@@ -57,12 +61,32 @@ function MorePage() {
       <PageHeader title={t('pages.more.title')} description={t('pages.more.description')} />
       <div className="grid max-w-2xl gap-8">
         <AccountSection />
+        {company && (
+          <List>
+            <ListItem
+              leading={<IdCardIcon />}
+              title={t('pages.more.myEmployment')}
+              description={t('pages.more.myEmploymentDescription')}
+              to="/$company/more/employment"
+              params={{ company: code }}
+            />
+          </List>
+        )}
         {(companyLinks || hasGroupArea(me)) && (
           <section aria-labelledby="more-admin" className="grid gap-3">
             <h2 id="more-admin" className="text-base font-semibold">
               {t('pages.more.admin')}
             </h2>
             <List>
+              {people && (
+                <ListItem
+                  leading={<UsersIcon />}
+                  title={t('nav.items.people')}
+                  description={t('pages.more.peopleDescription')}
+                  to="/$company/people"
+                  params={{ company: code }}
+                />
+              )}
               {companyProfile && (
                 <ListItem
                   leading={<BuildingIcon />}

@@ -350,6 +350,12 @@ function DepartmentDetail({
         <dd className="min-w-0 break-words">
           {path.at(-1)?.name ?? t('departments.form.parentNone')}
         </dd>
+        <dt className="text-muted-foreground">{t('departments.headLabel')}</dt>
+        <dd className="min-w-0 break-words">
+          {department.head
+            ? `${department.head.fullName} · ${department.head.employeeNo}`
+            : t('departments.noHead')}
+        </dd>
         <dt className="text-muted-foreground">{t('departments.childrenLabel')}</dt>
         <dd>{children.length}</dd>
       </dl>

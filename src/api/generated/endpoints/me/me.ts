@@ -19,6 +19,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  Employee,
   MeResponse,
   Problem
 } from '../../model';
@@ -148,6 +149,119 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Err
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetMeQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetMyEmploymentUrl = () => {
+
+
+
+
+  return `/api/v1/me/employment`
+}
+
+/**
+ * Read-only: the active record, or the latest ended one. Needs X-Company-Id.
+ * @summary My employment in the active company
+ */
+export const getMyEmployment = async ( options?: Parameters<typeof apiFetch>[1]): Promise<Employee> => {
+
+  return apiFetch<Employee>(getGetMyEmploymentUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyEmploymentQueryKey = () => {
+    return [
+    `/api/v1/me/employment`
+    ] as const;
+    }
+
+
+export const getGetMyEmploymentQueryOptions = <TData = Awaited<ReturnType<typeof getMyEmployment>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyEmployment>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyEmploymentQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyEmployment>>> = ({ signal }) => getMyEmployment({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyEmployment>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyEmploymentQueryResult = NonNullable<Awaited<ReturnType<typeof getMyEmployment>>>
+export type GetMyEmploymentQueryError = ErrorType<Problem>
+
+
+/**
+ * Read-only: the active record, or the latest ended one. Needs X-Company-Id.
+ * @summary My employment in the active company
+ */
+export function useGetMyEmployment<TData = Awaited<ReturnType<typeof getMyEmployment>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyEmployment>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyEmployment>>,
+          TError,
+          Awaited<ReturnType<typeof getMyEmployment>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Read-only: the active record, or the latest ended one. Needs X-Company-Id.
+ * @summary My employment in the active company
+ */
+export function useGetMyEmployment<TData = Awaited<ReturnType<typeof getMyEmployment>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyEmployment>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyEmployment>>,
+          TError,
+          Awaited<ReturnType<typeof getMyEmployment>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Read-only: the active record, or the latest ended one. Needs X-Company-Id.
+ * @summary My employment in the active company
+ */
+export function useGetMyEmployment<TData = Awaited<ReturnType<typeof getMyEmployment>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyEmployment>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Read-only: the active record, or the latest ended one. Needs X-Company-Id.
+ * @summary My employment in the active company
+ */
+export function useGetMyEmployment<TData = Awaited<ReturnType<typeof getMyEmployment>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyEmployment>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyEmploymentQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

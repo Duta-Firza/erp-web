@@ -33,6 +33,7 @@ export function ServerStatusItem() {
     <ListItem
       leading={<ServerIcon />}
       title={t('serverStatus.label')}
+      wrapDescription
       description={
         state === 'online'
           ? t('serverStatus.onlineDescription')

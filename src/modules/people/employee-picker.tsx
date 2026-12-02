@@ -166,7 +166,7 @@ export function EmployeePickerField({
         {label}
         {required && (
           <>
-            <span aria-hidden="true" className="text-destructive">
+            <span aria-hidden="true" className="ml-1 text-destructive">
               *
             </span>
             <span className="sr-only">({tc('form.required')})</span>

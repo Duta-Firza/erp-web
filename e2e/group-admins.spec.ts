@@ -8,12 +8,6 @@ function viewportWidth(page: Page): number {
   return page.viewportSize()?.width ?? 0
 }
 
-test('/group opens the group admins page for a super admin', async ({ page }) => {
-  await page.goto('/group')
-  await expect(page).toHaveURL('/group/admins')
-  await expect(page.getByRole('heading', { level: 1, name: 'Admin grup' })).toBeVisible()
-})
-
 test('a super admin adds another super admin and removes them again', async ({ page, api }) => {
   await page.goto('/group/admins')
   await expect(page.getByText('Admin Grup (Anda)')).toBeVisible()

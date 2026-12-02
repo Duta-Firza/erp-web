@@ -23,7 +23,8 @@
       "groupArea": "Kelola grup",
       "groupSettings": "Pengaturan",
       "backToApp": "Aplikasi",
-      "groupAdmins": "Admin"
+      "groupAdmins": "Admin",
+      "groupCompanies": "Perusahaan"
     }
   },
   "pages": {
@@ -85,7 +86,9 @@
     "saving": "Menyimpan…",
     "backToApp": "Kembali ke aplikasi",
     "loadMore": "Muat lebih banyak",
-    "search": "Cari"
+    "search": "Cari",
+    "edit": "Ubah",
+    "moreActions": "Tindakan lainnya"
   },
   "form": {
     "required": "wajib diisi"
@@ -134,7 +137,19 @@
     "LAST_COMPANY_ADMIN": "Admin Perusahaan terakhir tidak dapat dicabut. Tambahkan admin lain terlebih dahulu.",
     "ROLE_ALREADY_ASSIGNED": "Pengguna ini sudah memegang peran tersebut.",
     "USER_NOT_FOUND": "Pengguna tidak ditemukan.",
-    "USER_NOT_MEMBER": "Pengguna ini bukan anggota perusahaan."
+    "USER_NOT_MEMBER": "Pengguna ini bukan anggota perusahaan.",
+    "FIELD_INVALID": "Isian ini belum benar. Periksa kembali.",
+    "COMPANY_CODE_INVALID": "Gunakan 2–10 huruf kapital atau angka, diawali huruf.",
+    "COMPANY_CODE_RESERVED": "Kode ini dicadangkan oleh sistem. Pilih kode lain.",
+    "COMPANY_CODE_TAKEN": "Kode ini sudah dipakai perusahaan lain.",
+    "COMPANY_CODE_IMMUTABLE": "Kode perusahaan tidak dapat diubah setelah dibuat.",
+    "COMPANY_PARENT_CYCLE": "Perusahaan tidak dapat menjadi induk dirinya sendiri atau induk dari induknya.",
+    "COMPANY_PARENT_NOT_FOUND": "Perusahaan induk tidak ditemukan.",
+    "COMPANY_TAX_ID_TAKEN": "NPWP ini sudah dipakai perusahaan lain.",
+    "COMPANY_CONFIRM_CODE_MISMATCH": "Kode yang Anda ketik tidak sama dengan kode perusahaan.",
+    "COMPANY_ALREADY_ARCHIVED": "Perusahaan ini sudah diarsipkan.",
+    "COMPANY_NOT_ARCHIVED": "Perusahaan ini tidak sedang diarsipkan.",
+    "COMPANY_ARCHIVED": "Perusahaan ini telah diarsipkan."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -157,5 +172,24 @@
     "placeholder": "Nama atau email",
     "empty": "Tidak ada pengguna yang cocok.",
     "results": "Hasil pencarian"
+  },
+  "filters": {
+    "title": "Filter",
+    "button": "Filter",
+    "apply": "Terapkan",
+    "reset": "Atur ulang",
+    "active": "Filter aktif",
+    "remove": "Hapus filter",
+    "activeCount": "{{count}} filter aktif",
+    "all": "Semua"
+  },
+  "companyStatus": {
+    "active": "Aktif",
+    "archived": "Diarsipkan"
+  },
+  "timezonesShort": {
+    "Asia/Jakarta": "WIB",
+    "Asia/Makassar": "WITA",
+    "Asia/Jayapura": "WIT"
   }
 }

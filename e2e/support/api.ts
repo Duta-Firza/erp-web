@@ -1,6 +1,13 @@
 import type { BrowserContext, Request, Route } from '@playwright/test'
 import type {
+  ArchiveCompanyRequest,
+  AssignCompanyAdminRequest,
   Branding,
+  Company,
+  CompanyAdmin,
+  CompanyAdminList,
+  CompanyList,
+  CreateCompanyRequest,
   CreateGroupRoleAssignmentRequest,
   GroupRoleAssignment,
   GroupRoleAssignmentList,
@@ -8,12 +15,17 @@ import type {
   LoginRequest,
   LoginResponse,
   MeResponse,
+  UpdateCompanyRequest,
   UpdateGroupSettingsRequest,
   UserList,
   UserRef,
 } from '../../src/api/generated/model'
 import {
+  companyAdmin,
+  companyFixtures,
+  companySummary,
   groupSettingsFixture,
+  ids,
   meFixtures,
   problem,
   superAdminAssignment,
@@ -79,6 +91,11 @@ export class MockApi {
   users: UserRef[] = Object.values(userFixtures)
   /** Group Super Admin assignments (IAM-05). */
   groupAdmins: GroupRoleAssignment[] = [superAdminAssignment(userFixtures.superAdmin, 'ga-1')]
+  /** Companies (ORG-02), with their Company Admins by company ID. */
+  companies: Company[] = companyFixtures()
+  companyAdmins = new Map<string, CompanyAdmin[]>([
+    [ids.df18, [companyAdmin(userFixtures.companyAdmin, 'ca-1')]],
+  ])
   /** Every request the page sent to the API, in order. */
   readonly requests: { method: string; path: string; search: string; body: unknown }[] = []
   private readonly handlers: RegisteredHandler[] = []
@@ -126,6 +143,7 @@ export class MockApi {
       }),
     )
     this.registerGroupAdmins()
+    this.registerCompanies()
   }
 
   private registerGroupAdmins(): void {
@@ -165,6 +183,135 @@ export class MockApi {
             user.fullName.toLowerCase().includes(query) || user.email.toLowerCase().includes(query),
         )
         return { json: { data, nextCursor: null } satisfies UserList }
+      }),
+    )
+  }
+
+  private registerCompanies(): void {
+    const find = (id: string | undefined) => this.companies.find((company) => company.id === id)
+    const fieldProblem = (code: string, path: string): MockResponse => ({
+      status: 422,
+      json: { ...problem(422, code), errors: [{ path, code, message: code }] },
+    })
+    this.on('GET', '/api/v1/group/companies', ({ url }) =>
+      this.requireGroup('org.company.read', () => {
+        const query = (url.searchParams.get('query') ?? '').toLowerCase()
+        const status = url.searchParams.get('status')
+        const data = this.companies
+          .filter(
+            (company) =>
+              (!query ||
+                [company.code, company.displayName, company.legalName].some((value) =>
+                  value.toLowerCase().includes(query),
+                )) &&
+              (!status || company.status === status),
+          )
+          .map(companySummary)
+        return { json: { data, nextCursor: null } satisfies CompanyList }
+      }),
+    )
+    this.on('POST', '/api/v1/group/companies', ({ body }) =>
+      this.requireGroup('org.company.create', () => {
+        const input = body as CreateCompanyRequest
+        if (this.companies.some((company) => company.code === input.code)) {
+          return fieldProblem('COMPANY_CODE_TAKEN', 'code')
+        }
+        const parent = input.parentCompanyId ? find(input.parentCompanyId) : undefined
+        const created: Company = {
+          ...(companyFixtures()[1] as Company),
+          id: `01938000-0000-7000-8000-${String(Date.now()).slice(-12).padStart(12, '0')}`,
+          code: input.code,
+          legalName: input.legalName,
+          displayName: input.displayName,
+          parentCompanyId: parent?.id ?? null,
+          parent: parent
+            ? {
+                id: parent.id,
+                code: parent.code,
+                displayName: parent.displayName,
+                status: parent.status,
+              }
+            : null,
+          children: [],
+          brandColor: input.brandColor ?? null,
+          defaultTimezone: input.defaultTimezone ?? this.groupSettings.defaultTimezone,
+          address: input.address ?? null,
+          taxId: input.taxId ?? null,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        }
+        this.companies = [...this.companies, created]
+        return { status: 201, json: created satisfies Company }
+      }),
+    )
+    this.on('GET', '/api/v1/group/companies/:id', ({ params }) =>
+      this.requireGroup('org.company.read', () => {
+        const company = find(params.id)
+        return company ? { json: company } : problemResponse(404, 'NOT_FOUND')
+      }),
+    )
+    this.on('PATCH', '/api/v1/group/companies/:id', ({ params, body }) =>
+      this.requireGroup('org.company.update', () => {
+        const company = find(params.id)
+        if (!company) return problemResponse(404, 'NOT_FOUND')
+        const { code: _code, ...fields } = body as UpdateCompanyRequest
+        Object.assign(company, fields, { updatedAt: new Date().toISOString() })
+        return { json: company }
+      }),
+    )
+    this.on('POST', '/api/v1/group/companies/:id/archive', ({ params, body }) =>
+      this.requireGroup('org.company.archive', () => {
+        const company = find(params.id)
+        if (!company) return problemResponse(404, 'NOT_FOUND')
+        if ((body as ArchiveCompanyRequest).confirmCode !== company.code) {
+          return fieldProblem('COMPANY_CONFIRM_CODE_MISMATCH', 'confirmCode')
+        }
+        Object.assign(company, { status: 'archived', archivedAt: new Date().toISOString() })
+        return { json: company }
+      }),
+    )
+    this.on('POST', '/api/v1/group/companies/:id/unarchive', ({ params }) =>
+      this.requireGroup('org.company.archive', () => {
+        const company = find(params.id)
+        if (!company) return problemResponse(404, 'NOT_FOUND')
+        Object.assign(company, { status: 'active', archivedAt: null, archivedBy: null })
+        return { json: company }
+      }),
+    )
+    this.on('GET', '/api/v1/group/companies/:id/admins', ({ params }) =>
+      this.requireGroup('iam.role_assignment.manage', () => ({
+        json: {
+          data: this.companyAdmins.get(params.id ?? '') ?? [],
+          nextCursor: null,
+        } satisfies CompanyAdminList,
+      })),
+    )
+    this.on('POST', '/api/v1/group/companies/:id/admins', ({ params, body }) =>
+      this.requireGroup('iam.role_assignment.manage', () => {
+        const user = this.users.find(
+          (candidate) => candidate.id === (body as AssignCompanyAdminRequest).userId,
+        )
+        if (!user) return fieldProblem('USER_NOT_FOUND', 'userId')
+        const list = this.companyAdmins.get(params.id ?? '') ?? []
+        if (list.some((admin) => admin.user.id === user.id)) {
+          return problemResponse(409, 'ROLE_ALREADY_ASSIGNED')
+        }
+        const created = companyAdmin(user, `ca-${Date.now()}`)
+        this.companyAdmins.set(params.id ?? '', [...list, created])
+        return { status: 201, json: created satisfies CompanyAdmin }
+      }),
+    )
+    this.on('DELETE', '/api/v1/group/companies/:id/admins/:userId', ({ params }) =>
+      this.requireGroup('iam.role_assignment.manage', () => {
+        const list = this.companyAdmins.get(params.id ?? '') ?? []
+        if (!list.some((admin) => admin.user.id === params.userId)) {
+          return problemResponse(404, 'NOT_FOUND')
+        }
+        this.companyAdmins.set(
+          params.id ?? '',
+          list.filter((admin) => admin.user.id !== params.userId),
+        )
+        return { status: 204 }
       }),
     )
   }

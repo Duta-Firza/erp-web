@@ -67,7 +67,7 @@ test('the group area is reachable from the app and has a way back', async ({ pag
     await page.goto('/')
     await page.locator('aside').getByRole('link', { name: 'Kelola grup' }).click()
   }
-  await expect(page.getByRole('heading', { level: 1, name: 'Admin grup' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Perusahaan' })).toBeVisible()
 
   await page
     .getByRole('navigation', { name: 'Navigasi utama' })

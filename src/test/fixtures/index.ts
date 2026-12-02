@@ -5,6 +5,9 @@
  */
 import {
   type Branding,
+  type Company,
+  type CompanyAdmin,
+  type CompanySummary,
   type GroupRoleAssignment,
   type GroupSettings,
   type MeCompany,
@@ -170,4 +173,104 @@ export function superAdminAssignment(user: UserRef, id: string): GroupRoleAssign
     createdAt: '2026-12-01T02:00:00Z',
     createdBy: null,
   }
+}
+
+function companyRecord(
+  id: string,
+  code: string,
+  legalName: string,
+  displayName: string,
+  defaultTimezone: Company['defaultTimezone'],
+  brandColor: string | null,
+): Company {
+  return {
+    id,
+    code,
+    legalName,
+    displayName,
+    parentCompanyId: null,
+    parent: null,
+    children: [],
+    brandColor,
+    defaultTimezone,
+    status: 'active',
+    logoUrl: null,
+    address: null,
+    taxId: null,
+    archivedAt: null,
+    archivedBy: null,
+    createdAt: '2026-12-01T02:00:00Z',
+    createdBy: null,
+    updatedAt: '2026-12-01T02:00:00Z',
+    updatedBy: null,
+  }
+}
+
+/** The development seed's companies: DF, DF18 and DFT (child of DF). */
+export function companyFixtures(): Company[] {
+  const df = {
+    ...companyRecord(ids.df, 'DF', 'PT Duta Firza', 'Duta Firza', 'Asia/Jakarta', '#155DFC'),
+    address: 'Jl. Contoh No. 1, Jakarta',
+    taxId: '012345678901000',
+  }
+  const df18 = companyRecord(
+    ids.df18,
+    'DF18',
+    'PT Duta Firza Delapan Belas',
+    'Duta Firza 18',
+    'Asia/Jakarta',
+    '#16A34A',
+  )
+  const dft = companyRecord(
+    ids.dft,
+    'DFT',
+    'PT Duta Firza Teknik',
+    'Duta Firza Teknik',
+    'Asia/Makassar',
+    null,
+  )
+  const ref = (company: Company) => ({
+    id: company.id,
+    code: company.code,
+    displayName: company.displayName,
+    status: company.status,
+  })
+  return [
+    { ...df, children: [ref(dft)] },
+    df18,
+    { ...dft, parentCompanyId: df.id, parent: ref(df) },
+  ]
+}
+
+/** The list form of a company. */
+export function companySummary(company: Company): CompanySummary {
+  const {
+    id,
+    code,
+    legalName,
+    displayName,
+    parentCompanyId,
+    parent,
+    brandColor,
+    defaultTimezone,
+    status,
+    logoUrl,
+  } = company
+  return {
+    id,
+    code,
+    legalName,
+    displayName,
+    parentCompanyId,
+    parent,
+    brandColor,
+    defaultTimezone,
+    status,
+    logoUrl,
+  }
+}
+
+/** A Company Admin assignment. */
+export function companyAdmin(user: UserRef, assignmentId: string): CompanyAdmin {
+  return { assignmentId, user, createdAt: '2026-12-01T03:00:00Z', createdBy: ids.superAdmin }
 }

@@ -25,6 +25,8 @@ interface ListItemProps {
   trailing?: ReactNode
   /** Makes the row a link. */
   to?: LinkProps['to']
+  /** Route params for `to`, for example `{ companyId }`. */
+  params?: LinkProps['params']
   /** Makes the row a button. */
   onClick?: () => void
   /** Let the description wrap instead of truncating it (for messages that must be read in full). */
@@ -39,6 +41,7 @@ export function ListItem({
   leading,
   trailing,
   to,
+  params,
   onClick,
   wrapDescription = false,
   className,
@@ -79,7 +82,7 @@ export function ListItem({
   return (
     <li>
       {to ? (
-        <Link to={to} className={rowClassName}>
+        <Link to={to} params={params} className={rowClassName}>
           {content}
         </Link>
       ) : onClick ? (

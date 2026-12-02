@@ -77,7 +77,7 @@ describe('group settings', () => {
         HttpResponse.json(
           {
             ...problem(422, 'VALIDATION_FAILED'),
-            errors: [{ path: 'name', code: 'too_big', message: 'Nama terlalu panjang.' }],
+            errors: [{ path: 'name', code: 'too_big', message: 'Too big' }],
           },
           { status: 422, headers: { 'Content-Type': 'application/problem+json' } },
         ),
@@ -90,7 +90,7 @@ describe('group settings', () => {
     await user.type(name, ' Baru')
     await user.click(screen.getByRole('button', { name: 'Simpan' }))
 
-    expect(await screen.findByText('Nama terlalu panjang.')).toBeVisible()
+    expect(await screen.findByText('Isian ini belum benar. Periksa kembali.')).toBeVisible()
     expect(name).toHaveAttribute('aria-invalid', 'true')
   })
 
@@ -148,7 +148,7 @@ describe('group area', () => {
       within(tabs)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['Admin', 'Pengaturan', 'Aplikasi'])
+    ).toEqual(['Perusahaan', 'Admin', 'Pengaturan', 'Aplikasi'])
   })
 
   it('shows the no-access state to users without group permissions', async () => {

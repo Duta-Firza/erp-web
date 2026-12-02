@@ -85,7 +85,7 @@ export function UserSearchDialog({
               placeholder={t('userSearch.placeholder')}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              className="pl-9"
+              className="pl-9 lg:pl-8"
             />
           </div>
         </div>

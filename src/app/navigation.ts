@@ -22,6 +22,7 @@ export type NavItemId =
   | 'approvals'
   | 'more'
   | 'groupArea'
+  | 'groupCompanies'
   | 'groupAdmins'
   | 'groupSettings'
   | 'backToApp'
@@ -36,6 +37,7 @@ export interface NavItem {
     | '/approvals'
     | '/more'
     | '/group'
+    | '/group/companies'
     | '/group/admins'
     | '/group/settings'
   icon: LucideIcon
@@ -82,6 +84,13 @@ export const appNavItems: readonly NavItem[] = [
 
 /** The group area's navigation (`/group/...`), for group admins. */
 export const groupNavItems: readonly NavItem[] = [
+  {
+    id: 'groupCompanies',
+    to: '/group/companies',
+    icon: Building2Icon,
+    group: 'group',
+    permission: 'org.company.read',
+  },
   {
     id: 'groupAdmins',
     to: '/group/admins',

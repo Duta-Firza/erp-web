@@ -23,7 +23,8 @@
       "groupArea": "Group admin",
       "groupSettings": "Settings",
       "backToApp": "App",
-      "groupAdmins": "Admins"
+      "groupAdmins": "Admins",
+      "groupCompanies": "Companies"
     }
   },
   "pages": {
@@ -85,7 +86,9 @@
     "saving": "Saving…",
     "backToApp": "Back to the app",
     "loadMore": "Load more",
-    "search": "Search"
+    "search": "Search",
+    "edit": "Edit",
+    "moreActions": "More actions"
   },
   "form": {
     "required": "required"
@@ -134,7 +137,19 @@
     "LAST_COMPANY_ADMIN": "The last Company Admin cannot be removed. Add another admin first.",
     "ROLE_ALREADY_ASSIGNED": "This user already holds that role.",
     "USER_NOT_FOUND": "The user was not found.",
-    "USER_NOT_MEMBER": "This user is not a member of the company."
+    "USER_NOT_MEMBER": "This user is not a member of the company.",
+    "FIELD_INVALID": "This field is not valid. Please check it.",
+    "COMPANY_CODE_INVALID": "Use 2–10 upper-case letters or digits, starting with a letter.",
+    "COMPANY_CODE_RESERVED": "This code is reserved by the system. Choose another one.",
+    "COMPANY_CODE_TAKEN": "Another company already uses this code.",
+    "COMPANY_CODE_IMMUTABLE": "The company code cannot be changed after creation.",
+    "COMPANY_PARENT_CYCLE": "A company cannot be its own parent or the parent of one of its parents.",
+    "COMPANY_PARENT_NOT_FOUND": "The parent company was not found.",
+    "COMPANY_TAX_ID_TAKEN": "Another company already uses this NPWP.",
+    "COMPANY_CONFIRM_CODE_MISMATCH": "The code you typed does not match the company code.",
+    "COMPANY_ALREADY_ARCHIVED": "This company is already archived.",
+    "COMPANY_NOT_ARCHIVED": "This company is not archived.",
+    "COMPANY_ARCHIVED": "This company has been archived."
   },
   "notFound": {
     "title": "Page not found",
@@ -157,5 +172,24 @@
     "placeholder": "Name or email",
     "empty": "No matching users.",
     "results": "Search results"
+  },
+  "filters": {
+    "title": "Filters",
+    "button": "Filter",
+    "apply": "Apply",
+    "reset": "Reset",
+    "active": "Active filters",
+    "remove": "Remove filter",
+    "activeCount": "{{count}} active filters",
+    "all": "All"
+  },
+  "companyStatus": {
+    "active": "Active",
+    "archived": "Archived"
+  },
+  "timezonesShort": {
+    "Asia/Jakarta": "WIB",
+    "Asia/Makassar": "WITA",
+    "Asia/Jayapura": "WIT"
   }
 }

@@ -31,7 +31,8 @@
       "companyAccess": "Akses",
       "companyAudit": "Log audit",
       "groupAudit": "Audit",
-      "companySettings": "Pengaturan"
+      "companySettings": "Pengaturan",
+      "workLocations": "Lokasi kerja"
     }
   },
   "pages": {
@@ -70,7 +71,8 @@
       "company": "Perusahaan aktif",
       "companyAccessDescription": "Siapa memegang peran admin di perusahaan ini",
       "companyAuditDescription": "Riwayat perubahan di perusahaan ini",
-      "companySettingsDescription": "Hari kerja, zona waktu, dan bahasa"
+      "companySettingsDescription": "Hari kerja, zona waktu, dan bahasa",
+      "workLocationsDescription": "Kantor dan lokasi untuk absensi"
     }
   },
   "states": {
@@ -168,7 +170,10 @@
     "AUDIT_RANGE_INVALID": "Tanggal mulai harus sebelum tanggal akhir.",
     "AUDIT_RANGE_TOO_LONG": "Rentang tanggal paling lama 1 tahun.",
     "INVALID_CURSOR": "Daftar telah berubah. Muat ulang, lalu coba lagi.",
-    "WORK_WEEK_EMPTY": "Pilih minimal satu hari kerja."
+    "WORK_WEEK_EMPTY": "Pilih minimal satu hari kerja.",
+    "WORK_LOCATION_CODE_TAKEN": "Kode ini sudah dipakai lokasi lain di perusahaan ini.",
+    "WORK_LOCATION_ALREADY_ARCHIVED": "Lokasi ini sudah diarsipkan.",
+    "WORK_LOCATION_NOT_ARCHIVED": "Lokasi ini tidak sedang diarsipkan."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -231,5 +236,14 @@
       "7": "Minggu"
     },
     "range": "{{from}}–{{to}}"
+  },
+  "map": {
+    "attribution": "kontributor OpenStreetMap",
+    "zoomIn": "Perbesar peta",
+    "zoomOut": "Perkecil peta",
+    "offlineTitle": "Peta tidak tersedia saat offline",
+    "offline": "Peta akan tampil kembali setelah perangkat terhubung.",
+    "offlinePick": "Anda tetap dapat mengisi koordinat secara manual.",
+    "tilesFailed": "Sebagian peta tidak dapat dimuat. Periksa koneksi Anda."
   }
 }

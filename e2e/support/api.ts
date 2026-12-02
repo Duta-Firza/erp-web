@@ -28,6 +28,7 @@ import type {
   UpdateGroupSettingsRequest,
   UserList,
   UserRef,
+  WorkLocation,
 } from '../../src/api/generated/model'
 import {
   auditFixtures,
@@ -43,6 +44,8 @@ import {
   superAdminAssignment,
   userFixtures,
 } from '../../src/test/fixtures'
+import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
+import { registerWorkLocations } from './mock-work-locations'
 
 /*
  * A mock of the erp-api for Playwright. CI runs the e2e suite without a real API, so every
@@ -73,6 +76,12 @@ interface RegisteredHandler {
   keys: string[]
   handler: MockHandler
 }
+
+/** A 1 × 1 light grey PNG, served for every map tile. */
+const TILE_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGP4DwABAQEAG5ox3gAAAABJRU5ErkJggg==',
+  'base64',
+)
 
 /** The password every mock account accepts. */
 export const MOCK_PASSWORD = 'rahasia-123'
@@ -141,6 +150,8 @@ export class MockApi {
   ])
   /** Company settings (ORG-07) by company ID, without the timezone (it lives on the company). */
   companySettings = new Map<string, Omit<CompanySettings, 'timezone'>>()
+  /** Work locations (ORG-04) by company ID. */
+  workLocations: Map<string, WorkLocation[]> = workLocationFixtures()
   /** Every request the page sent to the API, in order. */
   readonly requests: { method: string; path: string; search: string; body: unknown }[] = []
   private readonly handlers: RegisteredHandler[] = []
@@ -198,6 +209,7 @@ export class MockApi {
     this.registerCompanySettings()
     this.registerCompanyRoles()
     this.registerAudit()
+    registerWorkLocations(this)
   }
 
   private registerGroupAdmins(): void {
@@ -660,6 +672,15 @@ export class MockApi {
   }
 
   async install(context: BrowserContext): Promise<void> {
+    // Map tiles never leave the test machine: a plain tile stands in for OpenStreetMap.
+    await context.route(/^https:\/\/tile\.openstreetmap\.org\//, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'image/png',
+        headers: { 'Access-Control-Allow-Origin': '*' },
+        body: TILE_PNG,
+      }),
+    )
     await context.route(
       (url) => url.pathname === '/api' || url.pathname.startsWith('/api/'),
       (route, request) => this.dispatch(route, request),

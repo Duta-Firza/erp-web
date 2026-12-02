@@ -10,6 +10,7 @@ import {
   HouseIcon,
   KeyRoundIcon,
   ListChecksIcon,
+  MapPinIcon,
   MenuIcon,
   SettingsIcon,
   ShieldCheckIcon,
@@ -27,6 +28,7 @@ export type NavItemId =
   | 'approvals'
   | 'companyProfile'
   | 'companySettings'
+  | 'workLocations'
   | 'companyAccess'
   | 'companyAudit'
   | 'more'
@@ -46,6 +48,7 @@ type CompanyPath =
   | '/$company/more'
   | '/$company/settings/company'
   | '/$company/settings/general'
+  | '/$company/settings/locations'
   | '/$company/settings/access'
   | '/$company/settings/audit'
 type PlainPath =
@@ -118,6 +121,14 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: SlidersHorizontalIcon,
     group: 'company',
     permission: 'org.company_settings.read',
+    desktopOnly: true,
+  },
+  {
+    id: 'workLocations',
+    to: '/$company/settings/locations',
+    icon: MapPinIcon,
+    group: 'company',
+    permission: 'org.work_location.read',
     desktopOnly: true,
   },
   {

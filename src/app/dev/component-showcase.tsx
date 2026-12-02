@@ -17,6 +17,7 @@ import { EmptyState } from '@/components/empty-state'
 import { ErrorState } from '@/components/error-state'
 import { FormField } from '@/components/form-field'
 import { List, ListItem } from '@/components/list'
+import { LocationMap } from '@/components/map'
 import { PageHeader } from '@/components/page-header'
 import { PasswordInput } from '@/components/password-input'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
@@ -221,6 +222,14 @@ export function ComponentShowcase() {
               </div>
             ))}
           </div>
+        </Section>
+
+        <Section title={t('showcase.sections.map')}>
+          <LocationMap
+            label={t('showcase.map.label')}
+            value={{ latitude: -6.175392, longitude: 106.827153, radiusM: 150 }}
+            className="max-w-xl"
+          />
         </Section>
 
         <Section title={t('showcase.sections.overlays')}>

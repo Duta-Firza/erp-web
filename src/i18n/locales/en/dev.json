@@ -11,7 +11,8 @@
       "form": "Form",
       "states": "System states",
       "overlays": "Sheets and dialogs",
-      "topBar": "Top bar"
+      "topBar": "Top bar",
+      "map": "Map"
     },
     "buttons": {
       "primary": "Request leave",
@@ -80,6 +81,9 @@
     "topBar": {
       "detailTitle": "Request details"
     },
-    "skeleton": "Loading example"
+    "skeleton": "Loading example",
+    "map": {
+      "label": "Sample location map"
+    }
   }
 }

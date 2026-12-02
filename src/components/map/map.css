@@ -1,0 +1,95 @@
+/*
+ * Leaflet, themed with the design tokens. Leaflet's own stylesheet is imported first; these rules
+ * only adjust colours, the zoom buttons' touch targets and the attribution.
+ */
+.leaflet-container {
+  font: inherit;
+  background: var(--muted);
+}
+
+/* Contain Leaflet's z-indexes (panes up to 1000) below the app bar, tab bar and sheets. */
+.location-map {
+  isolation: isolate;
+}
+
+.location-pin {
+  color: var(--primary);
+}
+.location-pin svg {
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
+}
+.location-pin path {
+  fill: currentColor;
+  stroke: var(--primary-foreground);
+  stroke-width: 1.5px;
+}
+.location-pin circle {
+  fill: var(--primary-foreground);
+}
+
+.leaflet-interactive.location-radius,
+.location-radius {
+  stroke: var(--primary);
+  stroke-width: 2px;
+  fill: var(--primary);
+  fill-opacity: 0.15;
+}
+
+/* OSM tiles are light: dim them a little in the dark theme to cut glare. */
+.dark .location-map .leaflet-tile-pane {
+  filter: brightness(0.8) contrast(1.05);
+}
+
+.location-map .leaflet-control-attribution {
+  background: color-mix(in oklch, var(--background) 88%, transparent);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  padding: 0 0.375rem;
+}
+.location-map .leaflet-control-attribution a {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+.location-map .leaflet-control-zoom {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+  overflow: hidden;
+}
+.location-map .leaflet-control-zoom a {
+  width: 2.75rem;
+  height: 2.75rem;
+  line-height: 2.75rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border-bottom-color: var(--border);
+}
+@media (width >= 64rem) {
+  .location-map .leaflet-control-zoom a {
+    width: 2.25rem;
+    height: 2.25rem;
+    line-height: 2.25rem;
+  }
+}
+.location-map .leaflet-control-zoom a:hover {
+  background: var(--accent);
+}
+.location-map .leaflet-control-zoom a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.location-map .leaflet-disabled,
+.location-map .leaflet-disabled:hover {
+  color: var(--muted-foreground);
+  background: var(--popover);
+}
+
+.location-map .leaflet-tooltip {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border-color: var(--border);
+  font-size: 0.75rem;
+}

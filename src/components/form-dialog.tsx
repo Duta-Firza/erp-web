@@ -7,6 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { cn } from '@/lib/utils'
 
 interface FormDialogProps {
   title: string
@@ -17,6 +18,11 @@ interface FormDialogProps {
   children: ReactNode
   /** Usually Cancel and Save (`<Button type="submit" form="…">`). Always visible. */
   footer: ReactNode
+  /**
+   * `dialog` (default): centred from 768px. `panel`: a centred dialog on tablets and a full-height
+   * side panel on the right from 1024px, for forms with a map or many sections.
+   */
+  layout?: 'dialog' | 'panel'
 }
 
 /**
@@ -31,12 +37,17 @@ export function FormDialog({
   onOpenChange,
   children,
   footer,
+  layout = 'dialog',
 }: FormDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         {...(description ? {} : { 'aria-describedby': undefined })}
-        className="flex flex-col gap-0 overflow-hidden p-0 max-md:h-dvh max-md:max-h-dvh max-md:rounded-none max-md:pt-(--safe-top) md:p-0"
+        className={cn(
+          'flex flex-col gap-0 overflow-hidden p-0 max-md:h-dvh max-md:max-h-dvh max-md:rounded-none max-md:pt-(--safe-top) md:p-0',
+          layout === 'panel' &&
+            'lg:inset-y-0 lg:top-0 lg:right-0 lg:left-auto lg:h-dvh lg:max-h-dvh lg:w-full lg:max-w-xl lg:translate-x-0 lg:translate-y-0 lg:rounded-none lg:rounded-l-2xl lg:data-open:slide-in-from-right lg:data-closed:slide-out-to-right',
+        )}
       >
         <DialogHeader className="px-4 pt-5 pb-4 md:px-6 md:pt-6">
           <DialogTitle>{title}</DialogTitle>

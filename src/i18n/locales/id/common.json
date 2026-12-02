@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "Duta Firza ERP",
+    "tagline": "Absensi dan cuti untuk seluruh perusahaan Duta Firza Group."
+  },
+  "home": {
+    "title": "Selamat datang",
+    "description": "Fondasi aplikasi sudah siap. Fitur absensi dan cuti sedang disiapkan untuk Anda."
+  },
+  "language": {
+    "label": "Bahasa",
+    "id": "Bahasa Indonesia",
+    "en": "English"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "description": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
+    "backHome": "Kembali ke Beranda"
+  }
+}

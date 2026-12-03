@@ -23,6 +23,7 @@ import {
   SettingsIcon,
   ShieldCheckIcon,
   SlidersHorizontalIcon,
+  SlidersVerticalIcon,
   UsersIcon,
   UsersRoundIcon,
 } from 'lucide-react'
@@ -47,6 +48,7 @@ export type NavItemId =
   | 'schedules'
   | 'attendancePolicy'
   | 'approvalFlows'
+  | 'leaveSettings'
   | 'departments'
   | 'positions'
   | 'companyAccess'
@@ -79,6 +81,7 @@ type CompanyPath =
   | '/$company/settings/schedules'
   | '/$company/settings/attendance'
   | '/$company/settings/approvals'
+  | '/$company/settings/leave'
   | '/$company/settings/departments'
   | '/$company/settings/positions'
   | '/$company/settings/access'
@@ -261,6 +264,15 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     group: 'company',
     permission: 'approvals.flow.read',
     admin: { manage: 'approvals.flow.manage' },
+    desktopOnly: true,
+  },
+  {
+    id: 'leaveSettings',
+    to: '/$company/settings/leave',
+    icon: SlidersVerticalIcon,
+    group: 'company',
+    permission: 'leave.type.read',
+    admin: { manage: 'leave.type.manage' },
     desktopOnly: true,
   },
   {

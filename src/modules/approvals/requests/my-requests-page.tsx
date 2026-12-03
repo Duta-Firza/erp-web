@@ -1,5 +1,4 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { Link } from '@tanstack/react-router'
 import type { LucideIcon } from 'lucide-react'
 import {
   CalendarIcon,
@@ -61,6 +60,16 @@ const TYPES: readonly ApprovalRequestType[] = [
   'attendance_correction',
 ]
 const STATUSES: readonly ApprovalStatus[] = ['pending', 'approved', 'rejected', 'cancelled']
+
+/** Request types whose module has its own detail page in the web app: the rows open it. */
+const MODULE_PAGES: readonly ApprovalRequestType[] = ['leave_request', 'leave_cancellation']
+
+/** Where a row opens: the module's page (`card.link`), else the approval detail. */
+function requestHref(code: string, item: ApprovalListItem): string {
+  return MODULE_PAGES.includes(item.requestType)
+    ? `/${code}/${item.card.link}`
+    : `/${code}/approvals/${item.id}`
+}
 
 const typeIcons: Partial<Record<ApprovalRequestType, LucideIcon>> = {
   leave_request: TreePalmIcon,
@@ -239,13 +248,12 @@ export function MyRequestsPage({ search, onSearchChange }: MyRequestsPageProps) 
                   {items.map((item) => (
                     <TableRow key={item.id}>
                       <TableCell className="px-4 align-top whitespace-normal">
-                        <Link
-                          to="/$company/approvals/$instanceId"
-                          params={{ company: code, instanceId: item.id }}
+                        <a
+                          href={requestHref(code, item)}
                           className="font-medium underline-offset-4 hover:underline"
                         >
                           {item.card.title}
-                        </Link>
+                        </a>
                         <p className="text-sm text-muted-foreground">
                           {[requestTypeLabel(t, item.requestType), item.card.subtitle]
                             .filter(Boolean)
@@ -309,13 +317,12 @@ export function MyRequestsPage({ search, onSearchChange }: MyRequestsPageProps) 
                           <p className="text-sm text-muted-foreground">
                             {requestTypeLabel(t, item.requestType)}
                           </p>
-                          <Link
-                            to="/$company/approvals/$instanceId"
-                            params={{ company: code, instanceId: item.id }}
+                          <a
+                            href={requestHref(code, item)}
                             className="block font-semibold text-pretty underline-offset-4 hover:underline"
                           >
                             {item.card.title}
-                          </Link>
+                          </a>
                           {item.card.subtitle && (
                             <p className="text-sm text-muted-foreground">{item.card.subtitle}</p>
                           )}

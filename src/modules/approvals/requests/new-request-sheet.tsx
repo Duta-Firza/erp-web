@@ -1,5 +1,6 @@
 import { ClipboardPenIcon, TreePalmIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useActiveCompany } from '@/app/navigation'
 import { List, ListItem } from '@/components/list'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { StatusBadge } from '@/components/status-badge'
@@ -10,11 +11,13 @@ interface NewRequestSheetProps {
 }
 
 /**
- * "Ajukan" (APR-02): the request types with a create form. "Cuti" (LEV-04) and "Koreksi absensi"
- * (ATT-12) open their forms once those land; a leave cancellation starts from the approved leave.
+ * "Ajukan" (APR-02): the request types with a create form. "Cuti" opens the leave form (LEV-04);
+ * "Koreksi absensi" (ATT-12) follows. A leave cancellation starts from the approved leave.
  */
 export function NewRequestSheet({ open, onOpenChange }: NewRequestSheetProps) {
   const { t } = useTranslation('approvals')
+  const company = useActiveCompany()
+  const code = company?.code.toLowerCase() ?? ''
   const soon = <StatusBadge status="neutral">{t('requests.comingSoon')}</StatusBadge>
   return (
     <ResponsiveDialog
@@ -29,7 +32,8 @@ export function NewRequestSheet({ open, onOpenChange }: NewRequestSheetProps) {
           title={t('requests.kinds.leave_request.label')}
           description={t('requests.kinds.leave_request.description')}
           wrapDescription
-          meta={soon}
+          to="/$company/leave/requests/new"
+          params={{ company: code }}
         />
         <ListItem
           leading={<ClipboardPenIcon />}

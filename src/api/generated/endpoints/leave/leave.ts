@@ -24,13 +24,27 @@ import type {
 
 import type {
   CreateLeaveType,
+  GetEmployeeLeaveLedgerParams,
+  GetMyLeaveLedgerParams,
+  LeaveAttachmentInput,
+  LeaveCancellation,
+  LeaveLedger,
   LeavePolicyPatch,
+  LeavePreview,
+  LeavePreviewInput,
+  LeaveReconciliationLatest,
+  LeaveReconciliationStarted,
+  LeaveRequestDetail,
   LeaveSettings,
   LeaveType,
   LeaveTypeList,
   LeaveTypeTemplateList,
   ListLeaveTypesParams,
+  MyLeaveTypeList,
   Problem,
+  RequestAttachmentUrl,
+  RequestLeaveCancellation,
+  SubmitLeaveRequest,
   UpdateLeaveSettings,
   UpdateLeaveType
 } from '../../model';
@@ -78,7 +92,685 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export const getGetLeaveSettingsUrl = () => {
+export const getWithdrawLeaveCancellationUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-cancellations/${id}/withdraw`
+}
+
+/**
+ * "Tarik permintaan pembatalan".
+ * @summary Withdraw my pending cancellation
+ */
+export const withdrawLeaveCancellation = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveCancellation> => {
+
+  return apiFetch<LeaveCancellation>(getWithdrawLeaveCancellationUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getWithdrawLeaveCancellationMutationKey = () => ['withdrawLeaveCancellation'] as const;
+
+export const getWithdrawLeaveCancellationMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof withdrawLeaveCancellation>>, TError,WithdrawLeaveCancellationMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof withdrawLeaveCancellation>>, TError,WithdrawLeaveCancellationMutationVariables, TContext> => {
+
+const mutationKey = getWithdrawLeaveCancellationMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof withdrawLeaveCancellation>>, WithdrawLeaveCancellationMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  withdrawLeaveCancellation(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type WithdrawLeaveCancellationMutationResult = NonNullable<Awaited<ReturnType<typeof withdrawLeaveCancellation>>>
+
+    export type WithdrawLeaveCancellationMutationError = ErrorType<Problem>
+    export type WithdrawLeaveCancellationMutationVariables = {id: string}
+
+    /**
+ * "Tarik permintaan pembatalan".
+ * @summary Withdraw my pending cancellation
+ */
+export const useWithdrawLeaveCancellation = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof withdrawLeaveCancellation>>, TError,WithdrawLeaveCancellationMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof withdrawLeaveCancellation>>,
+        TError,
+        WithdrawLeaveCancellationMutationVariables,
+        TContext
+      > => {
+      return useMutation(getWithdrawLeaveCancellationMutationOptions(options), queryClient);
+    }
+    export const getSubmitLeaveRequestUrl = () => {
+
+
+
+
+  return `/api/v1/leave-requests`
+}
+
+/**
+ * Under the employee lock: every rule again, the pending request with its counted days, then the approval engine. If every approval step is skipped, the request comes back approved. The same key and payload again answers 200 with the original.
+ * @summary Submit a leave request
+ */
+export const submitLeaveRequest = async (submitLeaveRequestBody: SubmitLeaveRequest, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveRequestDetail> => {
+
+  return apiFetch<LeaveRequestDetail>(getSubmitLeaveRequestUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(submitLeaveRequestBody)
+  }
+);}
+
+
+
+
+
+export const getSubmitLeaveRequestMutationKey = () => ['submitLeaveRequest'] as const;
+
+export const getSubmitLeaveRequestMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitLeaveRequest>>, TError,SubmitLeaveRequestMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitLeaveRequest>>, TError,SubmitLeaveRequestMutationVariables, TContext> => {
+
+const mutationKey = getSubmitLeaveRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitLeaveRequest>>, SubmitLeaveRequestMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  submitLeaveRequest(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitLeaveRequestMutationResult = NonNullable<Awaited<ReturnType<typeof submitLeaveRequest>>>
+    export type SubmitLeaveRequestMutationBody = SubmitLeaveRequest
+    export type SubmitLeaveRequestMutationError = ErrorType<Problem>
+    export type SubmitLeaveRequestMutationVariables = {data: SubmitLeaveRequest}
+
+    /**
+ * Under the employee lock: every rule again, the pending request with its counted days, then the approval engine. If every approval step is skipped, the request comes back approved. The same key and payload again answers 200 with the original.
+ * @summary Submit a leave request
+ */
+export const useSubmitLeaveRequest = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitLeaveRequest>>, TError,SubmitLeaveRequestMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof submitLeaveRequest>>,
+        TError,
+        SubmitLeaveRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSubmitLeaveRequestMutationOptions(options), queryClient);
+    }
+    export const getPreviewLeaveRequestUrl = () => {
+
+
+
+
+  return `/api/v1/leave-requests/preview`
+}
+
+/**
+ * Every date with why it counts or not, the effect on each leave year, warnings and errors.
+ * @summary Preview a leave request
+ */
+export const previewLeaveRequest = async (leavePreviewInput: LeavePreviewInput, options?: Parameters<typeof apiFetch>[1]): Promise<LeavePreview> => {
+
+  return apiFetch<LeavePreview>(getPreviewLeaveRequestUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(leavePreviewInput)
+  }
+);}
+
+
+
+
+
+export const getPreviewLeaveRequestMutationKey = () => ['previewLeaveRequest'] as const;
+
+export const getPreviewLeaveRequestMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewLeaveRequest>>, TError,PreviewLeaveRequestMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof previewLeaveRequest>>, TError,PreviewLeaveRequestMutationVariables, TContext> => {
+
+const mutationKey = getPreviewLeaveRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof previewLeaveRequest>>, PreviewLeaveRequestMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  previewLeaveRequest(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PreviewLeaveRequestMutationResult = NonNullable<Awaited<ReturnType<typeof previewLeaveRequest>>>
+    export type PreviewLeaveRequestMutationBody = LeavePreviewInput
+    export type PreviewLeaveRequestMutationError = ErrorType<Problem>
+    export type PreviewLeaveRequestMutationVariables = {data: LeavePreviewInput}
+
+    /**
+ * Every date with why it counts or not, the effect on each leave year, warnings and errors.
+ * @summary Preview a leave request
+ */
+export const usePreviewLeaveRequest = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewLeaveRequest>>, TError,PreviewLeaveRequestMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof previewLeaveRequest>>,
+        TError,
+        PreviewLeaveRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPreviewLeaveRequestMutationOptions(options), queryClient);
+    }
+    export const getGetLeaveRequestUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-requests/${id}`
+}
+
+/**
+ * Its days, effect per leave year, attachment name, handover, approval summary, latest cancellation and `can`. For the requester, its approvers and `leave.record.read`.
+ * @summary A leave request
+ */
+export const getLeaveRequest = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveRequestDetail> => {
+
+  return apiFetch<LeaveRequestDetail>(getGetLeaveRequestUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLeaveRequestQueryKey = (id: string,) => {
+    return [
+    `/api/v1/leave-requests/${id}`
+    ] as const;
+    }
+
+
+export const getGetLeaveRequestQueryOptions = <TData = Awaited<ReturnType<typeof getLeaveRequest>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveRequest>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLeaveRequestQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeaveRequest>>> = ({ signal }) => getLeaveRequest(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLeaveRequest>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetLeaveRequestQueryResult = NonNullable<Awaited<ReturnType<typeof getLeaveRequest>>>
+export type GetLeaveRequestQueryError = ErrorType<Problem>
+
+
+/**
+ * Its days, effect per leave year, attachment name, handover, approval summary, latest cancellation and `can`. For the requester, its approvers and `leave.record.read`.
+ * @summary A leave request
+ */
+export function useGetLeaveRequest<TData = Awaited<ReturnType<typeof getLeaveRequest>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveRequest>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveRequest>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveRequest>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Its days, effect per leave year, attachment name, handover, approval summary, latest cancellation and `can`. For the requester, its approvers and `leave.record.read`.
+ * @summary A leave request
+ */
+export function useGetLeaveRequest<TData = Awaited<ReturnType<typeof getLeaveRequest>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveRequest>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveRequest>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveRequest>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Its days, effect per leave year, attachment name, handover, approval summary, latest cancellation and `can`. For the requester, its approvers and `leave.record.read`.
+ * @summary A leave request
+ */
+export function useGetLeaveRequest<TData = Awaited<ReturnType<typeof getLeaveRequest>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveRequest>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Its days, effect per leave year, attachment name, handover, approval summary, latest cancellation and `can`. For the requester, its approvers and `leave.record.read`.
+ * @summary A leave request
+ */
+export function useGetLeaveRequest<TData = Awaited<ReturnType<typeof getLeaveRequest>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveRequest>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetLeaveRequestQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetLeaveAttachmentUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-requests/${id}/attachment`
+}
+
+/**
+ * A presigned URL valid for 5 minutes, for whoever may read the request.
+ * @summary Download the attachment
+ */
+export const getLeaveAttachment = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<RequestAttachmentUrl> => {
+
+  return apiFetch<RequestAttachmentUrl>(getGetLeaveAttachmentUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLeaveAttachmentQueryKey = (id: string,) => {
+    return [
+    `/api/v1/leave-requests/${id}/attachment`
+    ] as const;
+    }
+
+
+export const getGetLeaveAttachmentQueryOptions = <TData = Awaited<ReturnType<typeof getLeaveAttachment>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveAttachment>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLeaveAttachmentQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeaveAttachment>>> = ({ signal }) => getLeaveAttachment(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLeaveAttachment>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetLeaveAttachmentQueryResult = NonNullable<Awaited<ReturnType<typeof getLeaveAttachment>>>
+export type GetLeaveAttachmentQueryError = ErrorType<Problem>
+
+
+/**
+ * A presigned URL valid for 5 minutes, for whoever may read the request.
+ * @summary Download the attachment
+ */
+export function useGetLeaveAttachment<TData = Awaited<ReturnType<typeof getLeaveAttachment>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveAttachment>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveAttachment>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveAttachment>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * A presigned URL valid for 5 minutes, for whoever may read the request.
+ * @summary Download the attachment
+ */
+export function useGetLeaveAttachment<TData = Awaited<ReturnType<typeof getLeaveAttachment>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveAttachment>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveAttachment>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveAttachment>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * A presigned URL valid for 5 minutes, for whoever may read the request.
+ * @summary Download the attachment
+ */
+export function useGetLeaveAttachment<TData = Awaited<ReturnType<typeof getLeaveAttachment>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveAttachment>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * A presigned URL valid for 5 minutes, for whoever may read the request.
+ * @summary Download the attachment
+ */
+export function useGetLeaveAttachment<TData = Awaited<ReturnType<typeof getLeaveAttachment>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveAttachment>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetLeaveAttachmentQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getReplaceLeaveAttachmentUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-requests/${id}/attachment`
+}
+
+/**
+ * The requester, while pending.
+ * @summary Replace or remove the attachment
+ */
+export const replaceLeaveAttachment = async (id: string,
+    leaveAttachmentInput: LeaveAttachmentInput, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveRequestDetail> => {
+
+  return apiFetch<LeaveRequestDetail>(getReplaceLeaveAttachmentUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(leaveAttachmentInput)
+  }
+);}
+
+
+
+
+
+export const getReplaceLeaveAttachmentMutationKey = () => ['replaceLeaveAttachment'] as const;
+
+export const getReplaceLeaveAttachmentMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof replaceLeaveAttachment>>, TError,ReplaceLeaveAttachmentMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof replaceLeaveAttachment>>, TError,ReplaceLeaveAttachmentMutationVariables, TContext> => {
+
+const mutationKey = getReplaceLeaveAttachmentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof replaceLeaveAttachment>>, ReplaceLeaveAttachmentMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  replaceLeaveAttachment(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReplaceLeaveAttachmentMutationResult = NonNullable<Awaited<ReturnType<typeof replaceLeaveAttachment>>>
+    export type ReplaceLeaveAttachmentMutationBody = LeaveAttachmentInput
+    export type ReplaceLeaveAttachmentMutationError = ErrorType<Problem>
+    export type ReplaceLeaveAttachmentMutationVariables = {id: string;data: LeaveAttachmentInput}
+
+    /**
+ * The requester, while pending.
+ * @summary Replace or remove the attachment
+ */
+export const useReplaceLeaveAttachment = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof replaceLeaveAttachment>>, TError,ReplaceLeaveAttachmentMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof replaceLeaveAttachment>>,
+        TError,
+        ReplaceLeaveAttachmentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReplaceLeaveAttachmentMutationOptions(options), queryClient);
+    }
+    export const getRequestLeaveCancellationUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-requests/${id}/cancellations`
+}
+
+/**
+ * "Ajukan pembatalan": goes through approval; the leave stays approved meanwhile.
+ * @summary Ask to cancel my approved leave
+ */
+export const requestLeaveCancellation = async (id: string,
+    requestLeaveCancellationBody: RequestLeaveCancellation, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveCancellation> => {
+
+  return apiFetch<LeaveCancellation>(getRequestLeaveCancellationUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(requestLeaveCancellationBody)
+  }
+);}
+
+
+
+
+
+export const getRequestLeaveCancellationMutationKey = () => ['requestLeaveCancellation'] as const;
+
+export const getRequestLeaveCancellationMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestLeaveCancellation>>, TError,RequestLeaveCancellationMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof requestLeaveCancellation>>, TError,RequestLeaveCancellationMutationVariables, TContext> => {
+
+const mutationKey = getRequestLeaveCancellationMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestLeaveCancellation>>, RequestLeaveCancellationMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  requestLeaveCancellation(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RequestLeaveCancellationMutationResult = NonNullable<Awaited<ReturnType<typeof requestLeaveCancellation>>>
+    export type RequestLeaveCancellationMutationBody = RequestLeaveCancellation
+    export type RequestLeaveCancellationMutationError = ErrorType<Problem>
+    export type RequestLeaveCancellationMutationVariables = {id: string;data: RequestLeaveCancellation}
+
+    /**
+ * "Ajukan pembatalan": goes through approval; the leave stays approved meanwhile.
+ * @summary Ask to cancel my approved leave
+ */
+export const useRequestLeaveCancellation = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestLeaveCancellation>>, TError,RequestLeaveCancellationMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof requestLeaveCancellation>>,
+        TError,
+        RequestLeaveCancellationMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRequestLeaveCancellationMutationOptions(options), queryClient);
+    }
+    export const getWithdrawLeaveRequestUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-requests/${id}/withdraw`
+}
+
+/**
+ * "Batalkan pengajuan".
+ * @summary Withdraw my pending leave request
+ */
+export const withdrawLeaveRequest = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveRequestDetail> => {
+
+  return apiFetch<LeaveRequestDetail>(getWithdrawLeaveRequestUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getWithdrawLeaveRequestMutationKey = () => ['withdrawLeaveRequest'] as const;
+
+export const getWithdrawLeaveRequestMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof withdrawLeaveRequest>>, TError,WithdrawLeaveRequestMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof withdrawLeaveRequest>>, TError,WithdrawLeaveRequestMutationVariables, TContext> => {
+
+const mutationKey = getWithdrawLeaveRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof withdrawLeaveRequest>>, WithdrawLeaveRequestMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  withdrawLeaveRequest(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type WithdrawLeaveRequestMutationResult = NonNullable<Awaited<ReturnType<typeof withdrawLeaveRequest>>>
+
+    export type WithdrawLeaveRequestMutationError = ErrorType<Problem>
+    export type WithdrawLeaveRequestMutationVariables = {id: string}
+
+    /**
+ * "Batalkan pengajuan".
+ * @summary Withdraw my pending leave request
+ */
+export const useWithdrawLeaveRequest = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof withdrawLeaveRequest>>, TError,WithdrawLeaveRequestMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof withdrawLeaveRequest>>,
+        TError,
+        WithdrawLeaveRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getWithdrawLeaveRequestMutationOptions(options), queryClient);
+    }
+    export const getGetLeaveSettingsUrl = () => {
 
 
 
@@ -1064,3 +1756,552 @@ export const useRestoreLeaveType = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRestoreLeaveTypeMutationOptions(options), queryClient);
     }
+    export const getGetEmployeeLeaveLedgerUrl = (id: string,
+    params: GetEmployeeLeaveLedgerParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave/employees/${id}/ledger?${stringifiedParams}` : `/api/v1/leave/employees/${id}/ledger`
+}
+
+/**
+ * As `/me/leave/ledger`.
+ * @summary An employee’s leave ledger
+ */
+export const getEmployeeLeaveLedger = async (id: string,
+    params: GetEmployeeLeaveLedgerParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveLedger> => {
+
+  return apiFetch<LeaveLedger>(getGetEmployeeLeaveLedgerUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetEmployeeLeaveLedgerQueryKey = (id: string,
+    params?: GetEmployeeLeaveLedgerParams,) => {
+    return [
+    `/api/v1/leave/employees/${id}/ledger`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetEmployeeLeaveLedgerQueryOptions = <TData = Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError = ErrorType<Problem>>(id: string,
+    params: GetEmployeeLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetEmployeeLeaveLedgerQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>> = ({ signal }) => getEmployeeLeaveLedger(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetEmployeeLeaveLedgerQueryResult = NonNullable<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>>
+export type GetEmployeeLeaveLedgerQueryError = ErrorType<Problem>
+
+
+/**
+ * As `/me/leave/ledger`.
+ * @summary An employee’s leave ledger
+ */
+export function useGetEmployeeLeaveLedger<TData = Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: GetEmployeeLeaveLedgerParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEmployeeLeaveLedger>>,
+          TError,
+          Awaited<ReturnType<typeof getEmployeeLeaveLedger>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * As `/me/leave/ledger`.
+ * @summary An employee’s leave ledger
+ */
+export function useGetEmployeeLeaveLedger<TData = Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: GetEmployeeLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEmployeeLeaveLedger>>,
+          TError,
+          Awaited<ReturnType<typeof getEmployeeLeaveLedger>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * As `/me/leave/ledger`.
+ * @summary An employee’s leave ledger
+ */
+export function useGetEmployeeLeaveLedger<TData = Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: GetEmployeeLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * As `/me/leave/ledger`.
+ * @summary An employee’s leave ledger
+ */
+export function useGetEmployeeLeaveLedger<TData = Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: GetEmployeeLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetEmployeeLeaveLedgerQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetLeaveReconciliationUrl = () => {
+
+
+
+
+  return `/api/v1/leave/reconciliation`
+}
+
+/**
+ * With up to 500 issues.
+ * @summary The latest leave reconciliation
+ */
+export const getLeaveReconciliation = async ( options?: Parameters<typeof apiFetch>[1]): Promise<LeaveReconciliationLatest> => {
+
+  return apiFetch<LeaveReconciliationLatest>(getGetLeaveReconciliationUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLeaveReconciliationQueryKey = () => {
+    return [
+    `/api/v1/leave/reconciliation`
+    ] as const;
+    }
+
+
+export const getGetLeaveReconciliationQueryOptions = <TData = Awaited<ReturnType<typeof getLeaveReconciliation>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLeaveReconciliationQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeaveReconciliation>>> = ({ signal }) => getLeaveReconciliation({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetLeaveReconciliationQueryResult = NonNullable<Awaited<ReturnType<typeof getLeaveReconciliation>>>
+export type GetLeaveReconciliationQueryError = ErrorType<Problem>
+
+
+/**
+ * With up to 500 issues.
+ * @summary The latest leave reconciliation
+ */
+export function useGetLeaveReconciliation<TData = Awaited<ReturnType<typeof getLeaveReconciliation>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveReconciliation>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveReconciliation>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * With up to 500 issues.
+ * @summary The latest leave reconciliation
+ */
+export function useGetLeaveReconciliation<TData = Awaited<ReturnType<typeof getLeaveReconciliation>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveReconciliation>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveReconciliation>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * With up to 500 issues.
+ * @summary The latest leave reconciliation
+ */
+export function useGetLeaveReconciliation<TData = Awaited<ReturnType<typeof getLeaveReconciliation>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * With up to 500 issues.
+ * @summary The latest leave reconciliation
+ */
+export function useGetLeaveReconciliation<TData = Awaited<ReturnType<typeof getLeaveReconciliation>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetLeaveReconciliationQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getRunLeaveReconciliationUrl = () => {
+
+
+
+
+  return `/api/v1/leave/reconciliation/run`
+}
+
+/**
+ * "Jalankan sekarang".
+ * @summary Run the leave reconciliation now
+ */
+export const runLeaveReconciliation = async ( options?: Parameters<typeof apiFetch>[1]): Promise<LeaveReconciliationStarted> => {
+
+  return apiFetch<LeaveReconciliationStarted>(getRunLeaveReconciliationUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRunLeaveReconciliationMutationKey = () => ['runLeaveReconciliation'] as const;
+
+export const getRunLeaveReconciliationMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runLeaveReconciliation>>, TError,void, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof runLeaveReconciliation>>, TError,void, TContext> => {
+
+const mutationKey = getRunLeaveReconciliationMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof runLeaveReconciliation>>, void> = () => {
+
+
+          return  runLeaveReconciliation(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RunLeaveReconciliationMutationResult = NonNullable<Awaited<ReturnType<typeof runLeaveReconciliation>>>
+
+    export type RunLeaveReconciliationMutationError = ErrorType<Problem>
+
+
+    /**
+ * "Jalankan sekarang".
+ * @summary Run the leave reconciliation now
+ */
+export const useRunLeaveReconciliation = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runLeaveReconciliation>>, TError,void, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof runLeaveReconciliation>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getRunLeaveReconciliationMutationOptions(options), queryClient);
+    }
+    export const getGetMyLeaveLedgerUrl = (params: GetMyLeaveLedgerParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/me/leave/ledger?${stringifiedParams}` : `/api/v1/me/leave/ledger`
+}
+
+/**
+ * My rows of one type and leave year, with labels and a running balance.
+ * @summary My leave ledger
+ */
+export const getMyLeaveLedger = async (params: GetMyLeaveLedgerParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveLedger> => {
+
+  return apiFetch<LeaveLedger>(getGetMyLeaveLedgerUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyLeaveLedgerQueryKey = (params?: GetMyLeaveLedgerParams,) => {
+    return [
+    `/api/v1/me/leave/ledger`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetMyLeaveLedgerQueryOptions = <TData = Awaited<ReturnType<typeof getMyLeaveLedger>>, TError = ErrorType<Problem>>(params: GetMyLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyLeaveLedgerQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyLeaveLedger>>> = ({ signal }) => getMyLeaveLedger(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyLeaveLedgerQueryResult = NonNullable<Awaited<ReturnType<typeof getMyLeaveLedger>>>
+export type GetMyLeaveLedgerQueryError = ErrorType<Problem>
+
+
+/**
+ * My rows of one type and leave year, with labels and a running balance.
+ * @summary My leave ledger
+ */
+export function useGetMyLeaveLedger<TData = Awaited<ReturnType<typeof getMyLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: GetMyLeaveLedgerParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyLeaveLedger>>,
+          TError,
+          Awaited<ReturnType<typeof getMyLeaveLedger>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My rows of one type and leave year, with labels and a running balance.
+ * @summary My leave ledger
+ */
+export function useGetMyLeaveLedger<TData = Awaited<ReturnType<typeof getMyLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: GetMyLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyLeaveLedger>>,
+          TError,
+          Awaited<ReturnType<typeof getMyLeaveLedger>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My rows of one type and leave year, with labels and a running balance.
+ * @summary My leave ledger
+ */
+export function useGetMyLeaveLedger<TData = Awaited<ReturnType<typeof getMyLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: GetMyLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My rows of one type and leave year, with labels and a running balance.
+ * @summary My leave ledger
+ */
+export function useGetMyLeaveLedger<TData = Awaited<ReturnType<typeof getMyLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: GetMyLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyLeaveLedgerQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListMyLeaveTypesUrl = () => {
+
+
+
+
+  return `/api/v1/me/leave/types`
+}
+
+/**
+ * Active, self-service types for my employment type, with their rules and eligibility.
+ * @summary My requestable leave types
+ */
+export const listMyLeaveTypes = async ( options?: Parameters<typeof apiFetch>[1]): Promise<MyLeaveTypeList> => {
+
+  return apiFetch<MyLeaveTypeList>(getListMyLeaveTypesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListMyLeaveTypesQueryKey = () => {
+    return [
+    `/api/v1/me/leave/types`
+    ] as const;
+    }
+
+
+export const getListMyLeaveTypesQueryOptions = <TData = Awaited<ReturnType<typeof listMyLeaveTypes>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveTypes>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMyLeaveTypesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMyLeaveTypes>>> = ({ signal }) => listMyLeaveTypes({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveTypes>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMyLeaveTypesQueryResult = NonNullable<Awaited<ReturnType<typeof listMyLeaveTypes>>>
+export type ListMyLeaveTypesQueryError = ErrorType<Problem>
+
+
+/**
+ * Active, self-service types for my employment type, with their rules and eligibility.
+ * @summary My requestable leave types
+ */
+export function useListMyLeaveTypes<TData = Awaited<ReturnType<typeof listMyLeaveTypes>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveTypes>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyLeaveTypes>>,
+          TError,
+          Awaited<ReturnType<typeof listMyLeaveTypes>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Active, self-service types for my employment type, with their rules and eligibility.
+ * @summary My requestable leave types
+ */
+export function useListMyLeaveTypes<TData = Awaited<ReturnType<typeof listMyLeaveTypes>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveTypes>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyLeaveTypes>>,
+          TError,
+          Awaited<ReturnType<typeof listMyLeaveTypes>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Active, self-service types for my employment type, with their rules and eligibility.
+ * @summary My requestable leave types
+ */
+export function useListMyLeaveTypes<TData = Awaited<ReturnType<typeof listMyLeaveTypes>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveTypes>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Active, self-service types for my employment type, with their rules and eligibility.
+ * @summary My requestable leave types
+ */
+export function useListMyLeaveTypes<TData = Awaited<ReturnType<typeof listMyLeaveTypes>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveTypes>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListMyLeaveTypesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

@@ -51,6 +51,10 @@ const limits: Record<FilePurpose, { types: FileMimeType[]; maxBytes: number }> =
     types: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv'],
     maxBytes: 5 * MB,
   },
+  request_attachment: {
+    types: ['application/pdf', 'image/png', 'image/jpeg'],
+    maxBytes: 10 * MB,
+  },
 }
 
 /** Whether the first bytes match the declared type, like the API's magic-number check. */

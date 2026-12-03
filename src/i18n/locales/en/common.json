@@ -45,6 +45,7 @@
       "schedules": "Work schedules",
       "attendancePolicy": "Attendance policy",
       "approvalFlows": "Approval flows",
+      "leaveSettings": "Leave settings",
       "groupMore": "More"
     }
   },
@@ -114,7 +115,8 @@
       "holidaysDescription": "National holidays, collective leave and company holidays",
       "schedulesDescription": "Fixed and flexible working hours for employees",
       "attendancePolicyDescription": "Location, accuracy, timing and privacy of attendance",
-      "approvalFlowsDescription": "Who approves leave and attendance corrections"
+      "approvalFlowsDescription": "Who approves leave and attendance corrections",
+      "leaveSettingsDescription": "Leave types, rules and the leave year"
     },
     "groupMore": {
       "title": "More",
@@ -144,6 +146,7 @@
   },
   "actions": {
     "back": "Back",
+    "add": "Add",
     "cancel": "Cancel",
     "close": "Close",
     "confirm": "Confirm",
@@ -330,7 +333,14 @@
     "REASSIGN_TARGET_INVALID": "New approvers must be members of the company and not the requester.",
     "PUSH_DISABLED": "Push notifications are not available yet.",
     "PUSH_ENDPOINT_NOT_ALLOWED": "This browser cannot receive push notifications from the app.",
-    "NOTIFICATION_TYPE_UNKNOWN": "This notification type is unknown."
+    "NOTIFICATION_TYPE_UNKNOWN": "This notification type is unknown.",
+    "LEAVE_TYPE_CODE_TAKEN": "Another leave type already uses this code.",
+    "LEAVE_TYPE_ALREADY_ARCHIVED": "This leave type is already archived.",
+    "LEAVE_TYPE_NOT_ARCHIVED": "This leave type is not archived.",
+    "LEAVE_TYPE_IN_USE": "The balance cannot be turned off: balance entries already exist.",
+    "LEAVE_YEAR_BASIS_LOCKED": "The leave year cannot change once leave balances exist.",
+    "LEAVE_START_DATE_LOCKED": "The start date cannot change once grants are recorded.",
+    "LEAVE_START_DATE_INVALID": "The start date must be within a year of today."
   },
   "notFound": {
     "title": "Page not found",

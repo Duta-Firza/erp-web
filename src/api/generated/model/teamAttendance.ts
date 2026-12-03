@@ -6,6 +6,7 @@
 import type { TeamAttendanceCounts } from './teamAttendanceCounts';
 import type { TeamAttendancePerson } from './teamAttendancePerson';
 import type { TeamScope } from './teamScope';
+import type { Timezone } from './timezone';
 
 export interface TeamAttendance {
   counts: TeamAttendanceCounts;
@@ -14,4 +15,6 @@ export interface TeamAttendance {
   /** By name. */
   people: TeamAttendancePerson[];
   scope: TeamScope;
+  /** The company's default timezone: it resolves the default date (today) and is the one to show the times in. Each event and day also keeps its own attendance timezone. */
+  timezone: Timezone;
 }

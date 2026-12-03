@@ -7,6 +7,7 @@ import type { TeamAttendanceMapLocationsItem } from './teamAttendanceMapLocation
 import type { TeamAttendanceMapMarkersItem } from './teamAttendanceMapMarkersItem';
 import type { TeamAttendanceMapWithoutLocationItem } from './teamAttendanceMapWithoutLocationItem';
 import type { TeamScope } from './teamScope';
+import type { Timezone } from './timezone';
 
 export interface TeamAttendanceMap {
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$ */
@@ -15,6 +16,8 @@ export interface TeamAttendanceMap {
   /** Each person's latest event of the date, with coordinates. */
   markers: TeamAttendanceMapMarkersItem[];
   scope: TeamScope;
+  /** The company's default timezone: it resolves the default date (today) and is the one to show the times in. Each event and day also keeps its own attendance timezone. */
+  timezone: Timezone;
   /** Latest events without coordinates (none sent, or anonymized). */
   withoutLocation: TeamAttendanceMapWithoutLocationItem[];
 }

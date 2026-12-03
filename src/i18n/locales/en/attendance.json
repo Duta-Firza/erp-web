@@ -670,7 +670,8 @@
       "xlsx": "Excel (XLSX)",
       "csv": "CSV",
       "preparing": "Preparing the file…",
-      "done": "Report downloaded."
+      "done": "Report downloaded.",
+      "tooLarge": "This export has {{rows}} rows, more than the limit of {{max}}. Choose a shorter period."
     }
   }
 }

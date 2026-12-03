@@ -7,6 +7,7 @@ import type {
   HrClockOutResult,
   WorkArrangement,
 } from '../../src/api/generated/model'
+import { problem as problemDocument } from '../../src/test/fixtures'
 import { employeeDayDetail, hrClockOutEventFixture } from '../../src/test/fixtures/attendance-days'
 import {
   dailyRowsFixture,
@@ -79,7 +80,12 @@ export function registerReports(api: MockApi): void {
       const filters = filtersOf(request)
       const problem = reportPeriodProblem(view, filters.from, filters.to)
       if (problem) return fieldProblem(problem, problem === 'DATE_RANGE_INVALID' ? 'from' : 'to')
-      if (api.exportTooLarge) return problemResponse(422, 'EXPORT_TOO_LARGE')
+      if (api.exportTooLarge) {
+        return {
+          status: 422,
+          json: { ...problemDocument(422, 'EXPORT_TOO_LARGE'), rowCount: 123456, maxRows: 100000 },
+        }
+      }
       const format = request.url.searchParams.get('format') === 'csv' ? 'csv' : 'xlsx'
       const code = api.companies.find((company) => company.id === companyId)?.code ?? 'X'
       const period =

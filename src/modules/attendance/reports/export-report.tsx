@@ -9,6 +9,7 @@ import type {
   AttendanceReportView,
   ExportAttendanceReportParams,
 } from '@/api/generated/model'
+import { isApiProblem, problemNumber } from '@/api/problem'
 import { problemMessage } from '@/api/problem-message'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { Button } from '@/components/ui/button'
@@ -19,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { saveBlob } from '@/lib/download'
+import { formatLocale } from '@/lib/format'
 
 interface ExportReportProps {
   view: AttendanceReportView
@@ -40,10 +42,21 @@ const formats = [
  * downloader's language. Shown only with `attendance.report.export`.
  */
 export function ExportReport({ view, params, period, menu }: ExportReportProps) {
-  const { t } = useTranslation('attendance')
+  const { t, i18n } = useTranslation('attendance')
   const { t: tc } = useTranslation()
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState<AttendanceExportFormat>()
+
+  /** `EXPORT_TOO_LARGE` with the row count and the limit the API sends, in the UI's numbers. */
+  const exportError = (error: unknown): string => {
+    const rows = problemNumber(error, 'rowCount')
+    const max = problemNumber(error, 'maxRows')
+    if (!isApiProblem(error) || error.code !== 'EXPORT_TOO_LARGE' || rows === 0 || max === 0) {
+      return problemMessage(tc, error)
+    }
+    const number = new Intl.NumberFormat(formatLocale(i18n.resolvedLanguage ?? 'id'))
+    return t('reports.export.tooLarge', { rows: number.format(rows), max: number.format(max) })
+  }
 
   const download = async (format: AttendanceExportFormat) => {
     setBusy(format)
@@ -55,7 +68,7 @@ export function ExportReport({ view, params, period, menu }: ExportReportProps) 
       toast.success(t('reports.export.done'))
       setOpen(false)
     } catch (error) {
-      toast.error(problemMessage(tc, error))
+      toast.error(exportError(error))
     } finally {
       setBusy(undefined)
     }

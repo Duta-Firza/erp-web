@@ -32,6 +32,7 @@ import { Route as AppGroupIndexRouteImport } from './routes/_app/group/index'
 import { Route as AppGroupAdminsRouteImport } from './routes/_app/group/admins'
 import { Route as AppGroupAuditRouteImport } from './routes/_app/group/audit'
 import { Route as AppGroupHolidaysRouteImport } from './routes/_app/group/holidays'
+import { Route as AppGroupMoreRouteImport } from './routes/_app/group/more'
 import { Route as AppGroupSettingsRouteImport } from './routes/_app/group/settings'
 import { Route as AppCompanyDirectoryIndexRouteImport } from './routes/_app/$company/directory/index'
 import { Route as AppCompanyDirectoryEmployeeIdRouteImport } from './routes/_app/$company/directory/$employeeId'
@@ -170,6 +171,11 @@ const AppGroupAuditRoute = AppGroupAuditRouteImport.update({
 const AppGroupHolidaysRoute = AppGroupHolidaysRouteImport.update({
   id: '/holidays',
   path: '/holidays',
+  getParentRoute: () => AppGroupRouteRoute,
+} as any)
+const AppGroupMoreRoute = AppGroupMoreRouteImport.update({
+  id: '/more',
+  path: '/more',
   getParentRoute: () => AppGroupRouteRoute,
 } as any)
 const AppGroupSettingsRoute = AppGroupSettingsRouteImport.update({
@@ -334,6 +340,7 @@ export interface FileRoutesByFullPath {
   '/group/admins': typeof AppGroupAdminsRoute
   '/group/audit': typeof AppGroupAuditRoute
   '/group/holidays': typeof AppGroupHolidaysRoute
+  '/group/more': typeof AppGroupMoreRoute
   '/group/settings': typeof AppGroupSettingsRoute
   '/$company/': typeof AppCompanyIndexRoute
   '/account/': typeof AppAccountIndexRoute
@@ -380,6 +387,7 @@ export interface FileRoutesByTo {
   '/group/admins': typeof AppGroupAdminsRoute
   '/group/audit': typeof AppGroupAuditRoute
   '/group/holidays': typeof AppGroupHolidaysRoute
+  '/group/more': typeof AppGroupMoreRoute
   '/group/settings': typeof AppGroupSettingsRoute
   '/$company': typeof AppCompanyIndexRoute
   '/account': typeof AppAccountIndexRoute
@@ -431,6 +439,7 @@ export interface FileRoutesById {
   '/_app/group/admins': typeof AppGroupAdminsRoute
   '/_app/group/audit': typeof AppGroupAuditRoute
   '/_app/group/holidays': typeof AppGroupHolidaysRoute
+  '/_app/group/more': typeof AppGroupMoreRoute
   '/_app/group/settings': typeof AppGroupSettingsRoute
   '/_app/$company/': typeof AppCompanyIndexRoute
   '/_app/account/': typeof AppAccountIndexRoute
@@ -482,6 +491,7 @@ export interface FileRouteTypes {
     | '/group/admins'
     | '/group/audit'
     | '/group/holidays'
+    | '/group/more'
     | '/group/settings'
     | '/$company/'
     | '/account/'
@@ -528,6 +538,7 @@ export interface FileRouteTypes {
     | '/group/admins'
     | '/group/audit'
     | '/group/holidays'
+    | '/group/more'
     | '/group/settings'
     | '/$company'
     | '/account'
@@ -578,6 +589,7 @@ export interface FileRouteTypes {
     | '/_app/group/admins'
     | '/_app/group/audit'
     | '/_app/group/holidays'
+    | '/_app/group/more'
     | '/_app/group/settings'
     | '/_app/$company/'
     | '/_app/account/'
@@ -777,6 +789,13 @@ declare module '@tanstack/react-router' {
       path: '/holidays'
       fullPath: '/group/holidays'
       preLoaderRoute: typeof AppGroupHolidaysRouteImport
+      parentRoute: typeof AppGroupRouteRoute
+    }
+    '/_app/group/more': {
+      id: '/_app/group/more'
+      path: '/more'
+      fullPath: '/group/more'
+      preLoaderRoute: typeof AppGroupMoreRouteImport
       parentRoute: typeof AppGroupRouteRoute
     }
     '/_app/group/settings': {
@@ -1040,6 +1059,7 @@ interface AppGroupRouteRouteChildren {
   AppGroupAdminsRoute: typeof AppGroupAdminsRoute
   AppGroupAuditRoute: typeof AppGroupAuditRoute
   AppGroupHolidaysRoute: typeof AppGroupHolidaysRoute
+  AppGroupMoreRoute: typeof AppGroupMoreRoute
   AppGroupSettingsRoute: typeof AppGroupSettingsRoute
   AppGroupIndexRoute: typeof AppGroupIndexRoute
   AppGroupCompaniesCompanyIdRoute: typeof AppGroupCompaniesCompanyIdRoute
@@ -1052,6 +1072,7 @@ const AppGroupRouteRouteChildren: AppGroupRouteRouteChildren = {
   AppGroupAdminsRoute: AppGroupAdminsRoute,
   AppGroupAuditRoute: AppGroupAuditRoute,
   AppGroupHolidaysRoute: AppGroupHolidaysRoute,
+  AppGroupMoreRoute: AppGroupMoreRoute,
   AppGroupSettingsRoute: AppGroupSettingsRoute,
   AppGroupIndexRoute: AppGroupIndexRoute,
   AppGroupCompaniesCompanyIdRoute: AppGroupCompaniesCompanyIdRoute,

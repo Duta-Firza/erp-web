@@ -1,12 +1,18 @@
 import { keepPreviousData } from '@tanstack/react-query'
 import { SearchIcon, UserRoundIcon, XIcon } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useListEmployees } from '@/api/generated/endpoints/employees/employees'
+import {
+  getListEmployeesQueryKey,
+  listEmployees,
+  useListEmployees,
+} from '@/api/generated/endpoints/employees/employees'
 import type { EmployeeSummary } from '@/api/generated/model'
+import { useCursorList } from '@/api/use-cursor-list'
 import { Avatar } from '@/components/avatar'
 import { EmptyState } from '@/components/empty-state'
-import { List, ListItem } from '@/components/list'
+import { FormDialog } from '@/components/form-dialog'
+import { List, ListCheckboxItem, ListItem } from '@/components/list'
 import { type QueryLike, QueryStates } from '@/components/query-states'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { Button } from '@/components/ui/button'
@@ -282,5 +288,179 @@ export function EmployeePickerField({
         }}
       />
     </fieldset>
+  )
+}
+
+interface EmployeeSelectDialogProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  description?: string
+  /** The most people that can be picked at once (the API's bulk limit). */
+  max?: number
+  /** The confirm button, for example "Lanjut". */
+  confirmLabel: string
+  onConfirm: (employees: PickedEmployee[]) => void
+}
+
+const SELECT_PAGE_SIZE = 50
+
+/**
+ * Picks several active employees (select mode), for bulk actions such as assigning a schedule
+ * (ATT-02): a search, a checkbox list that keeps the choices across searches, and the count with
+ * the confirm button pinned at the bottom. A full-screen sheet on phones, a dialog from 768 px.
+ */
+export function EmployeeSelectDialog({
+  open,
+  onOpenChange,
+  title,
+  description,
+  max = 200,
+  confirmLabel,
+  onConfirm,
+}: EmployeeSelectDialogProps) {
+  const { t } = useTranslation('people')
+  const { t: tc } = useTranslation()
+  const inputId = useId()
+  const [query, setQuery] = useState('')
+  const debouncedQuery = useDebouncedValue(query.trim())
+  const [selected, setSelected] = useState<ReadonlyMap<string, PickedEmployee>>(new Map())
+  const params = {
+    query: debouncedQuery || undefined,
+    status: 'active' as const,
+    limit: SELECT_PAGE_SIZE,
+  }
+  const employees = useCursorList({
+    queryKey: getListEmployeesQueryKey(params),
+    fetchPage: (cursor, signal) => listEmployees({ ...params, cursor }, { signal }),
+    enabled: open,
+  })
+  const items = employees.items ?? []
+  const full = selected.size >= max
+
+  useEffect(() => {
+    if (!open) {
+      setQuery('')
+      setSelected(new Map())
+    }
+  }, [open])
+
+  const toggle = (employee: EmployeeSummary, checked: boolean) =>
+    setSelected((previous) => {
+      const next = new Map(previous)
+      if (checked) next.set(employee.id, pickedFromSummary(employee))
+      else next.delete(employee.id)
+      return next
+    })
+
+  return (
+    <FormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={title}
+      description={description}
+      footer={
+        <>
+          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            {tc('actions.cancel')}
+          </Button>
+          <Button
+            type="button"
+            disabled={selected.size === 0}
+            onClick={() => onConfirm([...selected.values()])}
+          >
+            {confirmLabel}
+          </Button>
+          {/* Last in the DOM, so it sits above the buttons on phones; first from 768 px. */}
+          <p
+            aria-live="polite"
+            className="text-sm font-medium tabular-nums md:order-first md:mr-auto md:self-center"
+          >
+            {tc('selection.count', { count: selected.size })}
+          </p>
+        </>
+      }
+    >
+      <div className="grid min-w-0 gap-4">
+        <div className="grid gap-2">
+          <Label htmlFor={inputId}>{t('picker.search')}</Label>
+          <div className="relative">
+            <SearchIcon
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <Input
+              id={inputId}
+              type="search"
+              inputMode="search"
+              autoComplete="off"
+              placeholder={t('picker.searchPlaceholder')}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              className="pl-9 lg:pl-8"
+            />
+          </div>
+        </div>
+        {full && (
+          <p className="rounded-lg bg-info/12 px-3 py-2.5 text-sm font-medium text-info">
+            {t('picker.max', { count: max })}
+          </p>
+        )}
+        <QueryStates
+          query={employees}
+          loading={
+            <div className="grid gap-2" aria-busy="true">
+              <Skeleton className="h-14 w-full" />
+              <Skeleton className="h-14 w-full" />
+              <Skeleton className="h-14 w-full" />
+            </div>
+          }
+        >
+          {items.length === 0 ? (
+            <EmptyState icon={SearchIcon} title={t('picker.empty')} className="py-8" />
+          ) : (
+            <div className="grid gap-3">
+              <List aria-label={t('picker.results')} aria-busy={employees.isFetching}>
+                {items.map((employee) => {
+                  const checked = selected.has(employee.id)
+                  return (
+                    <ListCheckboxItem
+                      key={employee.id}
+                      leading={
+                        <Avatar
+                          name={employee.person.fullName}
+                          src={employee.person.avatarUrl}
+                          onImageError={refetchOnImageError(employees)}
+                          decorative
+                        />
+                      }
+                      title={employee.person.fullName}
+                      description={[employee.employeeNo, employee.primaryPosition?.title]
+                        .filter(Boolean)
+                        .join(' · ')}
+                      label={t('picker.selectLabel', { name: employee.person.fullName })}
+                      checked={checked}
+                      disabled={full && !checked}
+                      onCheckedChange={(next) => toggle(employee, next)}
+                    />
+                  )
+                })}
+              </List>
+              {employees.hasNextPage && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="justify-self-center"
+                  disabled={employees.isFetchingNextPage}
+                  onClick={() => void employees.fetchNextPage()}
+                >
+                  {tc('actions.loadMore')}
+                </Button>
+              )}
+            </div>
+          )}
+        </QueryStates>
+      </div>
+    </FormDialog>
   )
 }

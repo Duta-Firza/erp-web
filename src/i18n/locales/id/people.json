@@ -130,7 +130,10 @@
     "searchPlaceholder": "Nama, email, atau nomor pegawai",
     "results": "Hasil pencarian",
     "empty": "Tidak ada pegawai aktif yang cocok.",
-    "none": "Belum dipilih"
+    "none": "Belum dipilih",
+    "max_one": "Paling banyak {{count}} pegawai sekaligus.",
+    "max_other": "Paling banyak {{count}} pegawai sekaligus.",
+    "selectLabel": "Pilih {{name}}"
   },
   "detail": {
     "back": "Pegawai",

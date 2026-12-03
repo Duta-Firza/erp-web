@@ -124,6 +124,7 @@ test('read-only and no-access users', async ({ page, api }) => {
     status: 'active' as const,
     roles: [],
     permissions,
+    canApprove: false,
   })
   const reader: MeResponse = { ...meFixtures.member, companies: [dfReader(['org.position.read'])] }
   api.me = reader

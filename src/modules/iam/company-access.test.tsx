@@ -22,6 +22,7 @@ const hrAdmin: MeResponse = {
       status: 'active',
       roles: ['hr_admin'],
       permissions: hrAdminPermissions,
+      canApprove: true,
     },
   ],
 }

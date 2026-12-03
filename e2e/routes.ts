@@ -100,7 +100,32 @@ export const appRoutes: readonly AppRoute[] = [
     persona: 'dewi@example.test',
   },
   { name: 'requests', path: '/df/requests', heading: 'Pengajuan' },
+  {
+    name: 'requests-employee',
+    path: '/df/requests',
+    heading: 'Pengajuan',
+    persona: 'dewi@example.test',
+  },
   { name: 'approvals', path: '/df/approvals', heading: 'Persetujuan' },
+  {
+    name: 'approvals-approver',
+    path: '/df/approvals',
+    heading: 'Persetujuan',
+    persona: 'siti@example.test',
+  },
+  {
+    name: 'approvals-panel',
+    path: '/df/approvals?instance=01938000-0000-7000-8000-00000000a001',
+    heading: 'Persetujuan',
+    persona: 'siti@example.test',
+  },
+  {
+    name: 'approvals-history',
+    path: '/df/approvals/history',
+    heading: 'Persetujuan',
+    persona: 'siti@example.test',
+  },
+  { name: 'approvals-all', path: '/df/approvals/all', heading: 'Persetujuan' },
   {
     name: 'approval-detail',
     path: '/df/approvals/01938000-0000-7000-8000-00000000a001',

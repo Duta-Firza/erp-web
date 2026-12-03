@@ -9,6 +9,7 @@
     "skipToContent": "Skip to main content",
     "collapse": "Collapse menu",
     "expand": "Expand menu",
+    "badge": "{{count}} waiting",
     "groups": {
       "main": "Main menu",
       "account": "Account",

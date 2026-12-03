@@ -5,6 +5,7 @@
 import type {
   ApprovalDetail,
   ApprovalFlow,
+  ApprovalListItem,
   ApprovalRequestType,
   ApprovalStepResolver,
 } from '../../api/generated/model'
@@ -142,5 +143,61 @@ export function dewiLeaveApproval(): ApprovalDetail {
       },
     ],
     can: { approve: false, reject: false, withdraw: false, reassign: false },
+  }
+}
+
+/** The list row of an instance, as the inbox, "Pengajuan" and "Semua" return it (APR-02). */
+export function approvalListItemOf(detail: ApprovalDetail): ApprovalListItem {
+  const current = detail.steps.find((step) => step.step === detail.currentStep)
+  return {
+    id: detail.id,
+    requestType: detail.requestType,
+    requestId: detail.requestId,
+    status: detail.status,
+    step: detail.currentStep,
+    totalSteps: detail.totalSteps,
+    requester: detail.requester,
+    card: detail.card,
+    submittedAt: detail.submittedAt,
+    stepStartedAt: detail.stepStartedAt,
+    decidedAt: detail.decidedAt,
+    needsAssignment: detail.needsAssignment,
+    pendingApprovers: (current?.assignees ?? [])
+      .filter((assignee) => assignee.status === 'pending')
+      .map(({ userId, fullName }) => ({ userId, fullName })),
+    myAction: null,
+  }
+}
+
+/** Joko's attendance correction, waiting for Siti in one step. */
+export function jokoCorrectionApproval(): ApprovalDetail {
+  const base = dewiLeaveApproval()
+  return {
+    ...base,
+    id: approvalIds.jokoCorrection,
+    requestType: 'attendance_correction',
+    requestId: approvalIds.jokoCorrectionRequest,
+    totalSteps: 1,
+    stepStartedAt: new Date(Date.now() - 5 * 3600_000).toISOString(),
+    submittedAt: new Date(Date.now() - 5 * 3600_000).toISOString(),
+    requester: {
+      userId: personIds.joko,
+      employeeId: employeeIds.joko,
+      fullName: 'Joko Susilo',
+      avatarUrl: null,
+      positionTitle: 'Operator Produksi',
+    },
+    card: {
+      title: 'Koreksi absensi',
+      subtitle: '+ Pulang 17:00',
+      period: { from: '2026-12-01', to: '2026-12-01' },
+      link: `attendance/corrections/${approvalIds.jokoCorrectionRequest}`,
+      facts: [
+        { label: 'Saat ini', value: 'Tidak lengkap' },
+        { label: 'Setelah koreksi', value: 'Hadir, 8 j 0 m' },
+      ],
+      requestStatus: null,
+    },
+    steps: [base.steps[0] as ApprovalDetail['steps'][number]],
   }
 }

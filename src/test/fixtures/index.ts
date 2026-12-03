@@ -122,7 +122,18 @@ function company(
   roles: RoleCode[],
   permissions: PermissionCode[],
 ): MeCompany {
-  return { id, code, displayName, brandColor, logoUrl: null, status: 'active', roles, permissions }
+  return {
+    id,
+    code,
+    displayName,
+    brandColor,
+    logoUrl: null,
+    status: 'active',
+    roles,
+    permissions,
+    // APR-02: admins can approve (the overview permission); a plain employee here cannot.
+    canApprove: permissions.includes('approvals.request.read'),
+  }
 }
 
 export const meFixtures = {

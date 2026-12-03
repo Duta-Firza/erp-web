@@ -293,6 +293,7 @@ export class MockApi {
       // She also works there: the implicit employee role stays.
       rinaDf18.roles = ['hr_admin', 'employee']
       rinaDf18.permissions = [...new Set([...hrAdminPermissions, ...employeePermissions])]
+      rinaDf18.canApprove = true
     }
     this.on('GET', '/api/health', () => ({ json: { status: 'ok' } }))
     this.on('GET', '/api/v1/me', () =>
@@ -521,6 +522,7 @@ export class MockApi {
         entry.permissions = [
           ...new Set([...permissionsOf(held), ...(employed ? employeePermissions : [])]),
         ]
+        entry.canApprove = entry.permissions.includes('approvals.request.read')
       }
     }
     const tenant = this.requireTenant.bind(this)
@@ -687,6 +689,7 @@ export class MockApi {
         status: company.status,
         roles: ['company_admin'],
         permissions: companyAdminPermissions,
+        canApprove: true,
       })
     } else if (!assigned && existing) {
       account.companies = account.companies.filter((candidate) => candidate.id !== companyId)

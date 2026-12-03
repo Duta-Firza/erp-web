@@ -52,6 +52,8 @@ export const andiAccount: MeResponse = {
       status: 'active',
       roles: ['employee'],
       permissions: employeePermissions,
+      // Andi has direct reports (APR-02).
+      canApprove: true,
     },
   ],
 }
@@ -80,6 +82,7 @@ export const dewiAccount: MeResponse = {
       status: 'active',
       roles: ['employee'],
       permissions: employeePermissions,
+      canApprove: false,
     },
   ],
 }

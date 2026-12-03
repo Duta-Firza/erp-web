@@ -27,6 +27,7 @@ import {
   UsersRoundIcon,
 } from 'lucide-react'
 import type { MeCompany, MeResponse, PermissionCode } from '@/api/generated/model'
+import { useApprovalsSummary } from '@/modules/approvals/use-approvals-summary'
 import { can, hasGroupArea } from '@/modules/iam/permissions'
 import { useMe } from '@/modules/iam/session'
 import { findCompany, lastCompanyCode } from '@/modules/org/active-company'
@@ -106,6 +107,8 @@ interface NavItemBase {
   mobileOnly?: boolean
   /** A shorter label for the mobile tab bar: the label of this item instead of its own. */
   tabLabel?: NavItemId
+  /** A count shown on the item (waiting approvals, APR-02). */
+  badge?: number
 }
 
 /** A navigation item, ready for `<Link to={item.to} params={item.params}>`. */
@@ -131,12 +134,12 @@ interface GroupNavDefinition extends NavItemBase {
 }
 
 /**
- * Approvals is for people who approve something: for now, users with an admin role in the active
- * company or a group role (IAM-05). The manager tree (PPL-01) and approvals (Phase 3) refine it.
+ * "Persetujuan" is for people who can approve something there (APR-02): the server's `canApprove`
+ * in `/me` (an approval step of theirs, direct reports, a slot in a flow, or the overview
+ * permission). Display only: the API decides.
  */
-function approvesSomething(me: MeResponse, company: MeCompany): boolean {
-  // The implicit `employee` role (an active employment) approves nothing by itself.
-  return me.groupRoles.length > 0 || company.roles.some((role) => role !== 'employee')
+function approvesSomething(_me: MeResponse, company: MeCompany): boolean {
+  return company.canApprove
 }
 
 /** "Tim saya" (PPL-03) is for members with an active employment (the implicit `employee` role). */
@@ -156,7 +159,14 @@ export function isCompanyAdmin(me: MeResponse, company: MeCompany): boolean {
 const companyNavDefinitions: readonly CompanyNavDefinition[] = [
   { id: 'home', to: '/$company', icon: HouseIcon, group: 'main', exact: true },
   { id: 'attendance', to: '/$company/attendance', icon: ClockIcon, group: 'main' },
-  { id: 'requests', to: '/$company/requests', icon: ClipboardListIcon, group: 'main' },
+  // "Pengajuan" is for members with an active employment (APR-02).
+  {
+    id: 'requests',
+    to: '/$company/requests',
+    icon: ClipboardListIcon,
+    group: 'main',
+    visible: isEmployed,
+  },
   {
     id: 'approvals',
     to: '/$company/approvals',
@@ -411,10 +421,12 @@ export function groupNavItems(me: MeResponse | undefined): NavItem[] {
 /**
  * The app's items for a company, filtered by what the user can use there (IAM-05, display only).
  * Without a company (the picker, "no company yet"), only the way home and the group area remain.
+ * `approvalsPending` is the count on "Persetujuan" (APR-02).
  */
 export function companyNavItems(
   me: MeResponse | undefined,
   company: MeCompany | undefined,
+  approvalsPending?: number,
 ): NavItem[] {
   if (!me) return []
   const items: NavItem[] = []
@@ -424,7 +436,11 @@ export function companyNavItems(
       if (permission && !can(me, permission, company.id)) continue
       if (visible && !visible(me, company)) continue
       if (admin && !adminEntryVisible(me, company, admin.manage)) continue
-      items.push({ ...item, params })
+      items.push(
+        item.id === 'approvals'
+          ? { ...item, params, badge: approvalsPending }
+          : { ...item, params },
+      )
     }
     // Work locations for everyone else (ORG-04): with the company information, read-only, after
     // the directory and "Tim saya".
@@ -458,8 +474,11 @@ export function useNavItems(): readonly NavItem[] {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const me = useMe()
   const active = useActiveCompany()
-  if (navAreaOf(pathname) === 'group') return groupNavItems(me)
+  const group = navAreaOf(pathname) === 'group'
+  // The count is per company: asked only inside one (the URL's), from people who can approve.
+  const summary = useApprovalsSummary(Boolean(active?.canApprove) && !group)
+  if (group) return groupNavItems(me)
   const last = lastCompanyCode()
   const fallback = last ? findCompany(me, last) : undefined
-  return companyNavItems(me, active ?? fallback)
+  return companyNavItems(me, active ?? fallback, active ? summary.data?.pending : undefined)
 }

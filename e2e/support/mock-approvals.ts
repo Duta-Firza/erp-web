@@ -4,11 +4,17 @@ import type {
   ApprovalFlowList,
   ApprovalFlowPreview,
   ApprovalFlowPreviewStepsItem,
+  ApprovalList,
+  ApprovalListItem,
   ApprovalRequestType,
   ApprovalRequestTypeList,
   ApprovalStepResolver,
   ApprovalSummary,
+  ApprovalsSummary,
   ApproveApproval,
+  BulkApprove,
+  BulkApproveResult,
+  MyApprovalsSummary,
   PreviewApprovalFlow,
   ReassignApproval,
   RejectApproval,
@@ -213,62 +219,73 @@ export function registerApprovals(api: MockApi): void {
       return view ? { json: view } : problemResponse(404, 'NOT_FOUND')
     }),
   )
+  /** One decision by the signed-in user, as the engine makes it (first decision wins). */
+  const decideAs = (
+    approval: MockApproval,
+    outcome: 'approve' | 'reject',
+    stepNumber: number,
+    text: string | null,
+  ): MockResponse => {
+    const me = api.me
+    if (!me) return problemResponse(401, 'UNAUTHENTICATED')
+    if (api.approvalResponder) {
+      const answer = api.approvalResponder(approval, outcome)
+      if (answer) return answer
+    }
+    const { detail } = approval
+    if (detail.status !== 'pending' || stepNumber !== detail.currentStep) return decided(detail)
+    const step = detail.steps.find((candidate) => candidate.step === stepNumber)
+    const mine = step?.assignees.find(
+      (candidate) => candidate.userId === me.user.id && candidate.status === 'pending',
+    )
+    if (!step || !mine) return problemResponse(403, 'APPROVAL_NOT_APPROVER')
+    const now = new Date().toISOString()
+    for (const assignee of step.assignees) {
+      if (assignee.status === 'pending') assignee.status = 'superseded'
+    }
+    mine.status = outcome === 'approve' ? 'approved' : 'rejected'
+    step.status = outcome === 'approve' ? 'approved' : 'rejected'
+    step.decidedAt = now
+    detail.history.push({
+      id: `01938000-0000-7000-8000-${String(Date.now()).slice(-8)}${String(detail.history.length).padStart(4, '0')}`,
+      action: outcome,
+      step: step.step,
+      actor: { type: 'user', userId: me.user.id, fullName: me.user.fullName },
+      reason: text,
+      reasonCode: null,
+      metadata: null,
+      actedAt: now,
+    })
+    const next = detail.steps.find((candidate) => candidate.step === step.step + 1)
+    if (outcome === 'approve' && next) {
+      next.status = 'pending'
+      next.assignees = api.nextApprovers.map((person) => ({
+        ...person,
+        source: 'resolver' as const,
+        status: 'pending' as const,
+      }))
+      detail.currentStep = next.step
+      detail.stepStartedAt = now
+    } else {
+      detail.status = outcome === 'approve' ? 'approved' : 'rejected'
+      detail.currentStep = null
+      detail.decidedAt = now
+      for (const later of detail.steps) {
+        if (later.status === 'waiting') later.status = 'cancelled'
+      }
+    }
+    return { json: summaryOf(detail) }
+  }
   const decide = (request: MockRequest, outcome: 'approve' | 'reject') =>
     member(request, (companyId) => {
       const approval = find(companyId, request.params.id)
-      const me = api.me
-      if (!approval || !me || !viewOf(approval)) return problemResponse(404, 'NOT_FOUND')
-      if (api.approvalResponder) {
-        const answer = api.approvalResponder(approval, outcome)
-        if (answer) return answer
-      }
-      const { detail } = approval
+      if (!approval || !api.me || !viewOf(approval)) return problemResponse(404, 'NOT_FOUND')
       const body = request.body as ApproveApproval | RejectApproval
-      if (detail.status !== 'pending' || body.step !== detail.currentStep) return decided(detail)
-      const step = detail.steps.find((candidate) => candidate.step === body.step)
-      const mine = step?.assignees.find(
-        (candidate) => candidate.userId === me.user.id && candidate.status === 'pending',
-      )
-      if (!step || !mine) return problemResponse(403, 'APPROVAL_NOT_APPROVER')
-      const now = new Date().toISOString()
-      for (const assignee of step.assignees) {
-        if (assignee.status === 'pending') assignee.status = 'superseded'
-      }
-      mine.status = outcome === 'approve' ? 'approved' : 'rejected'
-      step.status = outcome === 'approve' ? 'approved' : 'rejected'
-      step.decidedAt = now
-      detail.history.push({
-        id: `01938000-0000-7000-8000-${String(Date.now()).slice(-12)}`,
-        action: outcome,
-        step: step.step,
-        actor: { type: 'user', userId: me.user.id, fullName: me.user.fullName },
-        reason:
-          outcome === 'approve'
-            ? ((body as ApproveApproval).note ?? null)
-            : (body as RejectApproval).reason,
-        reasonCode: null,
-        metadata: null,
-        actedAt: now,
-      })
-      const next = detail.steps.find((candidate) => candidate.step === step.step + 1)
-      if (outcome === 'approve' && next) {
-        next.status = 'pending'
-        next.assignees = api.nextApprovers.map((person) => ({
-          ...person,
-          source: 'resolver' as const,
-          status: 'pending' as const,
-        }))
-        detail.currentStep = next.step
-        detail.stepStartedAt = now
-      } else {
-        detail.status = outcome === 'approve' ? 'approved' : 'rejected'
-        detail.currentStep = null
-        detail.decidedAt = now
-        for (const later of detail.steps) {
-          if (later.status === 'waiting') later.status = 'cancelled'
-        }
-      }
-      return { json: summaryOf(detail) }
+      const text =
+        outcome === 'approve'
+          ? ((body as ApproveApproval).note ?? null)
+          : (body as RejectApproval).reason
+      return decideAs(approval, outcome, body.step, text)
     })
   api.on('POST', '/api/v1/approvals/:id/approve', (request) => decide(request, 'approve'))
   api.on('POST', '/api/v1/approvals/:id/reject', (request) => decide(request, 'reject'))
@@ -346,6 +363,179 @@ export function registerApprovals(api: MockApi): void {
       return { json: summaryOf(detail) }
     }),
   )
+  /** Whether the signed-in user may decide the current step. */
+  const waitsForMe = (approval: MockApproval) =>
+    approval.detail.status === 'pending' &&
+    approval.detail.steps.some(
+      (step) =>
+        step.step === approval.detail.currentStep &&
+        step.assignees.some(
+          (assignee) => assignee.userId === api.me?.user.id && assignee.status === 'pending',
+        ),
+    )
+  const itemOf = (approval: MockApproval): ApprovalListItem => {
+    const { detail } = approval
+    const current = detail.steps.find((step) => step.step === detail.currentStep)
+    const mine = [...detail.history]
+      .reverse()
+      .find(
+        (entry) =>
+          (entry.action === 'approve' || entry.action === 'reject') &&
+          entry.actor.userId === api.me?.user.id,
+      )
+    return {
+      id: detail.id,
+      requestType: detail.requestType,
+      requestId: detail.requestId,
+      status: detail.status,
+      step: detail.currentStep,
+      totalSteps: detail.totalSteps,
+      requester: detail.requester,
+      card: detail.card,
+      submittedAt: detail.submittedAt,
+      stepStartedAt: detail.stepStartedAt,
+      decidedAt: detail.decidedAt,
+      needsAssignment: detail.needsAssignment,
+      pendingApprovers: (current?.assignees ?? [])
+        .filter((assignee) => assignee.status === 'pending')
+        .map(({ userId, fullName }) => ({ userId, fullName })),
+      myAction:
+        mine && (mine.action === 'approve' || mine.action === 'reject')
+          ? {
+              action: mine.action,
+              step: mine.step ?? 0,
+              reason: mine.reason,
+              actedAt: mine.actedAt,
+            }
+          : null,
+    }
+  }
+  const page = (items: ApprovalListItem[]): MockResponse => ({
+    json: { data: items, nextCursor: null } satisfies ApprovalList,
+  })
+  const inCompany = (companyId: string) =>
+    api.approvals.filter((approval) => approval.companyId === companyId)
+
+  api.on('GET', '/api/v1/approvals/summary', (request) =>
+    member(request, (companyId) => {
+      const waiting = inCompany(companyId).filter(waitsForMe)
+      const byType = new Map<ApprovalRequestType, number>()
+      for (const approval of waiting) {
+        byType.set(approval.detail.requestType, (byType.get(approval.detail.requestType) ?? 0) + 1)
+      }
+      const company = api.me?.companies.find((candidate) => candidate.id === companyId)
+      return {
+        json: {
+          pending: waiting.length,
+          byType: [...byType].map(([requestType, count]) => ({ requestType, count })),
+          canApprove: company?.canApprove ?? false,
+        } satisfies ApprovalsSummary,
+      }
+    }),
+  )
+  api.on('GET', '/api/v1/approvals/inbox', (request) =>
+    member(request, (companyId) => {
+      const params = request.url.searchParams
+      const type = params.get('requestType')
+      const q = (params.get('q') ?? '').toLowerCase()
+      const decidedView = params.get('view') === 'decided'
+      const items = inCompany(companyId)
+        .filter((approval) =>
+          decidedView
+            ? approval.detail.history.some(
+                (entry) =>
+                  (entry.action === 'approve' || entry.action === 'reject') &&
+                  entry.actor.userId === api.me?.user.id,
+              )
+            : waitsForMe(approval),
+        )
+        .filter((approval) => !type || approval.detail.requestType === type)
+        .filter((approval) => approval.detail.requester.fullName.toLowerCase().includes(q))
+        .map(itemOf)
+      items.sort((a, b) =>
+        decidedView
+          ? (b.myAction?.actedAt ?? '').localeCompare(a.myAction?.actedAt ?? '')
+          : (a.stepStartedAt ?? '').localeCompare(b.stepStartedAt ?? ''),
+      )
+      return page(items)
+    }),
+  )
+  api.on('GET', '/api/v1/approvals/mine', (request) =>
+    member(request, (companyId) => {
+      const params = request.url.searchParams
+      const type = params.get('requestType')
+      const status = params.get('status')
+      return page(
+        inCompany(companyId)
+          .filter((approval) => approval.detail.requester.userId === api.me?.user.id)
+          .filter((approval) => !type || approval.detail.requestType === type)
+          .filter((approval) => !status || approval.detail.status === status)
+          .map(itemOf)
+          .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt)),
+      )
+    }),
+  )
+  api.on('GET', '/api/v1/approvals', (request) =>
+    tenant(request, 'approvals.request.read', (companyId) => {
+      const params = request.url.searchParams
+      const type = params.get('requestType')
+      const status = params.get('status')
+      const requester = params.get('requesterEmployeeId')
+      const unassigned = params.get('needsAssignment') === 'true'
+      const waitingDays = Number(params.get('waitingDays') ?? 0)
+      const cutoff = Date.now() - waitingDays * 24 * 3600_000
+      return page(
+        inCompany(companyId)
+          .filter((approval) => !type || approval.detail.requestType === type)
+          .filter((approval) => !status || approval.detail.status === status)
+          .filter((approval) => !requester || approval.detail.requester.employeeId === requester)
+          .filter((approval) => !unassigned || approval.detail.needsAssignment)
+          .filter(
+            (approval) =>
+              !waitingDays ||
+              (approval.detail.status === 'pending' &&
+                new Date(approval.detail.stepStartedAt ?? 0).getTime() <= cutoff),
+          )
+          .map(itemOf)
+          .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt)),
+      )
+    }),
+  )
+  api.on('POST', '/api/v1/approvals/bulk-approve', (request) =>
+    member(request, (companyId) => {
+      const body = request.body as BulkApprove
+      const results: BulkApproveResult['results'] = body.items.map((item) => {
+        const approval = find(companyId, item.id)
+        if (!approval) return { id: item.id, result: 'failed', code: 'NOT_FOUND', detail: null }
+        const answer = decideAs(approval, 'approve', item.step, body.note ?? null)
+        if ((answer.status ?? 200) >= 400) {
+          const problemBody = answer.json as { code?: string; detail?: string }
+          return {
+            id: item.id,
+            result: 'failed',
+            code: problemBody.code ?? 'FAILED',
+            detail: problemBody.detail ?? null,
+          }
+        }
+        return {
+          id: item.id,
+          result: approval.detail.status === 'approved' ? 'approved' : 'advanced',
+          code: null,
+          detail: null,
+        }
+      })
+      return { json: { results } satisfies BulkApproveResult }
+    }),
+  )
+  api.on('GET', '/api/v1/me/approvals/summary', () => {
+    const me = api.me
+    if (!me) return problemResponse(401, 'UNAUTHENTICATED')
+    const counts = me.companies.map((company) => ({
+      companyId: company.id,
+      pending: inCompany(company.id).filter(waitsForMe).length,
+    }))
+    return { json: counts.filter((entry) => entry.pending > 0) satisfies MyApprovalsSummary }
+  })
 }
 
 /** The name of a person (user) the mock knows, from the employees or the accounts. */

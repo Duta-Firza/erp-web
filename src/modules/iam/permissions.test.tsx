@@ -43,6 +43,7 @@ describe('role-aware navigation', () => {
     ).toEqual([
       'home',
       'attendance',
+      'leave',
       'approvals',
       'directory',
       'people',
@@ -84,6 +85,7 @@ describe('role-aware navigation', () => {
     expect(idsOf(companyNavItems(member, member.companies[0]))).toEqual([
       'home',
       'attendance',
+      'leave',
       'requests',
       'directory',
       'team',
@@ -98,6 +100,7 @@ describe('role-aware navigation', () => {
     ).toEqual([
       'home',
       'attendance',
+      'leave',
       'approvals',
       'directory',
       'people',
@@ -186,6 +189,7 @@ describe('administration entries', () => {
     expect(idsOf(companyNavItems(employee, company))).toEqual([
       'main:home',
       'main:attendance',
+      'main:leave',
       'main:requests',
       'main:directory',
       'main:team',

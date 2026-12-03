@@ -373,5 +373,134 @@
       "LEAVE_REQUEST_NOT_APPROVED": "Hanya cuti yang sudah disetujui yang bisa dibatalkan.",
       "LEAVE_CANCELLATION_TOO_LATE": "Batas pembatalan sudah lewat (sampai {{lastDate}})."
     }
+  },
+  "area": {
+    "title": "Cuti",
+    "description": "Saldo, pengajuan, dan riwayat cuti Anda.",
+    "sections": {
+      "label": "Bagian cuti",
+      "mine": "Saya",
+      "team": "Tim",
+      "manage": "Kelola"
+    },
+    "balancesLink": "Saldo dan riwayat cuti"
+  },
+  "my": {
+    "newRequest": "Ajukan cuti",
+    "balances": "Saldo cuti",
+    "noBalances": "Belum ada jenis cuti dengan saldo untuk Anda.",
+    "available_one": "{{days}} hari tersedia",
+    "available_other": "{{days}} hari tersedia",
+    "balancePending": "Saldo {{balance}} · Menunggu {{pending}}",
+    "entitlement": "Hak {{year}}: {{days}} hari",
+    "carried": "Terbawa {{days}} hari",
+    "carriedUntil": "Terbawa {{days}} hari s.d. {{date}}",
+    "expiring": "{{days}} hari hangus pada {{date}}",
+    "nextGrant": "Hak berikutnya: {{days}} hari pada {{date}}",
+    "eligibleFrom": "Berhak mulai {{date}}",
+    "nextYear": "Tahun depan: {{days}} hari sudah dijadwalkan",
+    "openBalance": "Saldo {{type}}: {{days}} hari tersedia",
+    "upcoming": "Cuti mendatang",
+    "noUpcoming": "Tidak ada cuti yang dijadwalkan.",
+    "requests": "Pengajuan cuti",
+    "requestsLabel": "Daftar pengajuan cuti",
+    "noRequests": "Belum ada pengajuan cuti.",
+    "statusFilter": "Status pengajuan",
+    "statusAll": "Semua",
+    "year": "Tahun",
+    "waiting": "Menunggu persetujuan {{names}} (langkah {{step}} dari {{total}})",
+    "waitingNoStep": "Menunggu persetujuan {{names}}",
+    "columns": {
+      "type": "Jenis",
+      "dates": "Tanggal",
+      "days": "Hari",
+      "status": "Status",
+      "waiting": "Menunggu"
+    },
+    "otherTypes": "Jenis cuti lainnya",
+    "otherTypesLabel": "Jenis cuti tanpa saldo",
+    "usedThisYear": "{{days}} hari tahun ini",
+    "noneThisYear": "Belum dipakai tahun ini",
+    "rules": "Aturan",
+    "requestType": "Ajukan {{type}}",
+    "offlineData": "Anda sedang offline. Data terakhir yang dimuat ditampilkan.",
+    "home": {
+      "title": "Cuti",
+      "available": "{{days}} hari tersedia",
+      "type": "{{type}} · {{year}}",
+      "pending": "{{days}} hari menunggu persetujuan",
+      "request": "Ajukan cuti",
+      "view": "Lihat cuti saya",
+      "none": "Belum ada saldo cuti."
+    }
+  },
+  "balance": {
+    "back": "Cuti",
+    "year": "Tahun cuti",
+    "yearLabel": "Tahun cuti {{year}}",
+    "previous": "Tahun cuti sebelumnya",
+    "next": "Tahun cuti berikutnya",
+    "period": "{{start}} – {{end}}",
+    "summary": "Ringkasan tahun cuti",
+    "tiles": {
+      "entitled": "Hak",
+      "carriedIn": "Terbawa",
+      "used": "Terpakai",
+      "scheduled": "Terjadwal",
+      "pending": "Menunggu",
+      "adjusted": "Penyesuaian",
+      "expired": "Hangus",
+      "balance": "Saldo"
+    },
+    "ledger": "Mutasi",
+    "notFound": "Jenis cuti ini tidak ada di saldo Anda."
+  },
+  "team": {
+    "label": "Kalender cuti tim",
+    "description": "Siapa yang cuti di tim Anda.",
+    "view": "Tampilan",
+    "week": "Minggu",
+    "month": "Bulan",
+    "previousWeek": "Minggu sebelumnya",
+    "nextWeek": "Minggu berikutnya",
+    "thisWeek": "Minggu ini",
+    "weekLabel": "Minggu {{range}}",
+    "scope": "Cakupan",
+    "scopes": {
+      "direct": "Langsung",
+      "all": "Termasuk tidak langsung",
+      "company": "Seluruh perusahaan"
+    },
+    "mine": "Tim saya",
+    "department": "Departemen",
+    "allDepartments": "Semua departemen",
+    "type": "Jenis cuti",
+    "allTypes": "Semua jenis",
+    "includePending": "Tampilkan yang menunggu",
+    "days": "Hari dalam minggu ini",
+    "dayCount_one": "{{count}} orang cuti",
+    "dayCount_other": "{{count}} orang cuti",
+    "dayName": "{{date}}, {{count}} orang cuti",
+    "nobody": "Tidak ada yang cuti.",
+    "peopleOff": "Yang cuti pada {{date}}",
+    "pending": "Menunggu",
+    "portions": {
+      "first_half": "½ pagi",
+      "second_half": "½ siang"
+    },
+    "grid": "Cuti minggu ini",
+    "person": "Pegawai",
+    "empty": "Tidak ada yang cuti pada periode ini.",
+    "holiday": "Libur: {{name}}",
+    "more": "+{{count}}",
+    "monthLabel": "Kalender {{month}}",
+    "detail": "Detail cuti",
+    "status": {
+      "pending": "Menunggu",
+      "approved": "Disetujui"
+    },
+    "openRequest": "Lihat pengajuan",
+    "close": "Tutup",
+    "noAccess": "Kalender cuti tim hanya untuk atasan dan HR."
   }
 }

@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
 import type { LucideIcon } from 'lucide-react'
 import {
   CalendarIcon,
@@ -106,6 +107,7 @@ interface MyRequestsPageProps {
 export function MyRequestsPage({ search, onSearchChange }: MyRequestsPageProps) {
   const { t, i18n } = useTranslation('approvals')
   const { t: tc } = useTranslation()
+  const { t: tl } = useTranslation('leave')
   const language = i18n.resolvedLanguage ?? 'id'
   const company = useActiveCompany()
   const format = useFormat()
@@ -196,6 +198,15 @@ export function MyRequestsPage({ search, onSearchChange }: MyRequestsPageProps) 
         description={t('requests.description')}
         actions={isDesktop && newButton}
       />
+      {/* LEV-06: on phones "Cuti" has no tab; its balances and history are one tap away. */}
+      <Link
+        to="/$company/leave"
+        params={{ company: company?.code.toLowerCase() ?? '' }}
+        className="-mt-2 mb-4 flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline lg:min-h-0"
+      >
+        <TreePalmIcon className="size-4 shrink-0" aria-hidden="true" />
+        {tl('area.balancesLink')}
+      </Link>
       <div className="grid min-w-0 gap-4">
         {isDesktop ? (
           <div className="grid max-w-xl grid-cols-2 gap-4">

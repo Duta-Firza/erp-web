@@ -24,6 +24,7 @@ import {
   ShieldCheckIcon,
   SlidersHorizontalIcon,
   SlidersVerticalIcon,
+  TreePalmIcon,
   UsersIcon,
   UsersRoundIcon,
 } from 'lucide-react'
@@ -36,6 +37,7 @@ import { findCompany, lastCompanyCode } from '@/modules/org/active-company'
 export type NavItemId =
   | 'home'
   | 'attendance'
+  | 'leave'
   | 'requests'
   | 'approvals'
   | 'people'
@@ -68,6 +70,7 @@ export type NavGroupId = 'main' | 'company' | 'admin' | 'group' | 'account'
 type CompanyPath =
   | '/$company'
   | '/$company/attendance'
+  | '/$company/leave'
   | '/$company/requests'
   | '/$company/approvals'
   | '/$company/people'
@@ -145,6 +148,18 @@ function approvesSomething(_me: MeResponse, company: MeCompany): boolean {
   return company.canApprove
 }
 
+/**
+ * "Cuti" (LEV-06) is for members with an active employment, and for holders of the leave read
+ * permissions (the team and HR views). Display only: the API decides.
+ */
+function readsLeave(me: MeResponse, company: MeCompany): boolean {
+  return (
+    isEmployed(me, company) ||
+    can(me, 'leave.balance.read', company.id) ||
+    can(me, 'leave.record.read', company.id)
+  )
+}
+
 /** "Tim saya" (PPL-03) is for members with an active employment (the implicit `employee` role). */
 export function isEmployed(_me: MeResponse, company: MeCompany): boolean {
   return company.roles.includes('employee')
@@ -162,6 +177,15 @@ export function isCompanyAdmin(me: MeResponse, company: MeCompany): boolean {
 const companyNavDefinitions: readonly CompanyNavDefinition[] = [
   { id: 'home', to: '/$company', icon: HouseIcon, group: 'main', exact: true },
   { id: 'attendance', to: '/$company/attendance', icon: ClockIcon, group: 'main' },
+  // Phones reach "Cuti" from Home, "Lainnya" and "Pengajuan": the tab bar is full (LEV-06).
+  {
+    id: 'leave',
+    to: '/$company/leave',
+    icon: TreePalmIcon,
+    group: 'main',
+    visible: readsLeave,
+    desktopOnly: true,
+  },
   // "Pengajuan" is for members with an active employment (APR-02).
   {
     id: 'requests',

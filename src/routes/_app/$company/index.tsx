@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/empty-state'
 import { PageHeader } from '@/components/page-header'
 import { isNotAnEmployee, TodayCard } from '@/modules/attendance/clock/today-card'
 import { useMe } from '@/modules/iam/session'
+import { HomeLeaveCard } from '@/modules/leave/my/home-leave-card'
 import { PushPromptCard } from '@/modules/platform/notifications/push-cards'
 
 export const Route = createFileRoute('/_app/$company/')({
@@ -14,8 +15,8 @@ export const Route = createFileRoute('/_app/$company/')({
 })
 
 /**
- * Home: the Today card with the clock button (ATT-04) for employees of the company, in the
- * dashboard grid from 768 px; the rest of the dashboard is still to come.
+ * Home: the Today card with the clock button (ATT-04) and the leave card (LEV-06) for employees
+ * of the company, in the dashboard grid from 768 px; the rest of the dashboard is still to come.
  */
 function HomePage() {
   const { t } = useTranslation()
@@ -42,7 +43,8 @@ function HomePage() {
       {employee ? (
         <div className="grid items-start gap-4 md:grid-cols-2">
           <TodayCard />
-          {comingSoon}
+          {/* LEV-06: the way into "Cuti" on phones, where the tab bar is full. */}
+          <HomeLeaveCard />
         </div>
       ) : (
         comingSoon

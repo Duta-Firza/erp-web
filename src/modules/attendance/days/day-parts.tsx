@@ -26,7 +26,7 @@ import type {
 } from '@/api/generated/model'
 import { type Status, StatusBadge } from '@/components/status-badge'
 import { cn } from '@/lib/utils'
-import { asLeaveColor, LeaveColorDot } from '@/modules/leave/leave-parts'
+import { LeaveColorDot } from '@/modules/leave/leave-parts'
 import { formatTime, shortTime } from '../dates'
 import { formatDuration } from '../schedules/schedule-format'
 import { splitMinutes } from './month'
@@ -127,7 +127,7 @@ export function DayLeaveLine({
   if (!leave) return null
   return (
     <p className={cn('flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground', className)}>
-      <LeaveColorDot color={asLeaveColor(leave.leaveTypeColor)} className="size-2.5" />
+      <LeaveColorDot color={leave.leaveTypeColor} className="size-2.5" />
       <span className="min-w-0 text-pretty">{words(leave)}</span>
     </p>
   )

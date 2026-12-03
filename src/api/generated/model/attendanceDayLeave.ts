@@ -4,13 +4,13 @@
  * Duta Firza ERP API 1.0.0
  */
 import type { AttendanceLeavePortion } from './attendanceLeavePortion';
+import type { LeaveColor } from './leaveColor';
 
 /**
  * The approved leave of a day (ATT-13). Two half days of different requests show as one full day, named after the morning request.
  */
 export interface AttendanceDayLeave {
-  /** The leave type colour (LEV-01). */
-  leaveTypeColor: string;
+  leaveTypeColor: LeaveColor;
   leaveTypeName: string;
   portion: AttendanceLeavePortion;
   /**

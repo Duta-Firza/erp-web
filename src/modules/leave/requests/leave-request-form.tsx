@@ -499,7 +499,7 @@ export function LeaveBackLink() {
   const company = useActiveCompany()
   return (
     <Button variant="ghost" className="-ml-3 mb-2 text-muted-foreground" asChild>
-      <Link to="/$company/requests" params={{ company: company?.code.toLowerCase() ?? '' }}>
+      <Link to="/$company/leave" params={{ company: company?.code.toLowerCase() ?? '' }}>
         <ArrowLeftIcon aria-hidden="true" />
         {t('request.back')}
       </Link>

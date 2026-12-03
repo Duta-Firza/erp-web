@@ -18,6 +18,7 @@ import {
   NetworkIcon,
   SlidersHorizontalIcon,
   SlidersVerticalIcon,
+  TreePalmIcon,
   UsersIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -59,6 +60,14 @@ function MorePage() {
   const attendancePolicy = admin('attendance.policy.read', 'attendance.policy.update')
   const approvalFlows = admin('approvals.flow.read', 'approvals.flow.manage')
   const leaveSettings = admin('leave.type.read', 'leave.type.manage')
+  // "Cuti" (LEV-06): phones reach it here, from Home and from "Pengajuan".
+  const readsLeave = Boolean(
+    me &&
+      company &&
+      (isEmployed(me, company) ||
+        can(me, 'leave.balance.read', company.id) ||
+        can(me, 'leave.record.read', company.id)),
+  )
   const departments = admin('org.department.read', 'org.department.manage')
   const positions = admin('org.position.read', 'org.position.manage')
   const companyAccess = admin('iam.role_assignment.read', 'iam.role_assignment.manage')
@@ -109,6 +118,15 @@ function MorePage() {
                 title={t('nav.items.workLocations')}
                 description={t('pages.more.workLocationsDescription')}
                 to="/$company/settings/locations"
+                params={{ company: code }}
+              />
+            )}
+            {readsLeave && (
+              <ListItem
+                leading={<TreePalmIcon />}
+                title={t('nav.items.leave')}
+                description={t('pages.more.leaveDescription')}
+                to="/$company/leave"
                 params={{ company: code }}
               />
             )}

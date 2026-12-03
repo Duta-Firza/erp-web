@@ -373,5 +373,134 @@
       "LEAVE_REQUEST_NOT_APPROVED": "Only approved leave can be cancelled.",
       "LEAVE_CANCELLATION_TOO_LATE": "The cancellation window has passed (until {{lastDate}})."
     }
+  },
+  "area": {
+    "title": "Leave",
+    "description": "Your leave balances, requests and history.",
+    "sections": {
+      "label": "Leave sections",
+      "mine": "Mine",
+      "team": "Team",
+      "manage": "Manage"
+    },
+    "balancesLink": "Leave balances and history"
+  },
+  "my": {
+    "newRequest": "Request leave",
+    "balances": "Leave balances",
+    "noBalances": "You have no leave types with a balance yet.",
+    "available_one": "{{days}} day available",
+    "available_other": "{{days}} days available",
+    "balancePending": "Balance {{balance}} · Pending {{pending}}",
+    "entitlement": "{{year}} entitlement: {{days}} days",
+    "carried": "Carried over {{days}} days",
+    "carriedUntil": "Carried over {{days}} days until {{date}}",
+    "expiring": "{{days}} days expire on {{date}}",
+    "nextGrant": "Next entitlement: {{days}} days on {{date}}",
+    "eligibleFrom": "Eligible from {{date}}",
+    "nextYear": "Next year: {{days}} days already scheduled",
+    "openBalance": "{{type}} balance: {{days}} days available",
+    "upcoming": "Upcoming leave",
+    "noUpcoming": "No leave scheduled.",
+    "requests": "Leave requests",
+    "requestsLabel": "Leave requests",
+    "noRequests": "No leave requests yet.",
+    "statusFilter": "Request status",
+    "statusAll": "All",
+    "year": "Year",
+    "waiting": "Waiting for {{names}} (step {{step}} of {{total}})",
+    "waitingNoStep": "Waiting for {{names}}",
+    "columns": {
+      "type": "Type",
+      "dates": "Dates",
+      "days": "Days",
+      "status": "Status",
+      "waiting": "Waiting for"
+    },
+    "otherTypes": "Other leave types",
+    "otherTypesLabel": "Leave types without a balance",
+    "usedThisYear": "{{days}} days this year",
+    "noneThisYear": "Not used this year",
+    "rules": "Rules",
+    "requestType": "Request {{type}}",
+    "offlineData": "You are offline. The last loaded data is shown.",
+    "home": {
+      "title": "Leave",
+      "available": "{{days}} days available",
+      "type": "{{type}} · {{year}}",
+      "pending": "{{days}} days waiting for approval",
+      "request": "Request leave",
+      "view": "View my leave",
+      "none": "No leave balance yet."
+    }
+  },
+  "balance": {
+    "back": "Leave",
+    "year": "Leave year",
+    "yearLabel": "Leave year {{year}}",
+    "previous": "Previous leave year",
+    "next": "Next leave year",
+    "period": "{{start}} – {{end}}",
+    "summary": "Leave year summary",
+    "tiles": {
+      "entitled": "Entitled",
+      "carriedIn": "Carried over",
+      "used": "Used",
+      "scheduled": "Scheduled",
+      "pending": "Pending",
+      "adjusted": "Adjusted",
+      "expired": "Expired",
+      "balance": "Balance"
+    },
+    "ledger": "Changes",
+    "notFound": "This leave type is not in your balances."
+  },
+  "team": {
+    "label": "Team leave calendar",
+    "description": "Who in your team is on leave.",
+    "view": "View",
+    "week": "Week",
+    "month": "Month",
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "thisWeek": "This week",
+    "weekLabel": "Week of {{range}}",
+    "scope": "Scope",
+    "scopes": {
+      "direct": "Direct",
+      "all": "Including indirect",
+      "company": "Whole company"
+    },
+    "mine": "My team",
+    "department": "Department",
+    "allDepartments": "All departments",
+    "type": "Leave type",
+    "allTypes": "All types",
+    "includePending": "Show pending requests",
+    "days": "Days of this week",
+    "dayCount_one": "{{count}} person on leave",
+    "dayCount_other": "{{count}} people on leave",
+    "dayName": "{{date}}, {{count}} on leave",
+    "nobody": "Nobody is on leave.",
+    "peopleOff": "On leave on {{date}}",
+    "pending": "Pending",
+    "portions": {
+      "first_half": "½ morning",
+      "second_half": "½ afternoon"
+    },
+    "grid": "Leave this week",
+    "person": "Employee",
+    "empty": "Nobody is on leave in this period.",
+    "holiday": "Holiday: {{name}}",
+    "more": "+{{count}}",
+    "monthLabel": "{{month}} calendar",
+    "detail": "Leave details",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved"
+    },
+    "openRequest": "View request",
+    "close": "Close",
+    "noAccess": "The team leave calendar is for managers and HR."
   }
 }

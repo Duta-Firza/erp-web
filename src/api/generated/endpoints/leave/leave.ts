@@ -25,8 +25,11 @@ import type {
 import type {
   CreateLeaveType,
   GetEmployeeLeaveLedgerParams,
+  GetLeaveCalendarParams,
   GetMyLeaveLedgerParams,
+  GetMyLeaveUsageParams,
   LeaveAttachmentInput,
+  LeaveCalendar,
   LeaveCancellation,
   LeaveLedger,
   LeavePolicyPatch,
@@ -35,12 +38,17 @@ import type {
   LeaveReconciliationLatest,
   LeaveReconciliationStarted,
   LeaveRequestDetail,
+  LeaveRequestPage,
   LeaveSettings,
   LeaveType,
   LeaveTypeList,
   LeaveTypeTemplateList,
   ListLeaveTypesParams,
+  ListMyLeaveBalancesParams,
+  ListMyLeaveRequestsParams,
+  MyLeaveBalanceList,
   MyLeaveTypeList,
+  MyLeaveUsage,
   Problem,
   RequestAttachmentUrl,
   RequestLeaveCancellation,
@@ -1756,7 +1764,127 @@ export const useRestoreLeaveType = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRestoreLeaveTypeMutationOptions(options), queryClient);
     }
-    export const getGetEmployeeLeaveLedgerUrl = (id: string,
+    export const getGetLeaveCalendarUrl = (params: GetLeaveCalendarParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave/calendar?${stringifiedParams}` : `/api/v1/leave/calendar`
+}
+
+/**
+ * Who is off on each day of the range (at most 42 days): the active days of pending and approved requests of my reports, or of the company with leave.record.read, with the observed holidays.
+ * @summary The team leave calendar
+ */
+export const getLeaveCalendar = async (params: GetLeaveCalendarParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveCalendar> => {
+
+  return apiFetch<LeaveCalendar>(getGetLeaveCalendarUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLeaveCalendarQueryKey = (params?: GetLeaveCalendarParams,) => {
+    return [
+    `/api/v1/leave/calendar`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetLeaveCalendarQueryOptions = <TData = Awaited<ReturnType<typeof getLeaveCalendar>>, TError = ErrorType<Problem>>(params: GetLeaveCalendarParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveCalendar>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLeaveCalendarQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeaveCalendar>>> = ({ signal }) => getLeaveCalendar(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLeaveCalendar>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetLeaveCalendarQueryResult = NonNullable<Awaited<ReturnType<typeof getLeaveCalendar>>>
+export type GetLeaveCalendarQueryError = ErrorType<Problem>
+
+
+/**
+ * Who is off on each day of the range (at most 42 days): the active days of pending and approved requests of my reports, or of the company with leave.record.read, with the observed holidays.
+ * @summary The team leave calendar
+ */
+export function useGetLeaveCalendar<TData = Awaited<ReturnType<typeof getLeaveCalendar>>, TError = ErrorType<Problem>>(
+ params: GetLeaveCalendarParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveCalendar>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveCalendar>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveCalendar>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Who is off on each day of the range (at most 42 days): the active days of pending and approved requests of my reports, or of the company with leave.record.read, with the observed holidays.
+ * @summary The team leave calendar
+ */
+export function useGetLeaveCalendar<TData = Awaited<ReturnType<typeof getLeaveCalendar>>, TError = ErrorType<Problem>>(
+ params: GetLeaveCalendarParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveCalendar>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveCalendar>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveCalendar>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Who is off on each day of the range (at most 42 days): the active days of pending and approved requests of my reports, or of the company with leave.record.read, with the observed holidays.
+ * @summary The team leave calendar
+ */
+export function useGetLeaveCalendar<TData = Awaited<ReturnType<typeof getLeaveCalendar>>, TError = ErrorType<Problem>>(
+ params: GetLeaveCalendarParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveCalendar>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Who is off on each day of the range (at most 42 days): the active days of pending and approved requests of my reports, or of the company with leave.record.read, with the observed holidays.
+ * @summary The team leave calendar
+ */
+export function useGetLeaveCalendar<TData = Awaited<ReturnType<typeof getLeaveCalendar>>, TError = ErrorType<Problem>>(
+ params: GetLeaveCalendarParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveCalendar>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetLeaveCalendarQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetEmployeeLeaveLedgerUrl = (id: string,
     params: GetEmployeeLeaveLedgerParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -2072,7 +2200,127 @@ export const useRunLeaveReconciliation = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRunLeaveReconciliationMutationOptions(options), queryClient);
     }
-    export const getGetMyLeaveLedgerUrl = (params: GetMyLeaveLedgerParams,) => {
+    export const getListMyLeaveBalancesUrl = (params?: ListMyLeaveBalancesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/me/leave/balances?${stringifiedParams}` : `/api/v1/me/leave/balances`
+}
+
+/**
+ * One entry per active tracked type my employment type is eligible for or with rows in the leave year: the numbers of the year, summed from the ledger.
+ * @summary My leave balances
+ */
+export const listMyLeaveBalances = async (params?: ListMyLeaveBalancesParams, options?: Parameters<typeof apiFetch>[1]): Promise<MyLeaveBalanceList> => {
+
+  return apiFetch<MyLeaveBalanceList>(getListMyLeaveBalancesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListMyLeaveBalancesQueryKey = (params?: ListMyLeaveBalancesParams,) => {
+    return [
+    `/api/v1/me/leave/balances`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListMyLeaveBalancesQueryOptions = <TData = Awaited<ReturnType<typeof listMyLeaveBalances>>, TError = ErrorType<Problem>>(params?: ListMyLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveBalances>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMyLeaveBalancesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMyLeaveBalances>>> = ({ signal }) => listMyLeaveBalances(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveBalances>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMyLeaveBalancesQueryResult = NonNullable<Awaited<ReturnType<typeof listMyLeaveBalances>>>
+export type ListMyLeaveBalancesQueryError = ErrorType<Problem>
+
+
+/**
+ * One entry per active tracked type my employment type is eligible for or with rows in the leave year: the numbers of the year, summed from the ledger.
+ * @summary My leave balances
+ */
+export function useListMyLeaveBalances<TData = Awaited<ReturnType<typeof listMyLeaveBalances>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListMyLeaveBalancesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveBalances>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyLeaveBalances>>,
+          TError,
+          Awaited<ReturnType<typeof listMyLeaveBalances>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One entry per active tracked type my employment type is eligible for or with rows in the leave year: the numbers of the year, summed from the ledger.
+ * @summary My leave balances
+ */
+export function useListMyLeaveBalances<TData = Awaited<ReturnType<typeof listMyLeaveBalances>>, TError = ErrorType<Problem>>(
+ params?: ListMyLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveBalances>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyLeaveBalances>>,
+          TError,
+          Awaited<ReturnType<typeof listMyLeaveBalances>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One entry per active tracked type my employment type is eligible for or with rows in the leave year: the numbers of the year, summed from the ledger.
+ * @summary My leave balances
+ */
+export function useListMyLeaveBalances<TData = Awaited<ReturnType<typeof listMyLeaveBalances>>, TError = ErrorType<Problem>>(
+ params?: ListMyLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveBalances>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One entry per active tracked type my employment type is eligible for or with rows in the leave year: the numbers of the year, summed from the ledger.
+ * @summary My leave balances
+ */
+export function useListMyLeaveBalances<TData = Awaited<ReturnType<typeof listMyLeaveBalances>>, TError = ErrorType<Problem>>(
+ params?: ListMyLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveBalances>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListMyLeaveBalancesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetMyLeaveLedgerUrl = (params: GetMyLeaveLedgerParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -2192,6 +2440,126 @@ export function useGetMyLeaveLedger<TData = Awaited<ReturnType<typeof getMyLeave
 
 
 
+export const getListMyLeaveRequestsUrl = (params?: ListMyLeaveRequestsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/me/leave/requests?${stringifiedParams}` : `/api/v1/me/leave/requests`
+}
+
+/**
+ * My requests in this company, newest first, with the approval summary while pending and `origin: hr` for leave HR recorded.
+ * @summary My leave requests
+ */
+export const listMyLeaveRequests = async (params?: ListMyLeaveRequestsParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveRequestPage> => {
+
+  return apiFetch<LeaveRequestPage>(getListMyLeaveRequestsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListMyLeaveRequestsQueryKey = (params?: ListMyLeaveRequestsParams,) => {
+    return [
+    `/api/v1/me/leave/requests`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListMyLeaveRequestsQueryOptions = <TData = Awaited<ReturnType<typeof listMyLeaveRequests>>, TError = ErrorType<Problem>>(params?: ListMyLeaveRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveRequests>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMyLeaveRequestsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMyLeaveRequests>>> = ({ signal }) => listMyLeaveRequests(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveRequests>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMyLeaveRequestsQueryResult = NonNullable<Awaited<ReturnType<typeof listMyLeaveRequests>>>
+export type ListMyLeaveRequestsQueryError = ErrorType<Problem>
+
+
+/**
+ * My requests in this company, newest first, with the approval summary while pending and `origin: hr` for leave HR recorded.
+ * @summary My leave requests
+ */
+export function useListMyLeaveRequests<TData = Awaited<ReturnType<typeof listMyLeaveRequests>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListMyLeaveRequestsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveRequests>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyLeaveRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listMyLeaveRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My requests in this company, newest first, with the approval summary while pending and `origin: hr` for leave HR recorded.
+ * @summary My leave requests
+ */
+export function useListMyLeaveRequests<TData = Awaited<ReturnType<typeof listMyLeaveRequests>>, TError = ErrorType<Problem>>(
+ params?: ListMyLeaveRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveRequests>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyLeaveRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listMyLeaveRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My requests in this company, newest first, with the approval summary while pending and `origin: hr` for leave HR recorded.
+ * @summary My leave requests
+ */
+export function useListMyLeaveRequests<TData = Awaited<ReturnType<typeof listMyLeaveRequests>>, TError = ErrorType<Problem>>(
+ params?: ListMyLeaveRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveRequests>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My requests in this company, newest first, with the approval summary while pending and `origin: hr` for leave HR recorded.
+ * @summary My leave requests
+ */
+export function useListMyLeaveRequests<TData = Awaited<ReturnType<typeof listMyLeaveRequests>>, TError = ErrorType<Problem>>(
+ params?: ListMyLeaveRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyLeaveRequests>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListMyLeaveRequestsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 export const getListMyLeaveTypesUrl = () => {
 
 
@@ -2294,6 +2662,126 @@ export function useListMyLeaveTypes<TData = Awaited<ReturnType<typeof listMyLeav
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getListMyLeaveTypesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetMyLeaveUsageUrl = (params?: GetMyLeaveUsageParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/me/leave/usage?${stringifiedParams}` : `/api/v1/me/leave/usage`
+}
+
+/**
+ * The days of approved leave per untracked type in a leave year, for "Jenis cuti lainnya".
+ * @summary My untracked leave usage
+ */
+export const getMyLeaveUsage = async (params?: GetMyLeaveUsageParams, options?: Parameters<typeof apiFetch>[1]): Promise<MyLeaveUsage> => {
+
+  return apiFetch<MyLeaveUsage>(getGetMyLeaveUsageUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyLeaveUsageQueryKey = (params?: GetMyLeaveUsageParams,) => {
+    return [
+    `/api/v1/me/leave/usage`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetMyLeaveUsageQueryOptions = <TData = Awaited<ReturnType<typeof getMyLeaveUsage>>, TError = ErrorType<Problem>>(params?: GetMyLeaveUsageParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveUsage>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyLeaveUsageQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyLeaveUsage>>> = ({ signal }) => getMyLeaveUsage(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveUsage>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyLeaveUsageQueryResult = NonNullable<Awaited<ReturnType<typeof getMyLeaveUsage>>>
+export type GetMyLeaveUsageQueryError = ErrorType<Problem>
+
+
+/**
+ * The days of approved leave per untracked type in a leave year, for "Jenis cuti lainnya".
+ * @summary My untracked leave usage
+ */
+export function useGetMyLeaveUsage<TData = Awaited<ReturnType<typeof getMyLeaveUsage>>, TError = ErrorType<Problem>>(
+ params: undefined |  GetMyLeaveUsageParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveUsage>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyLeaveUsage>>,
+          TError,
+          Awaited<ReturnType<typeof getMyLeaveUsage>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The days of approved leave per untracked type in a leave year, for "Jenis cuti lainnya".
+ * @summary My untracked leave usage
+ */
+export function useGetMyLeaveUsage<TData = Awaited<ReturnType<typeof getMyLeaveUsage>>, TError = ErrorType<Problem>>(
+ params?: GetMyLeaveUsageParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveUsage>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyLeaveUsage>>,
+          TError,
+          Awaited<ReturnType<typeof getMyLeaveUsage>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The days of approved leave per untracked type in a leave year, for "Jenis cuti lainnya".
+ * @summary My untracked leave usage
+ */
+export function useGetMyLeaveUsage<TData = Awaited<ReturnType<typeof getMyLeaveUsage>>, TError = ErrorType<Problem>>(
+ params?: GetMyLeaveUsageParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveUsage>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The days of approved leave per untracked type in a leave year, for "Jenis cuti lainnya".
+ * @summary My untracked leave usage
+ */
+export function useGetMyLeaveUsage<TData = Awaited<ReturnType<typeof getMyLeaveUsage>>, TError = ErrorType<Problem>>(
+ params?: GetMyLeaveUsageParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveUsage>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyLeaveUsageQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

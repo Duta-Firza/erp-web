@@ -22,11 +22,6 @@ export function leaveColorValue(color: LeaveColor): string {
   return leaveColors[color]
 }
 
-/** A colour from a response that types it as a plain string (ATT-13 days): gray when unknown. */
-export function asLeaveColor(value: string): LeaveColor {
-  return LEAVE_COLORS.find((color) => color === value) ?? 'gray'
-}
-
 export function LeaveColorDot({ color, className }: { color: LeaveColor; className?: string }) {
   return (
     <span

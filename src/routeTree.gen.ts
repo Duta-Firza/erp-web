@@ -37,6 +37,7 @@ import { Route as AppCompanyDirectoryEmployeeIdRouteImport } from './routes/_app
 import { Route as AppCompanyMoreIndexRouteImport } from './routes/_app/$company/more/index'
 import { Route as AppCompanyMoreEmploymentRouteImport } from './routes/_app/$company/more/employment'
 import { Route as AppCompanyPeopleIndexRouteImport } from './routes/_app/$company/people/index'
+import { Route as AppCompanyPeopleImportRouteImport } from './routes/_app/$company/people/import'
 import { Route as AppCompanyPeopleNewRouteImport } from './routes/_app/$company/people/new'
 import { Route as AppCompanySettingsAccessRouteImport } from './routes/_app/$company/settings/access'
 import { Route as AppCompanySettingsAuditRouteImport } from './routes/_app/$company/settings/audit'
@@ -194,6 +195,11 @@ const AppCompanyPeopleIndexRoute = AppCompanyPeopleIndexRouteImport.update({
   path: '/people/',
   getParentRoute: () => AppCompanyRouteRoute,
 } as any)
+const AppCompanyPeopleImportRoute = AppCompanyPeopleImportRouteImport.update({
+  id: '/people/import',
+  path: '/people/import',
+  getParentRoute: () => AppCompanyRouteRoute,
+} as any)
 const AppCompanyPeopleNewRoute = AppCompanyPeopleNewRouteImport.update({
   id: '/people/new',
   path: '/people/new',
@@ -299,6 +305,7 @@ export interface FileRoutesByFullPath {
   '/group/': typeof AppGroupIndexRoute
   '/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
+  '/$company/people/import': typeof AppCompanyPeopleImportRoute
   '/$company/people/new': typeof AppCompanyPeopleNewRoute
   '/$company/settings/access': typeof AppCompanySettingsAccessRoute
   '/$company/settings/audit': typeof AppCompanySettingsAuditRoute
@@ -339,6 +346,7 @@ export interface FileRoutesByTo {
   '/group': typeof AppGroupIndexRoute
   '/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
+  '/$company/people/import': typeof AppCompanyPeopleImportRoute
   '/$company/people/new': typeof AppCompanyPeopleNewRoute
   '/$company/settings/access': typeof AppCompanySettingsAccessRoute
   '/$company/settings/audit': typeof AppCompanySettingsAuditRoute
@@ -384,6 +392,7 @@ export interface FileRoutesById {
   '/_app/group/': typeof AppGroupIndexRoute
   '/_app/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/_app/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
+  '/_app/$company/people/import': typeof AppCompanyPeopleImportRoute
   '/_app/$company/people/new': typeof AppCompanyPeopleNewRoute
   '/_app/$company/settings/access': typeof AppCompanySettingsAccessRoute
   '/_app/$company/settings/audit': typeof AppCompanySettingsAuditRoute
@@ -429,6 +438,7 @@ export interface FileRouteTypes {
     | '/group/'
     | '/$company/directory/$employeeId'
     | '/$company/more/employment'
+    | '/$company/people/import'
     | '/$company/people/new'
     | '/$company/settings/access'
     | '/$company/settings/audit'
@@ -469,6 +479,7 @@ export interface FileRouteTypes {
     | '/group'
     | '/$company/directory/$employeeId'
     | '/$company/more/employment'
+    | '/$company/people/import'
     | '/$company/people/new'
     | '/$company/settings/access'
     | '/$company/settings/audit'
@@ -513,6 +524,7 @@ export interface FileRouteTypes {
     | '/_app/group/'
     | '/_app/$company/directory/$employeeId'
     | '/_app/$company/more/employment'
+    | '/_app/$company/people/import'
     | '/_app/$company/people/new'
     | '/_app/$company/settings/access'
     | '/_app/$company/settings/audit'
@@ -738,6 +750,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanyPeopleIndexRouteImport
       parentRoute: typeof AppCompanyRouteRoute
     }
+    '/_app/$company/people/import': {
+      id: '/_app/$company/people/import'
+      path: '/people/import'
+      fullPath: '/$company/people/import'
+      preLoaderRoute: typeof AppCompanyPeopleImportRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
     '/_app/$company/people/new': {
       id: '/_app/$company/people/new'
       path: '/people/new'
@@ -847,6 +866,7 @@ interface AppCompanyRouteRouteChildren {
   AppCompanyIndexRoute: typeof AppCompanyIndexRoute
   AppCompanyDirectoryEmployeeIdRoute: typeof AppCompanyDirectoryEmployeeIdRoute
   AppCompanyMoreEmploymentRoute: typeof AppCompanyMoreEmploymentRoute
+  AppCompanyPeopleImportRoute: typeof AppCompanyPeopleImportRoute
   AppCompanyPeopleNewRoute: typeof AppCompanyPeopleNewRoute
   AppCompanySettingsAccessRoute: typeof AppCompanySettingsAccessRoute
   AppCompanySettingsAuditRoute: typeof AppCompanySettingsAuditRoute
@@ -870,6 +890,7 @@ const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
   AppCompanyIndexRoute: AppCompanyIndexRoute,
   AppCompanyDirectoryEmployeeIdRoute: AppCompanyDirectoryEmployeeIdRoute,
   AppCompanyMoreEmploymentRoute: AppCompanyMoreEmploymentRoute,
+  AppCompanyPeopleImportRoute: AppCompanyPeopleImportRoute,
   AppCompanyPeopleNewRoute: AppCompanyPeopleNewRoute,
   AppCompanySettingsAccessRoute: AppCompanySettingsAccessRoute,
   AppCompanySettingsAuditRoute: AppCompanySettingsAuditRoute,

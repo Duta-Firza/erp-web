@@ -1,6 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { ListChecksIcon, MailIcon, SearchIcon, UserPlusIcon, UsersIcon } from 'lucide-react'
+import {
+  EllipsisVerticalIcon,
+  FileUpIcon,
+  ListChecksIcon,
+  MailIcon,
+  SearchIcon,
+  UserPlusIcon,
+  UsersIcon,
+} from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -31,6 +39,12 @@ import { SegmentedControl } from '@/components/segmented-control'
 import { SelectionBar } from '@/components/selection-bar'
 import { StickyActionBar } from '@/components/sticky-action-bar'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
@@ -333,13 +347,39 @@ function Employees({
       </Link>
     </Button>
   )
+  // Secondary actions (PPL-04: the bulk import) live in an overflow menu.
+  const moreActions = canManage && (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button type="button" variant="outline" size="icon">
+          <EllipsisVerticalIcon aria-hidden="true" />
+          <span className="sr-only">{tc('actions.moreActions')}</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-56">
+        <DropdownMenuItem asChild>
+          <Link to="/$company/people/import" params={{ company: code }}>
+            <FileUpIcon aria-hidden="true" />
+            {t('import.open')}
+          </Link>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
 
   return (
     <>
       <PageHeader
         title={t('list.title')}
         description={t('list.description')}
-        actions={isDesktop ? addButton : undefined}
+        actions={
+          isDesktop && (addButton || moreActions) ? (
+            <>
+              {addButton}
+              {moreActions}
+            </>
+          ) : undefined
+        }
       />
 
       <div className="mb-4 grid gap-3">
@@ -397,6 +437,7 @@ function Employees({
               <span className="max-sm:sr-only">{t('list.select')}</span>
             </Button>
           )}
+          {!isDesktop && moreActions}
         </div>
         {isDesktop ? (
           <div className="grid grid-cols-[auto_repeat(3,minmax(0,14rem))] items-end gap-4">

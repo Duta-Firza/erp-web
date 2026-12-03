@@ -2,7 +2,7 @@ import { HttpResponse, http } from 'msw'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { changeLanguage } from '@/i18n'
 import { server } from '@/test/msw/server'
-import { apiFetch, setCompanyIdProvider } from './client'
+import { apiDownload, apiFetch, fileNameOf, setCompanyIdProvider } from './client'
 import { getHealth } from './generated/endpoints/health/health'
 import type { Problem } from './generated/model'
 import { ApiProblem, isApiProblem, parseRetryAfter } from './problem'
@@ -184,5 +184,44 @@ describe('parseRetryAfter', () => {
     expect(parseRetryAfter('Wed, 02 Dec 2026 00:00:00 GMT', now)).toBe(0)
     expect(parseRetryAfter(null, now)).toBeUndefined()
     expect(parseRetryAfter('soon', now)).toBeUndefined()
+  })
+})
+
+describe('apiDownload', () => {
+  afterEach(() => setCompanyIdProvider(undefined))
+
+  it('returns the bytes and the file name, with the tenant header', async () => {
+    const bytes = new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0xff])
+    const requests = captureRequests(
+      '/api/v1/files/report',
+      () =>
+        new HttpResponse(bytes, {
+          headers: {
+            'Content-Type': 'application/octet-stream',
+            'Content-Disposition': `attachment; filename="report.xlsx"; filename*=UTF-8''laporan%20impor.xlsx`,
+          },
+        }),
+    )
+    setCompanyIdProvider(() => 'company-1')
+    const { blob, fileName } = await apiDownload('/api/v1/files/report')
+    expect(new Uint8Array(await blob.arrayBuffer())).toEqual(bytes)
+    expect(fileName).toBe('laporan impor.xlsx')
+    expect(requests[0]?.headers.get('X-Company-Id')).toBe('company-1')
+  })
+
+  it('throws the problem of an error response', async () => {
+    captureRequests('/api/v1/files/report', () =>
+      HttpResponse.json(problem, {
+        status: 403,
+        headers: { 'Content-Type': 'application/problem+json' },
+      }),
+    )
+    await expect(apiDownload('/api/v1/files/report')).rejects.toMatchObject({ code: 'FORBIDDEN' })
+  })
+
+  it('reads plain and missing file names', () => {
+    expect(fileNameOf('attachment; filename="template.csv"')).toBe('template.csv')
+    expect(fileNameOf('attachment; filename=template.csv')).toBe('template.csv')
+    expect(fileNameOf(null)).toBeUndefined()
   })
 })

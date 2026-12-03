@@ -64,12 +64,17 @@ function isAbortError(error: unknown, signal: AbortSignal | null | undefined): b
   )
 }
 
-export async function apiFetch<T>(url: string, options: RequestInit = {}): Promise<T> {
+/** Sends a request with the API's headers; network failures become `NETWORK_ERROR`. */
+async function send(
+  url: string,
+  options: RequestInit,
+  accept: string,
+): Promise<{ response: Response; target: URL; requestId: string }> {
   // Resolve against the page origin: same-origin in the browser, and absolute for fetch in tests.
   const target = new URL(url, window.location.origin)
   const requestId = uuidv7()
   const headers = new Headers(options.headers)
-  headers.set('Accept', 'application/json, application/problem+json')
+  headers.set('Accept', accept)
   headers.set('Accept-Language', currentLanguage())
   headers.set('X-Request-Id', requestId)
   const companyId = companyIdProvider?.()
@@ -77,23 +82,23 @@ export async function apiFetch<T>(url: string, options: RequestInit = {}): Promi
   if (typeof options.body === 'string' && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
   }
-
-  let response: Response
   try {
-    response = await fetch(target, { ...options, headers, credentials: 'include' })
+    const response = await fetch(target, { ...options, headers, credentials: 'include' })
+    return { response, target, requestId }
   } catch (error) {
     if (isAbortError(error, options.signal)) throw error
     throw new ApiProblem(
       syntheticProblem(clientProblemCodes.network, 0, 'Network error', target.pathname, requestId),
     )
   }
+}
 
+/** The `ApiProblem` of an error response. */
+async function problemOf(response: Response, target: URL, requestId: string): Promise<ApiProblem> {
   const body = await readBody(response)
-  if (response.ok) return body as T
-
   const retryAfter = parseRetryAfter(response.headers.get('Retry-After'))
-  if (isProblemDocument(body)) throw new ApiProblem(body, body, retryAfter)
-  throw new ApiProblem(
+  if (isProblemDocument(body)) return new ApiProblem(body, body, retryAfter)
+  return new ApiProblem(
     syntheticProblem(
       clientProblemCodes.unexpectedResponse,
       response.status,
@@ -104,4 +109,44 @@ export async function apiFetch<T>(url: string, options: RequestInit = {}): Promi
     body,
     retryAfter,
   )
+}
+
+/** The file name in a `Content-Disposition` header, if any (RFC 6266, UTF-8 form first). */
+export function fileNameOf(disposition: string | null): string | undefined {
+  if (!disposition) return undefined
+  const encoded = /filename\*=UTF-8''([^;]+)/i.exec(disposition)?.[1]
+  if (encoded) {
+    try {
+      return decodeURIComponent(encoded.trim())
+    } catch {
+      // Fall back to the plain form.
+    }
+  }
+  return /filename="?([^";]+)"?/i.exec(disposition)?.[1]?.trim()
+}
+
+/**
+ * Downloads a file from the API (a template, a report) with the same headers as every call, so
+ * tenant endpoints get `X-Company-Id`. Errors are thrown as `ApiProblem`, like `apiFetch`.
+ */
+export async function apiDownload(
+  url: string,
+  options: RequestInit = {},
+): Promise<{ blob: Blob; fileName: string | undefined }> {
+  const { response, target, requestId } = await send(url, options, '*/*, application/problem+json')
+  if (!response.ok) throw await problemOf(response, target, requestId)
+  return {
+    blob: await response.blob(),
+    fileName: fileNameOf(response.headers.get('Content-Disposition')),
+  }
+}
+
+export async function apiFetch<T>(url: string, options: RequestInit = {}): Promise<T> {
+  const { response, target, requestId } = await send(
+    url,
+    options,
+    'application/json, application/problem+json',
+  )
+  if (!response.ok) throw await problemOf(response, target, requestId)
+  return (await readBody(response)) as T
 }

@@ -133,6 +133,7 @@ test('a logo can be removed', async ({ page, api }) => {
     purpose: 'company_logo',
     mimeType: 'image/png',
     url: `${STORAGE_ORIGIN}/erp/company/company_logo/old?X-Amz-Signature=e2e`,
+    body: LOGO_PNG,
   })
   if (df18) {
     df18.logoFileId = '01938000-0000-7000-b000-0000000000ff'

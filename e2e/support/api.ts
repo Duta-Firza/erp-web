@@ -61,6 +61,7 @@ import { registerDepartments } from './mock-departments'
 import { registerDirectory } from './mock-directory'
 import { registerEmployees } from './mock-employees'
 import { type MockFile, type MockUpload, registerFiles, registerStorage } from './mock-files'
+import { type MockImport, registerImports } from './mock-imports'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
 import { registerPositions } from './mock-positions'
 import { defaultSessions, registerSessions } from './mock-sessions'
@@ -76,6 +77,8 @@ import { fieldProblem, registerWorkLocations } from './mock-work-locations'
 export interface MockResponse {
   status?: number
   json?: unknown
+  /** A raw body (a file download), instead of `json`. */
+  body?: Buffer
   headers?: Record<string, string>
 }
 
@@ -208,6 +211,11 @@ export class MockApi {
   mySessions: MySession[] = defaultSessions()
   /** Other users' active sessions (IAM-04), by user ID. */
   userSessions = new Map<string, UserSession[]>()
+  /** Employee imports (PPL-04) by ID, and the text of their files. */
+  imports = new Map<string, MockImport>()
+  importFiles = new Map<string, string>()
+  /** Polls a running import answers "still running" before it moves on (0: at once). */
+  importPolls = 1
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -288,6 +296,7 @@ export class MockApi {
     registerFiles(this)
     registerSessions(this)
     registerDirectory(this)
+    registerImports(this)
   }
 
   /**
@@ -863,7 +872,7 @@ export class MockApi {
         }),
         ...response.headers,
       },
-      body: response.json === undefined ? '' : JSON.stringify(response.json),
+      body: response.body ?? (response.json === undefined ? '' : JSON.stringify(response.json)),
     })
   }
 }

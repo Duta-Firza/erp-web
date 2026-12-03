@@ -140,5 +140,102 @@
     "empty": "This file is empty. Choose another image.",
     "contentMismatch": "The file’s content does not match its type. Save the image again as PNG, JPEG or WebP, then try again.",
     "uploadFailed": "The image could not be uploaded. Check your connection, then try again."
+  },
+  "notifications": {
+    "bell": {
+      "label": "Notifications",
+      "labelUnread": "Notifications, {{count}} unread",
+      "badge": "{{count}}",
+      "badgeMany": "9+"
+    },
+    "title": "Notifications",
+    "description": "The latest news from all your companies.",
+    "listLabel": "Notification list",
+    "filters": {
+      "label": "Show",
+      "all": "All",
+      "unread": "Unread"
+    },
+    "markAllRead": "Mark all as read",
+    "markedAllRead": "All notifications marked as read.",
+    "seeAll": "See all",
+    "empty": "No notifications yet.",
+    "emptyUnread": "No unread notifications.",
+    "unread": "Unread",
+    "categories": {
+      "approvals": "Approvals",
+      "requests": "Requests",
+      "attendance": "Attendance",
+      "leave": "Leave",
+      "account": "Account"
+    },
+    "settings": {
+      "title": "Notifications",
+      "description": "Choose which notifications are sent by email and push. Applies in every company.",
+      "alwaysInApp": "Always shown in the app",
+      "noInApp": "Not shown in the notification list",
+      "email": "Email",
+      "push": "Push",
+      "emailFor": "Email for {{type}}",
+      "pushFor": "Push for {{type}}",
+      "saved": "Notification settings saved.",
+      "empty": "There are no notification types for you yet.",
+      "types": {
+        "approval_requested": "A new request waits for your approval",
+        "approval_reminder": "Reminder of requests still waiting",
+        "approval_cancelled": "A request waiting for you was cancelled",
+        "approval_unassigned": "A request has no approver",
+        "approval_decided": "Your request was approved or rejected",
+        "attendance_clock_out_reminder": "Clock-out reminder",
+        "attendance_correction_applied": "HR corrected your attendance",
+        "leave_balance_expiring": "Leave days about to expire",
+        "leave_handover_assigned": "You were named as a stand-in",
+        "leave_request_recounted": "The days of your leave changed",
+        "leave_balance_adjusted": "HR updated your leave balance",
+        "leave_request_recorded": "HR recorded leave for you",
+        "leave_request_cancelled_by_hr": "HR cancelled your leave"
+      }
+    },
+    "push": {
+      "title": "Push notifications on this device",
+      "unavailable": "Push notifications are not available yet.",
+      "unsupported": "This browser does not support push notifications. You still get notifications in the app and by email.",
+      "iosInstall": "On iPhone and iPad, push notifications work only once the app is added to the Home Screen (iOS 16.4 or later).",
+      "iosInstallAction": "How to install",
+      "denied": "Notifications are blocked for this app. Allow notifications in the browser settings, then reload the page.",
+      "off": "Turn them on so this device tells you about new requests, even when the app is closed.",
+      "on": "On for this device.",
+      "enable": "Turn on",
+      "disable": "Turn off on this device",
+      "test": "Send a test notification",
+      "testSent": "A test notification was sent to this device.",
+      "enabled": "Push notifications are on for this device.",
+      "disabled": "Push notifications are off for this device.",
+      "notGranted": "Notification permission was not given.",
+      "failed": "Push notifications could not be turned on. Please try again.",
+      "devices": "Devices with push notifications",
+      "devicesEmpty": "No devices have push notifications yet.",
+      "thisDevice": "This device",
+      "unknownDevice": "Unknown device",
+      "since": "Since {{date}}",
+      "lastSuccess": "Last received {{date}}",
+      "remove": "Remove",
+      "removeLabel": "Remove {{device}}",
+      "removed": "Device removed from push notifications."
+    },
+    "prompt": {
+      "title": "Turn on notifications",
+      "description": "Turn on notifications so you know when a new request arrives.",
+      "enable": "Turn on",
+      "later": "Not now"
+    },
+    "installGuide": {
+      "title": "Add the app to your Home Screen",
+      "description": "Push notifications on iPhone and iPad need iOS 16.4 or later.",
+      "step1": "Tap the Share button in Safari.",
+      "step2": "Choose \"Add to Home Screen\".",
+      "step3": "Open the app from the Home Screen.",
+      "step4": "Go to My account → Notifications and tap \"Turn on\"."
+    }
   }
 }

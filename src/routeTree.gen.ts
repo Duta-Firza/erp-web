@@ -18,6 +18,7 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppCompanyRouteRouteImport } from './routes/_app/$company/route'
 import { Route as AppAccountRouteRouteImport } from './routes/_app/account/route'
 import { Route as AppGroupRouteRouteImport } from './routes/_app/group/route'
+import { Route as AppNotificationsRouteImport } from './routes/_app/notifications'
 import { Route as AppCompanyIndexRouteImport } from './routes/_app/$company/index'
 import { Route as AppCompanyApprovalsRouteImport } from './routes/_app/$company/approvals'
 import { Route as AppCompanyAttendanceRouteRouteImport } from './routes/_app/$company/attendance/route'
@@ -25,6 +26,7 @@ import { Route as AppCompanyRequestsRouteImport } from './routes/_app/$company/r
 import { Route as AppCompanyTeamRouteImport } from './routes/_app/$company/team'
 import { Route as AppAccountIndexRouteImport } from './routes/_app/account/index'
 import { Route as AppAccountCompaniesRouteImport } from './routes/_app/account/companies'
+import { Route as AppAccountNotificationsRouteImport } from './routes/_app/account/notifications'
 import { Route as AppAccountPasswordRouteImport } from './routes/_app/account/password'
 import { Route as AppAccountSessionsRouteImport } from './routes/_app/account/sessions'
 import { Route as AppDevComponentsRouteImport } from './routes/_app/dev/components'
@@ -107,6 +109,11 @@ const AppGroupRouteRoute = AppGroupRouteRouteImport.update({
   path: '/group',
   getParentRoute: () => AppRoute,
 } as any)
+const AppNotificationsRoute = AppNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppCompanyIndexRoute = AppCompanyIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -141,6 +148,11 @@ const AppAccountIndexRoute = AppAccountIndexRouteImport.update({
 const AppAccountCompaniesRoute = AppAccountCompaniesRouteImport.update({
   id: '/companies',
   path: '/companies',
+  getParentRoute: () => AppAccountRouteRoute,
+} as any)
+const AppAccountNotificationsRoute = AppAccountNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => AppAccountRouteRoute,
 } as any)
 const AppAccountPasswordRoute = AppAccountPasswordRouteImport.update({
@@ -358,11 +370,13 @@ export interface FileRoutesByFullPath {
   '/$company': typeof AppCompanyRouteRouteWithChildren
   '/account': typeof AppAccountRouteRouteWithChildren
   '/group': typeof AppGroupRouteRouteWithChildren
+  '/notifications': typeof AppNotificationsRoute
   '/$company/attendance': typeof AppCompanyAttendanceRouteRouteWithChildren
   '/$company/approvals': typeof AppCompanyApprovalsRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
   '/$company/team': typeof AppCompanyTeamRoute
   '/account/companies': typeof AppAccountCompaniesRoute
+  '/account/notifications': typeof AppAccountNotificationsRoute
   '/account/password': typeof AppAccountPasswordRoute
   '/account/sessions': typeof AppAccountSessionsRoute
   '/dev/components': typeof AppDevComponentsRoute
@@ -408,11 +422,13 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/notifications': typeof AppNotificationsRoute
   '/': typeof AppIndexRoute
   '/$company/approvals': typeof AppCompanyApprovalsRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
   '/$company/team': typeof AppCompanyTeamRoute
   '/account/companies': typeof AppAccountCompaniesRoute
+  '/account/notifications': typeof AppAccountNotificationsRoute
   '/account/password': typeof AppAccountPasswordRoute
   '/account/sessions': typeof AppAccountSessionsRoute
   '/dev/components': typeof AppDevComponentsRoute
@@ -463,12 +479,14 @@ export interface FileRoutesById {
   '/_app/$company': typeof AppCompanyRouteRouteWithChildren
   '/_app/account': typeof AppAccountRouteRouteWithChildren
   '/_app/group': typeof AppGroupRouteRouteWithChildren
+  '/_app/notifications': typeof AppNotificationsRoute
   '/_app/': typeof AppIndexRoute
   '/_app/$company/attendance': typeof AppCompanyAttendanceRouteRouteWithChildren
   '/_app/$company/approvals': typeof AppCompanyApprovalsRoute
   '/_app/$company/requests': typeof AppCompanyRequestsRoute
   '/_app/$company/team': typeof AppCompanyTeamRoute
   '/_app/account/companies': typeof AppAccountCompaniesRoute
+  '/_app/account/notifications': typeof AppAccountNotificationsRoute
   '/_app/account/password': typeof AppAccountPasswordRoute
   '/_app/account/sessions': typeof AppAccountSessionsRoute
   '/_app/dev/components': typeof AppDevComponentsRoute
@@ -520,11 +538,13 @@ export interface FileRouteTypes {
     | '/$company'
     | '/account'
     | '/group'
+    | '/notifications'
     | '/$company/attendance'
     | '/$company/approvals'
     | '/$company/requests'
     | '/$company/team'
     | '/account/companies'
+    | '/account/notifications'
     | '/account/password'
     | '/account/sessions'
     | '/dev/components'
@@ -570,11 +590,13 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/reset-password'
+    | '/notifications'
     | '/'
     | '/$company/approvals'
     | '/$company/requests'
     | '/$company/team'
     | '/account/companies'
+    | '/account/notifications'
     | '/account/password'
     | '/account/sessions'
     | '/dev/components'
@@ -624,12 +646,14 @@ export interface FileRouteTypes {
     | '/_app/$company'
     | '/_app/account'
     | '/_app/group'
+    | '/_app/notifications'
     | '/_app/'
     | '/_app/$company/attendance'
     | '/_app/$company/approvals'
     | '/_app/$company/requests'
     | '/_app/$company/team'
     | '/_app/account/companies'
+    | '/_app/account/notifications'
     | '/_app/account/password'
     | '/_app/account/sessions'
     | '/_app/dev/components'
@@ -744,6 +768,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGroupRouteRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/notifications': {
+      id: '/_app/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AppNotificationsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/$company/': {
       id: '/_app/$company/'
       path: '/'
@@ -791,6 +822,13 @@ declare module '@tanstack/react-router' {
       path: '/companies'
       fullPath: '/account/companies'
       preLoaderRoute: typeof AppAccountCompaniesRouteImport
+      parentRoute: typeof AppAccountRouteRoute
+    }
+    '/_app/account/notifications': {
+      id: '/_app/account/notifications'
+      path: '/notifications'
+      fullPath: '/account/notifications'
+      preLoaderRoute: typeof AppAccountNotificationsRouteImport
       parentRoute: typeof AppAccountRouteRoute
     }
     '/_app/account/password': {
@@ -1139,6 +1177,7 @@ const AppCompanyRouteRouteWithChildren = AppCompanyRouteRoute._addFileChildren(
 
 interface AppAccountRouteRouteChildren {
   AppAccountCompaniesRoute: typeof AppAccountCompaniesRoute
+  AppAccountNotificationsRoute: typeof AppAccountNotificationsRoute
   AppAccountPasswordRoute: typeof AppAccountPasswordRoute
   AppAccountSessionsRoute: typeof AppAccountSessionsRoute
   AppAccountIndexRoute: typeof AppAccountIndexRoute
@@ -1146,6 +1185,7 @@ interface AppAccountRouteRouteChildren {
 
 const AppAccountRouteRouteChildren: AppAccountRouteRouteChildren = {
   AppAccountCompaniesRoute: AppAccountCompaniesRoute,
+  AppAccountNotificationsRoute: AppAccountNotificationsRoute,
   AppAccountPasswordRoute: AppAccountPasswordRoute,
   AppAccountSessionsRoute: AppAccountSessionsRoute,
   AppAccountIndexRoute: AppAccountIndexRoute,
@@ -1189,6 +1229,7 @@ interface AppRouteChildren {
   AppCompanyRouteRoute: typeof AppCompanyRouteRouteWithChildren
   AppAccountRouteRoute: typeof AppAccountRouteRouteWithChildren
   AppGroupRouteRoute: typeof AppGroupRouteRouteWithChildren
+  AppNotificationsRoute: typeof AppNotificationsRoute
   AppIndexRoute: typeof AppIndexRoute
   AppDevComponentsRoute: typeof AppDevComponentsRoute
 }
@@ -1197,6 +1238,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCompanyRouteRoute: AppCompanyRouteRouteWithChildren,
   AppAccountRouteRoute: AppAccountRouteRouteWithChildren,
   AppGroupRouteRoute: AppGroupRouteRouteWithChildren,
+  AppNotificationsRoute: AppNotificationsRoute,
   AppIndexRoute: AppIndexRoute,
   AppDevComponentsRoute: AppDevComponentsRoute,
 }

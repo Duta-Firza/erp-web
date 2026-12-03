@@ -29,4 +29,8 @@ export const storageKeys = {
   attendanceView: 'erp.attendance.view',
   /** The last known server time minus device time, for offline clock events (ATT-06). */
   clockOffset: 'erp.attendance.clock-offset',
+  /** Until when (epoch ms) the push prompt card stays hidden after "Nanti saja" (PLT-04). */
+  pushPromptSnoozedUntil: 'erp.push.prompt-snoozed-until',
+  /** When (epoch ms) this device last compared its push subscription with the server (PLT-04). */
+  pushCheckedAt: 'erp.push.checked-at',
 } as const

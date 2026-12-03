@@ -11,13 +11,17 @@ import {
   precacheAndRoute,
 } from 'workbox-precaching'
 import { NavigationRoute, registerRoute } from 'workbox-routing'
+import type { PushConfig } from './api/generated/model'
 import {
+  applicationServerKey,
   isServiceWorkerMessage,
   notificationDataOf,
   notificationFor,
   parsePushPayload,
   pickWindow,
   type ServiceWorkerMessage,
+  subscriptionParts,
+  workerPaths,
 } from './sw/push'
 
 declare const self: ServiceWorkerGlobalScope
@@ -71,20 +75,69 @@ self.addEventListener('push', (event) => {
   )
 })
 
+/** Marks a notification read, as opening it in the app does (PLT-04). Best effort. */
+async function markRead(id: string): Promise<void> {
+  await fetch(workerPaths.markRead(id), { method: 'POST', credentials: 'same-origin' }).catch(
+    () => undefined,
+  )
+}
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
   const origin = self.location.origin
-  const { url } = notificationDataOf(event.notification.data, origin)
+  const { url, id } = notificationDataOf(event.notification.data, origin)
   event.waitUntil(
     (async () => {
+      if (id) await markRead(id)
       const window = pickWindow(await appWindows(), origin)
       if (!window) {
         await self.clients.openWindow(url)
         return
       }
       await window.focus()
-      // The app's router navigates without reloading the page (see src/app/sw-messages.ts).
+      // The app's router navigates without reloading the page (src/app/service-worker-messages.tsx).
       send(window, { type: 'erp:navigate', url })
     })(),
   )
+})
+
+/** The server's VAPID public key, or null when push is off. */
+async function serverKey(): Promise<Uint8Array<ArrayBuffer> | null> {
+  const response = await fetch(workerPaths.pushConfig, { credentials: 'same-origin' })
+  if (!response.ok) return null
+  const config = (await response.json()) as PushConfig
+  return config.enabled && config.vapidPublicKey
+    ? applicationServerKey(config.vapidPublicKey)
+    : null
+}
+
+/** `pushsubscriptionchange` is not in TypeScript's WebWorker library yet. */
+interface PushSubscriptionChange extends ExtendableEvent {
+  readonly oldSubscription?: PushSubscription | null
+  readonly newSubscription?: PushSubscription | null
+}
+
+/** The browser replaced or dropped the subscription: subscribe again and tell the API. */
+async function resubscribe(change: PushSubscriptionChange): Promise<void> {
+  const key = change.oldSubscription?.options.applicationServerKey ?? (await serverKey())
+  if (!key) return
+  const subscription =
+    change.newSubscription ??
+    (await self.registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: key,
+    }))
+  const body = subscriptionParts(subscription)
+  if (!body) return
+  await fetch(workerPaths.pushSubscriptions, {
+    method: 'PUT',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+}
+
+self.addEventListener('pushsubscriptionchange', (event) => {
+  const change = event as PushSubscriptionChange
+  change.waitUntil(resubscribe(change).catch(() => undefined))
 })

@@ -42,7 +42,8 @@
       "holidays": "Holidays",
       "groupHolidays": "National holidays",
       "schedules": "Work schedules",
-      "attendancePolicy": "Attendance policy"
+      "attendancePolicy": "Attendance policy",
+      "groupMore": "More"
     }
   },
   "accountArea": {
@@ -108,6 +109,16 @@
       "holidaysDescription": "National holidays, collective leave and company holidays",
       "schedulesDescription": "Fixed and flexible working hours for employees",
       "attendancePolicyDescription": "Location, accuracy, timing and privacy of attendance"
+    },
+    "groupMore": {
+      "title": "More",
+      "description": "Other group administration pages.",
+      "descriptions": {
+        "groupAdmins": "Who holds the Group Super Admin role",
+        "groupAudit": "Changes across the group",
+        "groupSettings": "The group's name, logo, timezone and language",
+        "backToApp": "Back to the company you opened last"
+      }
     }
   },
   "states": {

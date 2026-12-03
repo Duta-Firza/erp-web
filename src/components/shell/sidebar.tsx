@@ -68,7 +68,7 @@ export function Sidebar({ items, expanded, overlay, onToggle, account, header }:
       </div>
 
       <nav id={navId} aria-label={t('nav.label')} className="flex-1 overflow-y-auto p-3">
-        {groupItems(items).map((group, index) => (
+        {groupItems(items.filter((item) => !item.mobileOnly)).map((group, index) => (
           <div key={group.id}>
             <div
               id={`${groupLabelId}-${group.id}`}

@@ -166,6 +166,7 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'group-holidays', path: '/group/holidays', heading: 'Hari libur nasional' },
   { name: 'group-audit', path: '/group/audit', heading: 'Log audit grup' },
   { name: 'group-settings', path: '/group/settings', heading: 'Pengaturan grup' },
+  { name: 'group-more', path: '/group/more', heading: 'Lainnya' },
   // Development showcase; enabled in the e2e build (VITE_ENABLE_SHOWCASE=true).
   { name: 'dev-components', path: '/dev/components', heading: 'Galeri komponen' },
   { name: 'not-found', path: '/this-page-does-not-exist', heading: 'Halaman tidak ditemukan' },

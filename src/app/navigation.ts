@@ -56,6 +56,7 @@ export type NavItemId =
   | 'groupHolidays'
   | 'groupAudit'
   | 'groupSettings'
+  | 'groupMore'
   | 'backToApp'
 export type NavGroupId = 'main' | 'company' | 'admin' | 'group' | 'account'
 
@@ -87,6 +88,7 @@ type PlainPath =
   | '/group/holidays'
   | '/group/audit'
   | '/group/settings'
+  | '/group/more'
 
 interface NavItemBase {
   id: NavItemId
@@ -97,6 +99,8 @@ interface NavItemBase {
   exact?: boolean
   /** Left out of the mobile bottom tab bar (on mobile, the More page links to it). */
   desktopOnly?: boolean
+  /** Only in the mobile bottom tab bar: the More tab, whose items the sidebar already lists. */
+  mobileOnly?: boolean
   /** A shorter label for the mobile tab bar: the label of this item instead of its own. */
   tabLabel?: NavItemId
 }
@@ -291,6 +295,7 @@ const groupNavDefinitions: readonly GroupNavDefinition[] = [
     icon: ShieldCheckIcon,
     group: 'group',
     permission: 'iam.group_role_assignment.manage',
+    desktopOnly: true,
   },
   {
     id: 'groupUsers',
@@ -314,6 +319,7 @@ const groupNavDefinitions: readonly GroupNavDefinition[] = [
     icon: HistoryIcon,
     group: 'group',
     permission: 'platform.audit_log.read',
+    desktopOnly: true,
   },
   {
     id: 'groupSettings',
@@ -321,8 +327,18 @@ const groupNavDefinitions: readonly GroupNavDefinition[] = [
     icon: SettingsIcon,
     group: 'group',
     permission: 'org.group_settings.read',
+    desktopOnly: true,
   },
-  { id: 'backToApp', to: '/', icon: ArrowLeftIcon, group: 'account', exact: true },
+  {
+    id: 'backToApp',
+    to: '/',
+    icon: ArrowLeftIcon,
+    group: 'account',
+    exact: true,
+    desktopOnly: true,
+  },
+  // Phones get four or five tabs: the items above marked desktopOnly are listed on this page.
+  { id: 'groupMore', to: '/group/more', icon: MenuIcon, group: 'account', mobileOnly: true },
 ]
 
 /**

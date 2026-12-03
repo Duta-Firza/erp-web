@@ -69,10 +69,22 @@ test('the group area is reachable from the app and has a way back', async ({ pag
   }
   await expect(page.getByRole('heading', { level: 1, name: 'Perusahaan' })).toBeVisible()
 
-  await page
-    .getByRole('navigation', { name: 'Navigasi utama' })
-    .getByRole('link', { name: 'Aplikasi' })
-    .click()
+  // Phones reach the way back through "Lainnya" (four or five tabs); the sidebar lists it.
+  if (viewportWidth(page) < 768) {
+    await page
+      .getByRole('navigation', { name: 'Navigasi utama' })
+      .getByRole('link', { name: 'Lainnya' })
+      .click()
+    await page
+      .getByRole('main')
+      .getByRole('link', { name: /^Aplikasi/ })
+      .click()
+  } else {
+    await page
+      .getByRole('navigation', { name: 'Navigasi utama' })
+      .getByRole('link', { name: 'Aplikasi' })
+      .click()
+  }
   // Back to the company used last on this device.
   await expect(page).toHaveURL('/df')
 })

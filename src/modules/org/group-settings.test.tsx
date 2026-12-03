@@ -148,7 +148,32 @@ describe('group area', () => {
       within(tabs)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['Perusahaan', 'Admin', 'Pengguna', 'Hari libur', 'Audit', 'Pengaturan', 'Aplikasi'])
+    ).toEqual(['Perusahaan', 'Pengguna', 'Hari libur', 'Lainnya'])
+  })
+
+  it('lists the other group pages and the way back to the app under "Lainnya"', async () => {
+    renderRoute('/group/more')
+    await screen.findByRole('heading', { level: 1, name: 'Lainnya' })
+    const main = screen.getByRole('main')
+    expect(within(main).getByRole('link', { name: /^Admin/ })).toHaveAttribute(
+      'href',
+      '/group/admins',
+    )
+    expect(within(main).getByRole('link', { name: /^Audit/ })).toHaveAttribute(
+      'href',
+      '/group/audit',
+    )
+    expect(within(main).getByRole('link', { name: /^Pengaturan/ })).toHaveAttribute(
+      'href',
+      '/group/settings',
+    )
+    expect(within(main).getByRole('link', { name: /^Aplikasi/ })).toHaveAttribute('href', '/')
+    // The sidebar lists every page itself, so it has no "Lainnya".
+    const sidebar = screen
+      .getAllByRole('navigation', { name: 'Navigasi utama' })
+      .find((nav) => nav.closest('aside') !== null) as HTMLElement
+    expect(within(sidebar).queryByRole('link', { name: 'Lainnya' })).not.toBeInTheDocument()
+    expect(within(sidebar).getByRole('link', { name: 'Audit' })).toBeInTheDocument()
   })
 
   it('shows the no-access state to users without group permissions', async () => {

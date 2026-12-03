@@ -224,7 +224,8 @@
       "location": "Location",
       "time": "Timing",
       "offline": "Offline",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "calculation": "Calculation"
     },
     "requireLocation": "Require a location to clock in or out",
     "requireLocationHint": "Clock events without a location are refused. When off, they are accepted and marked as without location.",
@@ -261,7 +262,13 @@
     "retentionHint": "After this, coordinates, distance, address and device are removed from clock events. The daily attendance status is kept. 90–1825 days.",
     "retentionRange": "Enter a whole number from 90 to 1825.",
     "retentionWarning": "Location data that has been anonymized cannot be restored.",
-    "retentionShorter": "A shorter period applies at the next nightly run. Location data that has been anonymized cannot be restored."
+    "retentionShorter": "A shorter period applies at the next nightly run. Location data that has been anonymized cannot be restored.",
+    "startDate": "Attendance starts on",
+    "startDateHint": "From this date every employee gets a daily status, including Absent. Moving it earlier recomputes the days in between, at most 93 days back.",
+    "startDateRequired": "Choose a date.",
+    "startDateFuture": "The start date cannot be in the future.",
+    "recompute": "Recompute attendance",
+    "recomputeHint": "Recompute the daily statuses after a change, for example a schedule or holiday edited afterwards."
   },
   "lowAccuracy": {
     "title": "Location accuracy ±{{meters}} m",
@@ -387,5 +394,96 @@
       "outside": "Outside work locations · {{distance}} from {{name}}",
       "outsideNoDistance": "Outside work locations"
     }
+  },
+  "recompute": {
+    "title": "Recompute attendance",
+    "description": "The daily statuses are recomputed in the background. Days after today are skipped.",
+    "from": "From",
+    "to": "To",
+    "dateRequired": "Choose a date.",
+    "rangeHint": "At most {{max}} days.",
+    "rangeDays_one": "{{count}} day of at most {{max}}.",
+    "rangeDays_other": "{{count}} days of at most {{max}}.",
+    "rangeTooLong": "A range covers at most {{max}} days.",
+    "who": "Employees",
+    "everyone": "All employees",
+    "someone": "Chosen employees",
+    "noneChosen": "No employees chosen yet.",
+    "chosen_one": "{{count}} employee chosen: {{names}}",
+    "chosen_other": "{{count}} employees chosen: {{names}}…",
+    "chooseEmployees": "Choose at least one employee.",
+    "pick": "Choose employees",
+    "repick": "Change the choice",
+    "pickTitle": "Employees to recompute",
+    "pickConfirm": "Done",
+    "submit": "Recompute",
+    "started_one": "Recomputing {{count}} employee, {{from}} – {{to}}.",
+    "started_other": "Recomputing {{count}} employees, {{from}} – {{to}}."
+  },
+  "days": {
+    "status": {
+      "pending": "Not clocked in",
+      "open": "Working",
+      "present": "Present",
+      "incomplete": "Incomplete",
+      "absent": "Absent",
+      "holiday": "Holiday",
+      "day_off": "Day off",
+      "on_leave": "On leave"
+    },
+    "duration": {
+      "minutes": "{{minutes}} m",
+      "hours": "{{hours}} h",
+      "hoursMinutes": "{{hours}} h {{minutes}} m"
+    },
+    "late": "Late {{minutes}} min",
+    "earlyOut": "Left early {{minutes}} min",
+    "short": "Short {{minutes}} min",
+    "dayCount_one": "{{count}} day",
+    "dayCount_other": "{{count}} days",
+    "minutesTotal": "{{minutes}} min in total",
+    "summary": {
+      "label": "This month's summary",
+      "present": "Present",
+      "late": "Late",
+      "earlyOut": "Left early",
+      "absent": "Absent",
+      "incomplete": "Incomplete",
+      "worked": "Hours worked",
+      "holiday": "Holidays"
+    },
+    "today": "today",
+    "calendarLabel": "Calendar of {{month}}",
+    "legend": "Colour legend",
+    "holidaysThisMonth": "Holidays this month",
+    "noDays": "No attendance days this month yet.",
+    "listLabel": "Days",
+    "columns": {
+      "date": "Date",
+      "status": "Status",
+      "inOut": "In – out",
+      "worked": "Worked",
+      "notes": "Notes"
+    },
+    "minutes": {
+      "presence": "Presence",
+      "worked": "Worked",
+      "late": "Late",
+      "earlyOut": "Left early",
+      "short": "Short of required hours"
+    },
+    "eventsLabel": "Clock events of the day",
+    "events": "Clock events",
+    "noEvents": "No clock events on this day.",
+    "map": "Map of the day's clock events",
+    "detail": "Day details",
+    "closeDetail": "Close the day details",
+    "viewLabel": "View",
+    "calendar": "Calendar",
+    "list": "List",
+    "notAnEmployee": "You are not registered as an employee of this company yet.",
+    "monthLabel": "Attendance month",
+    "offline": "You are offline. Showing the data loaded last.",
+    "emptyMonth": "No attendance data for this month."
   }
 }

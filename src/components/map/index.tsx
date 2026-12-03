@@ -6,7 +6,7 @@ import { useOnlineStatus } from '@/lib/use-online-status'
 import { cn } from '@/lib/utils'
 import type { LocationMapProps } from './types'
 
-export type { LocationMapProps, MapCircle, MapPoint } from './types'
+export type { LocationMapProps, MapCircle, MapMarker, MapPoint } from './types'
 
 const LeafletMap = lazy(() => import('./leaflet-map'))
 

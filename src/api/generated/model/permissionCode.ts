@@ -8,6 +8,7 @@ export type PermissionCode = typeof PermissionCode[keyof typeof PermissionCode];
 
 
 export const PermissionCode = {
+  attendancedayrecompute: 'attendance.day.recompute',
   attendanceeventcreate: 'attendance.event.create',
   attendanceholidaymanage: 'attendance.holiday.manage',
   attendanceholidayread: 'attendance.holiday.read',

@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
-import { CheckIcon, ShieldAlertIcon, TriangleAlertIcon } from 'lucide-react'
-import { type ReactNode, useEffect, useId, useMemo } from 'react'
+import { CheckIcon, RefreshCwIcon, ShieldAlertIcon, TriangleAlertIcon } from 'lucide-react'
+import { type ReactNode, useEffect, useId, useMemo, useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -35,6 +35,8 @@ import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { cn } from '@/lib/utils'
 import { useCan } from '@/modules/iam/permissions'
+import { isDay, todayIn, useCompanyTimezone } from '@/modules/people/dates'
+import { RecomputeSheet } from './recompute-sheet'
 
 const FORM_ID = 'attendance-policy-form'
 const ARRANGEMENTS = Object.values(WorkArrangement)
@@ -96,6 +98,7 @@ function valuesOf(policy: AttendancePolicy) {
     allowOffline: policy.allowOffline,
     offlineMaxAgeHours: String(policy.offlineMaxAgeHours),
     locationRetentionDays: String(policy.locationRetentionDays),
+    attendanceStartDate: policy.attendanceStartDate,
   }
 }
 
@@ -105,6 +108,11 @@ function sameSet(a: readonly string[], b: readonly string[]): boolean {
 
 function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate: boolean }) {
   const { t } = useTranslation('attendance')
+  const company = useActiveCompany()
+  const can = useCan()
+  const canRecompute = Boolean(company && can('attendance.day.recompute', company.id))
+  const [recomputing, setRecomputing] = useState(false)
+  const today = todayIn(useCompanyTimezone())
   const { t: tc } = useTranslation()
   const queryClient = useQueryClient()
   const isDesktop = useMediaQuery(mediaQueries.lg)
@@ -114,6 +122,7 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
     time: useId(),
     offline: useId(),
     privacy: useId(),
+    calculation: useId(),
   }
 
   const schema = useMemo(() => {
@@ -137,8 +146,16 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
         allowOffline: z.boolean(),
         offlineMaxAgeHours: whole(1, 168, t('policy.offlineMaxAgeRange')),
         locationRetentionDays: whole(90, 1825, t('policy.retentionRange')),
+        attendanceStartDate: z.string().refine(isDay, { error: t('policy.startDateRequired') }),
       })
       .superRefine((values, context) => {
+        if (isDay(values.attendanceStartDate) && values.attendanceStartDate > today) {
+          context.addIssue({
+            code: 'custom',
+            path: ['attendanceStartDate'],
+            message: t('policy.startDateFuture'),
+          })
+        }
         if (values.noEarlyLimit) return
         const minutes = Number(values.clockInEarlyMinutes)
         if (
@@ -154,7 +171,7 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
           })
         }
       })
-  }, [t])
+  }, [t, today])
 
   const {
     control,
@@ -201,6 +218,9 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
     if (dirtyFields.locationRetentionDays) {
       changes.locationRetentionDays = values.locationRetentionDays
     }
+    if (values.attendanceStartDate !== policy.attendanceStartDate) {
+      changes.attendanceStartDate = values.attendanceStartDate
+    }
     try {
       const updated = await update.mutateAsync({ data: changes })
       queryClient.setQueryData(getGetAttendancePolicyQueryKey(), updated)
@@ -218,6 +238,7 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
         'allowOffline',
         'offlineMaxAgeHours',
         'locationRetentionDays',
+        'attendanceStartDate',
       ] as const
       if (!applyFieldErrors(tc, error, fields, setError)) toast.error(problemMessage(tc, error))
     }
@@ -233,6 +254,7 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
     { id: ids.time, label: t('policy.sections.time') },
     { id: ids.offline, label: t('policy.sections.offline') },
     { id: ids.privacy, label: t('policy.sections.privacy') },
+    { id: ids.calculation, label: t('policy.sections.calculation') },
   ]
   const switchField = (
     name: 'requireLocation' | 'noteRequiredWhenFlagged' | 'noEarlyLimit' | 'allowOffline',
@@ -408,9 +430,42 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
               </p>
             </PolicySection>
           </fieldset>
+          {/* Outside the fieldset: recomputing needs its own permission, not the policy's. */}
+          <PolicySection id={ids.calculation} title={t('policy.sections.calculation')}>
+            <FormField
+              label={t('policy.startDate')}
+              description={t('policy.startDateHint')}
+              error={errors.attendanceStartDate?.message}
+            >
+              <Input
+                type="date"
+                max={today}
+                readOnly={!canUpdate}
+                className="sm:max-w-48"
+                {...register('attendanceStartDate')}
+              />
+            </FormField>
+            {canRecompute && (
+              <div className="grid gap-2">
+                <p className="text-sm text-muted-foreground">{t('policy.recomputeHint')}</p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="sm:justify-self-start"
+                  onClick={() => setRecomputing(true)}
+                >
+                  <RefreshCwIcon aria-hidden="true" />
+                  {t('policy.recompute')}
+                </Button>
+              </div>
+            )}
+          </PolicySection>
           {!isDesktop && saveButton && <StickyActionBar>{saveButton}</StickyActionBar>}
         </form>
       </div>
+      {canRecompute && (
+        <RecomputeSheet open={recomputing} onOpenChange={setRecomputing} today={today} />
+      )}
     </>
   )
 }

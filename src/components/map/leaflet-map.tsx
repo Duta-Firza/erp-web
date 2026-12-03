@@ -45,6 +45,17 @@ function round6(value: number): number {
   return Math.round(value * 1e6) / 1e6
 }
 
+/** A smaller pin for labelled markers, coloured by tone in map.css. */
+function markerIcon(tone: 'default' | 'warning'): L.DivIcon {
+  return L.divIcon({
+    className: `location-marker location-marker-${tone}`,
+    html: '<svg viewBox="0 0 24 32" width="24" height="30" aria-hidden="true"><path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.8 12 32 12 32s12-11.2 12-20.1C24 5.3 18.6 0 12 0Z"/><circle cx="12" cy="12" r="4.5"/></svg>',
+    iconSize: [24, 30],
+    iconAnchor: [12, 30],
+    tooltipAnchor: [0, -26],
+  })
+}
+
 /** Calls `onPick` with the tapped point. */
 function PickHandler({ onPick }: { onPick: (point: MapPoint) => void }) {
   useMapEvents({
@@ -97,19 +108,23 @@ function TileErrors({ onError }: { onError: () => void }) {
   return null
 }
 
-export default function LeafletMap({ value, circles, onPick }: LocationMapProps) {
+export default function LeafletMap({ value, circles, markers, onPick }: LocationMapProps) {
   const { t } = useTranslation()
   const [tilesFailed, setTilesFailed] = useState(false)
   const attribution = `&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">${escapeHtml(t('map.attribution'))}</a>`
 
   const bounds = useMemo(() => {
-    if (!circles?.length) return undefined
+    if (!circles?.length && !markers?.length) return undefined
     const all = L.latLngBounds([])
-    for (const circle of circles) {
+    for (const circle of circles ?? []) {
       all.extend(L.latLng(circle.latitude, circle.longitude).toBounds(circle.radiusM * 2))
     }
+    // A lone marker still gets some area around it (about 200 m).
+    for (const marker of markers ?? []) {
+      all.extend(L.latLng(marker.latitude, marker.longitude).toBounds(200))
+    }
     return all
-  }, [circles])
+  }, [circles, markers])
 
   const initial = value
     ? { center: [value.latitude, value.longitude] as L.LatLngTuple, zoom: PIN_ZOOM }
@@ -151,6 +166,17 @@ export default function LeafletMap({ value, circles, onPick }: LocationMapProps)
           >
             <Tooltip>{circle.label}</Tooltip>
           </Circle>
+        ))}
+        {markers?.map((marker) => (
+          <Marker
+            key={marker.id}
+            position={[marker.latitude, marker.longitude]}
+            icon={markerIcon(marker.tone ?? 'default')}
+            title={marker.label}
+            alt={marker.label}
+          >
+            <Tooltip>{marker.label}</Tooltip>
+          </Marker>
         ))}
         <FitCircles bounds={bounds} />
         {value && (

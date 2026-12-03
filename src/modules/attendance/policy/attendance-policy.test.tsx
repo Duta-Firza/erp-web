@@ -2,9 +2,16 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, http } from 'msw'
 import { describe, expect, it } from 'vitest'
-import type { AttendancePolicy, UpdateAttendancePolicyRequest } from '@/api/generated/model'
-import { meFixtures } from '@/test/fixtures'
+import type {
+  AttendancePolicy,
+  EmployeeList,
+  RecomputeAttendanceDaysAccepted,
+  RecomputeAttendanceDaysRequest,
+  UpdateAttendancePolicyRequest,
+} from '@/api/generated/model'
+import { ids, meFixtures } from '@/test/fixtures'
 import { policyFixture } from '@/test/fixtures/attendance'
+import { employeeFixtures, employeeSummary } from '@/test/fixtures/employees'
 import { signedInAs } from '@/test/msw/handlers'
 import { server } from '@/test/msw/server'
 import { renderRoute } from '@/test/render'
@@ -106,5 +113,88 @@ describe('attendance policy', () => {
     expect(screen.getByRole('switch', { name: 'Wajib lokasi saat absen' })).toBeDisabled()
     expect(screen.queryByRole('button', { name: 'Simpan' })).not.toBeInTheDocument()
     expect(within(screen.getByRole('main')).queryByRole('button', { name: 'Simpan' })).toBeNull()
+  })
+
+  it('moves the attendance start date and recomputes days for chosen employees', async () => {
+    const api = fakePolicyApi()
+    const recomputes: RecomputeAttendanceDaysRequest[] = []
+    server.use(
+      http.post('/api/v1/attendance/days/recompute', async ({ request }) => {
+        const body = (await request.json()) as RecomputeAttendanceDaysRequest
+        recomputes.push(body)
+        return HttpResponse.json<RecomputeAttendanceDaysAccepted>(
+          { from: body.from, to: body.to, employeeCount: body.employeeIds?.length ?? 4 },
+          { status: 202 },
+        )
+      }),
+      http.get('/api/v1/employees', () =>
+        HttpResponse.json<EmployeeList>({
+          data: (employeeFixtures().get(ids.df) ?? [])
+            .filter((employee) => employee.status === 'active')
+            .map(employeeSummary),
+          nextCursor: null,
+        }),
+      ),
+    )
+    const user = userEvent.setup()
+    renderRoute('/df/settings/attendance')
+
+    const section = await screen.findByRole('region', { name: 'Perhitungan' })
+    const start = within(section).getByLabelText('Mulai absensi')
+    expect(start).toHaveValue('2026-11-02')
+    await user.clear(start)
+    await user.type(start, '2026-10-01')
+    await user.click(screen.getByRole('button', { name: 'Simpan' }))
+    await waitFor(() => expect(api.updates).toEqual([{ attendanceStartDate: '2026-10-01' }]))
+
+    await user.click(within(section).getByRole('button', { name: 'Hitung ulang absensi' }))
+    const sheet = await screen.findByRole('dialog', { name: 'Hitung ulang absensi' })
+    const from = within(sheet).getByLabelText(/Dari tanggal/)
+    const to = within(sheet).getByLabelText(/Sampai tanggal/)
+    await user.clear(from)
+    await user.type(from, '2026-01-01')
+    await user.clear(to)
+    await user.type(to, '2026-06-30')
+    await user.click(within(sheet).getByRole('button', { name: 'Hitung ulang' }))
+    expect(await within(sheet).findByText('Rentang paling lama 93 hari.')).toBeVisible()
+
+    await user.clear(from)
+    await user.type(from, '2026-06-01')
+    await user.click(within(sheet).getByText('Pegawai tertentu'))
+    await user.click(within(sheet).getByRole('button', { name: 'Pilih pegawai' }))
+    const picker = await screen.findByRole('dialog', { name: 'Pegawai yang dihitung ulang' })
+    await user.click(await within(picker).findByRole('checkbox', { name: 'Pilih Dewi Lestari' }))
+    await user.click(within(picker).getByRole('button', { name: 'Selesai' }))
+    const back = await screen.findByRole('dialog', { name: 'Hitung ulang absensi' })
+    expect(within(back).getByText(/1 pegawai dipilih: Dewi Lestari/)).toBeVisible()
+    await user.click(within(back).getByRole('button', { name: 'Hitung ulang' }))
+
+    await waitFor(() => expect(recomputes).toHaveLength(1))
+    expect(recomputes[0]).toEqual({
+      from: '2026-06-01',
+      to: '2026-06-30',
+      employeeIds: ['01938000-0000-7000-8000-0000000040a3'],
+    })
+    expect(await screen.findByText(/Penghitungan ulang dimulai untuk 1 pegawai/)).toBeVisible()
+  })
+
+  it('hides the recompute action without its permission', async () => {
+    fakePolicyApi()
+    const admin = meFixtures.companyAdmin
+    server.use(
+      signedInAs({
+        ...admin,
+        companies: admin.companies.map((company) => ({
+          ...company,
+          permissions: company.permissions.filter((code) => code !== 'attendance.day.recompute'),
+        })),
+      }),
+    )
+    renderRoute('/df/settings/attendance')
+    const section = await screen.findByRole('region', { name: 'Perhitungan' })
+    expect(within(section).getByLabelText('Mulai absensi')).toBeVisible()
+    expect(
+      within(section).queryByRole('button', { name: 'Hitung ulang absensi' }),
+    ).not.toBeInTheDocument()
   })
 })

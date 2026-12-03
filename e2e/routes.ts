@@ -16,6 +16,13 @@ export interface AppRoute {
   persona?: string
 }
 
+/** Last month in Jakarta (`YYYY-MM`): its days are all in the past, so the e2e data is stable. */
+function lastMonth(): string {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date())
+  const [year, month] = today.split('-').map(Number)
+  return new Date(Date.UTC(year ?? 2000, (month ?? 1) - 2, 1)).toISOString().slice(0, 7)
+}
+
 export const appRoutes: readonly AppRoute[] = [
   { name: 'login', path: '/login', heading: 'Masuk', signedOut: true, noShell: true },
   {
@@ -52,6 +59,18 @@ export const appRoutes: readonly AppRoute[] = [
   // An employee of DF sees the Today card with the clock button (ATT-04).
   { name: 'home-employee', path: '/df', heading: 'Beranda', persona: 'dewi@example.test' },
   { name: 'attendance', path: '/df/attendance', heading: 'Absensi' },
+  {
+    name: 'attendance-employee',
+    path: '/df/attendance',
+    heading: 'Absensi',
+    persona: 'dewi@example.test',
+  },
+  {
+    name: 'attendance-last-month',
+    path: `/df/attendance?month=${lastMonth()}`,
+    heading: 'Absensi',
+    persona: 'dewi@example.test',
+  },
   { name: 'requests', path: '/df/requests', heading: 'Pengajuan' },
   { name: 'approvals', path: '/df/approvals', heading: 'Persetujuan' },
   { name: 'more', path: '/df/more', heading: 'Lainnya' },

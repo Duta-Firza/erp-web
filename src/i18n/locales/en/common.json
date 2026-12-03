@@ -305,7 +305,10 @@
     "LOCATION_REQUIRED": "A location is required. Allow location access, then try again.",
     "DAILY_EVENT_LIMIT": "The limit of 20 clock events a day has been reached.",
     "IDEMPOTENCY_KEY_REUSED": "This clock event was already sent with other data. Reload and try again.",
-    "IDEMPOTENCY_KEY_REQUIRED": "The clock event could not be sent. Reload and try again."
+    "IDEMPOTENCY_KEY_REQUIRED": "The clock event could not be sent. Reload and try again.",
+    "DATE_RANGE_INVALID": "The end date cannot be before the start date.",
+    "DATE_RANGE_TOO_LONG": "The date range is too long. Choose a shorter period.",
+    "ATTENDANCE_START_DATE_INVALID": "The attendance start date cannot be in the future."
   },
   "notFound": {
     "title": "Page not found",
@@ -393,5 +396,9 @@
     "out": "Clock out",
     "locating": "Finding your location…",
     "sending": "Sending…"
+  },
+  "monthSwitcher": {
+    "previous": "Previous month",
+    "next": "Next month"
   }
 }

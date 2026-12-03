@@ -224,7 +224,8 @@
       "location": "Lokasi",
       "time": "Waktu",
       "offline": "Offline",
-      "privacy": "Privasi"
+      "privacy": "Privasi",
+      "calculation": "Perhitungan"
     },
     "requireLocation": "Wajib lokasi saat absen",
     "requireLocationHint": "Absen tanpa lokasi ditolak. Jika dimatikan, absen tanpa lokasi tetap diterima dan ditandai Tanpa lokasi.",
@@ -261,7 +262,13 @@
     "retentionHint": "Setelah masa ini, koordinat, jarak, alamat, dan perangkat dihapus dari data absen. Status kehadiran harian tetap disimpan. 90–1825 hari.",
     "retentionRange": "Isi angka bulat 90–1825.",
     "retentionWarning": "Data lokasi yang sudah dianonimkan tidak dapat dikembalikan.",
-    "retentionShorter": "Masa simpan lebih pendek berlaku pada proses malam berikutnya. Data lokasi yang sudah dianonimkan tidak dapat dikembalikan."
+    "retentionShorter": "Masa simpan lebih pendek berlaku pada proses malam berikutnya. Data lokasi yang sudah dianonimkan tidak dapat dikembalikan.",
+    "startDate": "Mulai absensi",
+    "startDateHint": "Sejak tanggal ini setiap pegawai mendapat status harian, termasuk Tidak hadir. Memundurkannya menghitung ulang hari di antaranya, paling jauh 93 hari.",
+    "startDateRequired": "Pilih tanggal.",
+    "startDateFuture": "Tanggal mulai tidak boleh di masa depan.",
+    "recompute": "Hitung ulang absensi",
+    "recomputeHint": "Hitung ulang status harian setelah perubahan data, misalnya jadwal atau hari libur yang diubah belakangan."
   },
   "lowAccuracy": {
     "title": "Akurasi lokasi ±{{meters}} m",
@@ -387,5 +394,96 @@
       "outside": "Di luar lokasi kerja · {{distance}} dari {{name}}",
       "outsideNoDistance": "Di luar lokasi kerja"
     }
+  },
+  "recompute": {
+    "title": "Hitung ulang absensi",
+    "description": "Status harian dihitung ulang di latar belakang. Hari setelah hari ini dilewati.",
+    "from": "Dari tanggal",
+    "to": "Sampai tanggal",
+    "dateRequired": "Pilih tanggal.",
+    "rangeHint": "Paling lama {{max}} hari.",
+    "rangeDays_one": "{{count}} hari dari paling lama {{max}}.",
+    "rangeDays_other": "{{count}} hari dari paling lama {{max}}.",
+    "rangeTooLong": "Rentang paling lama {{max}} hari.",
+    "who": "Pegawai",
+    "everyone": "Semua pegawai",
+    "someone": "Pegawai tertentu",
+    "noneChosen": "Belum ada pegawai yang dipilih.",
+    "chosen_one": "{{count}} pegawai dipilih: {{names}}",
+    "chosen_other": "{{count}} pegawai dipilih: {{names}}…",
+    "chooseEmployees": "Pilih minimal satu pegawai.",
+    "pick": "Pilih pegawai",
+    "repick": "Ubah pilihan",
+    "pickTitle": "Pegawai yang dihitung ulang",
+    "pickConfirm": "Selesai",
+    "submit": "Hitung ulang",
+    "started_one": "Penghitungan ulang dimulai untuk {{count}} pegawai, {{from}} – {{to}}.",
+    "started_other": "Penghitungan ulang dimulai untuk {{count}} pegawai, {{from}} – {{to}}."
+  },
+  "days": {
+    "status": {
+      "pending": "Belum absen",
+      "open": "Sedang bekerja",
+      "present": "Hadir",
+      "incomplete": "Tidak lengkap",
+      "absent": "Tidak hadir",
+      "holiday": "Libur",
+      "day_off": "Bukan hari kerja",
+      "on_leave": "Cuti"
+    },
+    "duration": {
+      "minutes": "{{minutes}} m",
+      "hours": "{{hours}} j",
+      "hoursMinutes": "{{hours}} j {{minutes}} m"
+    },
+    "late": "Terlambat {{minutes}} mnt",
+    "earlyOut": "Pulang cepat {{minutes}} mnt",
+    "short": "Kurang {{minutes}} mnt",
+    "dayCount_one": "{{count}} hari",
+    "dayCount_other": "{{count}} hari",
+    "minutesTotal": "Total {{minutes}} mnt",
+    "summary": {
+      "label": "Ringkasan bulan ini",
+      "present": "Hadir",
+      "late": "Terlambat",
+      "earlyOut": "Pulang cepat",
+      "absent": "Tidak hadir",
+      "incomplete": "Tidak lengkap",
+      "worked": "Total jam kerja",
+      "holiday": "Libur"
+    },
+    "today": "hari ini",
+    "calendarLabel": "Kalender {{month}}",
+    "legend": "Keterangan warna",
+    "holidaysThisMonth": "Hari libur bulan ini",
+    "noDays": "Belum ada hari absensi di bulan ini.",
+    "listLabel": "Daftar hari",
+    "columns": {
+      "date": "Tanggal",
+      "status": "Status",
+      "inOut": "Masuk – pulang",
+      "worked": "Jam kerja",
+      "notes": "Keterangan"
+    },
+    "minutes": {
+      "presence": "Waktu hadir",
+      "worked": "Jam kerja",
+      "late": "Terlambat",
+      "earlyOut": "Pulang cepat",
+      "short": "Kurang dari jam wajib"
+    },
+    "eventsLabel": "Absen pada hari ini",
+    "events": "Absen",
+    "noEvents": "Tidak ada absen pada hari ini.",
+    "map": "Peta lokasi absen hari ini",
+    "detail": "Detail hari",
+    "closeDetail": "Tutup detail hari",
+    "viewLabel": "Tampilan",
+    "calendar": "Kalender",
+    "list": "Daftar",
+    "notAnEmployee": "Anda belum terdaftar sebagai pegawai di perusahaan ini.",
+    "monthLabel": "Bulan absensi",
+    "offline": "Anda sedang offline. Menampilkan data terakhir yang dimuat.",
+    "emptyMonth": "Tidak ada data absensi untuk bulan ini."
   }
 }

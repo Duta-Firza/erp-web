@@ -28,6 +28,22 @@
   fill: var(--primary-foreground);
 }
 
+.location-marker svg {
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
+}
+.location-marker path {
+  fill: var(--info);
+  stroke: var(--background);
+  stroke-width: 1.5px;
+}
+.location-marker-warning path {
+  fill: var(--warning);
+}
+.location-marker circle {
+  fill: var(--background);
+}
+
 .leaflet-interactive.location-radius,
 .location-radius {
   stroke: var(--primary);

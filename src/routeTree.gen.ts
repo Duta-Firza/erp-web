@@ -20,7 +20,7 @@ import { Route as AppAccountRouteRouteImport } from './routes/_app/account/route
 import { Route as AppGroupRouteRouteImport } from './routes/_app/group/route'
 import { Route as AppCompanyIndexRouteImport } from './routes/_app/$company/index'
 import { Route as AppCompanyApprovalsRouteImport } from './routes/_app/$company/approvals'
-import { Route as AppCompanyAttendanceRouteImport } from './routes/_app/$company/attendance'
+import { Route as AppCompanyAttendanceRouteRouteImport } from './routes/_app/$company/attendance/route'
 import { Route as AppCompanyRequestsRouteImport } from './routes/_app/$company/requests'
 import { Route as AppCompanyTeamRouteImport } from './routes/_app/$company/team'
 import { Route as AppAccountIndexRouteImport } from './routes/_app/account/index'
@@ -34,6 +34,7 @@ import { Route as AppGroupAuditRouteImport } from './routes/_app/group/audit'
 import { Route as AppGroupHolidaysRouteImport } from './routes/_app/group/holidays'
 import { Route as AppGroupMoreRouteImport } from './routes/_app/group/more'
 import { Route as AppGroupSettingsRouteImport } from './routes/_app/group/settings'
+import { Route as AppCompanyAttendanceIndexRouteImport } from './routes/_app/$company/attendance/index'
 import { Route as AppCompanyDirectoryIndexRouteImport } from './routes/_app/$company/directory/index'
 import { Route as AppCompanyDirectoryEmployeeIdRouteImport } from './routes/_app/$company/directory/$employeeId'
 import { Route as AppCompanyMoreIndexRouteImport } from './routes/_app/$company/more/index'
@@ -113,11 +114,12 @@ const AppCompanyApprovalsRoute = AppCompanyApprovalsRouteImport.update({
   path: '/approvals',
   getParentRoute: () => AppCompanyRouteRoute,
 } as any)
-const AppCompanyAttendanceRoute = AppCompanyAttendanceRouteImport.update({
-  id: '/attendance',
-  path: '/attendance',
-  getParentRoute: () => AppCompanyRouteRoute,
-} as any)
+const AppCompanyAttendanceRouteRoute =
+  AppCompanyAttendanceRouteRouteImport.update({
+    id: '/attendance',
+    path: '/attendance',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
 const AppCompanyRequestsRoute = AppCompanyRequestsRouteImport.update({
   id: '/requests',
   path: '/requests',
@@ -183,6 +185,12 @@ const AppGroupSettingsRoute = AppGroupSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AppGroupRouteRoute,
 } as any)
+const AppCompanyAttendanceIndexRoute =
+  AppCompanyAttendanceIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppCompanyAttendanceRouteRoute,
+  } as any)
 const AppCompanyDirectoryIndexRoute =
   AppCompanyDirectoryIndexRouteImport.update({
     id: '/directory/',
@@ -329,8 +337,8 @@ export interface FileRoutesByFullPath {
   '/$company': typeof AppCompanyRouteRouteWithChildren
   '/account': typeof AppAccountRouteRouteWithChildren
   '/group': typeof AppGroupRouteRouteWithChildren
+  '/$company/attendance': typeof AppCompanyAttendanceRouteRouteWithChildren
   '/$company/approvals': typeof AppCompanyApprovalsRoute
-  '/$company/attendance': typeof AppCompanyAttendanceRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
   '/$company/team': typeof AppCompanyTeamRoute
   '/account/companies': typeof AppAccountCompaniesRoute
@@ -360,6 +368,7 @@ export interface FileRoutesByFullPath {
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/group/users/$userId': typeof AppGroupUsersUserIdRoute
+  '/$company/attendance/': typeof AppCompanyAttendanceIndexRoute
   '/$company/directory/': typeof AppCompanyDirectoryIndexRoute
   '/$company/more/': typeof AppCompanyMoreIndexRoute
   '/$company/people/': typeof AppCompanyPeopleIndexRoute
@@ -377,7 +386,6 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/': typeof AppIndexRoute
   '/$company/approvals': typeof AppCompanyApprovalsRoute
-  '/$company/attendance': typeof AppCompanyAttendanceRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
   '/$company/team': typeof AppCompanyTeamRoute
   '/account/companies': typeof AppAccountCompaniesRoute
@@ -407,6 +415,7 @@ export interface FileRoutesByTo {
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/group/users/$userId': typeof AppGroupUsersUserIdRoute
+  '/$company/attendance': typeof AppCompanyAttendanceIndexRoute
   '/$company/directory': typeof AppCompanyDirectoryIndexRoute
   '/$company/more': typeof AppCompanyMoreIndexRoute
   '/$company/people': typeof AppCompanyPeopleIndexRoute
@@ -428,8 +437,8 @@ export interface FileRoutesById {
   '/_app/account': typeof AppAccountRouteRouteWithChildren
   '/_app/group': typeof AppGroupRouteRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/$company/attendance': typeof AppCompanyAttendanceRouteRouteWithChildren
   '/_app/$company/approvals': typeof AppCompanyApprovalsRoute
-  '/_app/$company/attendance': typeof AppCompanyAttendanceRoute
   '/_app/$company/requests': typeof AppCompanyRequestsRoute
   '/_app/$company/team': typeof AppCompanyTeamRoute
   '/_app/account/companies': typeof AppAccountCompaniesRoute
@@ -459,6 +468,7 @@ export interface FileRoutesById {
   '/_app/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/_app/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/_app/group/users/$userId': typeof AppGroupUsersUserIdRoute
+  '/_app/$company/attendance/': typeof AppCompanyAttendanceIndexRoute
   '/_app/$company/directory/': typeof AppCompanyDirectoryIndexRoute
   '/_app/$company/more/': typeof AppCompanyMoreIndexRoute
   '/_app/$company/people/': typeof AppCompanyPeopleIndexRoute
@@ -480,8 +490,8 @@ export interface FileRouteTypes {
     | '/$company'
     | '/account'
     | '/group'
-    | '/$company/approvals'
     | '/$company/attendance'
+    | '/$company/approvals'
     | '/$company/requests'
     | '/$company/team'
     | '/account/companies'
@@ -511,6 +521,7 @@ export interface FileRouteTypes {
     | '/$company/settings/positions'
     | '/group/companies/$companyId'
     | '/group/users/$userId'
+    | '/$company/attendance/'
     | '/$company/directory/'
     | '/$company/more/'
     | '/$company/people/'
@@ -528,7 +539,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/'
     | '/$company/approvals'
-    | '/$company/attendance'
     | '/$company/requests'
     | '/$company/team'
     | '/account/companies'
@@ -558,6 +568,7 @@ export interface FileRouteTypes {
     | '/$company/settings/positions'
     | '/group/companies/$companyId'
     | '/group/users/$userId'
+    | '/$company/attendance'
     | '/$company/directory'
     | '/$company/more'
     | '/$company/people'
@@ -578,8 +589,8 @@ export interface FileRouteTypes {
     | '/_app/account'
     | '/_app/group'
     | '/_app/'
-    | '/_app/$company/approvals'
     | '/_app/$company/attendance'
+    | '/_app/$company/approvals'
     | '/_app/$company/requests'
     | '/_app/$company/team'
     | '/_app/account/companies'
@@ -609,6 +620,7 @@ export interface FileRouteTypes {
     | '/_app/$company/settings/positions'
     | '/_app/group/companies/$companyId'
     | '/_app/group/users/$userId'
+    | '/_app/$company/attendance/'
     | '/_app/$company/directory/'
     | '/_app/$company/more/'
     | '/_app/$company/people/'
@@ -711,7 +723,7 @@ declare module '@tanstack/react-router' {
       id: '/_app/$company/attendance'
       path: '/attendance'
       fullPath: '/$company/attendance'
-      preLoaderRoute: typeof AppCompanyAttendanceRouteImport
+      preLoaderRoute: typeof AppCompanyAttendanceRouteRouteImport
       parentRoute: typeof AppCompanyRouteRoute
     }
     '/_app/$company/requests': {
@@ -804,6 +816,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/group/settings'
       preLoaderRoute: typeof AppGroupSettingsRouteImport
       parentRoute: typeof AppGroupRouteRoute
+    }
+    '/_app/$company/attendance/': {
+      id: '/_app/$company/attendance/'
+      path: '/'
+      fullPath: '/$company/attendance/'
+      preLoaderRoute: typeof AppCompanyAttendanceIndexRouteImport
+      parentRoute: typeof AppCompanyAttendanceRouteRoute
     }
     '/_app/$company/directory/': {
       id: '/_app/$company/directory/'
@@ -976,9 +995,23 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AppCompanyAttendanceRouteRouteChildren {
+  AppCompanyAttendanceIndexRoute: typeof AppCompanyAttendanceIndexRoute
+}
+
+const AppCompanyAttendanceRouteRouteChildren: AppCompanyAttendanceRouteRouteChildren =
+  {
+    AppCompanyAttendanceIndexRoute: AppCompanyAttendanceIndexRoute,
+  }
+
+const AppCompanyAttendanceRouteRouteWithChildren =
+  AppCompanyAttendanceRouteRoute._addFileChildren(
+    AppCompanyAttendanceRouteRouteChildren,
+  )
+
 interface AppCompanyRouteRouteChildren {
+  AppCompanyAttendanceRouteRoute: typeof AppCompanyAttendanceRouteRouteWithChildren
   AppCompanyApprovalsRoute: typeof AppCompanyApprovalsRoute
-  AppCompanyAttendanceRoute: typeof AppCompanyAttendanceRoute
   AppCompanyRequestsRoute: typeof AppCompanyRequestsRoute
   AppCompanyTeamRoute: typeof AppCompanyTeamRoute
   AppCompanyIndexRoute: typeof AppCompanyIndexRoute
@@ -1005,8 +1038,8 @@ interface AppCompanyRouteRouteChildren {
 }
 
 const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
+  AppCompanyAttendanceRouteRoute: AppCompanyAttendanceRouteRouteWithChildren,
   AppCompanyApprovalsRoute: AppCompanyApprovalsRoute,
-  AppCompanyAttendanceRoute: AppCompanyAttendanceRoute,
   AppCompanyRequestsRoute: AppCompanyRequestsRoute,
   AppCompanyTeamRoute: AppCompanyTeamRoute,
   AppCompanyIndexRoute: AppCompanyIndexRoute,

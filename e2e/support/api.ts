@@ -33,6 +33,7 @@ import type {
   MySession,
   PermissionCode,
   Position,
+  RecomputeAttendanceDaysRequest,
   UpdateCompanyRequest,
   UpdateCompanySettingsRequest,
   UpdateGroupSettingsRequest,
@@ -63,6 +64,7 @@ import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { type MockEmail, registerAccount } from './mock-account'
 import { registerAttendancePolicy } from './mock-attendance'
 import { type ClockRequest, registerClock } from './mock-clock'
+import { registerDays } from './mock-days'
 import { registerDepartments } from './mock-departments'
 import { registerDirectory } from './mock-directory'
 import { registerEmployees } from './mock-employees'
@@ -243,6 +245,8 @@ export class MockApi {
   }[] = []
   /** Every clock event request the page sent, with its Idempotency-Key. */
   readonly clockRequests: ClockRequest[] = []
+  /** Recompute requests (ATT-07) the page sent, in order. */
+  readonly recomputes: RecomputeAttendanceDaysRequest[] = []
   /** Answers clock events instead of the mock, for example with CLOCK_IN_TOO_EARLY. */
   clockResponder: ((body: CreateAttendanceEventRequest) => MockResponse | undefined) | undefined
   /** Emails the API "sent" (PLT-03), oldest first. */
@@ -330,6 +334,7 @@ export class MockApi {
     registerSchedules(this)
     registerAttendancePolicy(this)
     registerClock(this)
+    registerDays(this)
   }
 
   /**

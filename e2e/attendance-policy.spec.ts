@@ -46,3 +46,25 @@ test('no limit on early clock-in, and a shorter retention warns first', async ({
     .map((entry) => entry.body as UpdateAttendancePolicyRequest)
   expect(saved).toEqual({ clockInEarlyMinutes: null, locationRetentionDays: 180 })
 })
+
+test('the calculation section moves the start date and recomputes days', async ({ page, api }) => {
+  await page.goto('/df/settings/attendance')
+  const section = page.getByRole('region', { name: 'Perhitungan' })
+  await section.getByLabel('Mulai absensi').fill('2026-10-01')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+  await expect(page.getByText(/Kebijakan absensi disimpan/)).toBeVisible()
+  const [saved] = api
+    .requestsTo('PATCH', '/api/v1/attendance-policy')
+    .map((entry) => entry.body as UpdateAttendancePolicyRequest)
+  expect(saved).toEqual({ attendanceStartDate: '2026-10-01' })
+
+  await section.getByRole('button', { name: 'Hitung ulang absensi' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Hitung ulang absensi' })
+  await sheet.getByLabel(/^Dari tanggal/).fill('2026-11-01')
+  await sheet.getByLabel(/^Sampai tanggal/).fill('2026-11-30')
+  await expect(sheet.getByText(/^30 hari/)).toBeVisible()
+  await expectNoHorizontalOverflow(page)
+  await sheet.getByRole('button', { name: 'Hitung ulang' }).click()
+  await expect(page.getByText(/Penghitungan ulang dimulai untuk \d+ pegawai/)).toBeVisible()
+  expect(api.recomputes).toEqual([{ from: '2026-11-01', to: '2026-11-30' }])
+})

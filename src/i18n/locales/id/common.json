@@ -305,7 +305,10 @@
     "LOCATION_REQUIRED": "Absen memerlukan lokasi. Izinkan akses lokasi, lalu coba lagi.",
     "DAILY_EVENT_LIMIT": "Batas 20 absen per hari sudah tercapai.",
     "IDEMPOTENCY_KEY_REUSED": "Absen ini sudah dikirim dengan data lain. Muat ulang, lalu coba lagi.",
-    "IDEMPOTENCY_KEY_REQUIRED": "Absen tidak dapat dikirim. Muat ulang, lalu coba lagi."
+    "IDEMPOTENCY_KEY_REQUIRED": "Absen tidak dapat dikirim. Muat ulang, lalu coba lagi.",
+    "DATE_RANGE_INVALID": "Tanggal akhir tidak boleh sebelum tanggal mulai.",
+    "DATE_RANGE_TOO_LONG": "Rentang tanggal terlalu panjang. Pilih periode yang lebih pendek.",
+    "ATTENDANCE_START_DATE_INVALID": "Tanggal mulai absensi tidak boleh di masa depan."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -393,5 +396,9 @@
     "out": "Absen Pulang",
     "locating": "Mencari lokasi…",
     "sending": "Mengirim…"
+  },
+  "monthSwitcher": {
+    "previous": "Bulan sebelumnya",
+    "next": "Bulan berikutnya"
   }
 }

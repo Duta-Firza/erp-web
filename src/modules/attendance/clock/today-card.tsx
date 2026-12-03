@@ -6,7 +6,6 @@ import {
   ClockIcon,
   InfoIcon,
   LocateFixedIcon,
-  LogInIcon,
   LogOutIcon,
   MapIcon,
   PencilLineIcon,
@@ -17,13 +16,12 @@ import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGetMyAttendanceToday } from '@/api/generated/endpoints/attendance/attendance'
 import { useListWorkLocations } from '@/api/generated/endpoints/work-locations/work-locations'
-import type { AttendanceEvent, AttendanceEventFlag, AttendanceToday } from '@/api/generated/model'
+import type { AttendanceToday } from '@/api/generated/model'
 import { isApiProblem } from '@/api/problem'
 import { problemMessage } from '@/api/problem-message'
 import { ClockButton } from '@/components/clock-button'
 import { ErrorState } from '@/components/error-state'
 import { LocationMap, type MapCircle } from '@/components/map'
-import { type Status, StatusBadge } from '@/components/status-badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -40,7 +38,8 @@ import {
   LowAccuracySheet,
   NoteSheet,
 } from './clock-sheets'
-import { eventPlace, fixPlace } from './place'
+import { ClockEventRow } from './event-row'
+import { fixPlace } from './place'
 import { serverOffsetMs, useServerNow } from './server-clock'
 import { useClock } from './use-clock'
 
@@ -91,13 +90,6 @@ export function TodayCard({ className }: { className?: string }) {
       </CardContent>
     </Card>
   )
-}
-
-const flagStatus: Record<AttendanceEventFlag, Status> = {
-  outside_location: 'warning',
-  low_accuracy: 'warning',
-  no_location: 'neutral',
-  offline: 'info',
 }
 
 interface ContentProps {
@@ -298,7 +290,7 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
             </h3>
             <ol className="divide-y overflow-hidden rounded-xl border">
               {today.events.map((event) => (
-                <EventRow key={event.id} event={event} timeZone={today.timezone} />
+                <ClockEventRow key={event.id} event={event} timeZone={today.timezone} />
               ))}
             </ol>
             {lastLocated?.location && (
@@ -423,44 +415,5 @@ function TodayHeader({ today, receivedAt, titleId }: TodayHeaderProps) {
         {zone && <span className="ml-1 text-sm text-muted-foreground">{zone}</span>}
       </p>
     </div>
-  )
-}
-
-/** One event of the day: time, in or out, the place in words, flag badges and the note. */
-function EventRow({ event, timeZone }: { event: AttendanceEvent; timeZone: string }) {
-  const { t, i18n } = useTranslation('attendance')
-  const language = i18n.resolvedLanguage ?? 'id'
-  const Icon = event.kind === 'in' ? LogInIcon : LogOutIcon
-  const place = eventPlace(t, event, language)
-  return (
-    <li className="flex items-start gap-3 px-3 py-2.5">
-      <Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium">
-          <span className="tabular-nums">{formatTime(event.occurredAt, language, timeZone)}</span> ·{' '}
-          {t(`kinds.${event.kind}`)}
-        </p>
-        {place && <p className="text-sm text-pretty text-muted-foreground">{place}</p>}
-        {event.location?.accuracyM != null && (
-          <p className="text-xs text-muted-foreground tabular-nums">
-            {t('today.gps.accuracy', { meters: event.location.accuracyM })}
-          </p>
-        )}
-        {event.flags.length > 0 && (
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {event.flags.map((flag) => (
-              <StatusBadge key={flag} status={flagStatus[flag]}>
-                {t(`flags.${flag}`)}
-              </StatusBadge>
-            ))}
-          </div>
-        )}
-        {event.note && (
-          <p className="mt-1.5 text-sm text-pretty break-words">
-            {t('today.eventNote', { note: event.note })}
-          </p>
-        )}
-      </div>
-    </li>
   )
 }

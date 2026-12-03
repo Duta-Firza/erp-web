@@ -7,6 +7,7 @@ import {
 } from '@/modules/attendance/offline/queue-store'
 import { meFixtures } from '@/test/fixtures'
 import { eventFixture } from '@/test/fixtures/attendance'
+import { dayLeaveFixture } from '@/test/fixtures/attendance-days'
 import { type FakePosition, fakeGeolocation } from '@/test/geolocation'
 import { clockProblem, fakeClockApi } from '@/test/msw/fake-clock'
 import { signedInAs } from '@/test/msw/handlers'
@@ -221,6 +222,41 @@ describe('Today card', () => {
     const card = await todayCard()
     expect(within(card).getByText('Libur: Hari Raya Natal')).toBeVisible()
     expect(within(card).getByText('Hari ini libur. Absen tetap dicatat.')).toBeVisible()
+  })
+
+  it('says the employee is on leave today and keeps the clock available (ATT-13)', async () => {
+    fakeClockApi({
+      today: {
+        expectedToWork: false,
+        leave: dayLeaveFixture(),
+      },
+    })
+    renderRoute('/df')
+    const card = await todayCard()
+    expect(
+      within(card).getByText('Hari ini Anda cuti (Cuti tahunan). Absen tetap dicatat.'),
+    ).toBeVisible()
+    expect(within(card).queryByText('Hari ini libur. Absen tetap dicatat.')).not.toBeInTheDocument()
+    expect(within(card).getByRole('button', { name: 'Absen Masuk' })).toBeEnabled()
+  })
+
+  it('moves the start of a fixed day to its midpoint on a morning leave (ATT-13)', async () => {
+    fakeClockApi({ today: { leave: dayLeaveFixture({ portion: 'first_half' }) } })
+    renderRoute('/df')
+    const card = await todayCard()
+    expect(
+      within(card).getByText('Cuti setengah hari (pagi). Jam kerja Anda mulai 12:30.'),
+    ).toBeVisible()
+    expect(within(card).getByText('Cuti tahunan')).toBeVisible()
+  })
+
+  it('moves the end of a fixed day to its midpoint on an afternoon leave (ATT-13)', async () => {
+    fakeClockApi({ today: { leave: dayLeaveFixture({ portion: 'second_half' }) } })
+    renderRoute('/df')
+    const card = await todayCard()
+    expect(
+      within(card).getByText('Cuti setengah hari (siang). Jam kerja Anda selesai 12:30.'),
+    ).toBeVisible()
   })
 
   it('lists incomplete days of the last week, linking to each day (ATT-11)', async () => {

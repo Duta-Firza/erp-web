@@ -4,6 +4,7 @@
  * Duta Firza ERP API 1.0.0
  */
 import type { AttendanceConsentState } from './attendanceConsentState';
+import type { AttendanceDayLeave } from './attendanceDayLeave';
 import type { AttendanceEvent } from './attendanceEvent';
 import type { AttendanceTodayHoliday } from './attendanceTodayHoliday';
 import type { AttendanceTodayIncompleteDaysItem } from './attendanceTodayIncompleteDaysItem';
@@ -19,6 +20,7 @@ export interface AttendanceToday {
   consent: AttendanceConsentState;
   /** The day's events, oldest first. */
   events: AttendanceEvent[];
+  /** False on days off, holidays and full days of leave. */
   expectedToWork: boolean;
   /**
      * An observed holiday on that day ("Libur: <name>").
@@ -27,6 +29,8 @@ export interface AttendanceToday {
   holiday: AttendanceTodayHoliday;
   /** ATT-11: incomplete days (a clock-in never closed) from 7 days before today up to today, oldest first, for the "no clock-out" notice. */
   incompleteDays: AttendanceTodayIncompleteDaysItem[];
+  /** ATT-13: the approved leave of that day ("Hari ini Anda cuti", "Cuti setengah hari"). The clock stays available. On a fixed schedule a half day moves the start (morning leave) or the end (afternoon leave) to the midpoint, start + (end − start) / 2 rounded down. */
+  leave: AttendanceDayLeave | null;
   /**
      * Today in the attendance timezone, or the open clock-in's day while it is open.
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$

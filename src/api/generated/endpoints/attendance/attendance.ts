@@ -1364,7 +1364,7 @@ export const getGetTeamAttendanceUrl = (params?: GetTeamAttendanceParams,) => {
 }
 
 /**
- * The counts and the people in scope with their status, first in, last out, place and flags. Days without a computed row have no status and are left out of the counts.
+ * The counts and the people in scope with their status, first in, last out, place, flags and approved leave. Days without a computed row have no status and are left out of the counts, except a full day of leave, which counts as onLeave.
  * @summary The team's attendance of a day
  */
 export const getTeamAttendance = async (params?: GetTeamAttendanceParams, options?: Parameters<typeof apiFetch>[1]): Promise<TeamAttendance> => {
@@ -1412,7 +1412,7 @@ export type GetTeamAttendanceQueryError = ErrorType<Problem>
 
 
 /**
- * The counts and the people in scope with their status, first in, last out, place and flags. Days without a computed row have no status and are left out of the counts.
+ * The counts and the people in scope with their status, first in, last out, place, flags and approved leave. Days without a computed row have no status and are left out of the counts, except a full day of leave, which counts as onLeave.
  * @summary The team's attendance of a day
  */
 export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAttendance>>, TError = ErrorType<Problem>>(
@@ -1426,7 +1426,7 @@ export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAt
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * The counts and the people in scope with their status, first in, last out, place and flags. Days without a computed row have no status and are left out of the counts.
+ * The counts and the people in scope with their status, first in, last out, place, flags and approved leave. Days without a computed row have no status and are left out of the counts, except a full day of leave, which counts as onLeave.
  * @summary The team's attendance of a day
  */
 export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAttendance>>, TError = ErrorType<Problem>>(
@@ -1440,7 +1440,7 @@ export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAt
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * The counts and the people in scope with their status, first in, last out, place and flags. Days without a computed row have no status and are left out of the counts.
+ * The counts and the people in scope with their status, first in, last out, place, flags and approved leave. Days without a computed row have no status and are left out of the counts, except a full day of leave, which counts as onLeave.
  * @summary The team's attendance of a day
  */
 export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAttendance>>, TError = ErrorType<Problem>>(
@@ -1448,7 +1448,7 @@ export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAt
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * The counts and the people in scope with their status, first in, last out, place and flags. Days without a computed row have no status and are left out of the counts.
+ * The counts and the people in scope with their status, first in, last out, place, flags and approved leave. Days without a computed row have no status and are left out of the counts, except a full day of leave, which counts as onLeave.
  * @summary The team's attendance of a day
  */
 export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAttendance>>, TError = ErrorType<Problem>>(

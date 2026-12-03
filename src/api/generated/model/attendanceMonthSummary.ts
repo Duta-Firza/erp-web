@@ -39,6 +39,8 @@ export interface AttendanceMonthSummary {
      * @maximum 9007199254740991
      */
   lateMinutes: number;
+  /** Cuti (ATT-13): a full day of leave counts 1, a half day 0.5. */
+  onLeaveDays: number;
   /**
      * Hadir: present, open and incomplete.
      * @minimum -9007199254740991

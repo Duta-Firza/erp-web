@@ -14,6 +14,7 @@ import {
   LogOutIcon,
   MapIcon,
   PencilLineIcon,
+  PlaneIcon,
   TriangleAlertIcon,
   WifiOffIcon,
 } from 'lucide-react'
@@ -42,7 +43,7 @@ import { nearestArea } from '../geo'
 import { dismissRejected, storeClockOffset, useOfflineQueue } from '../offline/offline-queue'
 import { combineToday, correctedTime } from '../offline/queue'
 import type { QueuedClockEvent } from '../offline/queue-store'
-import { dayTimes } from '../schedules/schedule-format'
+import { dayTimes, formatDuration, halfDayMidpoint } from '../schedules/schedule-format'
 import {
   ConsentSheet,
   LocationHelpButton,
@@ -210,6 +211,7 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
     <Card role="region" className={className} aria-labelledby={ids.title}>
       <CardContent className="grid gap-4">
         <TodayHeader today={today} receivedAt={receivedAt} titleId={ids.title} />
+        <TodayLeaveNotice today={today} />
 
         <div className="grid gap-1.5 text-sm">
           <p className="flex items-start gap-2">
@@ -238,7 +240,7 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
           </p>
         </div>
 
-        {!today.expectedToWork && (
+        {!today.expectedToWork && today.leave?.portion !== 'full' && (
           <p className="flex items-start gap-2 rounded-lg bg-info/12 px-3 py-2.5 text-sm font-medium text-info">
             <InfoIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             {t('today.dayOffNotice')}
@@ -449,6 +451,42 @@ interface TodayHeaderProps {
   today: AttendanceToday
   receivedAt: number
   titleId: string
+}
+
+/**
+ * Today's approved leave under the date (ATT-13): "Hari ini Anda cuti (Cuti tahunan)" on a full
+ * day, or for half a day the portion and the moved start or end (the midpoint of a fixed day, half
+ * the required time of a flexible one). The clock stays available either way.
+ */
+function TodayLeaveNotice({ today }: { today: AttendanceToday }) {
+  const { t } = useTranslation('attendance')
+  const leave = today.leave
+  if (!leave) return null
+  const portion = t(`days.leave.portions.${leave.portion}`)
+  const day = today.schedule?.day
+  const line = (() => {
+    if (leave.portion === 'full') return t('today.leave.full', { type: leave.leaveTypeName })
+    if (day?.working && day.start && day.end) {
+      const time = shortTime(halfDayMidpoint(day.start, day.end))
+      return leave.portion === 'first_half'
+        ? t('today.leave.halfStart', { portion, time })
+        : t('today.leave.halfEnd', { portion, time })
+    }
+    if (day?.working && day.requiredMinutes) {
+      const duration = formatDuration(t, Math.floor(day.requiredMinutes / 2))
+      return t('today.leave.halfFlexible', { portion, duration })
+    }
+    return t('today.leave.half', { portion })
+  })()
+  return (
+    <div className="flex items-start gap-2 rounded-lg bg-info/12 px-3 py-2.5 text-sm text-info">
+      <PlaneIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+      <div className="grid min-w-0 gap-0.5">
+        <p className="font-medium text-pretty">{line}</p>
+        {leave.portion !== 'full' && <p className="text-pretty">{leave.leaveTypeName}</p>}
+      </div>
+    </div>
+  )
 }
 
 /** "Hari ini", the date and the server's time (ticking), with the zone when it is not the device's. */

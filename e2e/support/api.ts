@@ -3,6 +3,7 @@ import type {
   ApprovalFlow,
   ArchiveCompanyRequest,
   AssignCompanyAdminRequest,
+  AttendanceDayLeave,
   AttendanceEvent,
   AttendancePolicy,
   AuditLogEntry,
@@ -262,6 +263,8 @@ export class MockApi {
   incompleteDays: string[] = []
   /** Clock-outs HR recorded (ATT-11), by `<employeeId>:<date>`. */
   hrClockOuts = new Map<string, AttendanceEvent>()
+  /** Approved leave days (ATT-13) attendance shows, by `<employeeId>:<date>`. */
+  attendanceLeave = new Map<string, AttendanceDayLeave>()
   /** Whether report exports (ATT-10) answer 422 EXPORT_TOO_LARGE. */
   exportTooLarge = false
   /** Every clock event request the page sent, with its Idempotency-Key. */

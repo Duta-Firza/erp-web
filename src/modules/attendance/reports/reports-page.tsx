@@ -430,6 +430,7 @@ function Reports({ company, search, onSearchChange }: ReportsPageProps & { compa
         <DailyView
           params={{ ...shared, status: search.status }}
           canRecordOut={can('attendance.event.manage', company.id)}
+          isWide={isWide}
           {...context}
         />
       ) : (

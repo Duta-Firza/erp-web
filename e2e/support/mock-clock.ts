@@ -104,6 +104,7 @@ export function registerClock(api: MockApi): void {
     ].find((row) => !row.archivedAt && row.date === localDate)
     const policy = policyOf(companyId)
     const todays = events.filter((event) => event.event.localDate === localDate)
+    const leave = api.attendanceLeave.get(`${employee.id}:${localDate}`)
     return {
       serverTime: new Date().toISOString(),
       localDate,
@@ -122,7 +123,8 @@ export function registerClock(api: MockApi): void {
       holiday: holiday
         ? { id: holiday.id, name: holiday.name, type: holiday.type, scope: holiday.scope }
         : null,
-      expectedToWork: Boolean(day?.working) && !holiday,
+      expectedToWork: Boolean(day?.working) && !holiday && leave?.portion !== 'full',
+      leave: leave ?? null,
       state:
         last?.kind === 'in' ? 'clocked_in' : todays.length > 0 ? 'clocked_out' : 'not_clocked_in',
       openEvent: last?.kind === 'in' ? last.event : null,

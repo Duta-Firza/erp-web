@@ -4,8 +4,9 @@
  * Duta Firza ERP API 1.0.0
  */
 import type { AttendanceDailyRowSchedule } from './attendanceDailyRowSchedule';
+import type { AttendanceDayFlag } from './attendanceDayFlag';
+import type { AttendanceDayLeave } from './attendanceDayLeave';
 import type { AttendanceDayStatus } from './attendanceDayStatus';
-import type { AttendanceEventFlag } from './attendanceEventFlag';
 import type { AttendanceReportEmployee } from './attendanceReportEmployee';
 import type { AttendanceReportPlace } from './attendanceReportPlace';
 import type { Timezone } from './timezone';
@@ -26,7 +27,7 @@ export interface AttendanceDailyRow {
      */
   firstInAt: string | null;
   firstInPlace: AttendanceReportPlace | null;
-  flags: AttendanceEventFlag[];
+  flags: AttendanceDayFlag[];
   /**
      * @nullable
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -38,6 +39,7 @@ export interface AttendanceDailyRow {
      * @maximum 9007199254740991
      */
   lateMinutes: number;
+  leave: AttendanceDayLeave | null;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991

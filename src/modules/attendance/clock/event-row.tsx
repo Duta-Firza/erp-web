@@ -1,22 +1,23 @@
 import { LogInIcon, LogOutIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { AttendanceEvent, AttendanceEventFlag } from '@/api/generated/model'
+import type { AttendanceDayFlag, AttendanceEvent } from '@/api/generated/model'
 import { type Status, StatusBadge } from '@/components/status-badge'
 import { formatTime } from '../dates'
 import { eventAddress, eventPlace } from './place'
 
 /** The tone of each clock-event flag badge. */
-export const flagStatus: Record<AttendanceEventFlag, Status> = {
+export const flagStatus: Record<AttendanceDayFlag, Status> = {
   outside_location: 'warning',
   low_accuracy: 'warning',
   no_location: 'neutral',
   offline: 'info',
   manual: 'info',
+  clocked_on_leave: 'info',
 }
 
 /** A clock event's flags as badges with words. */
-export function FlagBadges({ flags }: { flags: readonly AttendanceEventFlag[] }) {
+export function FlagBadges({ flags }: { flags: readonly AttendanceDayFlag[] }) {
   const { t } = useTranslation('attendance')
   if (flags.length === 0) return null
   return (

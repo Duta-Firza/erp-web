@@ -5,8 +5,8 @@ import { useHoursMinutes } from './day-parts'
 
 /**
  * The month's summary up to today (ATT-08): Hadir, Terlambat, Pulang cepat, Tidak hadir, Tidak
- * lengkap, total worked hours and holidays. Two columns on phones, four on tablets, one row from
- * 1280 px.
+ * lengkap, Cuti (ATT-13, in steps of 0.5), total worked hours and holidays. Two columns on phones,
+ * four on tablets, one row from 1280 px.
  */
 export function MonthSummaryTiles({ summary }: { summary: AttendanceMonthSummary }) {
   const { t } = useTranslation('attendance')
@@ -24,6 +24,7 @@ export function MonthSummaryTiles({ summary }: { summary: AttendanceMonthSummary
     { id: 'earlyOut', value: t('days.dayCount', { count: summary.earlyOutDays }) },
     { id: 'absent', value: t('days.dayCount', { count: summary.absentDays }) },
     { id: 'incomplete', value: t('days.dayCount', { count: summary.incompleteDays }) },
+    { id: 'onLeave', value: t('days.dayCount', { count: summary.onLeaveDays }) },
     { id: 'worked', value: hours(summary.workedMinutes) },
     { id: 'holiday', value: t('days.dayCount', { count: summary.holidayDays }) },
   ] as const
@@ -31,7 +32,7 @@ export function MonthSummaryTiles({ summary }: { summary: AttendanceMonthSummary
   return (
     <ul
       aria-label={t('days.summary.label')}
-      className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7"
+      className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8"
     >
       {tiles.map((tile) => (
         <li key={tile.id}>

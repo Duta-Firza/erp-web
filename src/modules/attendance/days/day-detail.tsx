@@ -1,8 +1,10 @@
-import { XIcon } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { PlaneLandingIcon, XIcon } from 'lucide-react'
 import { type ReactNode, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useListWorkLocations } from '@/api/generated/endpoints/work-locations/work-locations'
-import type { AttendanceDayDetail } from '@/api/generated/model'
+import type { AttendanceDay, AttendanceDayDetail } from '@/api/generated/model'
+import { useActiveCompany } from '@/app/navigation'
 import { LocationMap, type MapCircle, type MapMarker } from '@/components/map'
 import { type QueryLike, QueryStates } from '@/components/query-states'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
@@ -10,12 +12,55 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ClockEventRow, GeocodingAttribution } from '../clock/event-row'
 import { formatLongDay, formatTime } from '../dates'
-import { DayStatusBadge, DayTimingBadges, useDayPlan, useHoursMinutes } from './day-parts'
+import {
+  DayLeaveLine,
+  DayStatusBadge,
+  DayTimingBadges,
+  HalfLeaveBadge,
+  useDayPlan,
+  useHoursMinutes,
+} from './day-parts'
+
+/** Whose day it is: the signed-in employee's own (My attendance) or someone else's (team, HR). */
+export type DayPerspective = 'self' | 'other'
 
 interface DayDetailViewProps {
   detail: AttendanceDayDetail
   /** Actions for the day, for example "Catat absen pulang" (ATT-11). */
   actions?: ReactNode
+  perspective?: DayPerspective
+}
+
+/**
+ * The day's approved leave (ATT-13): the type and portion, "Lihat pengajuan cuti", and when there
+ * were clock events on a full day of leave, the hint to cancel it.
+ */
+function DayLeaveBlock({ day, perspective }: { day: AttendanceDay; perspective: DayPerspective }) {
+  const { t } = useTranslation('attendance')
+  const company = useActiveCompany()
+  if (!day.leave) return null
+  return (
+    <section aria-label={t('days.leave.label')} className="grid gap-2 rounded-xl border p-3">
+      <DayLeaveLine leave={day.leave} className="font-medium text-foreground" />
+      {day.flags.includes('clocked_on_leave') && (
+        <p className="flex items-start gap-2 text-sm text-warning">
+          <PlaneLandingIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          {perspective === 'self'
+            ? t('days.leave.clockedOnLeave')
+            : t('days.leave.clockedOnLeaveOther')}
+        </p>
+      )}
+      {company && (
+        <Link
+          to="/$company/leave/requests/$requestId"
+          params={{ company: company.code.toLowerCase(), requestId: day.leave.requestId }}
+          className="flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline md:min-h-0"
+        >
+          {t('days.leave.viewRequest')}
+        </Link>
+      )}
+    </section>
+  )
 }
 
 /**
@@ -23,7 +68,7 @@ interface DayDetailViewProps {
  * flags and note, and a small map of the day's own coordinates (lazy, only when there are some),
  * with the company's work locations for context.
  */
-export function DayDetailView({ detail, actions }: DayDetailViewProps) {
+export function DayDetailView({ detail, actions, perspective = 'self' }: DayDetailViewProps) {
   const { t, i18n } = useTranslation('attendance')
   const language = i18n.resolvedLanguage ?? 'id'
   const hours = useHoursMinutes()
@@ -72,10 +117,13 @@ export function DayDetailView({ detail, actions }: DayDetailViewProps) {
       <div className="grid gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {day.status && <DayStatusBadge status={day.status} />}
+          <HalfLeaveBadge leave={day.leave} />
           <DayTimingBadges day={day} />
         </div>
         <p className="text-sm text-muted-foreground">{plan(day)}</p>
       </div>
+
+      <DayLeaveBlock day={day} perspective={perspective} />
 
       {day.status && (
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
@@ -125,10 +173,18 @@ interface DayDetailFrameProps {
   onClose: () => void
   query: QueryLike & { data: AttendanceDayDetail | undefined }
   actions?: ReactNode
+  perspective?: DayPerspective
 }
 
 /** The day detail in a bottom sheet (phones) or a side panel (tablet and desktop). */
-export function DayDetailFrame({ date, variant, onClose, query, actions }: DayDetailFrameProps) {
+export function DayDetailFrame({
+  date,
+  variant,
+  onClose,
+  query,
+  actions,
+  perspective,
+}: DayDetailFrameProps) {
   const { t, i18n } = useTranslation('attendance')
   const language = i18n.resolvedLanguage ?? 'id'
   const title = date ? formatLongDay(date, language) : ''
@@ -142,7 +198,9 @@ export function DayDetailFrame({ date, variant, onClose, query, actions }: DayDe
         </div>
       }
     >
-      {query.data && <DayDetailView detail={query.data} actions={actions} />}
+      {query.data && (
+        <DayDetailView detail={query.data} actions={actions} perspective={perspective} />
+      )}
     </QueryStates>
   )
 

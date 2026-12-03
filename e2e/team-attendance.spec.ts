@@ -60,11 +60,12 @@ test("opens Dewi's day from the team and returns to the same view", async ({ pag
   await people(page)
     .getByRole('link', { name: /Dewi Lestari/ })
     .click()
-  // The person's day opens at once: a sheet on phones, a side panel from tablets.
+  // The person's day opens at once: a sheet on phones, a side panel from tablets. What the day
+  // holds depends on today's date, so only its events section is checked here.
   const detail = wide(page, 768)
     ? page.getByRole('complementary', { name: 'Detail hari' })
     : page.getByRole('dialog')
-  await expect(detail.getByText('Terlambat 12 mnt')).toBeVisible()
+  await expect(detail.getByRole('region', { name: 'Absen pada hari ini' })).toBeVisible()
   if (!wide(page, 768)) await detail.getByRole('button', { name: 'Tutup' }).click()
   await expect(page.getByRole('heading', { level: 2, name: 'Dewi Lestari' })).toBeVisible()
 

@@ -77,6 +77,7 @@ export function registerTeam(api: MockApi): void {
         found.scope,
         (params.get('status') as TeamFilter | null) ?? undefined,
         params.get('q') ?? undefined,
+        api.attendanceLeave,
       ) satisfies TeamAttendance,
     }
   })
@@ -105,7 +106,13 @@ export function registerTeam(api: MockApi): void {
     const today = jakartaToday()
     const month = request.url.searchParams.get('month') ?? today.slice(0, 7)
     return {
-      json: employeeMonth(found.id, month, today, api.hrClockOuts) satisfies AttendanceMonth,
+      json: employeeMonth(
+        found.id,
+        month,
+        today,
+        api.hrClockOuts,
+        api.attendanceLeave,
+      ) satisfies AttendanceMonth,
     }
   })
   api.on('GET', '/api/v1/attendance/employees/:id/days/:date', (request) => {
@@ -117,6 +124,7 @@ export function registerTeam(api: MockApi): void {
         request.params.date ?? '',
         jakartaToday(),
         api.hrClockOuts,
+        api.attendanceLeave,
       ) satisfies AttendanceDayDetail,
     }
   })

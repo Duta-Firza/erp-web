@@ -40,12 +40,20 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { formatLocale } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { formatDay } from '@/modules/people/dates'
 import { flagStatus } from '../clock/event-row'
 import { formatCoordinates, placeWords } from '../clock/place'
 import { formatLongDay, formatTime } from '../dates'
-import { DayFlagIcons, DayStatusBadge, DayTimingBadges, useHoursMinutes } from '../days/day-parts'
+import {
+  DayFlagIcons,
+  DayLeaveLine,
+  DayStatusBadge,
+  DayTimingBadges,
+  HalfLeaveBadge,
+  useHoursMinutes,
+} from '../days/day-parts'
 import { HrClockOutSheet, type IncompleteDay } from '../days/hr-clock-out-sheet'
 import { dayTimes } from '../schedules/schedule-format'
 import { REPORT_PAGE_SIZE } from './report-search'
@@ -336,10 +344,12 @@ function RecapCards({ rows, context, month }: RecapRowsProps) {
 }
 
 function RecapTable({ rows, context, month }: RecapRowsProps) {
-  const { t } = useTranslation('attendance')
+  const { t, i18n } = useTranslation('attendance')
+  const numbers = new Intl.NumberFormat(formatLocale(i18n.resolvedLanguage ?? 'id'))
   const hours = useHoursMinutes()
   const daysMinutes = useDaysMinutes()
-  const count = (value: number) => (value === 0 ? '—' : value)
+  /** Absent, expected and leave days come in steps of 0.5 (ATT-13): "1,5". */
+  const count = (value: number) => (value === 0 ? '—' : numbers.format(value))
   return (
     <ReportTable label={t('reports.lists.recap')}>
       <TableHeader className="text-xs">
@@ -411,10 +421,12 @@ interface DailyViewProps extends ViewContext {
   params: ListAttendanceDailyReportParams
   /** HR may record the missing clock-out of an incomplete day (ATT-11). */
   canRecordOut: boolean
+  /** From 1280 px the table has its own "Cuti" column (ATT-13). */
+  isWide: boolean
 }
 
 /** "Harian": one row per employee and day. */
-export function DailyView({ params, canRecordOut, ...context }: DailyViewProps) {
+export function DailyView({ params, canRecordOut, isWide, ...context }: DailyViewProps) {
   const [hrDay, setHrDay] = useState<IncompleteDay>()
   const list = useCursorList({
     queryKey: getListAttendanceDailyReportQueryKey({ ...params, limit: REPORT_PAGE_SIZE }),
@@ -436,7 +448,12 @@ export function DailyView({ params, canRecordOut, ...context }: DailyViewProps) 
       <ReportList list={list}>
         {(rows) =>
           context.isDesktop ? (
-            <DailyTable rows={rows} context={context} onRecordOut={onRecordOut || undefined} />
+            <DailyTable
+              rows={rows}
+              context={context}
+              onRecordOut={onRecordOut || undefined}
+              leaveColumn={isWide}
+            />
           ) : (
             <DailyCards rows={rows} context={context} onRecordOut={onRecordOut || undefined} />
           )
@@ -461,6 +478,11 @@ interface DailyRowsProps {
   rows: AttendanceDailyRow[]
   context: ViewContext
   onRecordOut: ((row: AttendanceDailyRow) => void) | undefined
+}
+
+interface DailyTableProps extends DailyRowsProps {
+  /** The leave in its own column; otherwise under the status. */
+  leaveColumn: boolean
 }
 
 function RecordOutButton({
@@ -516,6 +538,7 @@ function DailyCards({ rows, context, onRecordOut }: DailyRowsProps) {
               </div>
               <DayStatusBadge status={row.status} />
             </div>
+            <DayLeaveLine leave={row.leave} />
             {row.schedule?.day.working && (
               <p className="text-sm text-muted-foreground">
                 {t('reports.daily.schedule')}: {dayTimes(t, row.schedule.day)}
@@ -543,6 +566,7 @@ function DailyCards({ rows, context, onRecordOut }: DailyRowsProps) {
               </p>
             )}
             <div className="flex flex-wrap items-center gap-1.5">
+              <HalfLeaveBadge leave={row.leave} />
               <DayTimingBadges day={row} />
               <DayFlagIcons flags={row.flags} />
             </div>
@@ -554,7 +578,7 @@ function DailyCards({ rows, context, onRecordOut }: DailyRowsProps) {
   )
 }
 
-function DailyTable({ rows, context, onRecordOut }: DailyRowsProps) {
+function DailyTable({ rows, context, onRecordOut, leaveColumn }: DailyTableProps) {
   const { t, i18n } = useTranslation('attendance')
   const language = i18n.resolvedLanguage ?? 'id'
   const hours = useHoursMinutes()
@@ -566,6 +590,9 @@ function DailyTable({ rows, context, onRecordOut }: DailyRowsProps) {
           <TableHead className={cn(headClass, 'w-28 px-4')}>{t('reports.daily.date')}</TableHead>
           <TableHead className={headClass}>{t('reports.daily.employee')}</TableHead>
           <TableHead className={cn(headClass, 'w-36')}>{t('reports.daily.status')}</TableHead>
+          {leaveColumn && (
+            <TableHead className={cn(headClass, 'w-36')}>{t('reports.daily.leave')}</TableHead>
+          )}
           <TableHead className={headClass}>
             {t('reports.daily.in')} – {t('reports.daily.out')}
           </TableHead>
@@ -604,9 +631,16 @@ function DailyTable({ rows, context, onRecordOut }: DailyRowsProps) {
               <TableCell className="whitespace-normal">
                 <div className="flex flex-wrap gap-1.5">
                   <DayStatusBadge status={row.status} />
+                  <HalfLeaveBadge leave={row.leave} />
                   <DayTimingBadges day={row} />
                 </div>
+                {!leaveColumn && <DayLeaveLine leave={row.leave} className="mt-1 text-xs" />}
               </TableCell>
+              {leaveColumn && (
+                <TableCell className="whitespace-normal">
+                  {row.leave ? <DayLeaveLine leave={row.leave} className="text-xs" /> : '—'}
+                </TableCell>
+              )}
               <TableCell className="whitespace-normal">
                 <span className="block tabular-nums">
                   {first.time || last.time ? `${first.time ?? ''} – ${last.time ?? ''}` : '—'}

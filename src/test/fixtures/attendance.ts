@@ -86,6 +86,7 @@ export function todayFixture(fields: Partial<AttendanceToday> = {}): AttendanceT
     },
     consent: { required: false, version: 1 },
     incompleteDays: [],
+    leave: null,
     ...fields,
   }
 }

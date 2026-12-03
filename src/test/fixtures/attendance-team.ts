@@ -4,6 +4,7 @@
  * work location. Relative imports only.
  */
 import type {
+  AttendanceDayLeave,
   DirectoryCard,
   Employee,
   TeamAttendance,
@@ -48,8 +49,31 @@ function at(date: string, time: string): string {
   return value.toISOString()
 }
 
-/** One person's day in the team view, decided by the employee number. */
-export function teamPersonFixture(employee: Employee, date: string): TeamAttendancePerson {
+/**
+ * One person's day in the team view, decided by the employee number, with approved leave (ATT-13)
+ * applied: a full day is "Cuti", half a day keeps the status.
+ */
+export function teamPersonFixture(
+  employee: Employee,
+  date: string,
+  leaveDays: ReadonlyMap<string, AttendanceDayLeave> = new Map(),
+): TeamAttendancePerson {
+  const person = clockedPersonFixture(employee, date)
+  const leave = leaveDays.get(`${employee.id}:${date}`)
+  if (!leave) return person
+  if (leave.portion !== 'full') return { ...person, leave }
+  return {
+    ...person,
+    leave,
+    status: 'on_leave',
+    expected: false,
+    lateMinutes: 0,
+    earlyOutMinutes: 0,
+    flags: person.firstInAt ? [...person.flags, 'clocked_on_leave'] : person.flags,
+  }
+}
+
+function clockedPersonFixture(employee: Employee, date: string): TeamAttendancePerson {
   const base: TeamAttendancePerson = {
     employee: directoryCardOf(employee),
     status: 'absent',
@@ -60,6 +84,7 @@ export function teamPersonFixture(employee: Employee, date: string): TeamAttenda
     earlyOutMinutes: 0,
     place: null,
     flags: [],
+    leave: null,
   }
   if (employee.employeeNo === 'DF-001') return { ...base, status: 'pending' }
   if (employee.employeeNo === 'DF-002') {
@@ -108,6 +133,7 @@ function countsOf(people: readonly TeamAttendancePerson[]): TeamAttendanceCounts
     pending: status('pending'),
     absent: status('absent'),
     incomplete: status('incomplete'),
+    onLeave: status('on_leave'),
     off: status('holiday', 'day_off'),
   }
 }
@@ -117,6 +143,7 @@ function matches(person: TeamAttendancePerson, filter: TeamFilter | undefined): 
   if (filter === 'present') return ['present', 'open', 'incomplete'].includes(person.status ?? '')
   if (filter === 'late') return person.lateMinutes > 0
   if (filter === 'off') return ['holiday', 'day_off'].includes(person.status ?? '')
+  if (filter === 'onLeave') return person.status === 'on_leave'
   return person.status === filter
 }
 
@@ -127,9 +154,10 @@ export function teamAttendanceFixture(
   scope: TeamScope,
   filter?: TeamFilter,
   query?: string,
+  leaveDays?: ReadonlyMap<string, AttendanceDayLeave>,
 ): TeamAttendance {
   const all = employees
-    .map((employee) => teamPersonFixture(employee, date))
+    .map((employee) => teamPersonFixture(employee, date, leaveDays))
     .sort((a, b) => a.employee.fullName.localeCompare(b.employee.fullName))
   const text = query?.toLowerCase()
   return {
@@ -152,7 +180,7 @@ export function teamMapFixture(
 ): TeamAttendanceMap {
   const markers: TeamAttendanceMap['markers'] = []
   for (const employee of employees) {
-    const person = teamPersonFixture(employee, date)
+    const person = clockedPersonFixture(employee, date)
     if (!person.place) continue
     const outside = person.place.withinLocation === false
     markers.push({
@@ -167,7 +195,7 @@ export function teamMapFixture(
         withinLocation: person.place.withinLocation,
         distanceM: person.place.distanceM,
         nearestLocation: person.place.nearestLocation,
-        flags: person.flags,
+        flags: person.flags.flatMap((flag) => (flag === 'clocked_on_leave' ? [] : [flag])),
       },
     })
   }

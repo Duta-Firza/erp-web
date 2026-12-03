@@ -7,7 +7,9 @@ import { ids } from '@/test/fixtures'
 import {
   attendanceDayDetailFixture,
   attendanceMonthFixture,
+  dayLeaveFixture,
   employeeDayDetail,
+  employeeMonth,
   hrClockOutEventFixture,
 } from '@/test/fixtures/attendance-days'
 import { employeeIds } from '@/test/fixtures/employees'
@@ -170,6 +172,62 @@ describe('My attendance', () => {
     expect(within(hr).getByText('Alasan: Lupa absen pulang, dikonfirmasi atasan')).toBeVisible()
     expect(within(hr).queryByText('Tanpa lokasi')).toBeNull()
     expect(within(panel).getByText('Hadir')).toBeVisible()
+  })
+
+  it('shows approved leave: the Cuti tile in halves, dots, the half marker and the detail (ATT-13)', async () => {
+    fakeMyDays()
+    const leaveDays = new Map([
+      // A full day on which Dewi still clocked in and out.
+      [`${employeeIds.dewi}:2026-12-08`, dayLeaveFixture()],
+      [`${employeeIds.dewi}:2026-12-09`, dayLeaveFixture({ portion: 'first_half' })],
+      // To come: built from the approved leave.
+      [`${employeeIds.dewi}:2026-12-14`, dayLeaveFixture()],
+    ])
+    server.use(
+      http.get('/api/v1/me/attendance/days', () =>
+        HttpResponse.json<AttendanceMonth>(
+          employeeMonth(employeeIds.dewi, '2026-12', TODAY, new Map(), leaveDays),
+        ),
+      ),
+      http.get('/api/v1/me/attendance/days/:date', ({ params }) =>
+        HttpResponse.json<AttendanceDayDetail>(
+          employeeDayDetail(employeeIds.dewi, String(params.date), TODAY, new Map(), leaveDays),
+        ),
+      ),
+    )
+    setViewportWidth(1280)
+    renderRoute('/df/attendance?day=2026-12-08')
+
+    const summary = await screen.findByRole('list', { name: 'Ringkasan bulan ini' })
+    expect(within(summary).getByText('Cuti').nextSibling).toHaveTextContent('1,5 hari')
+    const calendar = screen.getByRole('list', { name: 'Kalender Desember 2026' })
+    expect(
+      within(calendar).getByRole('button', { name: /^Selasa, 8 Des 2026, Cuti, Cuti tahunan$/ }),
+    ).toBeVisible()
+    expect(
+      within(calendar).getByRole('button', {
+        name: /^Rabu, 9 Des 2026, Hadir, Cuti tahunan · setengah hari \(pagi\)$/,
+      }),
+    ).toBeVisible()
+    expect(
+      within(calendar).getByRole('button', { name: /^Senin, 14 Des 2026, Cuti, Cuti tahunan$/ }),
+    ).toBeVisible()
+    const legend = screen.getByRole('list', { name: 'Keterangan warna' })
+    expect(within(legend).getByText('Cuti')).toBeVisible()
+    expect(within(legend).getByText('½ cuti')).toBeVisible()
+
+    const panel = await screen.findByRole('complementary', { name: 'Detail hari' })
+    const leave = await within(panel).findByRole('region', { name: 'Cuti' })
+    expect(within(leave).getByText('Cuti tahunan')).toBeVisible()
+    expect(
+      within(leave).getByText(
+        'Anda absen pada hari cuti. Ajukan pembatalan cuti jika Anda bekerja.',
+      ),
+    ).toBeVisible()
+    expect(within(leave).getByRole('link', { name: 'Lihat pengajuan cuti' })).toHaveAttribute(
+      'href',
+      '/df/leave/requests/01938000-0000-7000-8000-00000000b201',
+    )
   })
 
   it('tells a member without an employment that they are not an employee here', async () => {

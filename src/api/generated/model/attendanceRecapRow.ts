@@ -7,10 +7,7 @@ import type { AttendanceRecapRowFlaggedEvents } from './attendanceRecapRowFlagge
 import type { AttendanceReportEmployee } from './attendanceReportEmployee';
 
 export interface AttendanceRecapRow {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
+  /** In steps of 0.5: an absent day with a half day of leave counts 0.5 (ATT-13). */
   absentDays: number;
   /**
      * @minimum -9007199254740991
@@ -23,11 +20,7 @@ export interface AttendanceRecapRow {
      */
   earlyOutMinutes: number;
   employee: AttendanceReportEmployee;
-  /**
-     * Expected working days up to today.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
+  /** Expected working days up to today, in steps of 0.5: a day with a half day of leave counts 0.5, a full day of leave 0 (ATT-13). */
   expectedDays: number;
   /** Clock events of the period with these flags. */
   flaggedEvents: AttendanceRecapRowFlaggedEvents;
@@ -52,11 +45,7 @@ export interface AttendanceRecapRow {
      * @maximum 9007199254740991
      */
   lateMinutes: number;
-  /**
-     * ATT-13; zero until leave exists.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
+  /** Cuti (ATT-13): a full day of approved leave counts 1, a half day 0.5. */
   onLeaveDays: number;
   /**
      * Present, open and incomplete days.

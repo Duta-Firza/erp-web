@@ -6,6 +6,7 @@
 import type {
   AttendanceDay,
   AttendanceDayDetail,
+  AttendanceDayLeave,
   AttendanceDayStatus,
   AttendanceEvent,
   AttendanceMonth,
@@ -78,6 +79,7 @@ export function attendanceDayFixture(date: string, today: string): AttendanceDay
     shortMinutes: 0,
     eventCount: 0,
     flags: [],
+    leave: null,
   }
   if (date > today) return base
   if (!workingDay) return { ...base, status: 'day_off' }
@@ -118,6 +120,10 @@ function summaryOf(days: readonly AttendanceDay[], today: string): AttendanceMon
     incompleteDays: count(['incomplete']),
     workedMinutes: past.reduce((sum, day) => sum + day.workedMinutes, 0),
     holidayDays: past.filter((day) => day.holiday && day.workingDay).length,
+    onLeaveDays: past.reduce(
+      (sum, day) => sum + (day.leave ? (day.leave.portion === 'full' ? 1 : 0.5) : 0),
+      0,
+    ),
   }
 }
 
@@ -229,25 +235,64 @@ export function withHrClockOut(
   }
 }
 
-/** One employee's day with any HR clock-out applied. */
+/** Approved leave days (ATT-13) the mocks apply, by `<employeeId>:<date>`. */
+export type LeaveDays = ReadonlyMap<string, AttendanceDayLeave>
+
+/** An approved leave day as attendance shows it: "Cuti tahunan" unless a test says otherwise. */
+export function dayLeaveFixture(fields: Partial<AttendanceDayLeave> = {}): AttendanceDayLeave {
+  return {
+    requestId: '01938000-0000-7000-8000-00000000b201',
+    leaveTypeName: 'Cuti tahunan',
+    leaveTypeColor: 'blue',
+    portion: 'full',
+    ...fields,
+  }
+}
+
+/**
+ * A day with approved leave (ATT-13): a full day is `on_leave`, not expected, with no lateness and
+ * `clocked_on_leave` when it has clock events; half a day keeps its status.
+ */
+export function withLeave(day: AttendanceDay, leave: AttendanceDayLeave): AttendanceDay {
+  if (leave.portion !== 'full') return { ...day, leave }
+  return {
+    ...day,
+    leave,
+    status: 'on_leave',
+    expected: false,
+    lateMinutes: 0,
+    earlyOutMinutes: 0,
+    shortMinutes: 0,
+    flags:
+      day.eventCount > 0 ? [...new Set([...day.flags, 'clocked_on_leave' as const])] : day.flags,
+  }
+}
+
+/** One employee's day with any HR clock-out and approved leave applied. */
 export function employeeDayDetail(
   employeeId: string,
   date: string,
   today: string,
   hrOuts: HrClockOuts = new Map(),
+  leaveDays: LeaveDays = new Map(),
 ): AttendanceDayDetail {
   const detail = attendanceDayDetailFixture(date, today)
   const event = hrOuts.get(`${employeeId}:${date}`)
-  return event ? withHrClockOut(detail, event) : detail
+  const clocked = event ? withHrClockOut(detail, event) : detail
+  const leave = leaveDays.get(`${employeeId}:${date}`)
+  return leave ? { ...clocked, day: withLeave(clocked.day, leave) } : clocked
 }
 
-/** One employee's month with any HR clock-outs applied. */
+/** One employee's month with any HR clock-outs and approved leave applied. */
 export function employeeMonth(
   employeeId: string,
   month: string,
   today: string,
   hrOuts: HrClockOuts = new Map(),
+  leaveDays: LeaveDays = new Map(),
 ): AttendanceMonth {
-  const days = daysOf(month).map((date) => employeeDayDetail(employeeId, date, today, hrOuts).day)
+  const days = daysOf(month).map(
+    (date) => employeeDayDetail(employeeId, date, today, hrOuts, leaveDays).day,
+  )
   return { ...attendanceMonthFixture(month, today), summary: summaryOf(days, today), days }
 }

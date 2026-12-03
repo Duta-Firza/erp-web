@@ -17,7 +17,7 @@ import type {
   EmploymentType,
   WorkArrangement,
 } from '../../api/generated/model'
-import { employeeDayDetail, type HrClockOuts } from './attendance-days'
+import { employeeDayDetail, type HrClockOuts, type LeaveDays } from './attendance-days'
 
 export interface ReportFilters {
   from: string
@@ -110,12 +110,13 @@ export function dailyRowsFixture(
   filters: ReportFilters,
   today: string,
   hrOuts?: HrClockOuts,
+  leaveDays?: LeaveDays,
 ): AttendanceDailyRow[] {
   const rows: AttendanceDailyRow[] = []
   for (const employee of sorted(employees, filters)) {
     for (const date of datesOf(filters.from, filters.to)) {
       if (date > today || !activeOn(employee, date)) continue
-      const { day, events } = employeeDayDetail(employee.id, date, today, hrOuts)
+      const { day, events } = employeeDayDetail(employee.id, date, today, hrOuts, leaveDays)
       if (day.status === null || (filters.status && day.status !== filters.status)) continue
       const firstIn = events.find((event) => event.kind === 'in')
       const lastOut = events.findLast((event) => event.kind === 'out')
@@ -136,6 +137,7 @@ export function dailyRowsFixture(
         earlyOutMinutes: day.earlyOutMinutes,
         shortMinutes: day.shortMinutes,
         flags: day.flags,
+        leave: day.leave,
       })
     }
   }
@@ -148,9 +150,10 @@ export function recapRowsFixture(
   filters: ReportFilters,
   today: string,
   hrOuts?: HrClockOuts,
+  leaveDays?: LeaveDays,
 ): AttendanceRecapRow[] {
   const { status: _status, ...rest } = filters
-  const daily = dailyRowsFixture(employees, rest, today, hrOuts)
+  const daily = dailyRowsFixture(employees, rest, today, hrOuts, leaveDays)
   const events = eventRowsFixture(employees, rest, today, hrOuts)
   return sorted(employees, filters).flatMap((employee) => {
     const days = daily.filter((row) => row.employee.employeeId === employee.id)
@@ -162,10 +165,12 @@ export function recapRowsFixture(
       days.filter((row) => statuses.includes(row.status)).length
     const sum = (pick: (row: AttendanceDailyRow) => number) =>
       days.reduce((total, row) => total + pick(row), 0)
+    /** ATT-13: a day with half a day of leave counts 0.5 of an expected or absent day. */
+    const share = (row: AttendanceDailyRow) => (row.leave ? 0.5 : 1)
     return [
       {
         employee: reportEmployeeOf(employee),
-        expectedDays: days.filter((row) => row.expected).length,
+        expectedDays: sum((row) => (row.expected ? share(row) : 0)),
         presentDays: count(['present', 'open', 'incomplete']),
         lateDays: days.filter((row) => row.lateMinutes > 0).length,
         lateMinutes: sum((row) => row.lateMinutes),
@@ -173,10 +178,10 @@ export function recapRowsFixture(
         earlyOutMinutes: sum((row) => row.earlyOutMinutes),
         shortDays: days.filter((row) => row.shortMinutes > 0).length,
         shortMinutes: sum((row) => row.shortMinutes),
-        absentDays: count(['absent']),
+        absentDays: sum((row) => (row.status === 'absent' ? share(row) : 0)),
         incompleteDays: count(['incomplete']),
         holidayDays: count(['holiday']),
-        onLeaveDays: count(['on_leave']),
+        onLeaveDays: sum((row) => (row.leave ? (row.leave.portion === 'full' ? 1 : 0.5) : 0)),
         workedMinutes: sum((row) => row.workedMinutes),
         flaggedEvents: {
           outsideLocation: flagged('outside_location'),

@@ -5,7 +5,7 @@
  */
 
 /**
- * The count tiles: present (Hadir: present, open, incomplete), late, pending, absent, incomplete, off (holiday and day off).
+ * The count tiles: present (Hadir: present, open, incomplete), late, pending, absent, incomplete, off (holiday and day off), onLeave (Cuti: a full day of approved leave, ATT-13; never counted as pending, absent or off).
  */
 export type TeamFilter = typeof TeamFilter[keyof typeof TeamFilter];
 
@@ -17,4 +17,5 @@ export const TeamFilter = {
   absent: 'absent',
   incomplete: 'incomplete',
   off: 'off',
+  onLeave: 'onLeave',
 } as const;

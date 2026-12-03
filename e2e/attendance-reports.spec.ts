@@ -81,7 +81,9 @@ test('the events view shows places and flags, and a too-large export asks for le
       .getByRole('button', { name: 'CSV' })
       .click()
   await expect(
-    page.getByText('Ekspor lebih dari 100.000 baris. Pilih periode yang lebih pendek.'),
+    page.getByText(
+      'Ekspor ini berisi 123.456 baris, lebih dari batas 100.000 baris. Pilih periode yang lebih pendek.',
+    ),
   ).toBeVisible()
 })
 

@@ -11,7 +11,7 @@ import type {
   HrClockOutResult,
   WorkLocationList,
 } from '@/api/generated/model'
-import { ids } from '@/test/fixtures'
+import { ids, problem } from '@/test/fixtures'
 import { employeeDayDetail, hrClockOutEventFixture } from '@/test/fixtures/attendance-days'
 import {
   dailyRowsFixture,
@@ -23,7 +23,7 @@ import { departmentFixtures, departmentIds } from '@/test/fixtures/departments'
 import { dewiAccount, employeeFixtures } from '@/test/fixtures/employees'
 import { workLocationFixtures } from '@/test/fixtures/work-locations'
 import { setViewportWidth } from '@/test/media'
-import { problemResponse, signedInAs } from '@/test/msw/handlers'
+import { signedInAs } from '@/test/msw/handlers'
 import { server } from '@/test/msw/server'
 import { renderRoute } from '@/test/render'
 
@@ -215,7 +215,12 @@ describe('attendance reports (ATT-10)', () => {
     server.use(
       http.get('/api/v1/attendance/reports/:view/export', ({ request }) => {
         exported.push(new URL(request.url))
-        if (tooLarge) return problemResponse(422, 'EXPORT_TOO_LARGE')
+        if (tooLarge) {
+          return HttpResponse.json(
+            { ...problem(422, 'EXPORT_TOO_LARGE'), rowCount: 123456, maxRows: 100000 },
+            { status: 422, headers: { 'Content-Type': 'application/problem+json' } },
+          )
+        }
         return new HttpResponse('PK', {
           headers: {
             'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -244,7 +249,9 @@ describe('attendance reports (ATT-10)', () => {
       }),
     )
     expect(
-      await screen.findByText('Ekspor lebih dari 100.000 baris. Pilih periode yang lebih pendek.'),
+      await screen.findByText(
+        'Ekspor ini berisi 123.456 baris, lebih dari batas 100.000 baris. Pilih periode yang lebih pendek.',
+      ),
     ).toBeVisible()
   })
 

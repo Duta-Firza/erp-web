@@ -4,7 +4,6 @@ import { ListIcon, MapIcon, SearchIcon, UsersIcon } from 'lucide-react'
 import { useEffect, useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  useGetMyAttendanceToday,
   useGetTeamAttendance,
   useGetTeamAttendanceMap,
 } from '@/api/generated/endpoints/attendance/attendance'
@@ -17,7 +16,6 @@ import type {
   TeamAttendancePerson,
   TeamFilter,
   TeamScope,
-  Timezone,
 } from '@/api/generated/model'
 import { useActiveCompany } from '@/app/navigation'
 import { Avatar } from '@/components/avatar'
@@ -45,7 +43,7 @@ import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { cn } from '@/lib/utils'
 import { useCan } from '@/modules/iam/permissions'
-import { todayIn, useCompanyTimezone } from '@/modules/people/dates'
+import { todayIn } from '@/modules/people/dates'
 import { FlagBadges } from '../clock/event-row'
 import { formatCoordinates, teamPlace } from '../clock/place'
 import { formatTime } from '../dates'
@@ -77,18 +75,6 @@ export function lastTeamSearch(company: string): TeamAttendanceSearch {
   return lastSearches.get(company) ?? {}
 }
 
-/**
- * The timezone of the team's days: the company's, or for a manager who may not read the company,
- * their own attendance timezone (the Today card's, usually cached).
- */
-export function useTeamTimezone(): Timezone {
-  const company = useActiveCompany()
-  const can = useCan()
-  const readsCompany = Boolean(company && can('org.company.read', company.id))
-  const own = useGetMyAttendanceToday({ query: { enabled: !readsCompany, retry: false } })
-  return useCompanyTimezone(own.data?.timezone)
-}
-
 /** Whether the "Tim" sub-tab applies: the user has reports, or may read the company's records. */
 export function useShowsTeam(): boolean {
   const company = useActiveCompany()
@@ -113,8 +99,6 @@ export function TeamAttendancePage({ search, onSearchChange }: TeamAttendancePag
   const can = useCan()
   const isTablet = useMediaQuery(mediaQueries.md)
   const isDesktop = useMediaQuery(mediaQueries.lg)
-  const timezone = useTeamTimezone()
-  const today = todayIn(timezone)
   const searchId = useId()
   const departmentId = useId()
   const [text, setText] = useState(search.q ?? '')
@@ -143,6 +127,8 @@ export function TeamAttendancePage({ search, onSearchChange }: TeamAttendancePag
   }
   const attendance = useGetTeamAttendance(params, { query: { placeholderData: keepPreviousData } })
   const data = attendance.data
+  // Today in the timezone the API resolves the team's days and shows their times in.
+  const today = data ? todayIn(data.timezone) : undefined
   const scope = data?.scope ?? search.scope
   const showMap = isTablet || search.view === 'map'
   const map = useGetTeamAttendanceMap(
@@ -176,7 +162,7 @@ export function TeamAttendancePage({ search, onSearchChange }: TeamAttendancePag
         </div>
       }
     >
-      {people.length === 0 ? (
+      {!data || people.length === 0 ? (
         <EmptyState
           icon={search.status || search.q ? SearchIcon : UsersIcon}
           title={search.status || search.q ? t('team.noMatches') : t('team.empty')}
@@ -186,7 +172,8 @@ export function TeamAttendancePage({ search, onSearchChange }: TeamAttendancePag
         <TeamTable
           people={people}
           code={code}
-          date={data?.date ?? today}
+          date={data.date}
+          timezone={data.timezone}
           onImageError={refetchOnImageError(attendance)}
         />
       ) : (
@@ -196,7 +183,8 @@ export function TeamAttendancePage({ search, onSearchChange }: TeamAttendancePag
               key={person.employee.employeeId}
               person={person}
               code={code}
-              date={data?.date ?? today}
+              date={data.date}
+              timezone={data.timezone}
               onImageError={refetchOnImageError(attendance)}
             />
           ))}
@@ -212,7 +200,7 @@ export function TeamAttendancePage({ search, onSearchChange }: TeamAttendancePag
       <div className="flex flex-wrap items-end justify-between gap-3">
         <DaySwitcher
           label={t('team.dateLabel')}
-          day={search.date ?? data?.date}
+          day={data && (search.date ?? data.date)}
           max={today}
           onDayChange={(date) =>
             onSearchChange({ ...search, date: date === today ? undefined : date })
@@ -342,14 +330,15 @@ interface PersonProps {
   person: TeamAttendancePerson
   code: string
   date: string
+  /** The team response's timezone, which the times are shown in. */
+  timezone: string
   onImageError: () => void
 }
 
-/** "Masuk 08.02 · Pulang 17.05" in the place's timezone (the person's attendance timezone). */
-function useTimes() {
+/** "Masuk 08.02 · Pulang 17.05" in the team response's timezone. */
+function useTimes(timezone: string) {
   const { t, i18n } = useTranslation('attendance')
   const language = i18n.resolvedLanguage ?? 'id'
-  const timezone = useTeamTimezone()
   return (person: TeamAttendancePerson) =>
     [
       person.firstInAt && t('team.in', { time: formatTime(person.firstInAt, language, timezone) }),
@@ -359,10 +348,10 @@ function useTimes() {
       .join(' · ')
 }
 
-function PersonCard({ person, code, date, onImageError }: PersonProps) {
+function PersonCard({ person, code, date, timezone, onImageError }: PersonProps) {
   const { t, i18n } = useTranslation('attendance')
   const language = i18n.resolvedLanguage ?? 'id'
-  const times = useTimes()
+  const times = useTimes(timezone)
   const place = person.place ? teamPlace(t, person.place, person.flags, language) : undefined
   return (
     <li>
@@ -414,16 +403,17 @@ function TeamTable({
   people,
   code,
   date,
+  timezone,
   onImageError,
 }: {
   people: readonly TeamAttendancePerson[]
   code: string
   date: string
+  timezone: string
   onImageError: () => void
 }) {
   const { t, i18n } = useTranslation('attendance')
   const language = i18n.resolvedLanguage ?? 'id'
-  const timezone = useTeamTimezone()
   const time = (iso: string | null) => (iso ? formatTime(iso, language, timezone) : '—')
   return (
     <div className="overflow-hidden rounded-xl border bg-card">
@@ -499,18 +489,19 @@ interface TeamMapProps {
  */
 function TeamMap({ query, language }: TeamMapProps) {
   const { t } = useTranslation('attendance')
-  const timezone = useTeamTimezone()
   const data = query.data
   const markers = useMemo<MapMarker[]>(
     () =>
-      (data?.markers ?? []).map(({ employee, event }) => ({
-        id: event.id,
-        latitude: event.latitude,
-        longitude: event.longitude,
-        label: `${employee.fullName} · ${formatTime(event.occurredAt, language, timezone)} · ${t(`kinds.${event.kind}`)}`,
-        tone: event.flags.includes('outside_location') ? 'warning' : 'default',
-      })),
-    [data, language, timezone, t],
+      data
+        ? data.markers.map(({ employee, event }) => ({
+            id: event.id,
+            latitude: event.latitude,
+            longitude: event.longitude,
+            label: `${employee.fullName} · ${formatTime(event.occurredAt, language, data.timezone)} · ${t(`kinds.${event.kind}`)}`,
+            tone: event.flags.includes('outside_location') ? 'warning' : 'default',
+          }))
+        : [],
+    [data, language, t],
   )
   const circles = useMemo<MapCircle[]>(
     () =>
@@ -533,7 +524,7 @@ function TeamMap({ query, language }: TeamMapProps) {
               {data.markers.map(({ employee, event }) => (
                 <li key={event.id} className="flex min-w-0 gap-2">
                   <span className="shrink-0 tabular-nums">
-                    {formatTime(event.occurredAt, language, timezone)}
+                    {formatTime(event.occurredAt, language, data.timezone)}
                   </span>
                   <span className="min-w-0 truncate">
                     {employee.fullName} · {t(`kinds.${event.kind}`)}
@@ -554,7 +545,7 @@ function TeamMap({ query, language }: TeamMapProps) {
                 {data.withoutLocation.map(({ employee, event }) => (
                   <li key={event.id}>
                     <span className="tabular-nums">
-                      {formatTime(event.occurredAt, language, timezone)}
+                      {formatTime(event.occurredAt, language, data.timezone)}
                     </span>{' '}
                     · {employee.fullName} · {t(`kinds.${event.kind}`)}
                     <FlagList flags={event.flags} />

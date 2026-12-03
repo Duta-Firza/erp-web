@@ -315,7 +315,7 @@
     "DEVICE_TIME_INVALID": "The device clock is wrong. Check the phone's time settings.",
     "OFFLINE_EVENT_CONFLICT": "The clock-in and clock-out order does not fit the other events around that time.",
     "GEOCODING_UNAVAILABLE": "The address cannot be looked up right now. Type the address.",
-    "EXPORT_TOO_LARGE": "The export has more than 100,000 rows. Choose a shorter period.",
+    "EXPORT_TOO_LARGE": "The export is too large. Choose a shorter period.",
     "CLOCK_OUT_TIME_INVALID": "The clock-out must be after the clock-in, within the maximum shift length, before the next clock event and not in the future.",
     "DAY_NOT_INCOMPLETE": "That day is no longer incomplete. Reload to see the latest data."
   },

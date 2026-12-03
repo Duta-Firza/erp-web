@@ -28,13 +28,13 @@ export function isDay(value: string): boolean {
 
 /**
  * The active company's timezone (employment dates are company-local), Jakarta until it loads.
- * Only holders of `org.company.read` may read the company: others get `fallback`, without a
- * request that would be refused.
+ * Only holders of `org.company.read` may read the company: others get Jakarta, without a request
+ * that would be refused. Views for other people (the team, ATT-09) use their response's timezone.
  */
-export function useCompanyTimezone(fallback?: Timezone): Timezone {
+export function useCompanyTimezone(): Timezone {
   const active = useActiveCompany()
   const can = useCan()
   const readable = Boolean(active && can('org.company.read', active.id))
   const company = useGetCompany({ query: { enabled: readable } })
-  return company.data?.defaultTimezone ?? fallback ?? 'Asia/Jakarta'
+  return company.data?.defaultTimezone ?? 'Asia/Jakarta'
 }

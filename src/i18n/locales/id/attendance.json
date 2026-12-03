@@ -670,7 +670,8 @@
       "xlsx": "Excel (XLSX)",
       "csv": "CSV",
       "preparing": "Menyiapkan file…",
-      "done": "Laporan diunduh."
+      "done": "Laporan diunduh.",
+      "tooLarge": "Ekspor ini berisi {{rows}} baris, lebih dari batas {{max}} baris. Pilih periode yang lebih pendek."
     }
   }
 }

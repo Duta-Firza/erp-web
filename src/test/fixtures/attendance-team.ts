@@ -135,6 +135,7 @@ export function teamAttendanceFixture(
   return {
     date,
     scope,
+    timezone: 'Asia/Jakarta',
     counts: countsOf(all),
     people: all.filter(
       (person) =>
@@ -173,6 +174,7 @@ export function teamMapFixture(
   return {
     date,
     scope,
+    timezone: 'Asia/Jakarta',
     markers,
     withoutLocation: [],
     locations: (workLocationFixtures().get(ids.df) ?? []).map((location) => ({

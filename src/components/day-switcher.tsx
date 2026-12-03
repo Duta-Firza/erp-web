@@ -14,8 +14,11 @@ interface DaySwitcherProps {
   /** `YYYY-MM-DD`, or undefined while it is not known yet. */
   day: string | undefined
   onDayChange: (day: string) => void
-  /** The last day that can be shown, usually today; "Hari ini" jumps to it. */
-  max: string
+  /**
+   * The last day that can be shown, usually today; "Hari ini" jumps to it. Undefined while it is
+   * not known yet (it may depend on a response): the controls wait for it.
+   */
+  max: string | undefined
   label: string
   className?: string
 }
@@ -59,13 +62,13 @@ export function DaySwitcher({ day, onDayChange, max, label, className }: DaySwit
         type="button"
         variant="outline"
         size="icon"
-        disabled={!day || day >= max}
+        disabled={!day || !max || day >= max}
         onClick={() => day && onDayChange(shift(day, 1))}
       >
         <ChevronRightIcon aria-hidden="true" />
         <span className="sr-only">{t('daySwitcher.next')}</span>
       </Button>
-      {day && day < max && (
+      {day && max && day < max && (
         <Button type="button" variant="ghost" onClick={() => onDayChange(max)}>
           {t('daySwitcher.today')}
         </Button>

@@ -106,6 +106,18 @@ export const appRoutes: readonly AppRoute[] = [
     heading: 'Pengajuan',
     persona: 'dewi@example.test',
   },
+  {
+    name: 'leave-request-new',
+    path: '/df/leave/requests/new',
+    heading: 'Ajukan cuti',
+    persona: 'dewi@example.test',
+  },
+  {
+    name: 'leave-request',
+    path: '/df/leave/requests/01938000-0000-7000-8000-00000000b201',
+    heading: 'Cuti tahunan',
+    persona: 'dewi@example.test',
+  },
   { name: 'approvals', path: '/df/approvals', heading: 'Persetujuan' },
   {
     name: 'approvals-approver',

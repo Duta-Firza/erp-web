@@ -35,6 +35,7 @@ import type {
   PermissionCode,
   Position,
   RecomputeAttendanceDaysRequest,
+  SubmitLeaveRequest,
   UpdateCompanyRequest,
   UpdateCompanySettingsRequest,
   UpdateGroupSettingsRequest,
@@ -76,6 +77,11 @@ import { defaultHolidays, registerHolidays } from './mock-holidays'
 import { type MockImport, registerImports } from './mock-imports'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
 import { type MockLeaveState, registerLeave } from './mock-leave'
+import {
+  dewiApprovedLeave,
+  type MockLeaveRequest,
+  registerLeaveRequests,
+} from './mock-leave-requests'
 import { type MockNotificationState, registerNotifications } from './mock-notifications'
 import { registerPositions } from './mock-positions'
 import { registerReports } from './mock-reports'
@@ -278,6 +284,12 @@ export class MockApi {
     | undefined
   /** Leave types, policies and settings (LEV-01, LEV-02) by company ID. */
   leave = new Map<string, MockLeaveState>()
+  /** Leave requests (LEV-04, LEV-05) of every company: Dewi has an approved leave in DF. */
+  leaveRequests: MockLeaveRequest[] = [
+    { companyId: ids.df, userId: dewiAccount.user.id, detail: dewiApprovedLeave() },
+  ]
+  /** Answers a leave submission instead of the mock, for example with LEAVE_OVERLAP. */
+  leaveSubmitResponder: ((body: SubmitLeaveRequest) => MockResponse | undefined) | undefined
   /** Notifications, settings and push devices (PLT-04) by user ID. */
   notificationStates = new Map<string, MockNotificationState>()
   /** Whether the server has VAPID keys (PLT-04): false answers `enabled: false`. */
@@ -374,6 +386,7 @@ export class MockApi {
     registerNotifications(this)
     registerApprovals(this)
     registerLeave(this)
+    registerLeaveRequests(this)
   }
 
   /**

@@ -25,6 +25,11 @@ export const uploadRules: Record<FilePurpose, UploadRule> = {
   },
   // PPL-04: the bulk employee import, a company file.
   [FilePurpose.import]: { types: [XLSX, 'text/csv'], maxBytes: 5 * MB },
+  // LEV-04, ATT-12: a request's attachment (a doctor's note, a summons), a company file.
+  [FilePurpose.request_attachment]: {
+    types: ['application/pdf', 'image/png', 'image/jpeg'],
+    maxBytes: 10 * MB,
+  },
 }
 
 /** Types by file extension, for browsers that report a wrong or empty type. */

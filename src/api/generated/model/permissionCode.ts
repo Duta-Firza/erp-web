@@ -15,6 +15,7 @@ export const PermissionCode = {
   attendancenational_holidaymanage: 'attendance.national_holiday.manage',
   attendancepolicyread: 'attendance.policy.read',
   attendancepolicyupdate: 'attendance.policy.update',
+  attendancerecordread: 'attendance.record.read',
   attendanceschedulemanage: 'attendance.schedule.manage',
   attendancescheduleread: 'attendance.schedule.read',
   iamgroup_role_assignmentmanage: 'iam.group_role_assignment.manage',

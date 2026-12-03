@@ -1,20 +1,47 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { PageHeader } from '@/components/page-header'
+import { SubNav, type SubNavItem } from '@/components/sub-nav'
+import { useShowsTeam } from '@/modules/attendance/team/team-attendance-page'
 
-/** "Absensi" (ATT-08): the employee's own attendance; the team and reports join as sub-tabs. */
+/** "Absensi": my attendance (ATT-08), with the team (ATT-09) and reports as sub-tabs. */
 export const Route = createFileRoute('/_app/$company/attendance')({
   component: AttendanceLayout,
 })
 
 function AttendanceLayout() {
   const { t } = useTranslation()
+  const { t: ta } = useTranslation('attendance')
+  const { company } = Route.useParams()
+  const showsTeam = useShowsTeam()
+  const items: SubNavItem[] = [
+    {
+      id: 'mine',
+      label: ta('sections.mine'),
+      to: '/$company/attendance',
+      params: { company },
+      exact: true,
+    },
+    ...(showsTeam
+      ? [
+          {
+            id: 'team',
+            label: ta('sections.team'),
+            to: '/$company/attendance/team' as const,
+            params: { company },
+          },
+        ]
+      : []),
+  ]
   return (
     <>
       <PageHeader
         title={t('pages.attendance.title')}
-        description={t('pages.attendance.description')}
+        description={t(
+          showsTeam ? 'pages.attendance.descriptionTeam' : 'pages.attendance.description',
+        )}
       />
+      <SubNav label={ta('sections.label')} items={items} />
       <Outlet />
     </>
   )

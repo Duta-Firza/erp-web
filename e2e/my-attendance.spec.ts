@@ -65,6 +65,11 @@ test('opens a day with an outside clock event and its note', async ({ page }) =>
   ).toBeVisible()
   await expect(detail.getByText('Catatan: Kunjungan ke klien di Kuningan')).toBeVisible()
   await expect(detail.getByText('Di luar lokasi', { exact: true })).toBeVisible()
+  // ATT-05: the address under the place, with the provider attribution.
+  await expect(
+    detail.getByText('Jl. HR Rasuna Said, Kuningan Timur, Setiabudi, Jakarta Selatan'),
+  ).toBeVisible()
+  await expect(detail.getByText('Powered by Geoapify · © OpenStreetMap contributors')).toBeVisible()
   await expect(detail.getByRole('region', { name: 'Peta lokasi absen hari ini' })).toBeVisible()
   await expectNoHorizontalOverflow(page)
 

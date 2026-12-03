@@ -318,7 +318,7 @@
     },
     "what": "Lokasi Anda hanya pada saat absen masuk dan absen pulang, serta jenis perangkat yang dipakai. Lokasi Anda tidak dilacak di antara waktu absen.",
     "why": "Untuk mencatat kehadiran Anda dan mencocokkannya dengan lokasi kerja perusahaan.",
-    "who": "Anda sendiri, atasan Anda, dan tim HR perusahaan.",
+    "who": "Anda sendiri, atasan Anda, dan tim HR perusahaan. Alamat lokasi absen di luar lokasi kerja dicari melalui layanan peta pihak ketiga, tanpa nama atau identitas Anda.",
     "howLong_one": "Koordinat lokasi disimpan selama {{count}} hari, lalu dihapus. Status kehadiran harian tetap disimpan.",
     "howLong_other": "Koordinat lokasi disimpan selama {{count}} hari, lalu dihapus. Status kehadiran harian tetap disimpan.",
     "howLongUnknown": "Koordinat lokasi disimpan sesuai kebijakan perusahaan, lalu dihapus. Status kehadiran harian tetap disimpan.",
@@ -498,5 +498,54 @@
     "rejectedTitle_one": "{{count}} absen tidak terkirim",
     "rejectedTitle_other": "{{count}} absen tidak terkirim",
     "dismiss": "Tutup"
+  },
+  "sections": {
+    "label": "Bagian absensi",
+    "mine": "Saya",
+    "team": "Tim",
+    "reports": "Laporan"
+  },
+  "team": {
+    "noTeam": "Anda tidak memiliki bawahan dan tidak dapat melihat absensi perusahaan.",
+    "dateLabel": "Tanggal",
+    "scope": "Cakupan",
+    "scopes": {
+      "direct": "Langsung",
+      "all": "Semua bawahan",
+      "company": "Perusahaan"
+    },
+    "search": "Cari orang",
+    "searchPlaceholder": "Nama atau nomor pegawai",
+    "department": "Departemen",
+    "allDepartments": "Semua departemen",
+    "counts": "Jumlah per status",
+    "filters": {
+      "present": "Hadir",
+      "late": "Terlambat",
+      "pending": "Belum absen",
+      "absent": "Tidak hadir",
+      "incomplete": "Tidak lengkap",
+      "off": "Libur"
+    },
+    "view": "Tampilan",
+    "listView": "Daftar",
+    "mapView": "Peta",
+    "list": "Orang dalam cakupan",
+    "empty": "Tidak ada orang dalam cakupan ini.",
+    "noMatches": "Tidak ada orang yang cocok.",
+    "in": "Masuk {{time}}",
+    "out": "Pulang {{time}}",
+    "columns": {
+      "person": "Orang",
+      "status": "Status",
+      "in": "Masuk",
+      "out": "Pulang",
+      "place": "Tempat dan penanda"
+    },
+    "map": "Peta absen terakhir tim",
+    "onMap": "Orang di peta",
+    "withoutLocation": "Tanpa lokasi",
+    "back": "Kembali ke tim",
+    "notInScope": "Pegawai ini tidak ada dalam cakupan Anda."
   }
 }

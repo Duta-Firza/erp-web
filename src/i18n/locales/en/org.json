@@ -228,7 +228,10 @@
       "timezoneHint": "Sets the local date of clock-ins at this location.",
       "created": "{{name}} added.",
       "saved": "Changes to {{name}} saved.",
-      "codeInvalid": "Use 2–20 capital letters, digits or hyphens."
+      "codeInvalid": "Use 2–20 capital letters, digits or hyphens.",
+      "fillAddress": "Fill in the address from the pin",
+      "noAddressFound": "No address was found for this point. Type the address.",
+      "geocodingUnavailable": "The address cannot be looked up right now. Type the address."
     }
   },
   "departments": {

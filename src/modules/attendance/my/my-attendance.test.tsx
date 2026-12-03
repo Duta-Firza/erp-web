@@ -88,6 +88,13 @@ describe('My attendance', () => {
       within(sheet).getByText('Di luar lokasi kerja · 3,1 km dari Kantor Pusat Jakarta'),
     ).toBeVisible()
     expect(within(sheet).getByText('Catatan: Kunjungan ke klien di Kuningan')).toBeVisible()
+    // ATT-05: the address under the place label, with the provider's attribution.
+    expect(
+      within(sheet).getByText('Jl. HR Rasuna Said, Kuningan Timur, Setiabudi, Jakarta Selatan'),
+    ).toBeVisible()
+    expect(
+      within(sheet).getByText('Powered by Geoapify · © OpenStreetMap contributors'),
+    ).toBeVisible()
     expect(within(sheet).getByText('Di luar lokasi')).toBeVisible()
     expect(within(sheet).getByText('Jam kerja').nextSibling).toHaveTextContent('8 j 7 m')
   })

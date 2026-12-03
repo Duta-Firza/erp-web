@@ -228,7 +228,10 @@
       "timezoneHint": "Menentukan tanggal lokal absensi di lokasi ini.",
       "created": "{{name}} ditambahkan.",
       "saved": "Perubahan {{name}} disimpan.",
-      "codeInvalid": "Gunakan 2–20 huruf kapital, angka, atau tanda hubung."
+      "codeInvalid": "Gunakan 2–20 huruf kapital, angka, atau tanda hubung.",
+      "fillAddress": "Isi alamat dari pin",
+      "noAddressFound": "Tidak ada alamat yang ditemukan untuk titik ini. Ketik alamatnya.",
+      "geocodingUnavailable": "Alamat tidak dapat dicari otomatis saat ini. Ketik alamatnya."
     }
   },
   "departments": {

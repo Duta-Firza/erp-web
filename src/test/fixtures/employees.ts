@@ -28,6 +28,34 @@ export const personIds = {
   joko: '01938000-0000-7000-8000-000000000014',
 } as const
 
+/** Andi manages Siti (and, through her, Dewi) in DF, with no admin role (ATT-09). */
+export const andiAccount: MeResponse = {
+  user: {
+    id: personIds.andi,
+    email: 'andi@example.test',
+    fullName: 'Andi Wijaya',
+    locale: 'id',
+    avatarUrl: null,
+    phone: null,
+    showPhoneInDirectory: false,
+  },
+  defaultCompanyId: null,
+  groupRoles: [],
+  groupPermissions: [],
+  companies: [
+    {
+      id: ids.df,
+      code: 'DF',
+      displayName: 'Duta Firza',
+      brandColor: '#155dfc',
+      logoUrl: null,
+      status: 'active',
+      roles: ['employee'],
+      permissions: employeePermissions,
+    },
+  ],
+}
+
 /** Dewi only works for DF, with no role: ending her employment removes DF from her /me. */
 export const dewiAccount: MeResponse = {
   user: {

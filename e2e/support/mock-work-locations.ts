@@ -1,5 +1,7 @@
 import type {
   CreateWorkLocationRequest,
+  ReverseGeocodeRequest,
+  ReverseGeocodeResult,
   UpdateWorkLocationRequest,
   WorkLocation,
   WorkLocationList,
@@ -102,4 +104,17 @@ export function registerWorkLocations(api: MockApi): void {
       }),
     )
   }
+
+  // ATT-05: the dev provider is `none`, so the mock answers with a fixed address, or 503.
+  api.on('POST', '/api/v1/geocoding/reverse', (request) =>
+    api.requireTenant(request, 'org.work_location.manage', () => {
+      if (!api.geocodingAvailable) return problemResponse(503, 'GEOCODING_UNAVAILABLE')
+      const { latitude, longitude } = request.body as ReverseGeocodeRequest
+      const address =
+        latitude < -6 && latitude > -7 && longitude > 106 && longitude < 107
+          ? 'Jl. Jend. Sudirman No. 5, Karet Tengsin, Tanah Abang, Jakarta Pusat'
+          : null
+      return { json: { address } satisfies ReverseGeocodeResult }
+    }),
+  )
 }

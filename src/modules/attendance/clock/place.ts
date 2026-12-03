@@ -1,5 +1,10 @@
 import type { TFunction } from 'i18next'
-import type { AttendanceEvent } from '@/api/generated/model'
+import type {
+  AttendanceEvent,
+  AttendanceEventFlag,
+  TeamAttendancePersonPlace,
+} from '@/api/generated/model'
+import { formatLocale } from '@/lib/format'
 import { formatDistance, type GeoArea, type NearestArea } from '../geo'
 
 /*
@@ -40,4 +45,54 @@ export function fixPlace(
   return nearest.within
     ? t('clock.place.insideDistance', { name: nearest.area.name, distance })
     : t('clock.place.outside', { name: nearest.area.name, distance })
+}
+
+/** "-6,20880, 106,84560": coordinates with five decimals in the UI language's number format. */
+export function formatCoordinates(latitude: number, longitude: number, language: string): string {
+  const format = new Intl.NumberFormat(formatLocale(language), {
+    minimumFractionDigits: 5,
+    maximumFractionDigits: 5,
+    useGrouping: false,
+  })
+  return `${format.format(latitude)}, ${format.format(longitude)}`
+}
+
+/**
+ * Where an event outside every work location was (ATT-05): its geocoded address, or the
+ * coordinates while there is none. Undefined for events inside a location (its name says it) or
+ * without coordinates.
+ */
+export function eventAddress(event: AttendanceEvent, language: string): string | undefined {
+  if (event.withinLocation === true) return undefined
+  if (event.address) return event.address
+  return event.location
+    ? formatCoordinates(event.location.latitude, event.location.longitude, language)
+    : undefined
+}
+
+/**
+ * The place of a person's latest event in the team view (ATT-09), which carries no coordinates:
+ * the location's name and distance, "Di luar lokasi kerja" with the address, or "Tanpa lokasi".
+ */
+export function teamPlace(
+  t: TFunction<'attendance'>,
+  place: NonNullable<TeamAttendancePersonPlace>,
+  flags: readonly AttendanceEventFlag[],
+  language: string,
+): string {
+  if (flags.includes('no_location') && !place.nearestLocation) return t('clock.place.none')
+  const nearest = place.nearestLocation
+  let label: string
+  if (!nearest) label = t('clock.place.recorded')
+  else if (place.distanceM === null) {
+    label = place.withinLocation
+      ? t('clock.place.inside', { name: nearest.name })
+      : t('clock.place.outsideNoDistance')
+  } else {
+    const distance = formatDistance(place.distanceM, language)
+    label = place.withinLocation
+      ? t('clock.place.insideDistance', { name: nearest.name, distance })
+      : t('clock.place.outside', { name: nearest.name, distance })
+  }
+  return place.withinLocation !== true && place.address ? `${label} · ${place.address}` : label
 }

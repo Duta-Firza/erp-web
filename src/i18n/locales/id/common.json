@@ -71,6 +71,7 @@
     "attendance": {
       "title": "Absensi",
       "description": "Kehadiran dan riwayat absensi Anda.",
+      "descriptionTeam": "Kehadiran Anda dan tim Anda.",
       "comingSoon": "Riwayat absensi Anda akan tersedia di sini setelah fitur absensi diluncurkan."
     },
     "requests": {
@@ -312,7 +313,8 @@
     "OFFLINE_NOT_ALLOWED": "Perusahaan tidak menerima absen offline.",
     "OFFLINE_EVENT_TOO_OLD": "Absen offline sudah terlalu lama untuk dikirim.",
     "DEVICE_TIME_INVALID": "Jam perangkat tidak sesuai. Periksa pengaturan jam ponsel.",
-    "OFFLINE_EVENT_CONFLICT": "Urutan absen masuk dan pulang tidak sesuai dengan absen lain di sekitar waktu itu."
+    "OFFLINE_EVENT_CONFLICT": "Urutan absen masuk dan pulang tidak sesuai dengan absen lain di sekitar waktu itu.",
+    "GEOCODING_UNAVAILABLE": "Alamat tidak dapat dicari otomatis saat ini. Ketik alamatnya."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -404,5 +406,10 @@
   "monthSwitcher": {
     "previous": "Bulan sebelumnya",
     "next": "Bulan berikutnya"
+  },
+  "daySwitcher": {
+    "previous": "Hari sebelumnya",
+    "next": "Hari berikutnya",
+    "today": "Hari ini"
   }
 }

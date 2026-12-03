@@ -47,7 +47,7 @@ import {
   LowAccuracySheet,
   NoteSheet,
 } from './clock-sheets'
-import { ClockEventRow } from './event-row'
+import { ClockEventRow, GeocodingAttribution } from './event-row'
 import { fixPlace } from './place'
 import { serverOffsetMs, useServerNow } from './server-clock'
 import { useClock } from './use-clock'
@@ -338,6 +338,7 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
                 />
               ))}
             </ol>
+            <GeocodingAttribution events={combined.events} />
             {lastLocated?.location && (
               <div className="grid gap-2">
                 <Button

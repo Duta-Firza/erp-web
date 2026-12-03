@@ -55,6 +55,8 @@ import { Route as AppGroupCompaniesIndexRouteImport } from './routes/_app/group/
 import { Route as AppGroupCompaniesCompanyIdRouteImport } from './routes/_app/group/companies/$companyId'
 import { Route as AppGroupUsersIndexRouteImport } from './routes/_app/group/users/index'
 import { Route as AppGroupUsersUserIdRouteImport } from './routes/_app/group/users/$userId'
+import { Route as AppCompanyAttendanceTeamIndexRouteImport } from './routes/_app/$company/attendance/team/index'
+import { Route as AppCompanyAttendanceTeamEmployeeIdRouteImport } from './routes/_app/$company/attendance/team/$employeeId'
 import { Route as AppCompanyPeopleEmployeeIdIndexRouteImport } from './routes/_app/$company/people/$employeeId/index'
 import { Route as AppCompanyPeopleEmployeeIdEditRouteImport } from './routes/_app/$company/people/$employeeId/edit'
 import { Route as AppCompanySettingsSchedulesIndexRouteImport } from './routes/_app/$company/settings/schedules/index'
@@ -303,6 +305,18 @@ const AppGroupUsersUserIdRoute = AppGroupUsersUserIdRouteImport.update({
   path: '/users/$userId',
   getParentRoute: () => AppGroupRouteRoute,
 } as any)
+const AppCompanyAttendanceTeamIndexRoute =
+  AppCompanyAttendanceTeamIndexRouteImport.update({
+    id: '/team/',
+    path: '/team/',
+    getParentRoute: () => AppCompanyAttendanceRouteRoute,
+  } as any)
+const AppCompanyAttendanceTeamEmployeeIdRoute =
+  AppCompanyAttendanceTeamEmployeeIdRouteImport.update({
+    id: '/team/$employeeId',
+    path: '/team/$employeeId',
+    getParentRoute: () => AppCompanyAttendanceRouteRoute,
+  } as any)
 const AppCompanyPeopleEmployeeIdIndexRoute =
   AppCompanyPeopleEmployeeIdIndexRouteImport.update({
     id: '/people/$employeeId/',
@@ -374,8 +388,10 @@ export interface FileRoutesByFullPath {
   '/$company/people/': typeof AppCompanyPeopleIndexRoute
   '/group/companies/': typeof AppGroupCompaniesIndexRoute
   '/group/users/': typeof AppGroupUsersIndexRoute
+  '/$company/attendance/team/$employeeId': typeof AppCompanyAttendanceTeamEmployeeIdRoute
   '/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
   '/$company/settings/schedules/$scheduleId': typeof AppCompanySettingsSchedulesScheduleIdRoute
+  '/$company/attendance/team/': typeof AppCompanyAttendanceTeamIndexRoute
   '/$company/people/$employeeId/': typeof AppCompanyPeopleEmployeeIdIndexRoute
   '/$company/settings/schedules/': typeof AppCompanySettingsSchedulesIndexRoute
 }
@@ -421,8 +437,10 @@ export interface FileRoutesByTo {
   '/$company/people': typeof AppCompanyPeopleIndexRoute
   '/group/companies': typeof AppGroupCompaniesIndexRoute
   '/group/users': typeof AppGroupUsersIndexRoute
+  '/$company/attendance/team/$employeeId': typeof AppCompanyAttendanceTeamEmployeeIdRoute
   '/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
   '/$company/settings/schedules/$scheduleId': typeof AppCompanySettingsSchedulesScheduleIdRoute
+  '/$company/attendance/team': typeof AppCompanyAttendanceTeamIndexRoute
   '/$company/people/$employeeId': typeof AppCompanyPeopleEmployeeIdIndexRoute
   '/$company/settings/schedules': typeof AppCompanySettingsSchedulesIndexRoute
 }
@@ -474,8 +492,10 @@ export interface FileRoutesById {
   '/_app/$company/people/': typeof AppCompanyPeopleIndexRoute
   '/_app/group/companies/': typeof AppGroupCompaniesIndexRoute
   '/_app/group/users/': typeof AppGroupUsersIndexRoute
+  '/_app/$company/attendance/team/$employeeId': typeof AppCompanyAttendanceTeamEmployeeIdRoute
   '/_app/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
   '/_app/$company/settings/schedules/$scheduleId': typeof AppCompanySettingsSchedulesScheduleIdRoute
+  '/_app/$company/attendance/team/': typeof AppCompanyAttendanceTeamIndexRoute
   '/_app/$company/people/$employeeId/': typeof AppCompanyPeopleEmployeeIdIndexRoute
   '/_app/$company/settings/schedules/': typeof AppCompanySettingsSchedulesIndexRoute
 }
@@ -527,8 +547,10 @@ export interface FileRouteTypes {
     | '/$company/people/'
     | '/group/companies/'
     | '/group/users/'
+    | '/$company/attendance/team/$employeeId'
     | '/$company/people/$employeeId/edit'
     | '/$company/settings/schedules/$scheduleId'
+    | '/$company/attendance/team/'
     | '/$company/people/$employeeId/'
     | '/$company/settings/schedules/'
   fileRoutesByTo: FileRoutesByTo
@@ -574,8 +596,10 @@ export interface FileRouteTypes {
     | '/$company/people'
     | '/group/companies'
     | '/group/users'
+    | '/$company/attendance/team/$employeeId'
     | '/$company/people/$employeeId/edit'
     | '/$company/settings/schedules/$scheduleId'
+    | '/$company/attendance/team'
     | '/$company/people/$employeeId'
     | '/$company/settings/schedules'
   id:
@@ -626,8 +650,10 @@ export interface FileRouteTypes {
     | '/_app/$company/people/'
     | '/_app/group/companies/'
     | '/_app/group/users/'
+    | '/_app/$company/attendance/team/$employeeId'
     | '/_app/$company/people/$employeeId/edit'
     | '/_app/$company/settings/schedules/$scheduleId'
+    | '/_app/$company/attendance/team/'
     | '/_app/$company/people/$employeeId/'
     | '/_app/$company/settings/schedules/'
   fileRoutesById: FileRoutesById
@@ -964,6 +990,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGroupUsersUserIdRouteImport
       parentRoute: typeof AppGroupRouteRoute
     }
+    '/_app/$company/attendance/team/': {
+      id: '/_app/$company/attendance/team/'
+      path: '/team'
+      fullPath: '/$company/attendance/team/'
+      preLoaderRoute: typeof AppCompanyAttendanceTeamIndexRouteImport
+      parentRoute: typeof AppCompanyAttendanceRouteRoute
+    }
+    '/_app/$company/attendance/team/$employeeId': {
+      id: '/_app/$company/attendance/team/$employeeId'
+      path: '/team/$employeeId'
+      fullPath: '/$company/attendance/team/$employeeId'
+      preLoaderRoute: typeof AppCompanyAttendanceTeamEmployeeIdRouteImport
+      parentRoute: typeof AppCompanyAttendanceRouteRoute
+    }
     '/_app/$company/people/$employeeId/': {
       id: '/_app/$company/people/$employeeId/'
       path: '/people/$employeeId'
@@ -997,11 +1037,16 @@ declare module '@tanstack/react-router' {
 
 interface AppCompanyAttendanceRouteRouteChildren {
   AppCompanyAttendanceIndexRoute: typeof AppCompanyAttendanceIndexRoute
+  AppCompanyAttendanceTeamEmployeeIdRoute: typeof AppCompanyAttendanceTeamEmployeeIdRoute
+  AppCompanyAttendanceTeamIndexRoute: typeof AppCompanyAttendanceTeamIndexRoute
 }
 
 const AppCompanyAttendanceRouteRouteChildren: AppCompanyAttendanceRouteRouteChildren =
   {
     AppCompanyAttendanceIndexRoute: AppCompanyAttendanceIndexRoute,
+    AppCompanyAttendanceTeamEmployeeIdRoute:
+      AppCompanyAttendanceTeamEmployeeIdRoute,
+    AppCompanyAttendanceTeamIndexRoute: AppCompanyAttendanceTeamIndexRoute,
   }
 
 const AppCompanyAttendanceRouteRouteWithChildren =

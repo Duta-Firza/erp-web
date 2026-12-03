@@ -33,6 +33,7 @@ import { REASON_MAX, REASON_MIN } from '@/modules/approvals/detail/decision-shee
 import { invalidateApprovals } from '@/modules/approvals/use-approvals-summary'
 import { formatDay } from '@/modules/people/dates'
 import { formatDays, LeaveColorDot } from '../leave-parts'
+import { HrCancelSheet } from '../manage/hr-cancel-sheet'
 import { LeaveBackLink } from './leave-request-form'
 import { useLeaveDates } from './request-parts'
 
@@ -168,7 +169,7 @@ export function LeaveRequestPage({ requestId }: { requestId: string }) {
   const dates = useLeaveDates()
   const cancellationError = useCancellationError()
   const request = useGetLeaveRequest(requestId)
-  const [sheet, setSheet] = useState<'withdraw' | 'cancel' | 'withdrawCancellation'>()
+  const [sheet, setSheet] = useState<'withdraw' | 'cancel' | 'withdrawCancellation' | 'hrCancel'>()
   const [daysOpen, setDaysOpen] = useState(false)
   const [error, setError] = useState<string>()
   const [cancelKey] = useState(uuidv7)
@@ -400,7 +401,8 @@ export function LeaveRequestPage({ requestId }: { requestId: string }) {
 
             {(data.can.withdraw ||
               data.can.requestCancellation ||
-              data.can.withdrawCancellation) && (
+              data.can.withdrawCancellation ||
+              data.can.hrCancel) && (
               <StickyActionBar className="md:col-span-2">
                 {data.can.withdraw && (
                   <Button
@@ -435,8 +437,26 @@ export function LeaveRequestPage({ requestId }: { requestId: string }) {
                     {t('detail.withdrawCancellation')}
                   </Button>
                 )}
+                {data.can.hrCancel && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={!online}
+                    onClick={() => setSheet('hrCancel')}
+                  >
+                    {t('manage.hrCancel.button')}
+                  </Button>
+                )}
               </StickyActionBar>
             )}
+            <HrCancelSheet
+              open={sheet === 'hrCancel'}
+              onOpenChange={(next) => {
+                if (!next) setSheet(undefined)
+              }}
+              requestId={requestId}
+              employeeName={data.employee.fullName}
+            />
 
             <ConfirmSheet
               open={sheet === 'withdraw'}

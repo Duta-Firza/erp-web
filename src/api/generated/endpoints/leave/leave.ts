@@ -23,26 +23,47 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  CreateLeaveAdjustment,
+  CreateLeaveBulkGrant,
   CreateLeaveType,
+  ExportLeaveReportParams,
   GetEmployeeLeaveLedgerParams,
+  GetLeaveBalanceImportTemplateParams,
   GetLeaveCalendarParams,
   GetMyLeaveLedgerParams,
   GetMyLeaveUsageParams,
+  HrCancelLeaveRequest,
+  LeaveAdjustmentResult,
   LeaveAttachmentInput,
+  LeaveBalanceImport,
+  LeaveBalanceImportList,
+  LeaveBalanceImportRowList,
+  LeaveBalanceOverviewPage,
+  LeaveBulkGrantPreview,
+  LeaveBulkGrantPreviewInput,
+  LeaveBulkGrantResult,
   LeaveCalendar,
   LeaveCancellation,
   LeaveLedger,
+  LeaveLedgerListPage,
   LeavePolicyPatch,
   LeavePreview,
   LeavePreviewInput,
   LeaveReconciliationLatest,
   LeaveReconciliationStarted,
+  LeaveReportView,
   LeaveRequestDetail,
   LeaveRequestPage,
   LeaveSettings,
   LeaveType,
   LeaveTypeList,
   LeaveTypeTemplateList,
+  ListEmployeeLeaveBalancesParams,
+  ListLeaveBalanceImportRowsParams,
+  ListLeaveBalanceImportsParams,
+  ListLeaveBalancesParams,
+  ListLeaveLedgerParams,
+  ListLeaveRequestsParams,
   ListLeaveTypesParams,
   ListMyLeaveBalancesParams,
   ListMyLeaveRequestsParams,
@@ -50,8 +71,10 @@ import type {
   MyLeaveTypeList,
   MyLeaveUsage,
   Problem,
+  RecordLeaveRequest,
   RequestAttachmentUrl,
   RequestLeaveCancellation,
+  StartLeaveBalanceImportRequest,
   SubmitLeaveRequest,
   UpdateLeaveSettings,
   UpdateLeaveType
@@ -99,6 +122,825 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export const getListLeaveBalanceImportsUrl = (params?: ListLeaveBalanceImportsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave-balance-imports?${stringifiedParams}` : `/api/v1/leave-balance-imports`
+}
+
+/**
+ * Newest first.
+ * @summary List opening-balance imports
+ */
+export const listLeaveBalanceImports = async (params?: ListLeaveBalanceImportsParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveBalanceImportList> => {
+
+  return apiFetch<LeaveBalanceImportList>(getListLeaveBalanceImportsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListLeaveBalanceImportsQueryKey = (params?: ListLeaveBalanceImportsParams,) => {
+    return [
+    `/api/v1/leave-balance-imports`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListLeaveBalanceImportsQueryOptions = <TData = Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError = ErrorType<Problem>>(params?: ListLeaveBalanceImportsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListLeaveBalanceImportsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLeaveBalanceImports>>> = ({ signal }) => listLeaveBalanceImports(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListLeaveBalanceImportsQueryResult = NonNullable<Awaited<ReturnType<typeof listLeaveBalanceImports>>>
+export type ListLeaveBalanceImportsQueryError = ErrorType<Problem>
+
+
+/**
+ * Newest first.
+ * @summary List opening-balance imports
+ */
+export function useListLeaveBalanceImports<TData = Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListLeaveBalanceImportsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeaveBalanceImports>>,
+          TError,
+          Awaited<ReturnType<typeof listLeaveBalanceImports>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first.
+ * @summary List opening-balance imports
+ */
+export function useListLeaveBalanceImports<TData = Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError = ErrorType<Problem>>(
+ params?: ListLeaveBalanceImportsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeaveBalanceImports>>,
+          TError,
+          Awaited<ReturnType<typeof listLeaveBalanceImports>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first.
+ * @summary List opening-balance imports
+ */
+export function useListLeaveBalanceImports<TData = Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError = ErrorType<Problem>>(
+ params?: ListLeaveBalanceImportsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first.
+ * @summary List opening-balance imports
+ */
+export function useListLeaveBalanceImports<TData = Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError = ErrorType<Problem>>(
+ params?: ListLeaveBalanceImportsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImports>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListLeaveBalanceImportsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getStartLeaveBalanceImportUrl = () => {
+
+
+
+
+  return `/api/v1/leave-balance-imports`
+}
+
+/**
+ * Validates an uploaded `import` file in the background (`leave.imports.validate`). A validated import not confirmed yet is cancelled; a running one without progress for 30 minutes is failed with IMPORT_STALLED.
+ * @summary Start an opening-balance import
+ */
+export const startLeaveBalanceImport = async (startLeaveBalanceImportRequest: StartLeaveBalanceImportRequest, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveBalanceImport> => {
+
+  return apiFetch<LeaveBalanceImport>(getStartLeaveBalanceImportUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(startLeaveBalanceImportRequest)
+  }
+);}
+
+
+
+
+
+export const getStartLeaveBalanceImportMutationKey = () => ['startLeaveBalanceImport'] as const;
+
+export const getStartLeaveBalanceImportMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startLeaveBalanceImport>>, TError,StartLeaveBalanceImportMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof startLeaveBalanceImport>>, TError,StartLeaveBalanceImportMutationVariables, TContext> => {
+
+const mutationKey = getStartLeaveBalanceImportMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof startLeaveBalanceImport>>, StartLeaveBalanceImportMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  startLeaveBalanceImport(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type StartLeaveBalanceImportMutationResult = NonNullable<Awaited<ReturnType<typeof startLeaveBalanceImport>>>
+    export type StartLeaveBalanceImportMutationBody = StartLeaveBalanceImportRequest
+    export type StartLeaveBalanceImportMutationError = ErrorType<Problem>
+    export type StartLeaveBalanceImportMutationVariables = {data: StartLeaveBalanceImportRequest}
+
+    /**
+ * Validates an uploaded `import` file in the background (`leave.imports.validate`). A validated import not confirmed yet is cancelled; a running one without progress for 30 minutes is failed with IMPORT_STALLED.
+ * @summary Start an opening-balance import
+ */
+export const useStartLeaveBalanceImport = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startLeaveBalanceImport>>, TError,StartLeaveBalanceImportMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof startLeaveBalanceImport>>,
+        TError,
+        StartLeaveBalanceImportMutationVariables,
+        TContext
+      > => {
+      return useMutation(getStartLeaveBalanceImportMutationOptions(options), queryClient);
+    }
+    export const getGetLeaveBalanceImportTemplateUrl = (params?: GetLeaveBalanceImportTemplateParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave-balance-imports/template?${stringifiedParams}` : `/api/v1/leave-balance-imports/template`
+}
+
+/**
+ * XLSX: the "Saldo" sheet (header and an example row) and the "Petunjuk" sheet (rules, the leave start date and the tracked type codes). CSV: the header and the example row (UTF-8 with a BOM). Columns: nomor_pegawai, kode_cuti, saldo, saldo_terbawa, terbawa_berlaku_sampai, catatan.
+ * @summary Download the opening-balance template
+ */
+export const getLeaveBalanceImportTemplate = async (params?: GetLeaveBalanceImportTemplateParams, options?: Parameters<typeof apiFetch>[1]): Promise<Blob> => {
+
+  return apiFetch<Blob>(getGetLeaveBalanceImportTemplateUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLeaveBalanceImportTemplateQueryKey = (params?: GetLeaveBalanceImportTemplateParams,) => {
+    return [
+    `/api/v1/leave-balance-imports/template`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetLeaveBalanceImportTemplateQueryOptions = <TData = Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError = ErrorType<Problem>>(params?: GetLeaveBalanceImportTemplateParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLeaveBalanceImportTemplateQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>> = ({ signal }) => getLeaveBalanceImportTemplate(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetLeaveBalanceImportTemplateQueryResult = NonNullable<Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>>
+export type GetLeaveBalanceImportTemplateQueryError = ErrorType<Problem>
+
+
+/**
+ * XLSX: the "Saldo" sheet (header and an example row) and the "Petunjuk" sheet (rules, the leave start date and the tracked type codes). CSV: the header and the example row (UTF-8 with a BOM). Columns: nomor_pegawai, kode_cuti, saldo, saldo_terbawa, terbawa_berlaku_sampai, catatan.
+ * @summary Download the opening-balance template
+ */
+export function useGetLeaveBalanceImportTemplate<TData = Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError = ErrorType<Problem>>(
+ params: undefined |  GetLeaveBalanceImportTemplateParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * XLSX: the "Saldo" sheet (header and an example row) and the "Petunjuk" sheet (rules, the leave start date and the tracked type codes). CSV: the header and the example row (UTF-8 with a BOM). Columns: nomor_pegawai, kode_cuti, saldo, saldo_terbawa, terbawa_berlaku_sampai, catatan.
+ * @summary Download the opening-balance template
+ */
+export function useGetLeaveBalanceImportTemplate<TData = Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError = ErrorType<Problem>>(
+ params?: GetLeaveBalanceImportTemplateParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * XLSX: the "Saldo" sheet (header and an example row) and the "Petunjuk" sheet (rules, the leave start date and the tracked type codes). CSV: the header and the example row (UTF-8 with a BOM). Columns: nomor_pegawai, kode_cuti, saldo, saldo_terbawa, terbawa_berlaku_sampai, catatan.
+ * @summary Download the opening-balance template
+ */
+export function useGetLeaveBalanceImportTemplate<TData = Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError = ErrorType<Problem>>(
+ params?: GetLeaveBalanceImportTemplateParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * XLSX: the "Saldo" sheet (header and an example row) and the "Petunjuk" sheet (rules, the leave start date and the tracked type codes). CSV: the header and the example row (UTF-8 with a BOM). Columns: nomor_pegawai, kode_cuti, saldo, saldo_terbawa, terbawa_berlaku_sampai, catatan.
+ * @summary Download the opening-balance template
+ */
+export function useGetLeaveBalanceImportTemplate<TData = Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError = ErrorType<Problem>>(
+ params?: GetLeaveBalanceImportTemplateParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportTemplate>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetLeaveBalanceImportTemplateQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetLeaveBalanceImportUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-balance-imports/${id}`
+}
+
+/**
+ * Status, counts and progress. A running import without progress for 30 minutes is failed with IMPORT_STALLED.
+ * @summary Get an opening-balance import
+ */
+export const getLeaveBalanceImport = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveBalanceImport> => {
+
+  return apiFetch<LeaveBalanceImport>(getGetLeaveBalanceImportUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLeaveBalanceImportQueryKey = (id: string,) => {
+    return [
+    `/api/v1/leave-balance-imports/${id}`
+    ] as const;
+    }
+
+
+export const getGetLeaveBalanceImportQueryOptions = <TData = Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLeaveBalanceImportQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeaveBalanceImport>>> = ({ signal }) => getLeaveBalanceImport(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetLeaveBalanceImportQueryResult = NonNullable<Awaited<ReturnType<typeof getLeaveBalanceImport>>>
+export type GetLeaveBalanceImportQueryError = ErrorType<Problem>
+
+
+/**
+ * Status, counts and progress. A running import without progress for 30 minutes is failed with IMPORT_STALLED.
+ * @summary Get an opening-balance import
+ */
+export function useGetLeaveBalanceImport<TData = Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveBalanceImport>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveBalanceImport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Status, counts and progress. A running import without progress for 30 minutes is failed with IMPORT_STALLED.
+ * @summary Get an opening-balance import
+ */
+export function useGetLeaveBalanceImport<TData = Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveBalanceImport>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveBalanceImport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Status, counts and progress. A running import without progress for 30 minutes is failed with IMPORT_STALLED.
+ * @summary Get an opening-balance import
+ */
+export function useGetLeaveBalanceImport<TData = Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Status, counts and progress. A running import without progress for 30 minutes is failed with IMPORT_STALLED.
+ * @summary Get an opening-balance import
+ */
+export function useGetLeaveBalanceImport<TData = Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetLeaveBalanceImportQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getCancelLeaveBalanceImportUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-balance-imports/${id}/cancel`
+}
+
+/**
+ * Before it is confirmed: while validating or validated.
+ * @summary Cancel an opening-balance import
+ */
+export const cancelLeaveBalanceImport = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveBalanceImport> => {
+
+  return apiFetch<LeaveBalanceImport>(getCancelLeaveBalanceImportUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getCancelLeaveBalanceImportMutationKey = () => ['cancelLeaveBalanceImport'] as const;
+
+export const getCancelLeaveBalanceImportMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelLeaveBalanceImport>>, TError,CancelLeaveBalanceImportMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof cancelLeaveBalanceImport>>, TError,CancelLeaveBalanceImportMutationVariables, TContext> => {
+
+const mutationKey = getCancelLeaveBalanceImportMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancelLeaveBalanceImport>>, CancelLeaveBalanceImportMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  cancelLeaveBalanceImport(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CancelLeaveBalanceImportMutationResult = NonNullable<Awaited<ReturnType<typeof cancelLeaveBalanceImport>>>
+
+    export type CancelLeaveBalanceImportMutationError = ErrorType<Problem>
+    export type CancelLeaveBalanceImportMutationVariables = {id: string}
+
+    /**
+ * Before it is confirmed: while validating or validated.
+ * @summary Cancel an opening-balance import
+ */
+export const useCancelLeaveBalanceImport = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelLeaveBalanceImport>>, TError,CancelLeaveBalanceImportMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof cancelLeaveBalanceImport>>,
+        TError,
+        CancelLeaveBalanceImportMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCancelLeaveBalanceImportMutationOptions(options), queryClient);
+    }
+    export const getConfirmLeaveBalanceImportUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-balance-imports/${id}/confirm`
+}
+
+/**
+ * Writes the valid rows in the background (`leave.imports.commit`): an `opening_balance` adjustment and a carry-over per row, in the leave year of the leave start date.
+ * @summary Confirm an opening-balance import
+ */
+export const confirmLeaveBalanceImport = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveBalanceImport> => {
+
+  return apiFetch<LeaveBalanceImport>(getConfirmLeaveBalanceImportUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getConfirmLeaveBalanceImportMutationKey = () => ['confirmLeaveBalanceImport'] as const;
+
+export const getConfirmLeaveBalanceImportMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmLeaveBalanceImport>>, TError,ConfirmLeaveBalanceImportMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof confirmLeaveBalanceImport>>, TError,ConfirmLeaveBalanceImportMutationVariables, TContext> => {
+
+const mutationKey = getConfirmLeaveBalanceImportMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof confirmLeaveBalanceImport>>, ConfirmLeaveBalanceImportMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  confirmLeaveBalanceImport(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConfirmLeaveBalanceImportMutationResult = NonNullable<Awaited<ReturnType<typeof confirmLeaveBalanceImport>>>
+
+    export type ConfirmLeaveBalanceImportMutationError = ErrorType<Problem>
+    export type ConfirmLeaveBalanceImportMutationVariables = {id: string}
+
+    /**
+ * Writes the valid rows in the background (`leave.imports.commit`): an `opening_balance` adjustment and a carry-over per row, in the leave year of the leave start date.
+ * @summary Confirm an opening-balance import
+ */
+export const useConfirmLeaveBalanceImport = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmLeaveBalanceImport>>, TError,ConfirmLeaveBalanceImportMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof confirmLeaveBalanceImport>>,
+        TError,
+        ConfirmLeaveBalanceImportMutationVariables,
+        TContext
+      > => {
+      return useMutation(getConfirmLeaveBalanceImportMutationOptions(options), queryClient);
+    }
+    export const getGetLeaveBalanceImportErrorReportUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-balance-imports/${id}/error-report`
+}
+
+/**
+ * UTF-8 CSV with a BOM: the original columns plus `kesalahan` for the invalid and skipped rows, in the language of the caller (`users.locale`). Cells that look like formulas are prefixed with an apostrophe.
+ * @summary Download the opening-balance error report
+ */
+export const getLeaveBalanceImportErrorReport = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<Blob> => {
+
+  return apiFetch<Blob>(getGetLeaveBalanceImportErrorReportUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLeaveBalanceImportErrorReportQueryKey = (id: string,) => {
+    return [
+    `/api/v1/leave-balance-imports/${id}/error-report`
+    ] as const;
+    }
+
+
+export const getGetLeaveBalanceImportErrorReportQueryOptions = <TData = Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLeaveBalanceImportErrorReportQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>> = ({ signal }) => getLeaveBalanceImportErrorReport(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetLeaveBalanceImportErrorReportQueryResult = NonNullable<Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>>
+export type GetLeaveBalanceImportErrorReportQueryError = ErrorType<Problem>
+
+
+/**
+ * UTF-8 CSV with a BOM: the original columns plus `kesalahan` for the invalid and skipped rows, in the language of the caller (`users.locale`). Cells that look like formulas are prefixed with an apostrophe.
+ * @summary Download the opening-balance error report
+ */
+export function useGetLeaveBalanceImportErrorReport<TData = Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * UTF-8 CSV with a BOM: the original columns plus `kesalahan` for the invalid and skipped rows, in the language of the caller (`users.locale`). Cells that look like formulas are prefixed with an apostrophe.
+ * @summary Download the opening-balance error report
+ */
+export function useGetLeaveBalanceImportErrorReport<TData = Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * UTF-8 CSV with a BOM: the original columns plus `kesalahan` for the invalid and skipped rows, in the language of the caller (`users.locale`). Cells that look like formulas are prefixed with an apostrophe.
+ * @summary Download the opening-balance error report
+ */
+export function useGetLeaveBalanceImportErrorReport<TData = Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * UTF-8 CSV with a BOM: the original columns plus `kesalahan` for the invalid and skipped rows, in the language of the caller (`users.locale`). Cells that look like formulas are prefixed with an apostrophe.
+ * @summary Download the opening-balance error report
+ */
+export function useGetLeaveBalanceImportErrorReport<TData = Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveBalanceImportErrorReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetLeaveBalanceImportErrorReportQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListLeaveBalanceImportRowsUrl = (id: string,
+    params?: ListLeaveBalanceImportRowsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave-balance-imports/${id}/rows?${stringifiedParams}` : `/api/v1/leave-balance-imports/${id}/rows`
+}
+
+/**
+ * In file order.
+ * @summary List the rows of an opening-balance import
+ */
+export const listLeaveBalanceImportRows = async (id: string,
+    params?: ListLeaveBalanceImportRowsParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveBalanceImportRowList> => {
+
+  return apiFetch<LeaveBalanceImportRowList>(getListLeaveBalanceImportRowsUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListLeaveBalanceImportRowsQueryKey = (id: string,
+    params?: ListLeaveBalanceImportRowsParams,) => {
+    return [
+    `/api/v1/leave-balance-imports/${id}/rows`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListLeaveBalanceImportRowsQueryOptions = <TData = Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError = ErrorType<Problem>>(id: string,
+    params?: ListLeaveBalanceImportRowsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListLeaveBalanceImportRowsQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLeaveBalanceImportRows>>> = ({ signal }) => listLeaveBalanceImportRows(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListLeaveBalanceImportRowsQueryResult = NonNullable<Awaited<ReturnType<typeof listLeaveBalanceImportRows>>>
+export type ListLeaveBalanceImportRowsQueryError = ErrorType<Problem>
+
+
+/**
+ * In file order.
+ * @summary List the rows of an opening-balance import
+ */
+export function useListLeaveBalanceImportRows<TData = Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: undefined |  ListLeaveBalanceImportRowsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeaveBalanceImportRows>>,
+          TError,
+          Awaited<ReturnType<typeof listLeaveBalanceImportRows>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * In file order.
+ * @summary List the rows of an opening-balance import
+ */
+export function useListLeaveBalanceImportRows<TData = Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListLeaveBalanceImportRowsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeaveBalanceImportRows>>,
+          TError,
+          Awaited<ReturnType<typeof listLeaveBalanceImportRows>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * In file order.
+ * @summary List the rows of an opening-balance import
+ */
+export function useListLeaveBalanceImportRows<TData = Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListLeaveBalanceImportRowsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * In file order.
+ * @summary List the rows of an opening-balance import
+ */
+export function useListLeaveBalanceImportRows<TData = Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListLeaveBalanceImportRowsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalanceImportRows>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListLeaveBalanceImportRowsQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
 
 export const getWithdrawLeaveCancellationUrl = (id: string,) => {
 
@@ -175,7 +1017,127 @@ export const useWithdrawLeaveCancellation = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getWithdrawLeaveCancellationMutationOptions(options), queryClient);
     }
-    export const getSubmitLeaveRequestUrl = () => {
+    export const getListLeaveRequestsUrl = (params: ListLeaveRequestsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave-requests?${stringifiedParams}` : `/api/v1/leave-requests`
+}
+
+/**
+ * "Pengajuan" (LEV-08): every request overlapping the period (at most 12 months), newest first, HR-recorded leave included (`origin: hr`). Rows open `GET /leave-requests/{id}`.
+ * @summary The leave requests of the company
+ */
+export const listLeaveRequests = async (params: ListLeaveRequestsParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveRequestPage> => {
+
+  return apiFetch<LeaveRequestPage>(getListLeaveRequestsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListLeaveRequestsQueryKey = (params?: ListLeaveRequestsParams,) => {
+    return [
+    `/api/v1/leave-requests`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListLeaveRequestsQueryOptions = <TData = Awaited<ReturnType<typeof listLeaveRequests>>, TError = ErrorType<Problem>>(params: ListLeaveRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveRequests>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListLeaveRequestsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLeaveRequests>>> = ({ signal }) => listLeaveRequests(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLeaveRequests>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListLeaveRequestsQueryResult = NonNullable<Awaited<ReturnType<typeof listLeaveRequests>>>
+export type ListLeaveRequestsQueryError = ErrorType<Problem>
+
+
+/**
+ * "Pengajuan" (LEV-08): every request overlapping the period (at most 12 months), newest first, HR-recorded leave included (`origin: hr`). Rows open `GET /leave-requests/{id}`.
+ * @summary The leave requests of the company
+ */
+export function useListLeaveRequests<TData = Awaited<ReturnType<typeof listLeaveRequests>>, TError = ErrorType<Problem>>(
+ params: ListLeaveRequestsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveRequests>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeaveRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listLeaveRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * "Pengajuan" (LEV-08): every request overlapping the period (at most 12 months), newest first, HR-recorded leave included (`origin: hr`). Rows open `GET /leave-requests/{id}`.
+ * @summary The leave requests of the company
+ */
+export function useListLeaveRequests<TData = Awaited<ReturnType<typeof listLeaveRequests>>, TError = ErrorType<Problem>>(
+ params: ListLeaveRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveRequests>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeaveRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listLeaveRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * "Pengajuan" (LEV-08): every request overlapping the period (at most 12 months), newest first, HR-recorded leave included (`origin: hr`). Rows open `GET /leave-requests/{id}`.
+ * @summary The leave requests of the company
+ */
+export function useListLeaveRequests<TData = Awaited<ReturnType<typeof listLeaveRequests>>, TError = ErrorType<Problem>>(
+ params: ListLeaveRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveRequests>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * "Pengajuan" (LEV-08): every request overlapping the period (at most 12 months), newest first, HR-recorded leave included (`origin: hr`). Rows open `GET /leave-requests/{id}`.
+ * @summary The leave requests of the company
+ */
+export function useListLeaveRequests<TData = Awaited<ReturnType<typeof listLeaveRequests>>, TError = ErrorType<Problem>>(
+ params: ListLeaveRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveRequests>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListLeaveRequestsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getSubmitLeaveRequestUrl = () => {
 
 
 
@@ -702,6 +1664,82 @@ export const useRequestLeaveCancellation = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getRequestLeaveCancellationMutationOptions(options), queryClient);
+    }
+    export const getHrCancelLeaveRequestUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave-requests/${id}/hr-cancel`
+}
+
+/**
+ * "Batalkan cuti" (LEV-08): a pending request is cancelled through the approval engine (the HR user, reason admin); an approved one directly, after its pending cancellation is cancelled: a full reversal, inactive days and `cancelKind: hr`. The employee gets `leave.request.cancelled_by_hr`.
+ * @summary Cancel a leave request as HR
+ */
+export const hrCancelLeaveRequest = async (id: string,
+    hrCancelLeaveRequestBody: HrCancelLeaveRequest, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveRequestDetail> => {
+
+  return apiFetch<LeaveRequestDetail>(getHrCancelLeaveRequestUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(hrCancelLeaveRequestBody)
+  }
+);}
+
+
+
+
+
+export const getHrCancelLeaveRequestMutationKey = () => ['hrCancelLeaveRequest'] as const;
+
+export const getHrCancelLeaveRequestMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof hrCancelLeaveRequest>>, TError,HrCancelLeaveRequestMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof hrCancelLeaveRequest>>, TError,HrCancelLeaveRequestMutationVariables, TContext> => {
+
+const mutationKey = getHrCancelLeaveRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof hrCancelLeaveRequest>>, HrCancelLeaveRequestMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  hrCancelLeaveRequest(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type HrCancelLeaveRequestMutationResult = NonNullable<Awaited<ReturnType<typeof hrCancelLeaveRequest>>>
+    export type HrCancelLeaveRequestMutationBody = HrCancelLeaveRequest
+    export type HrCancelLeaveRequestMutationError = ErrorType<Problem>
+    export type HrCancelLeaveRequestMutationVariables = {id: string;data: HrCancelLeaveRequest}
+
+    /**
+ * "Batalkan cuti" (LEV-08): a pending request is cancelled through the approval engine (the HR user, reason admin); an approved one directly, after its pending cancellation is cancelled: a full reversal, inactive days and `cancelKind: hr`. The employee gets `leave.request.cancelled_by_hr`.
+ * @summary Cancel a leave request as HR
+ */
+export const useHrCancelLeaveRequest = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof hrCancelLeaveRequest>>, TError,HrCancelLeaveRequestMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof hrCancelLeaveRequest>>,
+        TError,
+        HrCancelLeaveRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getHrCancelLeaveRequestMutationOptions(options), queryClient);
     }
     export const getWithdrawLeaveRequestUrl = (id: string,) => {
 
@@ -1764,6 +2802,276 @@ export const useRestoreLeaveType = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRestoreLeaveTypeMutationOptions(options), queryClient);
     }
+    export const getListLeaveBalancesUrl = (params?: ListLeaveBalancesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave/balances?${stringifiedParams}` : `/api/v1/leave/balances`
+}
+
+/**
+ * "Saldo": one row per employment for one tracked type and leave year, by name, with the LEV-06 numbers. Lists the employments of the status (active by default) whose employment type is eligible for the type or that have rows of it. An ended employment shows the leave year of its end date (`final`: "Saldo akhir").
+ * @summary The leave balance overview
+ */
+export const listLeaveBalances = async (params?: ListLeaveBalancesParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveBalanceOverviewPage> => {
+
+  return apiFetch<LeaveBalanceOverviewPage>(getListLeaveBalancesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListLeaveBalancesQueryKey = (params?: ListLeaveBalancesParams,) => {
+    return [
+    `/api/v1/leave/balances`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListLeaveBalancesQueryOptions = <TData = Awaited<ReturnType<typeof listLeaveBalances>>, TError = ErrorType<Problem>>(params?: ListLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalances>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListLeaveBalancesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLeaveBalances>>> = ({ signal }) => listLeaveBalances(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalances>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListLeaveBalancesQueryResult = NonNullable<Awaited<ReturnType<typeof listLeaveBalances>>>
+export type ListLeaveBalancesQueryError = ErrorType<Problem>
+
+
+/**
+ * "Saldo": one row per employment for one tracked type and leave year, by name, with the LEV-06 numbers. Lists the employments of the status (active by default) whose employment type is eligible for the type or that have rows of it. An ended employment shows the leave year of its end date (`final`: "Saldo akhir").
+ * @summary The leave balance overview
+ */
+export function useListLeaveBalances<TData = Awaited<ReturnType<typeof listLeaveBalances>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListLeaveBalancesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalances>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeaveBalances>>,
+          TError,
+          Awaited<ReturnType<typeof listLeaveBalances>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * "Saldo": one row per employment for one tracked type and leave year, by name, with the LEV-06 numbers. Lists the employments of the status (active by default) whose employment type is eligible for the type or that have rows of it. An ended employment shows the leave year of its end date (`final`: "Saldo akhir").
+ * @summary The leave balance overview
+ */
+export function useListLeaveBalances<TData = Awaited<ReturnType<typeof listLeaveBalances>>, TError = ErrorType<Problem>>(
+ params?: ListLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalances>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeaveBalances>>,
+          TError,
+          Awaited<ReturnType<typeof listLeaveBalances>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * "Saldo": one row per employment for one tracked type and leave year, by name, with the LEV-06 numbers. Lists the employments of the status (active by default) whose employment type is eligible for the type or that have rows of it. An ended employment shows the leave year of its end date (`final`: "Saldo akhir").
+ * @summary The leave balance overview
+ */
+export function useListLeaveBalances<TData = Awaited<ReturnType<typeof listLeaveBalances>>, TError = ErrorType<Problem>>(
+ params?: ListLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalances>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * "Saldo": one row per employment for one tracked type and leave year, by name, with the LEV-06 numbers. Lists the employments of the status (active by default) whose employment type is eligible for the type or that have rows of it. An ended employment shows the leave year of its end date (`final`: "Saldo akhir").
+ * @summary The leave balance overview
+ */
+export function useListLeaveBalances<TData = Awaited<ReturnType<typeof listLeaveBalances>>, TError = ErrorType<Problem>>(
+ params?: ListLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveBalances>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListLeaveBalancesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getCreateLeaveBulkGrantUrl = () => {
+
+
+
+
+  return `/api/v1/leave/bulk-grants`
+}
+
+/**
+ * In one transaction: policy mode writes the accrual tick’s own grants (the tick never writes them again) and notifies nobody; fixed mode writes `extra_grant` adjustments and `leave.balance.adjusted` in the app only. The same key and payload answers 200.
+ * @summary Grant leave in bulk
+ */
+export const createLeaveBulkGrant = async (createLeaveBulkGrantBody: CreateLeaveBulkGrant, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveBulkGrantResult> => {
+
+  return apiFetch<LeaveBulkGrantResult>(getCreateLeaveBulkGrantUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createLeaveBulkGrantBody)
+  }
+);}
+
+
+
+
+
+export const getCreateLeaveBulkGrantMutationKey = () => ['createLeaveBulkGrant'] as const;
+
+export const getCreateLeaveBulkGrantMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createLeaveBulkGrant>>, TError,CreateLeaveBulkGrantMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createLeaveBulkGrant>>, TError,CreateLeaveBulkGrantMutationVariables, TContext> => {
+
+const mutationKey = getCreateLeaveBulkGrantMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createLeaveBulkGrant>>, CreateLeaveBulkGrantMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createLeaveBulkGrant(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateLeaveBulkGrantMutationResult = NonNullable<Awaited<ReturnType<typeof createLeaveBulkGrant>>>
+    export type CreateLeaveBulkGrantMutationBody = CreateLeaveBulkGrant
+    export type CreateLeaveBulkGrantMutationError = ErrorType<Problem>
+    export type CreateLeaveBulkGrantMutationVariables = {data: CreateLeaveBulkGrant}
+
+    /**
+ * In one transaction: policy mode writes the accrual tick’s own grants (the tick never writes them again) and notifies nobody; fixed mode writes `extra_grant` adjustments and `leave.balance.adjusted` in the app only. The same key and payload answers 200.
+ * @summary Grant leave in bulk
+ */
+export const useCreateLeaveBulkGrant = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createLeaveBulkGrant>>, TError,CreateLeaveBulkGrantMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createLeaveBulkGrant>>,
+        TError,
+        CreateLeaveBulkGrantMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateLeaveBulkGrantMutationOptions(options), queryClient);
+    }
+    export const getPreviewLeaveBulkGrantUrl = () => {
+
+
+
+
+  return `/api/v1/leave/bulk-grants/preview`
+}
+
+/**
+ * Each selected employee (the picker, a department’s active employees, or every active one; at most 1,000) with their days or a skip reason, by name.
+ * @summary Preview a bulk grant
+ */
+export const previewLeaveBulkGrant = async (leaveBulkGrantPreviewInput: LeaveBulkGrantPreviewInput, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveBulkGrantPreview> => {
+
+  return apiFetch<LeaveBulkGrantPreview>(getPreviewLeaveBulkGrantUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(leaveBulkGrantPreviewInput)
+  }
+);}
+
+
+
+
+
+export const getPreviewLeaveBulkGrantMutationKey = () => ['previewLeaveBulkGrant'] as const;
+
+export const getPreviewLeaveBulkGrantMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewLeaveBulkGrant>>, TError,PreviewLeaveBulkGrantMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof previewLeaveBulkGrant>>, TError,PreviewLeaveBulkGrantMutationVariables, TContext> => {
+
+const mutationKey = getPreviewLeaveBulkGrantMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof previewLeaveBulkGrant>>, PreviewLeaveBulkGrantMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  previewLeaveBulkGrant(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PreviewLeaveBulkGrantMutationResult = NonNullable<Awaited<ReturnType<typeof previewLeaveBulkGrant>>>
+    export type PreviewLeaveBulkGrantMutationBody = LeaveBulkGrantPreviewInput
+    export type PreviewLeaveBulkGrantMutationError = ErrorType<Problem>
+    export type PreviewLeaveBulkGrantMutationVariables = {data: LeaveBulkGrantPreviewInput}
+
+    /**
+ * Each selected employee (the picker, a department’s active employees, or every active one; at most 1,000) with their days or a skip reason, by name.
+ * @summary Preview a bulk grant
+ */
+export const usePreviewLeaveBulkGrant = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewLeaveBulkGrant>>, TError,PreviewLeaveBulkGrantMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof previewLeaveBulkGrant>>,
+        TError,
+        PreviewLeaveBulkGrantMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPreviewLeaveBulkGrantMutationOptions(options), queryClient);
+    }
     export const getGetLeaveCalendarUrl = (params: GetLeaveCalendarParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -1884,7 +3192,287 @@ export function useGetLeaveCalendar<TData = Awaited<ReturnType<typeof getLeaveCa
 
 
 
-export const getGetEmployeeLeaveLedgerUrl = (id: string,
+export const getAdjustLeaveBalanceUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave/employees/${id}/adjustments`
+}
+
+/**
+ * "Sesuaikan saldo": one `adjustment` row in the leave year, `leave.balance.adjusted` for the employee (active employments). A balance below the negative limit is allowed; the web asks first. The same key and payload again answers 200 with the original.
+ * @summary Adjust a leave balance
+ */
+export const adjustLeaveBalance = async (id: string,
+    createLeaveAdjustment: CreateLeaveAdjustment, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveAdjustmentResult> => {
+
+  return apiFetch<LeaveAdjustmentResult>(getAdjustLeaveBalanceUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createLeaveAdjustment)
+  }
+);}
+
+
+
+
+
+export const getAdjustLeaveBalanceMutationKey = () => ['adjustLeaveBalance'] as const;
+
+export const getAdjustLeaveBalanceMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adjustLeaveBalance>>, TError,AdjustLeaveBalanceMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof adjustLeaveBalance>>, TError,AdjustLeaveBalanceMutationVariables, TContext> => {
+
+const mutationKey = getAdjustLeaveBalanceMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof adjustLeaveBalance>>, AdjustLeaveBalanceMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  adjustLeaveBalance(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdjustLeaveBalanceMutationResult = NonNullable<Awaited<ReturnType<typeof adjustLeaveBalance>>>
+    export type AdjustLeaveBalanceMutationBody = CreateLeaveAdjustment
+    export type AdjustLeaveBalanceMutationError = ErrorType<Problem>
+    export type AdjustLeaveBalanceMutationVariables = {id: string;data: CreateLeaveAdjustment}
+
+    /**
+ * "Sesuaikan saldo": one `adjustment` row in the leave year, `leave.balance.adjusted` for the employee (active employments). A balance below the negative limit is allowed; the web asks first. The same key and payload again answers 200 with the original.
+ * @summary Adjust a leave balance
+ */
+export const useAdjustLeaveBalance = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adjustLeaveBalance>>, TError,AdjustLeaveBalanceMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof adjustLeaveBalance>>,
+        TError,
+        AdjustLeaveBalanceMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAdjustLeaveBalanceMutationOptions(options), queryClient);
+    }
+    export const getListEmployeeLeaveBalancesUrl = (id: string,
+    params?: ListEmployeeLeaveBalancesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave/employees/${id}/balances?${stringifiedParams}` : `/api/v1/leave/employees/${id}/balances`
+}
+
+/**
+ * As `/me/leave/balances`. For an ended employment the default leave year is the one of its end date.
+ * @summary An employee’s leave balances
+ */
+export const listEmployeeLeaveBalances = async (id: string,
+    params?: ListEmployeeLeaveBalancesParams, options?: Parameters<typeof apiFetch>[1]): Promise<MyLeaveBalanceList> => {
+
+  return apiFetch<MyLeaveBalanceList>(getListEmployeeLeaveBalancesUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListEmployeeLeaveBalancesQueryKey = (id: string,
+    params?: ListEmployeeLeaveBalancesParams,) => {
+    return [
+    `/api/v1/leave/employees/${id}/balances`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListEmployeeLeaveBalancesQueryOptions = <TData = Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError = ErrorType<Problem>>(id: string,
+    params?: ListEmployeeLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListEmployeeLeaveBalancesQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listEmployeeLeaveBalances>>> = ({ signal }) => listEmployeeLeaveBalances(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListEmployeeLeaveBalancesQueryResult = NonNullable<Awaited<ReturnType<typeof listEmployeeLeaveBalances>>>
+export type ListEmployeeLeaveBalancesQueryError = ErrorType<Problem>
+
+
+/**
+ * As `/me/leave/balances`. For an ended employment the default leave year is the one of its end date.
+ * @summary An employee’s leave balances
+ */
+export function useListEmployeeLeaveBalances<TData = Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: undefined |  ListEmployeeLeaveBalancesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listEmployeeLeaveBalances>>,
+          TError,
+          Awaited<ReturnType<typeof listEmployeeLeaveBalances>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * As `/me/leave/balances`. For an ended employment the default leave year is the one of its end date.
+ * @summary An employee’s leave balances
+ */
+export function useListEmployeeLeaveBalances<TData = Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListEmployeeLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listEmployeeLeaveBalances>>,
+          TError,
+          Awaited<ReturnType<typeof listEmployeeLeaveBalances>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * As `/me/leave/balances`. For an ended employment the default leave year is the one of its end date.
+ * @summary An employee’s leave balances
+ */
+export function useListEmployeeLeaveBalances<TData = Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListEmployeeLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * As `/me/leave/balances`. For an ended employment the default leave year is the one of its end date.
+ * @summary An employee’s leave balances
+ */
+export function useListEmployeeLeaveBalances<TData = Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListEmployeeLeaveBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listEmployeeLeaveBalances>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListEmployeeLeaveBalancesQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getRecordEmployeeLeaveUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave/employees/${id}/leave-requests`
+}
+
+/**
+ * "Catat cuti pegawai": the LEV-04 rules without notice, backdating and the attachment requirement (a type without self-service is allowed); an approved request with `origin: hr`, no approval instance, its usage and the attendance recompute; `leave.request.recorded` for the employee. The same key and payload answers 200.
+ * @summary Record leave for an employee
+ */
+export const recordEmployeeLeave = async (id: string,
+    recordLeaveRequest: RecordLeaveRequest, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveRequestDetail> => {
+
+  return apiFetch<LeaveRequestDetail>(getRecordEmployeeLeaveUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(recordLeaveRequest)
+  }
+);}
+
+
+
+
+
+export const getRecordEmployeeLeaveMutationKey = () => ['recordEmployeeLeave'] as const;
+
+export const getRecordEmployeeLeaveMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordEmployeeLeave>>, TError,RecordEmployeeLeaveMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof recordEmployeeLeave>>, TError,RecordEmployeeLeaveMutationVariables, TContext> => {
+
+const mutationKey = getRecordEmployeeLeaveMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordEmployeeLeave>>, RecordEmployeeLeaveMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  recordEmployeeLeave(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecordEmployeeLeaveMutationResult = NonNullable<Awaited<ReturnType<typeof recordEmployeeLeave>>>
+    export type RecordEmployeeLeaveMutationBody = RecordLeaveRequest
+    export type RecordEmployeeLeaveMutationError = ErrorType<Problem>
+    export type RecordEmployeeLeaveMutationVariables = {id: string;data: RecordLeaveRequest}
+
+    /**
+ * "Catat cuti pegawai": the LEV-04 rules without notice, backdating and the attachment requirement (a type without self-service is allowed); an approved request with `origin: hr`, no approval instance, its usage and the attendance recompute; `leave.request.recorded` for the employee. The same key and payload answers 200.
+ * @summary Record leave for an employee
+ */
+export const useRecordEmployeeLeave = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordEmployeeLeave>>, TError,RecordEmployeeLeaveMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof recordEmployeeLeave>>,
+        TError,
+        RecordEmployeeLeaveMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRecordEmployeeLeaveMutationOptions(options), queryClient);
+    }
+    export const getGetEmployeeLeaveLedgerUrl = (id: string,
     params: GetEmployeeLeaveLedgerParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -2001,6 +3589,126 @@ export function useGetEmployeeLeaveLedger<TData = Awaited<ReturnType<typeof getE
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetEmployeeLeaveLedgerQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListLeaveLedgerUrl = (params: ListLeaveLedgerParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave/ledger?${stringifiedParams}` : `/api/v1/leave/ledger`
+}
+
+/**
+ * "Mutasi": the ledger rows dated in the period (at most 12 months), newest first, with labels in the caller’s language.
+ * @summary The leave ledger of the company
+ */
+export const listLeaveLedger = async (params: ListLeaveLedgerParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveLedgerListPage> => {
+
+  return apiFetch<LeaveLedgerListPage>(getListLeaveLedgerUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListLeaveLedgerQueryKey = (params?: ListLeaveLedgerParams,) => {
+    return [
+    `/api/v1/leave/ledger`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListLeaveLedgerQueryOptions = <TData = Awaited<ReturnType<typeof listLeaveLedger>>, TError = ErrorType<Problem>>(params: ListLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListLeaveLedgerQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLeaveLedger>>> = ({ signal }) => listLeaveLedger(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLeaveLedger>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListLeaveLedgerQueryResult = NonNullable<Awaited<ReturnType<typeof listLeaveLedger>>>
+export type ListLeaveLedgerQueryError = ErrorType<Problem>
+
+
+/**
+ * "Mutasi": the ledger rows dated in the period (at most 12 months), newest first, with labels in the caller’s language.
+ * @summary The leave ledger of the company
+ */
+export function useListLeaveLedger<TData = Awaited<ReturnType<typeof listLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: ListLeaveLedgerParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveLedger>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeaveLedger>>,
+          TError,
+          Awaited<ReturnType<typeof listLeaveLedger>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * "Mutasi": the ledger rows dated in the period (at most 12 months), newest first, with labels in the caller’s language.
+ * @summary The leave ledger of the company
+ */
+export function useListLeaveLedger<TData = Awaited<ReturnType<typeof listLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: ListLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveLedger>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeaveLedger>>,
+          TError,
+          Awaited<ReturnType<typeof listLeaveLedger>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * "Mutasi": the ledger rows dated in the period (at most 12 months), newest first, with labels in the caller’s language.
+ * @summary The leave ledger of the company
+ */
+export function useListLeaveLedger<TData = Awaited<ReturnType<typeof listLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: ListLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * "Mutasi": the ledger rows dated in the period (at most 12 months), newest first, with labels in the caller’s language.
+ * @summary The leave ledger of the company
+ */
+export function useListLeaveLedger<TData = Awaited<ReturnType<typeof listLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: ListLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListLeaveLedgerQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -2200,7 +3908,135 @@ export const useRunLeaveReconciliation = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRunLeaveReconciliationMutationOptions(options), queryClient);
     }
-    export const getListMyLeaveBalancesUrl = (params?: ListMyLeaveBalancesParams,) => {
+    export const getExportLeaveReportUrl = (view: LeaveReportView,
+    params?: ExportLeaveReportParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave/reports/${view}/export?${stringifiedParams}` : `/api/v1/leave/reports/${view}/export`
+}
+
+/**
+ * The view with its filters as XLSX or CSV (UTF-8 with a BOM; formula-like text prefixed with an apostrophe), in the caller's language (`users.locale`), named for example `cuti-saldo-DF-2026.xlsx`, `cuti-pengajuan-DF-2026-12.csv` or `cuti-mutasi-DF-2026-12.xlsx`. requests and ledger need `from` and `to`. At most 100,000 rows. Audited as leave_report · export with the view, filters, format and row count.
+ * @summary Export a HR leave view
+ */
+export const exportLeaveReport = async (view: LeaveReportView,
+    params?: ExportLeaveReportParams, options?: Parameters<typeof apiFetch>[1]): Promise<Blob> => {
+
+  return apiFetch<Blob>(getExportLeaveReportUrl(view,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getExportLeaveReportQueryKey = (view: LeaveReportView,
+    params?: ExportLeaveReportParams,) => {
+    return [
+    `/api/v1/leave/reports/${view}/export`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getExportLeaveReportQueryOptions = <TData = Awaited<ReturnType<typeof exportLeaveReport>>, TError = ErrorType<Problem>>(view: LeaveReportView,
+    params?: ExportLeaveReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportLeaveReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getExportLeaveReportQueryKey(view,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof exportLeaveReport>>> = ({ signal }) => exportLeaveReport(view,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: view !== null && view !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof exportLeaveReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ExportLeaveReportQueryResult = NonNullable<Awaited<ReturnType<typeof exportLeaveReport>>>
+export type ExportLeaveReportQueryError = ErrorType<Problem>
+
+
+/**
+ * The view with its filters as XLSX or CSV (UTF-8 with a BOM; formula-like text prefixed with an apostrophe), in the caller's language (`users.locale`), named for example `cuti-saldo-DF-2026.xlsx`, `cuti-pengajuan-DF-2026-12.csv` or `cuti-mutasi-DF-2026-12.xlsx`. requests and ledger need `from` and `to`. At most 100,000 rows. Audited as leave_report · export with the view, filters, format and row count.
+ * @summary Export a HR leave view
+ */
+export function useExportLeaveReport<TData = Awaited<ReturnType<typeof exportLeaveReport>>, TError = ErrorType<Problem>>(
+ view: LeaveReportView,
+    params: undefined |  ExportLeaveReportParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportLeaveReport>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof exportLeaveReport>>,
+          TError,
+          Awaited<ReturnType<typeof exportLeaveReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The view with its filters as XLSX or CSV (UTF-8 with a BOM; formula-like text prefixed with an apostrophe), in the caller's language (`users.locale`), named for example `cuti-saldo-DF-2026.xlsx`, `cuti-pengajuan-DF-2026-12.csv` or `cuti-mutasi-DF-2026-12.xlsx`. requests and ledger need `from` and `to`. At most 100,000 rows. Audited as leave_report · export with the view, filters, format and row count.
+ * @summary Export a HR leave view
+ */
+export function useExportLeaveReport<TData = Awaited<ReturnType<typeof exportLeaveReport>>, TError = ErrorType<Problem>>(
+ view: LeaveReportView,
+    params?: ExportLeaveReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportLeaveReport>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof exportLeaveReport>>,
+          TError,
+          Awaited<ReturnType<typeof exportLeaveReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The view with its filters as XLSX or CSV (UTF-8 with a BOM; formula-like text prefixed with an apostrophe), in the caller's language (`users.locale`), named for example `cuti-saldo-DF-2026.xlsx`, `cuti-pengajuan-DF-2026-12.csv` or `cuti-mutasi-DF-2026-12.xlsx`. requests and ledger need `from` and `to`. At most 100,000 rows. Audited as leave_report · export with the view, filters, format and row count.
+ * @summary Export a HR leave view
+ */
+export function useExportLeaveReport<TData = Awaited<ReturnType<typeof exportLeaveReport>>, TError = ErrorType<Problem>>(
+ view: LeaveReportView,
+    params?: ExportLeaveReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportLeaveReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The view with its filters as XLSX or CSV (UTF-8 with a BOM; formula-like text prefixed with an apostrophe), in the caller's language (`users.locale`), named for example `cuti-saldo-DF-2026.xlsx`, `cuti-pengajuan-DF-2026-12.csv` or `cuti-mutasi-DF-2026-12.xlsx`. requests and ledger need `from` and `to`. At most 100,000 rows. Audited as leave_report · export with the view, filters, format and row count.
+ * @summary Export a HR leave view
+ */
+export function useExportLeaveReport<TData = Awaited<ReturnType<typeof exportLeaveReport>>, TError = ErrorType<Problem>>(
+ view: LeaveReportView,
+    params?: ExportLeaveReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportLeaveReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getExportLeaveReportQueryOptions(view,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListMyLeaveBalancesUrl = (params?: ListMyLeaveBalancesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {

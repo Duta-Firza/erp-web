@@ -87,9 +87,9 @@ export function ReconciliationPage() {
 
   const back = (
     <Button variant="ghost" className="-ml-3 mb-2 text-muted-foreground" asChild>
-      <Link to="/$company/settings/leave" params={{ company: code }}>
+      <Link to="/$company/leave/manage" params={{ company: code }}>
         <ArrowLeftIcon aria-hidden="true" />
-        {t('reconciliation.back')}
+        {t('manage.reconciliationBack')}
       </Link>
     </Button>
   )

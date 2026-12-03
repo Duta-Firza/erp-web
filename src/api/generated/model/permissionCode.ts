@@ -36,6 +36,7 @@ export const PermissionCode = {
   leavebalanceadjust: 'leave.balance.adjust',
   leavebalanceread: 'leave.balance.read',
   leaverecordread: 'leave.record.read',
+  leavereportexport: 'leave.report.export',
   leaverequestcreate: 'leave.request.create',
   leaverequestmanage: 'leave.request.manage',
   leavetypemanage: 'leave.type.manage',

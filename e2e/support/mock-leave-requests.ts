@@ -193,6 +193,12 @@ export function registerLeaveRequests(api: MockApi): void {
   const viewOf = (leave: MockLeaveRequest): LeaveRequestDetail => {
     const mine = leave.userId === api.me?.user.id
     const { detail } = leave
+    // LEV-08: HR cancels any pending or approved request.
+    const manages = Boolean(
+      api.me?.companies
+        .find((company) => company.id === leave.companyId)
+        ?.permissions.includes('leave.request.manage'),
+    )
     return {
       ...detail,
       can: {
@@ -201,12 +207,13 @@ export function registerLeaveRequests(api: MockApi): void {
           mine && detail.status === 'approved' && detail.cancellation?.status !== 'pending',
         withdrawCancellation: mine && detail.cancellation?.status === 'pending',
         replaceAttachment: mine && detail.status === 'pending',
-        hrCancel: false,
+        hrCancel: manages && (detail.status === 'pending' || detail.status === 'approved'),
       },
     }
   }
   const find = (companyId: string, id: string | undefined) =>
     api.leaveRequests.find((leave) => leave.companyId === companyId && leave.detail.id === id)
+  api.leaveRequestView = viewOf
 
   api.on('GET', '/api/v1/me/leave/types', (request) =>
     asEmployee(request, (companyId) => ({

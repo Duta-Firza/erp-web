@@ -4,6 +4,9 @@
  * Duta Firza ERP API 1.0.0
  */
 
+/**
+ * self (through approval) or hr (recorded).
+ */
 export type LeaveRequestOrigin = typeof LeaveRequestOrigin[keyof typeof LeaveRequestOrigin];
 
 

@@ -29,7 +29,8 @@ test.describe('mobile shell (< 768px)', () => {
     await expect(page.getByRole('banner')).toBeVisible()
     await expect(tabBar).toBeVisible()
     await expect(page.locator('aside')).toBeHidden()
-    await expect(tabBar.getByRole('link')).toHaveText(navLabels)
+    // "Persetujuan" may carry the waiting count ("1", ", 1 menunggu").
+    await expect(tabBar.getByRole('link')).toHaveText(navLabels.map((label) => new RegExp(label)))
 
     const viewport = page.viewportSize()
     const bar = await tabBar.boundingBox()

@@ -57,7 +57,7 @@ import {
   userFixtures,
 } from '../../src/test/fixtures'
 import { departmentFixtures } from '../../src/test/fixtures/departments'
-import { dewiAccount, employeeFixtures } from '../../src/test/fixtures/employees'
+import { andiAccount, dewiAccount, employeeFixtures } from '../../src/test/fixtures/employees'
 import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/positions'
 import { employeeScheduleFixtures, scheduleFixtures } from '../../src/test/fixtures/schedules'
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
@@ -75,6 +75,7 @@ import { type ActivationToken, registerInvitations } from './mock-invitations'
 import { registerPositions } from './mock-positions'
 import { registerSchedules } from './mock-schedules'
 import { defaultSessions, registerSessions } from './mock-sessions'
+import { registerTeam } from './mock-team'
 import { fieldProblem, registerWorkLocations } from './mock-work-locations'
 
 /*
@@ -140,7 +141,7 @@ export class MockApi {
   me: MeResponse | null = meFixtures.superAdmin
   /** The accounts that can sign in, by email. Company Admin assignments update them. */
   accounts: Record<string, MeResponse> = Object.fromEntries(
-    [...Object.values(meFixtures), dewiAccount].map((account) => [
+    [...Object.values(meFixtures), dewiAccount, andiAccount].map((account) => [
       account.user.email,
       structuredClone(account),
     ]),
@@ -185,6 +186,8 @@ export class MockApi {
   ])
   /** Company settings (ORG-07) by company ID, without the timezone (it lives on the company). */
   companySettings = new Map<string, Omit<CompanySettings, 'timezone'>>()
+  /** Whether reverse geocoding (ATT-05) answers; false sends 503 GEOCODING_UNAVAILABLE. */
+  geocodingAvailable = true
   /** Work locations (ORG-04) by company ID. */
   workLocations: Map<string, WorkLocation[]> = workLocationFixtures()
   /** Departments (ORG-05) by company ID. */
@@ -335,6 +338,7 @@ export class MockApi {
     registerAttendancePolicy(this)
     registerClock(this)
     registerDays(this)
+    registerTeam(this)
   }
 
   /**

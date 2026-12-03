@@ -7,6 +7,7 @@ import type {
   HealthResponse,
   LoginResponse,
   MeResponse,
+  TeamList,
   UserList,
 } from '@/api/generated/model'
 import {
@@ -69,6 +70,8 @@ export const handlers: AnyHandler[] = [
   }),
   // The default user (a Group Super Admin) has no employment: Home hides the Today card (ATT-04).
   http.get('/api/v1/me/attendance/today', () => problemResponse(403, 'NOT_AN_EMPLOYEE')),
+  // …and no reports, so the attendance tab has no "Tim" from the team (ATT-09).
+  http.get('/api/v1/me/team', () => HttpResponse.json<TeamList>({ data: [] })),
   http.get('/api/v1/group/users', () =>
     HttpResponse.json<UserList>({ data: Object.values(userFixtures), nextCursor: null }),
   ),

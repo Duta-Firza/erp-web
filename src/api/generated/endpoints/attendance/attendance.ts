@@ -40,8 +40,11 @@ import type {
   EmployeeScheduleInForce,
   EmployeeScheduleList,
   EndEmployeeScheduleRequest,
+  GetEmployeeAttendanceMonthParams,
   GetEmployeeScheduleParams,
   GetMyAttendanceMonthParams,
+  GetTeamAttendanceMapParams,
+  GetTeamAttendanceParams,
   Holiday,
   HolidayBatch,
   HolidayCalendar,
@@ -52,7 +55,11 @@ import type {
   Problem,
   RecomputeAttendanceDaysAccepted,
   RecomputeAttendanceDaysRequest,
+  ReverseGeocodeRequest,
+  ReverseGeocodeResult,
   SetHolidayObservanceRequest,
+  TeamAttendance,
+  TeamAttendanceMap,
   UpdateAttendancePolicyRequest,
   UpdateHolidayRequest,
   UpdateWorkScheduleRequest,
@@ -441,7 +448,256 @@ export const useRecomputeAttendanceDays = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRecomputeAttendanceDaysMutationOptions(options), queryClient);
     }
-    export const getCreateAttendanceEventUrl = () => {
+    export const getGetEmployeeAttendanceMonthUrl = (id: string,
+    params?: GetEmployeeAttendanceMonthParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/attendance/employees/${id}/days?${stringifiedParams}` : `/api/v1/attendance/employees/${id}/days`
+}
+
+/**
+ * The ATT-08 month view for a person in scope.
+ * @summary A team member's attendance of a month
+ */
+export const getEmployeeAttendanceMonth = async (id: string,
+    params?: GetEmployeeAttendanceMonthParams, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceMonth> => {
+
+  return apiFetch<AttendanceMonth>(getGetEmployeeAttendanceMonthUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetEmployeeAttendanceMonthQueryKey = (id: string,
+    params?: GetEmployeeAttendanceMonthParams,) => {
+    return [
+    `/api/v1/attendance/employees/${id}/days`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetEmployeeAttendanceMonthQueryOptions = <TData = Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError = ErrorType<Problem>>(id: string,
+    params?: GetEmployeeAttendanceMonthParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetEmployeeAttendanceMonthQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>> = ({ signal }) => getEmployeeAttendanceMonth(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetEmployeeAttendanceMonthQueryResult = NonNullable<Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>>
+export type GetEmployeeAttendanceMonthQueryError = ErrorType<Problem>
+
+
+/**
+ * The ATT-08 month view for a person in scope.
+ * @summary A team member's attendance of a month
+ */
+export function useGetEmployeeAttendanceMonth<TData = Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: undefined |  GetEmployeeAttendanceMonthParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>,
+          TError,
+          Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The ATT-08 month view for a person in scope.
+ * @summary A team member's attendance of a month
+ */
+export function useGetEmployeeAttendanceMonth<TData = Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: GetEmployeeAttendanceMonthParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>,
+          TError,
+          Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The ATT-08 month view for a person in scope.
+ * @summary A team member's attendance of a month
+ */
+export function useGetEmployeeAttendanceMonth<TData = Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: GetEmployeeAttendanceMonthParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The ATT-08 month view for a person in scope.
+ * @summary A team member's attendance of a month
+ */
+export function useGetEmployeeAttendanceMonth<TData = Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: GetEmployeeAttendanceMonthParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceMonth>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetEmployeeAttendanceMonthQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetEmployeeAttendanceDayUrl = (id: string,
+    date: string,) => {
+
+
+
+
+  return `/api/v1/attendance/employees/${id}/days/${date}`
+}
+
+/**
+ * The day with its events and coordinates (until anonymized). Showing another person's coordinates is audited (attendance_location · view).
+ * @summary A team member's attendance of a day
+ */
+export const getEmployeeAttendanceDay = async (id: string,
+    date: string, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceDayDetail> => {
+
+  return apiFetch<AttendanceDayDetail>(getGetEmployeeAttendanceDayUrl(id,date),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetEmployeeAttendanceDayQueryKey = (id: string,
+    date: string,) => {
+    return [
+    `/api/v1/attendance/employees/${id}/days/${date}`
+    ] as const;
+    }
+
+
+export const getGetEmployeeAttendanceDayQueryOptions = <TData = Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError = ErrorType<Problem>>(id: string,
+    date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetEmployeeAttendanceDayQueryKey(id,date);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getEmployeeAttendanceDay>>> = ({ signal }) => getEmployeeAttendanceDay(id,date, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined && date !== null && date !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetEmployeeAttendanceDayQueryResult = NonNullable<Awaited<ReturnType<typeof getEmployeeAttendanceDay>>>
+export type GetEmployeeAttendanceDayQueryError = ErrorType<Problem>
+
+
+/**
+ * The day with its events and coordinates (until anonymized). Showing another person's coordinates is audited (attendance_location · view).
+ * @summary A team member's attendance of a day
+ */
+export function useGetEmployeeAttendanceDay<TData = Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError = ErrorType<Problem>>(
+ id: string,
+    date: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEmployeeAttendanceDay>>,
+          TError,
+          Awaited<ReturnType<typeof getEmployeeAttendanceDay>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The day with its events and coordinates (until anonymized). Showing another person's coordinates is audited (attendance_location · view).
+ * @summary A team member's attendance of a day
+ */
+export function useGetEmployeeAttendanceDay<TData = Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError = ErrorType<Problem>>(
+ id: string,
+    date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEmployeeAttendanceDay>>,
+          TError,
+          Awaited<ReturnType<typeof getEmployeeAttendanceDay>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The day with its events and coordinates (until anonymized). Showing another person's coordinates is audited (attendance_location · view).
+ * @summary A team member's attendance of a day
+ */
+export function useGetEmployeeAttendanceDay<TData = Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError = ErrorType<Problem>>(
+ id: string,
+    date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The day with its events and coordinates (until anonymized). Showing another person's coordinates is audited (attendance_location · view).
+ * @summary A team member's attendance of a day
+ */
+export function useGetEmployeeAttendanceDay<TData = Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError = ErrorType<Problem>>(
+ id: string,
+    date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeAttendanceDay>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetEmployeeAttendanceDayQueryOptions(id,date,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getCreateAttendanceEventUrl = () => {
 
 
 
@@ -516,7 +772,247 @@ export const useCreateAttendanceEvent = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getCreateAttendanceEventMutationOptions(options), queryClient);
     }
-    export const getEndEmployeeScheduleUrl = (id: string,) => {
+    export const getGetTeamAttendanceUrl = (params?: GetTeamAttendanceParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/attendance/team?${stringifiedParams}` : `/api/v1/attendance/team`
+}
+
+/**
+ * The counts and the people in scope with their status, first in, last out, place and flags. Days without a computed row have no status and are left out of the counts.
+ * @summary The team's attendance of a day
+ */
+export const getTeamAttendance = async (params?: GetTeamAttendanceParams, options?: Parameters<typeof apiFetch>[1]): Promise<TeamAttendance> => {
+
+  return apiFetch<TeamAttendance>(getGetTeamAttendanceUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetTeamAttendanceQueryKey = (params?: GetTeamAttendanceParams,) => {
+    return [
+    `/api/v1/attendance/team`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetTeamAttendanceQueryOptions = <TData = Awaited<ReturnType<typeof getTeamAttendance>>, TError = ErrorType<Problem>>(params?: GetTeamAttendanceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendance>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetTeamAttendanceQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTeamAttendance>>> = ({ signal }) => getTeamAttendance(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendance>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetTeamAttendanceQueryResult = NonNullable<Awaited<ReturnType<typeof getTeamAttendance>>>
+export type GetTeamAttendanceQueryError = ErrorType<Problem>
+
+
+/**
+ * The counts and the people in scope with their status, first in, last out, place and flags. Days without a computed row have no status and are left out of the counts.
+ * @summary The team's attendance of a day
+ */
+export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAttendance>>, TError = ErrorType<Problem>>(
+ params: undefined |  GetTeamAttendanceParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendance>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTeamAttendance>>,
+          TError,
+          Awaited<ReturnType<typeof getTeamAttendance>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The counts and the people in scope with their status, first in, last out, place and flags. Days without a computed row have no status and are left out of the counts.
+ * @summary The team's attendance of a day
+ */
+export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAttendance>>, TError = ErrorType<Problem>>(
+ params?: GetTeamAttendanceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendance>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTeamAttendance>>,
+          TError,
+          Awaited<ReturnType<typeof getTeamAttendance>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The counts and the people in scope with their status, first in, last out, place and flags. Days without a computed row have no status and are left out of the counts.
+ * @summary The team's attendance of a day
+ */
+export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAttendance>>, TError = ErrorType<Problem>>(
+ params?: GetTeamAttendanceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendance>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The counts and the people in scope with their status, first in, last out, place and flags. Days without a computed row have no status and are left out of the counts.
+ * @summary The team's attendance of a day
+ */
+export function useGetTeamAttendance<TData = Awaited<ReturnType<typeof getTeamAttendance>>, TError = ErrorType<Problem>>(
+ params?: GetTeamAttendanceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendance>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetTeamAttendanceQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetTeamAttendanceMapUrl = (params?: GetTeamAttendanceMapParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/attendance/team/map?${stringifiedParams}` : `/api/v1/attendance/team/map`
+}
+
+/**
+ * Each person's latest event of the date: markers with coordinates, the rest listed apart, and the work locations. Showing others' coordinates is audited (attendance_location · view, once per viewer, person and date a day).
+ * @summary The team's clock-in map of a day
+ */
+export const getTeamAttendanceMap = async (params?: GetTeamAttendanceMapParams, options?: Parameters<typeof apiFetch>[1]): Promise<TeamAttendanceMap> => {
+
+  return apiFetch<TeamAttendanceMap>(getGetTeamAttendanceMapUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetTeamAttendanceMapQueryKey = (params?: GetTeamAttendanceMapParams,) => {
+    return [
+    `/api/v1/attendance/team/map`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetTeamAttendanceMapQueryOptions = <TData = Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError = ErrorType<Problem>>(params?: GetTeamAttendanceMapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetTeamAttendanceMapQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTeamAttendanceMap>>> = ({ signal }) => getTeamAttendanceMap(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetTeamAttendanceMapQueryResult = NonNullable<Awaited<ReturnType<typeof getTeamAttendanceMap>>>
+export type GetTeamAttendanceMapQueryError = ErrorType<Problem>
+
+
+/**
+ * Each person's latest event of the date: markers with coordinates, the rest listed apart, and the work locations. Showing others' coordinates is audited (attendance_location · view, once per viewer, person and date a day).
+ * @summary The team's clock-in map of a day
+ */
+export function useGetTeamAttendanceMap<TData = Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError = ErrorType<Problem>>(
+ params: undefined |  GetTeamAttendanceMapParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTeamAttendanceMap>>,
+          TError,
+          Awaited<ReturnType<typeof getTeamAttendanceMap>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Each person's latest event of the date: markers with coordinates, the rest listed apart, and the work locations. Showing others' coordinates is audited (attendance_location · view, once per viewer, person and date a day).
+ * @summary The team's clock-in map of a day
+ */
+export function useGetTeamAttendanceMap<TData = Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError = ErrorType<Problem>>(
+ params?: GetTeamAttendanceMapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTeamAttendanceMap>>,
+          TError,
+          Awaited<ReturnType<typeof getTeamAttendanceMap>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Each person's latest event of the date: markers with coordinates, the rest listed apart, and the work locations. Showing others' coordinates is audited (attendance_location · view, once per viewer, person and date a day).
+ * @summary The team's clock-in map of a day
+ */
+export function useGetTeamAttendanceMap<TData = Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError = ErrorType<Problem>>(
+ params?: GetTeamAttendanceMapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Each person's latest event of the date: markers with coordinates, the rest listed apart, and the work locations. Showing others' coordinates is audited (attendance_location · view, once per viewer, person and date a day).
+ * @summary The team's clock-in map of a day
+ */
+export function useGetTeamAttendanceMap<TData = Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError = ErrorType<Problem>>(
+ params?: GetTeamAttendanceMapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamAttendanceMap>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetTeamAttendanceMapQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getEndEmployeeScheduleUrl = (id: string,) => {
 
 
 
@@ -820,7 +1316,82 @@ export function useListEmployeeSchedules<TData = Awaited<ReturnType<typeof listE
 
 
 
-export const getListHolidaysUrl = (params?: ListHolidaysParams,) => {
+export const getReverseGeocodeUrl = () => {
+
+
+
+
+  return `/api/v1/geocoding/reverse`
+}
+
+/**
+ * Only the coordinates, rounded to about 11 m, go to the provider. Uses the company cache. Not audited (a read).
+ * @summary Suggest an address for a map pin
+ */
+export const reverseGeocode = async (reverseGeocodeRequest: ReverseGeocodeRequest, options?: Parameters<typeof apiFetch>[1]): Promise<ReverseGeocodeResult> => {
+
+  return apiFetch<ReverseGeocodeResult>(getReverseGeocodeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(reverseGeocodeRequest)
+  }
+);}
+
+
+
+
+
+export const getReverseGeocodeMutationKey = () => ['reverseGeocode'] as const;
+
+export const getReverseGeocodeMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reverseGeocode>>, TError,ReverseGeocodeMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof reverseGeocode>>, TError,ReverseGeocodeMutationVariables, TContext> => {
+
+const mutationKey = getReverseGeocodeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reverseGeocode>>, ReverseGeocodeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  reverseGeocode(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReverseGeocodeMutationResult = NonNullable<Awaited<ReturnType<typeof reverseGeocode>>>
+    export type ReverseGeocodeMutationBody = ReverseGeocodeRequest
+    export type ReverseGeocodeMutationError = ErrorType<Problem>
+    export type ReverseGeocodeMutationVariables = {data: ReverseGeocodeRequest}
+
+    /**
+ * Only the coordinates, rounded to about 11 m, go to the provider. Uses the company cache. Not audited (a read).
+ * @summary Suggest an address for a map pin
+ */
+export const useReverseGeocode = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reverseGeocode>>, TError,ReverseGeocodeMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof reverseGeocode>>,
+        TError,
+        ReverseGeocodeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReverseGeocodeMutationOptions(options), queryClient);
+    }
+    export const getListHolidaysUrl = (params?: ListHolidaysParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {

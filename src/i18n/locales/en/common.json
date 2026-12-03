@@ -71,6 +71,7 @@
     "attendance": {
       "title": "Attendance",
       "description": "Your attendance and its history.",
+      "descriptionTeam": "Your attendance and your team’s.",
       "comingSoon": "Your attendance history will appear here once attendance launches."
     },
     "requests": {
@@ -312,7 +313,8 @@
     "OFFLINE_NOT_ALLOWED": "The company does not accept offline clock events.",
     "OFFLINE_EVENT_TOO_OLD": "The offline clock event is too old to send.",
     "DEVICE_TIME_INVALID": "The device clock is wrong. Check the phone's time settings.",
-    "OFFLINE_EVENT_CONFLICT": "The clock-in and clock-out order does not fit the other events around that time."
+    "OFFLINE_EVENT_CONFLICT": "The clock-in and clock-out order does not fit the other events around that time.",
+    "GEOCODING_UNAVAILABLE": "The address cannot be looked up right now. Type the address."
   },
   "notFound": {
     "title": "Page not found",
@@ -404,5 +406,10 @@
   "monthSwitcher": {
     "previous": "Previous month",
     "next": "Next month"
+  },
+  "daySwitcher": {
+    "previous": "Previous day",
+    "next": "Next day",
+    "today": "Today"
   }
 }

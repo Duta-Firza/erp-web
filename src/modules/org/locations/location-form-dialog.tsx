@@ -1,12 +1,20 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
-import { ArchiveIcon, ArchiveRestoreIcon, LocateFixedIcon, TriangleAlertIcon } from 'lucide-react'
+import {
+  ArchiveIcon,
+  ArchiveRestoreIcon,
+  LoaderCircleIcon,
+  LocateFixedIcon,
+  MapPinnedIcon,
+  TriangleAlertIcon,
+} from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { z } from 'zod'
 import { applyFieldErrors } from '@/api/field-errors'
+import { useReverseGeocode } from '@/api/generated/endpoints/attendance/attendance'
 import {
   getListWorkLocationsQueryKey,
   useArchiveWorkLocation,
@@ -20,6 +28,7 @@ import {
   type UpdateWorkLocationRequest,
   type WorkLocation,
 } from '@/api/generated/model'
+import { isApiProblem } from '@/api/problem'
 import { problemMessage } from '@/api/problem-message'
 import { ConfirmSheet } from '@/components/confirm-sheet'
 import { FormDialog } from '@/components/form-dialog'
@@ -150,6 +159,7 @@ export function LocationFormDialog({
     if (open) {
       reset(defaults)
       resetPosition()
+      setAddressHint(undefined)
     }
   }, [open, defaults, reset, resetPosition])
 
@@ -188,6 +198,33 @@ export function LocationFormDialog({
       setValue('longitude', formatCoordinate(fix.longitude), options)
     }
   }, [fix, setValue])
+
+  // "Isi alamat dari pin" (ATT-05): a suggested address from the pin, to edit before saving.
+  const reverse = useReverseGeocode()
+  const [addressHint, setAddressHint] = useState<string>()
+  const fillAddress = async () => {
+    if (!pin) return
+    setAddressHint(undefined)
+    try {
+      const { address } = await reverse.mutateAsync({
+        data: {
+          latitude: roundCoordinate(pin.latitude),
+          longitude: roundCoordinate(pin.longitude),
+        },
+      })
+      if (address) {
+        setValue('address', address, { shouldDirty: true, shouldValidate: true })
+      } else {
+        setAddressHint(t('locations.form.noAddressFound'))
+      }
+    } catch (error) {
+      setAddressHint(
+        isApiProblem(error) && error.code === 'GEOCODING_UNAVAILABLE'
+          ? t('locations.form.geocodingUnavailable')
+          : problemMessage(tc, error),
+      )
+    }
+  }
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: getListWorkLocationsQueryKey() })
 
@@ -427,13 +464,36 @@ export function LocationFormDialog({
                 {...register('code')}
               />
             </FormField>
-            <FormField
-              label={t('locations.form.address')}
-              description={t('locations.form.addressHint')}
-              error={errors.address?.message}
-            >
-              <Textarea maxLength={500} rows={3} {...register('address')} />
-            </FormField>
+            <div className="grid gap-1">
+              <FormField
+                label={t('locations.form.address')}
+                description={t('locations.form.addressHint')}
+                error={errors.address?.message}
+              >
+                <Textarea maxLength={500} rows={3} {...register('address')} />
+              </FormField>
+              {!readOnly && (
+                <div className="grid gap-1">
+                  <Button
+                    type="button"
+                    variant="link"
+                    className="h-11 justify-self-start px-0 lg:h-9 lg:px-0"
+                    disabled={!pin || reverse.isPending}
+                    onClick={() => void fillAddress()}
+                  >
+                    {reverse.isPending ? (
+                      <LoaderCircleIcon className="animate-spin" aria-hidden="true" />
+                    ) : (
+                      <MapPinnedIcon aria-hidden="true" />
+                    )}
+                    {t('locations.form.fillAddress')}
+                  </Button>
+                  <p aria-live="polite" className="text-sm empty:hidden">
+                    {addressHint && <span className="font-medium text-warning">{addressHint}</span>}
+                  </p>
+                </div>
+              )}
+            </div>
             <FormField
               label={t('locations.form.timezone')}
               description={t('locations.form.timezoneHint')}

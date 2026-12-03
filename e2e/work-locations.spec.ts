@@ -1,5 +1,9 @@
 import type { Page } from '@playwright/test'
-import type { CreateWorkLocationRequest, MeResponse } from '../src/api/generated/model'
+import type {
+  CreateWorkLocationRequest,
+  MeResponse,
+  ReverseGeocodeRequest,
+} from '../src/api/generated/model'
 import { meFixtures } from '../src/test/fixtures'
 import { expectNoHorizontalOverflow } from './support/overflow'
 import { expect, test } from './support/test'
@@ -170,4 +174,30 @@ test('shows the empty state and no access', async ({ page, api }) => {
   api.me = member
   await page.goto('/df18/settings/locations')
   await expect(page.getByText('Tidak ada akses')).toBeVisible()
+})
+
+test('fills the address from the pin, or asks to type it', async ({ page, api }) => {
+  await page.goto('/df/settings/locations')
+  await page.getByRole('button', { name: 'Tambah lokasi' }).click()
+  const form = page.getByRole('dialog', { name: 'Tambah lokasi kerja' })
+  const fill = form.getByRole('button', { name: 'Isi alamat dari pin' })
+  await expect(fill).toBeDisabled()
+
+  await form.getByLabel(/^Lintang/).fill('-6.2088')
+  await form.getByLabel(/^Bujur/).fill('106.8456')
+  await fill.click()
+  await expect(form.getByLabel(/^Alamat/)).toHaveValue(
+    'Jl. Jend. Sudirman No. 5, Karet Tengsin, Tanah Abang, Jakarta Pusat',
+  )
+  const [asked] = api
+    .requestsTo('POST', '/api/v1/geocoding/reverse')
+    .map((entry) => entry.body as ReverseGeocodeRequest)
+  expect(asked).toEqual({ latitude: -6.2088, longitude: 106.8456 })
+
+  api.geocodingAvailable = false
+  await fill.click()
+  await expect(
+    form.getByText('Alamat tidak dapat dicari otomatis saat ini. Ketik alamatnya.'),
+  ).toBeVisible()
+  await expectNoHorizontalOverflow(page)
 })

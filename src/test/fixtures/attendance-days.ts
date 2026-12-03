@@ -158,6 +158,7 @@ export function attendanceDayDetailFixture(date: string, today: string): Attenda
         withinLocation: !outside,
         flags: outside ? ['outside_location'] : [],
         note: outside ? 'Kunjungan ke klien di Kuningan' : null,
+        address: outside ? 'Jl. HR Rasuna Said, Kuningan Timur, Setiabudi, Jakarta Selatan' : null,
       }),
     )
   }

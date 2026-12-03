@@ -123,7 +123,11 @@ export function useInOut(): (day: AttendanceDay) => string {
 }
 
 /** "Terlambat 12 mnt", "Pulang cepat 30 mnt" and "Kurang 45 mnt" badges, when they apply. */
-export function DayTimingBadges({ day }: { day: AttendanceDay }) {
+export function DayTimingBadges({
+  day,
+}: {
+  day: Pick<AttendanceDay, 'lateMinutes' | 'earlyOutMinutes' | 'shortMinutes'>
+}) {
   const { t } = useTranslation('attendance')
   return (
     <>

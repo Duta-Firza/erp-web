@@ -8,7 +8,7 @@ import { type QueryLike, QueryStates } from '@/components/query-states'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ClockEventRow } from '../clock/event-row'
+import { ClockEventRow, GeocodingAttribution } from '../clock/event-row'
 import { formatLongDay, formatTime } from '../dates'
 import { DayStatusBadge, DayTimingBadges, useDayPlan, useHoursMinutes } from './day-parts'
 
@@ -101,6 +101,7 @@ export function DayDetailView({ detail, actions }: DayDetailViewProps) {
             ))}
           </ol>
         )}
+        <GeocodingAttribution events={events} />
       </section>
 
       {markers.length > 0 && (

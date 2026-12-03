@@ -318,7 +318,7 @@
     },
     "what": "Your location only when you clock in and clock out, and the type of device you use. Your location is not tracked between clock events.",
     "why": "To record your attendance and match it with the company's work locations.",
-    "who": "You, your managers and the company's HR team.",
+    "who": "You, your managers and the company's HR team. Addresses of clock events outside a work location are looked up through a third-party map service, without your name or identity.",
     "howLong_one": "Coordinates are kept for {{count}} day, then removed. Your daily attendance status is kept.",
     "howLong_other": "Coordinates are kept for {{count}} days, then removed. Your daily attendance status is kept.",
     "howLongUnknown": "Coordinates are kept as the company policy says, then removed. Your daily attendance status is kept.",
@@ -498,5 +498,54 @@
     "rejectedTitle_one": "{{count}} clock event not sent",
     "rejectedTitle_other": "{{count}} clock events not sent",
     "dismiss": "Close"
+  },
+  "sections": {
+    "label": "Attendance sections",
+    "mine": "Mine",
+    "team": "Team",
+    "reports": "Reports"
+  },
+  "team": {
+    "noTeam": "You have no reports and cannot see the company's attendance.",
+    "dateLabel": "Date",
+    "scope": "Scope",
+    "scopes": {
+      "direct": "Direct",
+      "all": "All reports",
+      "company": "Company"
+    },
+    "search": "Search people",
+    "searchPlaceholder": "Name or employee number",
+    "department": "Department",
+    "allDepartments": "All departments",
+    "counts": "Counts by status",
+    "filters": {
+      "present": "Present",
+      "late": "Late",
+      "pending": "Not clocked in",
+      "absent": "Absent",
+      "incomplete": "Incomplete",
+      "off": "Day off"
+    },
+    "view": "View",
+    "listView": "List",
+    "mapView": "Map",
+    "list": "People in scope",
+    "empty": "Nobody is in this scope.",
+    "noMatches": "Nobody matches.",
+    "in": "In {{time}}",
+    "out": "Out {{time}}",
+    "columns": {
+      "person": "Person",
+      "status": "Status",
+      "in": "In",
+      "out": "Out",
+      "place": "Place and flags"
+    },
+    "map": "Map of the team's latest clock events",
+    "onMap": "People on the map",
+    "withoutLocation": "Without a location",
+    "back": "Back to the team",
+    "notInScope": "This employee is not in your scope."
   }
 }

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { AttendanceEvent, AttendanceEventFlag } from '@/api/generated/model'
 import { type Status, StatusBadge } from '@/components/status-badge'
 import { formatTime } from '../dates'
-import { eventPlace } from './place'
+import { eventAddress, eventPlace } from './place'
 
 /** The tone of each clock-event flag badge. */
 export const flagStatus: Record<AttendanceEventFlag, Status> = {
@@ -46,6 +46,7 @@ export function ClockEventRow({ event, timeZone, badges }: ClockEventRowProps) {
   const language = i18n.resolvedLanguage ?? 'id'
   const Icon = event.kind === 'in' ? LogInIcon : LogOutIcon
   const place = eventPlace(t, event, language)
+  const address = eventAddress(event, language)
   return (
     <li className="flex items-start gap-3 px-3 py-2.5">
       <Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -55,6 +56,9 @@ export function ClockEventRow({ event, timeZone, badges }: ClockEventRowProps) {
           {t(`kinds.${event.kind}`)}
         </p>
         {place && <p className="text-sm text-pretty text-muted-foreground">{place}</p>}
+        {address && (
+          <p className="text-sm text-pretty break-words text-muted-foreground">{address}</p>
+        )}
         {event.location?.accuracyM != null && (
           <p className="text-xs text-muted-foreground tabular-nums">
             {t('today.gps.accuracy', { meters: event.location.accuracyM })}
@@ -77,5 +81,18 @@ export function ClockEventRow({ event, timeZone, badges }: ClockEventRowProps) {
         )}
       </div>
     </li>
+  )
+}
+
+/**
+ * The geocoding provider's attribution (ATT-05, ADR 0012), a fixed line wherever a geocoded
+ * address is shown. The provider's own wording, not translated.
+ */
+export function GeocodingAttribution({ events }: { events: readonly AttendanceEvent[] }) {
+  if (!events.some((event) => event.withinLocation !== true && event.address)) return null
+  return (
+    <p className="text-xs text-muted-foreground">
+      Powered by Geoapify · © OpenStreetMap contributors
+    </p>
   )
 }

@@ -112,7 +112,7 @@ export function LedgerList({ ledger, table }: LedgerListProps) {
     )
   }
   return (
-    <div className="grid gap-4" aria-label={t('ledger.label')} role="group">
+    <section className="grid gap-4" aria-label={t('ledger.label')}>
       {groupByMonth(ledger.entries).map(([month, entries]) => (
         <section key={month} className="grid gap-2">
           <h3 className="text-sm font-semibold text-muted-foreground">
@@ -145,6 +145,6 @@ export function LedgerList({ ledger, table }: LedgerListProps) {
           </ul>
         </section>
       ))}
-    </div>
+    </section>
   )
 }

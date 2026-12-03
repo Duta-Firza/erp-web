@@ -15,7 +15,7 @@ import { LedgerList, signedDays } from './ledger-list'
 describe('the ledger list', () => {
   it('groups the entries by month with the signed days and the running balance', () => {
     renderWithProviders(<LedgerList ledger={annualLedgerFixture()} table={false} />)
-    const ledger = screen.getByRole('group', { name: 'Mutasi saldo' })
+    const ledger = screen.getByRole('region', { name: 'Mutasi saldo' })
     expect(within(ledger).getByRole('heading', { name: 'Januari 2026' })).toBeVisible()
     expect(within(ledger).getByText('Hak cuti 2026')).toBeVisible()
     expect(within(ledger).getByText('+12')).toBeVisible()

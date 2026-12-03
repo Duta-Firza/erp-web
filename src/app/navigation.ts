@@ -18,6 +18,7 @@ import {
   ShieldCheckIcon,
   SlidersHorizontalIcon,
   UsersIcon,
+  UsersRoundIcon,
 } from 'lucide-react'
 import type { MeCompany, MeResponse, PermissionCode } from '@/api/generated/model'
 import { can, hasGroupArea } from '@/modules/iam/permissions'
@@ -41,6 +42,7 @@ export type NavItemId =
   | 'groupArea'
   | 'groupCompanies'
   | 'groupAdmins'
+  | 'groupUsers'
   | 'groupAudit'
   | 'groupSettings'
   | 'backToApp'
@@ -65,6 +67,7 @@ type PlainPath =
   | '/group'
   | '/group/companies'
   | '/group/admins'
+  | '/group/users'
   | '/group/audit'
   | '/group/settings'
 
@@ -198,6 +201,13 @@ const groupNavDefinitions: readonly GroupNavDefinition[] = [
     icon: ShieldCheckIcon,
     group: 'group',
     permission: 'iam.group_role_assignment.manage',
+  },
+  {
+    id: 'groupUsers',
+    to: '/group/users',
+    icon: UsersRoundIcon,
+    group: 'group',
+    permission: 'iam.user.read',
   },
   {
     id: 'groupAudit',

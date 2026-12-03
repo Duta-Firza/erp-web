@@ -210,7 +210,8 @@
     "invited": "Undangan terkirim",
     "invitedOn": "Undangan terkirim {{date}}",
     "expired": "Kedaluwarsa",
-    "active": "Aktif"
+    "active": "Aktif",
+    "disabled": "Nonaktif"
   },
   "account": {
     "title": "Akun saya",

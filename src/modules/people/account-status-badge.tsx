@@ -1,4 +1,4 @@
-import { CircleCheckIcon, CircleDashedIcon, MailIcon, MailWarningIcon } from 'lucide-react'
+import { BanIcon, CircleCheckIcon, CircleDashedIcon, MailIcon, MailWarningIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { AccountStatus, EmployeeInvitation } from '@/api/generated/model'
 import { type Status, StatusBadge } from '@/components/status-badge'
@@ -9,6 +9,7 @@ const styles = {
   invited: { status: 'info', icon: MailIcon },
   expired: { status: 'warning', icon: MailWarningIcon },
   active: { status: 'success', icon: CircleCheckIcon },
+  disabled: { status: 'danger', icon: BanIcon },
 } as const satisfies Record<AccountStatus, { status: Status; icon: typeof MailIcon }>
 
 interface AccountStatusBadgeProps {
@@ -19,7 +20,8 @@ interface AccountStatusBadgeProps {
 
 /**
  * Whether the person can sign in (IAM-03): Belum diundang, Undangan terkirim (with the date it was
- * sent), Kedaluwarsa, or Aktif. Colour, icon and words together.
+ * sent), Kedaluwarsa, Aktif, or Nonaktif (disabled by a Group Super Admin, IAM-04). Colour, icon
+ * and words together.
  */
 export function AccountStatusBadge({ employee, withDate = true }: AccountStatusBadgeProps) {
   const { t } = useTranslation('people')

@@ -25,6 +25,7 @@ import { Route as AppCompanyRequestsRouteImport } from './routes/_app/$company/r
 import { Route as AppAccountIndexRouteImport } from './routes/_app/account/index'
 import { Route as AppAccountCompaniesRouteImport } from './routes/_app/account/companies'
 import { Route as AppAccountPasswordRouteImport } from './routes/_app/account/password'
+import { Route as AppAccountSessionsRouteImport } from './routes/_app/account/sessions'
 import { Route as AppDevComponentsRouteImport } from './routes/_app/dev/components'
 import { Route as AppGroupIndexRouteImport } from './routes/_app/group/index'
 import { Route as AppGroupAdminsRouteImport } from './routes/_app/group/admins'
@@ -43,6 +44,8 @@ import { Route as AppCompanySettingsLocationsRouteImport } from './routes/_app/$
 import { Route as AppCompanySettingsPositionsRouteImport } from './routes/_app/$company/settings/positions'
 import { Route as AppGroupCompaniesIndexRouteImport } from './routes/_app/group/companies/index'
 import { Route as AppGroupCompaniesCompanyIdRouteImport } from './routes/_app/group/companies/$companyId'
+import { Route as AppGroupUsersIndexRouteImport } from './routes/_app/group/users/index'
+import { Route as AppGroupUsersUserIdRouteImport } from './routes/_app/group/users/$userId'
 import { Route as AppCompanyPeopleEmployeeIdIndexRouteImport } from './routes/_app/$company/people/$employeeId/index'
 import { Route as AppCompanyPeopleEmployeeIdEditRouteImport } from './routes/_app/$company/people/$employeeId/edit'
 
@@ -123,6 +126,11 @@ const AppAccountCompaniesRoute = AppAccountCompaniesRouteImport.update({
 const AppAccountPasswordRoute = AppAccountPasswordRouteImport.update({
   id: '/password',
   path: '/password',
+  getParentRoute: () => AppAccountRouteRoute,
+} as any)
+const AppAccountSessionsRoute = AppAccountSessionsRouteImport.update({
+  id: '/sessions',
+  path: '/sessions',
   getParentRoute: () => AppAccountRouteRoute,
 } as any)
 const AppDevComponentsRoute = AppDevComponentsRouteImport.update({
@@ -223,6 +231,16 @@ const AppGroupCompaniesCompanyIdRoute =
     path: '/companies/$companyId',
     getParentRoute: () => AppGroupRouteRoute,
   } as any)
+const AppGroupUsersIndexRoute = AppGroupUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => AppGroupRouteRoute,
+} as any)
+const AppGroupUsersUserIdRoute = AppGroupUsersUserIdRouteImport.update({
+  id: '/users/$userId',
+  path: '/users/$userId',
+  getParentRoute: () => AppGroupRouteRoute,
+} as any)
 const AppCompanyPeopleEmployeeIdIndexRoute =
   AppCompanyPeopleEmployeeIdIndexRouteImport.update({
     id: '/people/$employeeId/',
@@ -250,6 +268,7 @@ export interface FileRoutesByFullPath {
   '/$company/requests': typeof AppCompanyRequestsRoute
   '/account/companies': typeof AppAccountCompaniesRoute
   '/account/password': typeof AppAccountPasswordRoute
+  '/account/sessions': typeof AppAccountSessionsRoute
   '/dev/components': typeof AppDevComponentsRoute
   '/group/admins': typeof AppGroupAdminsRoute
   '/group/audit': typeof AppGroupAuditRoute
@@ -267,9 +286,11 @@ export interface FileRoutesByFullPath {
   '/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
+  '/group/users/$userId': typeof AppGroupUsersUserIdRoute
   '/$company/more/': typeof AppCompanyMoreIndexRoute
   '/$company/people/': typeof AppCompanyPeopleIndexRoute
   '/group/companies/': typeof AppGroupCompaniesIndexRoute
+  '/group/users/': typeof AppGroupUsersIndexRoute
   '/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
   '/$company/people/$employeeId/': typeof AppCompanyPeopleEmployeeIdIndexRoute
 }
@@ -284,6 +305,7 @@ export interface FileRoutesByTo {
   '/$company/requests': typeof AppCompanyRequestsRoute
   '/account/companies': typeof AppAccountCompaniesRoute
   '/account/password': typeof AppAccountPasswordRoute
+  '/account/sessions': typeof AppAccountSessionsRoute
   '/dev/components': typeof AppDevComponentsRoute
   '/group/admins': typeof AppGroupAdminsRoute
   '/group/audit': typeof AppGroupAuditRoute
@@ -301,9 +323,11 @@ export interface FileRoutesByTo {
   '/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
+  '/group/users/$userId': typeof AppGroupUsersUserIdRoute
   '/$company/more': typeof AppCompanyMoreIndexRoute
   '/$company/people': typeof AppCompanyPeopleIndexRoute
   '/group/companies': typeof AppGroupCompaniesIndexRoute
+  '/group/users': typeof AppGroupUsersIndexRoute
   '/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
   '/$company/people/$employeeId': typeof AppCompanyPeopleEmployeeIdIndexRoute
 }
@@ -323,6 +347,7 @@ export interface FileRoutesById {
   '/_app/$company/requests': typeof AppCompanyRequestsRoute
   '/_app/account/companies': typeof AppAccountCompaniesRoute
   '/_app/account/password': typeof AppAccountPasswordRoute
+  '/_app/account/sessions': typeof AppAccountSessionsRoute
   '/_app/dev/components': typeof AppDevComponentsRoute
   '/_app/group/admins': typeof AppGroupAdminsRoute
   '/_app/group/audit': typeof AppGroupAuditRoute
@@ -340,9 +365,11 @@ export interface FileRoutesById {
   '/_app/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/_app/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/_app/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
+  '/_app/group/users/$userId': typeof AppGroupUsersUserIdRoute
   '/_app/$company/more/': typeof AppCompanyMoreIndexRoute
   '/_app/$company/people/': typeof AppCompanyPeopleIndexRoute
   '/_app/group/companies/': typeof AppGroupCompaniesIndexRoute
+  '/_app/group/users/': typeof AppGroupUsersIndexRoute
   '/_app/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
   '/_app/$company/people/$employeeId/': typeof AppCompanyPeopleEmployeeIdIndexRoute
 }
@@ -362,6 +389,7 @@ export interface FileRouteTypes {
     | '/$company/requests'
     | '/account/companies'
     | '/account/password'
+    | '/account/sessions'
     | '/dev/components'
     | '/group/admins'
     | '/group/audit'
@@ -379,9 +407,11 @@ export interface FileRouteTypes {
     | '/$company/settings/locations'
     | '/$company/settings/positions'
     | '/group/companies/$companyId'
+    | '/group/users/$userId'
     | '/$company/more/'
     | '/$company/people/'
     | '/group/companies/'
+    | '/group/users/'
     | '/$company/people/$employeeId/edit'
     | '/$company/people/$employeeId/'
   fileRoutesByTo: FileRoutesByTo
@@ -396,6 +426,7 @@ export interface FileRouteTypes {
     | '/$company/requests'
     | '/account/companies'
     | '/account/password'
+    | '/account/sessions'
     | '/dev/components'
     | '/group/admins'
     | '/group/audit'
@@ -413,9 +444,11 @@ export interface FileRouteTypes {
     | '/$company/settings/locations'
     | '/$company/settings/positions'
     | '/group/companies/$companyId'
+    | '/group/users/$userId'
     | '/$company/more'
     | '/$company/people'
     | '/group/companies'
+    | '/group/users'
     | '/$company/people/$employeeId/edit'
     | '/$company/people/$employeeId'
   id:
@@ -434,6 +467,7 @@ export interface FileRouteTypes {
     | '/_app/$company/requests'
     | '/_app/account/companies'
     | '/_app/account/password'
+    | '/_app/account/sessions'
     | '/_app/dev/components'
     | '/_app/group/admins'
     | '/_app/group/audit'
@@ -451,9 +485,11 @@ export interface FileRouteTypes {
     | '/_app/$company/settings/locations'
     | '/_app/$company/settings/positions'
     | '/_app/group/companies/$companyId'
+    | '/_app/group/users/$userId'
     | '/_app/$company/more/'
     | '/_app/$company/people/'
     | '/_app/group/companies/'
+    | '/_app/group/users/'
     | '/_app/$company/people/$employeeId/edit'
     | '/_app/$company/people/$employeeId/'
   fileRoutesById: FileRoutesById
@@ -578,6 +614,13 @@ declare module '@tanstack/react-router' {
       path: '/password'
       fullPath: '/account/password'
       preLoaderRoute: typeof AppAccountPasswordRouteImport
+      parentRoute: typeof AppAccountRouteRoute
+    }
+    '/_app/account/sessions': {
+      id: '/_app/account/sessions'
+      path: '/sessions'
+      fullPath: '/account/sessions'
+      preLoaderRoute: typeof AppAccountSessionsRouteImport
       parentRoute: typeof AppAccountRouteRoute
     }
     '/_app/dev/components': {
@@ -706,6 +749,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGroupCompaniesCompanyIdRouteImport
       parentRoute: typeof AppGroupRouteRoute
     }
+    '/_app/group/users/': {
+      id: '/_app/group/users/'
+      path: '/users'
+      fullPath: '/group/users/'
+      preLoaderRoute: typeof AppGroupUsersIndexRouteImport
+      parentRoute: typeof AppGroupRouteRoute
+    }
+    '/_app/group/users/$userId': {
+      id: '/_app/group/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/group/users/$userId'
+      preLoaderRoute: typeof AppGroupUsersUserIdRouteImport
+      parentRoute: typeof AppGroupRouteRoute
+    }
     '/_app/$company/people/$employeeId/': {
       id: '/_app/$company/people/$employeeId/'
       path: '/people/$employeeId'
@@ -770,12 +827,14 @@ const AppCompanyRouteRouteWithChildren = AppCompanyRouteRoute._addFileChildren(
 interface AppAccountRouteRouteChildren {
   AppAccountCompaniesRoute: typeof AppAccountCompaniesRoute
   AppAccountPasswordRoute: typeof AppAccountPasswordRoute
+  AppAccountSessionsRoute: typeof AppAccountSessionsRoute
   AppAccountIndexRoute: typeof AppAccountIndexRoute
 }
 
 const AppAccountRouteRouteChildren: AppAccountRouteRouteChildren = {
   AppAccountCompaniesRoute: AppAccountCompaniesRoute,
   AppAccountPasswordRoute: AppAccountPasswordRoute,
+  AppAccountSessionsRoute: AppAccountSessionsRoute,
   AppAccountIndexRoute: AppAccountIndexRoute,
 }
 
@@ -789,7 +848,9 @@ interface AppGroupRouteRouteChildren {
   AppGroupSettingsRoute: typeof AppGroupSettingsRoute
   AppGroupIndexRoute: typeof AppGroupIndexRoute
   AppGroupCompaniesCompanyIdRoute: typeof AppGroupCompaniesCompanyIdRoute
+  AppGroupUsersUserIdRoute: typeof AppGroupUsersUserIdRoute
   AppGroupCompaniesIndexRoute: typeof AppGroupCompaniesIndexRoute
+  AppGroupUsersIndexRoute: typeof AppGroupUsersIndexRoute
 }
 
 const AppGroupRouteRouteChildren: AppGroupRouteRouteChildren = {
@@ -798,7 +859,9 @@ const AppGroupRouteRouteChildren: AppGroupRouteRouteChildren = {
   AppGroupSettingsRoute: AppGroupSettingsRoute,
   AppGroupIndexRoute: AppGroupIndexRoute,
   AppGroupCompaniesCompanyIdRoute: AppGroupCompaniesCompanyIdRoute,
+  AppGroupUsersUserIdRoute: AppGroupUsersUserIdRoute,
   AppGroupCompaniesIndexRoute: AppGroupCompaniesIndexRoute,
+  AppGroupUsersIndexRoute: AppGroupUsersIndexRoute,
 }
 
 const AppGroupRouteRouteWithChildren = AppGroupRouteRoute._addFileChildren(

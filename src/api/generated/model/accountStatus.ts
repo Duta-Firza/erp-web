@@ -5,7 +5,7 @@
  */
 
 /**
- * IAM-03, in this order: active (the person has a password), invited (the latest invitation here is pending), expired (it expired), not_invited (anything else, also after a revoke).
+ * IAM-03, in this order: disabled (the account is disabled, IAM-04), active (the person has a password), invited (the latest invitation here is pending), expired (it expired), not_invited (anything else, also after a revoke).
  */
 export type AccountStatus = typeof AccountStatus[keyof typeof AccountStatus];
 
@@ -15,4 +15,5 @@ export const AccountStatus = {
   invited: 'invited',
   expired: 'expired',
   active: 'active',
+  disabled: 'disabled',
 } as const;

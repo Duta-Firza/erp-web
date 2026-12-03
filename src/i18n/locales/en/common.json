@@ -35,7 +35,8 @@
       "workLocations": "Work locations",
       "departments": "Departments",
       "positions": "Positions and levels",
-      "people": "Employees"
+      "people": "Employees",
+      "groupUsers": "Users"
     }
   },
   "accountArea": {
@@ -44,12 +45,14 @@
     "items": {
       "profile": "Profile",
       "password": "Password",
-      "companies": "My companies"
+      "companies": "My companies",
+      "sessions": "Devices & sessions"
     },
     "descriptions": {
       "profile": "Photo, name, phone and language",
       "password": "Change the password you sign in with",
-      "companies": "Where you work, and your main company"
+      "companies": "Where you work, and your main company",
+      "sessions": "Where your account is signed in"
     }
   },
   "pages": {
@@ -248,7 +251,9 @@
     "UPLOAD_INCOMPLETE": "The upload did not finish. Please upload again.",
     "STORAGE_UNAVAILABLE": "File storage is not available right now. Please try again later.",
     "COMPANY_REQUIRED": "The company for this file is missing.",
-    "COMPANY_NOT_AVAILABLE": "You cannot open this company."
+    "COMPANY_NOT_AVAILABLE": "You cannot open this company.",
+    "CURRENT_SESSION": "This is the session of this device. Use Sign out instead.",
+    "CANNOT_DISABLE_SELF": "You cannot disable your own account."
   },
   "notFound": {
     "title": "Page not found",

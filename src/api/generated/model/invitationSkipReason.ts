@@ -5,14 +5,14 @@
  */
 
 /**
- * not_member, user_disabled, already_invited (a pending link exists: resend it) or rate_limited (5 invitations per person per day).
+ * not_member, account_disabled, already_invited (a pending link exists: resend it) or rate_limited (5 invitations per person per day).
  */
 export type InvitationSkipReason = typeof InvitationSkipReason[keyof typeof InvitationSkipReason];
 
 
 export const InvitationSkipReason = {
   not_member: 'not_member',
-  user_disabled: 'user_disabled',
+  account_disabled: 'account_disabled',
   already_invited: 'already_invited',
   rate_limited: 'rate_limited',
 } as const;

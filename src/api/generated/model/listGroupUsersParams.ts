@@ -3,6 +3,7 @@
  * Regenerate with `pnpm gen:api`.
  * Duta Firza ERP API 1.0.0
  */
+import type { UserStatus } from './userStatus';
 
 export type ListGroupUsersParams = {
   /**
@@ -10,6 +11,7 @@ export type ListGroupUsersParams = {
    * @maxLength 100
    */
   query?: string;
+  status?: UserStatus;
   /**
    * Page size, 1 to 100.
    * @minimum 1

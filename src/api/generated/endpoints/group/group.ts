@@ -36,12 +36,14 @@ import type {
   GroupRoleAssignment,
   GroupRoleAssignmentList,
   GroupSettings,
+  GroupUserDetail,
   ListCompaniesParams,
   ListCompanyAdminsParams,
   ListGroupAuditLogsParams,
   ListGroupRoleAssignmentsParams,
   ListGroupUsersParams,
   Problem,
+  RevokedSessions,
   UpdateCompanyRequest,
   UpdateGroupSettingsRequest,
   UserList
@@ -1532,7 +1534,7 @@ export const useUpdateGroupSettings = <TError = ErrorType<Problem>,
 }
 
 /**
- * By name or email, ordered by name. Used to pick a Company Admin.
+ * By name or email, ordered by name, with the account status and last login. Used to pick a Company Admin and to manage accounts.
  * @summary Search users across the group
  */
 export const listGroupUsers = async (params?: ListGroupUsersParams, options?: Parameters<typeof apiFetch>[1]): Promise<UserList> => {
@@ -1580,7 +1582,7 @@ export type ListGroupUsersQueryError = ErrorType<Problem>
 
 
 /**
- * By name or email, ordered by name. Used to pick a Company Admin.
+ * By name or email, ordered by name, with the account status and last login. Used to pick a Company Admin and to manage accounts.
  * @summary Search users across the group
  */
 export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
@@ -1594,7 +1596,7 @@ export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUse
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * By name or email, ordered by name. Used to pick a Company Admin.
+ * By name or email, ordered by name, with the account status and last login. Used to pick a Company Admin and to manage accounts.
  * @summary Search users across the group
  */
 export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
@@ -1608,7 +1610,7 @@ export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUse
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * By name or email, ordered by name. Used to pick a Company Admin.
+ * By name or email, ordered by name, with the account status and last login. Used to pick a Company Admin and to manage accounts.
  * @summary Search users across the group
  */
 export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
@@ -1616,7 +1618,7 @@ export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUse
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * By name or email, ordered by name. Used to pick a Company Admin.
+ * By name or email, ordered by name, with the account status and last login. Used to pick a Company Admin and to manage accounts.
  * @summary Search users across the group
  */
 export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
@@ -1636,3 +1638,341 @@ export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUse
 
 
 
+export const getGetGroupUserUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/users/${id}`
+}
+
+/**
+ * Status, last login, companies with roles and employment, and active sessions.
+ * @summary Get a user
+ */
+export const getGroupUser = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<GroupUserDetail> => {
+
+  return apiFetch<GroupUserDetail>(getGetGroupUserUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGroupUserQueryKey = (id: string,) => {
+    return [
+    `/api/v1/group/users/${id}`
+    ] as const;
+    }
+
+
+export const getGetGroupUserQueryOptions = <TData = Awaited<ReturnType<typeof getGroupUser>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupUser>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGroupUserQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGroupUser>>> = ({ signal }) => getGroupUser(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGroupUser>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetGroupUserQueryResult = NonNullable<Awaited<ReturnType<typeof getGroupUser>>>
+export type GetGroupUserQueryError = ErrorType<Problem>
+
+
+/**
+ * Status, last login, companies with roles and employment, and active sessions.
+ * @summary Get a user
+ */
+export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupUser>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGroupUser>>,
+          TError,
+          Awaited<ReturnType<typeof getGroupUser>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Status, last login, companies with roles and employment, and active sessions.
+ * @summary Get a user
+ */
+export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupUser>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGroupUser>>,
+          TError,
+          Awaited<ReturnType<typeof getGroupUser>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Status, last login, companies with roles and employment, and active sessions.
+ * @summary Get a user
+ */
+export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupUser>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Status, last login, companies with roles and employment, and active sessions.
+ * @summary Get a user
+ */
+export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGroupUser>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetGroupUserQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getDisableGroupUserUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/users/${id}/disable`
+}
+
+/**
+ * The person can no longer sign in (ACCOUNT_DISABLED): every session and unused reset or activation link is revoked. Employments, roles and history stay. Disabling a disabled account changes nothing.
+ * @summary Disable an account
+ */
+export const disableGroupUser = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<GroupUserDetail> => {
+
+  return apiFetch<GroupUserDetail>(getDisableGroupUserUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getDisableGroupUserMutationKey = () => ['disableGroupUser'] as const;
+
+export const getDisableGroupUserMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disableGroupUser>>, TError,DisableGroupUserMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof disableGroupUser>>, TError,DisableGroupUserMutationVariables, TContext> => {
+
+const mutationKey = getDisableGroupUserMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof disableGroupUser>>, DisableGroupUserMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  disableGroupUser(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DisableGroupUserMutationResult = NonNullable<Awaited<ReturnType<typeof disableGroupUser>>>
+
+    export type DisableGroupUserMutationError = ErrorType<Problem>
+    export type DisableGroupUserMutationVariables = {id: string}
+
+    /**
+ * The person can no longer sign in (ACCOUNT_DISABLED): every session and unused reset or activation link is revoked. Employments, roles and history stay. Disabling a disabled account changes nothing.
+ * @summary Disable an account
+ */
+export const useDisableGroupUser = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disableGroupUser>>, TError,DisableGroupUserMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof disableGroupUser>>,
+        TError,
+        DisableGroupUserMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDisableGroupUserMutationOptions(options), queryClient);
+    }
+    export const getEnableGroupUserUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/users/${id}/enable`
+}
+
+/**
+ * The person can sign in again. Old sessions stay signed out.
+ * @summary Enable an account
+ */
+export const enableGroupUser = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<GroupUserDetail> => {
+
+  return apiFetch<GroupUserDetail>(getEnableGroupUserUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getEnableGroupUserMutationKey = () => ['enableGroupUser'] as const;
+
+export const getEnableGroupUserMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof enableGroupUser>>, TError,EnableGroupUserMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof enableGroupUser>>, TError,EnableGroupUserMutationVariables, TContext> => {
+
+const mutationKey = getEnableGroupUserMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof enableGroupUser>>, EnableGroupUserMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  enableGroupUser(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type EnableGroupUserMutationResult = NonNullable<Awaited<ReturnType<typeof enableGroupUser>>>
+
+    export type EnableGroupUserMutationError = ErrorType<Problem>
+    export type EnableGroupUserMutationVariables = {id: string}
+
+    /**
+ * The person can sign in again. Old sessions stay signed out.
+ * @summary Enable an account
+ */
+export const useEnableGroupUser = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof enableGroupUser>>, TError,EnableGroupUserMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof enableGroupUser>>,
+        TError,
+        EnableGroupUserMutationVariables,
+        TContext
+      > => {
+      return useMutation(getEnableGroupUserMutationOptions(options), queryClient);
+    }
+    export const getRevokeGroupUserSessionsUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/users/${id}/sessions/revoke`
+}
+
+/**
+ * Revokes every session of the user. Audited with the count.
+ * @summary Sign a user out everywhere
+ */
+export const revokeGroupUserSessions = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<RevokedSessions> => {
+
+  return apiFetch<RevokedSessions>(getRevokeGroupUserSessionsUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRevokeGroupUserSessionsMutationKey = () => ['revokeGroupUserSessions'] as const;
+
+export const getRevokeGroupUserSessionsMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revokeGroupUserSessions>>, TError,RevokeGroupUserSessionsMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof revokeGroupUserSessions>>, TError,RevokeGroupUserSessionsMutationVariables, TContext> => {
+
+const mutationKey = getRevokeGroupUserSessionsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof revokeGroupUserSessions>>, RevokeGroupUserSessionsMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  revokeGroupUserSessions(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RevokeGroupUserSessionsMutationResult = NonNullable<Awaited<ReturnType<typeof revokeGroupUserSessions>>>
+
+    export type RevokeGroupUserSessionsMutationError = ErrorType<Problem>
+    export type RevokeGroupUserSessionsMutationVariables = {id: string}
+
+    /**
+ * Revokes every session of the user. Audited with the count.
+ * @summary Sign a user out everywhere
+ */
+export const useRevokeGroupUserSessions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revokeGroupUserSessions>>, TError,RevokeGroupUserSessionsMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof revokeGroupUserSessions>>,
+        TError,
+        RevokeGroupUserSessionsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRevokeGroupUserSessionsMutationOptions(options), queryClient);
+    }

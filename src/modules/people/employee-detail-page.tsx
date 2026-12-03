@@ -178,9 +178,11 @@ function EmployeeDetail({
               <span className="tabular-nums">{employee.employeeNo}</span>
               <EmploymentStatusBadge employee={employee} />
               <AccountStatusBadge employee={employee} />
-              {employee.person.accountStatus === 'disabled' && (
-                <StatusBadge status="warning">{t('detail.accountDisabled')}</StatusBadge>
-              )}
+              {/* The account status says "Nonaktif" itself (IAM-04). */}
+              {employee.person.accountStatus === 'disabled' &&
+                employee.accountStatus !== 'disabled' && (
+                  <StatusBadge status="warning">{t('detail.accountDisabled')}</StatusBadge>
+                )}
             </p>
           </div>
         </div>

@@ -210,7 +210,8 @@
     "invited": "Invitation sent",
     "invitedOn": "Invitation sent {{date}}",
     "expired": "Expired",
-    "active": "Active"
+    "active": "Active",
+    "disabled": "Disabled"
   },
   "account": {
     "title": "My account",

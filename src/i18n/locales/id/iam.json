@@ -165,7 +165,8 @@
       "invitedNoExpiry": "Undangan sudah dikirim dan menunggu aktivasi.",
       "expired": "Undangan kedaluwarsa pada {{date}}. Kirim ulang untuk membuat tautan baru.",
       "expiredNoDate": "Undangan sudah kedaluwarsa. Kirim ulang untuk membuat tautan baru.",
-      "active": "{{name}} sudah dapat masuk ke aplikasi."
+      "active": "{{name}} sudah dapat masuk ke aplikasi.",
+      "disabled": "Akun {{name}} dinonaktifkan oleh Super Admin Grup, jadi ia tidak dapat masuk ke aplikasi."
     },
     "resultTitle": "Hasil undangan",
     "resultSent_one": "{{count}} undangan aktivasi terkirim.",
@@ -177,7 +178,7 @@
     "unknownPerson": "Orang yang tidak dikenal",
     "skipReasons": {
       "not_member": "Bukan anggota perusahaan ini.",
-      "user_disabled": "Akunnya dinonaktifkan.",
+      "account_disabled": "Akunnya dinonaktifkan.",
       "already_invited": "Undangan sebelumnya masih berlaku. Gunakan \"Kirim ulang\" di halaman pegawai.",
       "rate_limited": "Sudah 5 undangan hari ini untuk orang ini. Coba lagi besok."
     }
@@ -196,5 +197,79 @@
     "missingTitle": "Tautan tidak lengkap",
     "missingDescription": "Buka kembali tautan dari email undangan Anda.",
     "signIn": "Masuk"
+  },
+  "sessions": {
+    "title": "Perangkat & sesi",
+    "description": "Perangkat tempat akun Anda sedang masuk. Keluarkan perangkat yang tidak Anda kenali.",
+    "list": "Sesi aktif",
+    "empty": "Tidak ada sesi aktif.",
+    "current": "Perangkat ini",
+    "unknownDevice": "Perangkat tidak dikenal",
+    "ip": "IP {{ip}}",
+    "noIp": "IP tidak diketahui",
+    "lastSeen": "aktif {{time}}",
+    "signedIn": "Masuk {{time}}",
+    "revoke": "Keluar",
+    "revokeTitle": "Keluarkan perangkat ini?",
+    "revokeDescription": "{{device}} akan dikeluarkan dan perlu masuk kembali untuk memakai akun Anda.",
+    "revoked": "{{device}} telah dikeluarkan.",
+    "gone": "Sesi itu sudah berakhir.",
+    "revokeOthers": "Keluar dari semua perangkat lain",
+    "revokeOthersTitle": "Keluar dari semua perangkat lain?",
+    "revokeOthersDescription_one": "{{count}} perangkat lain akan dikeluarkan. Anda tetap masuk di perangkat ini.",
+    "revokeOthersDescription_other": "{{count}} perangkat lain akan dikeluarkan. Anda tetap masuk di perangkat ini.",
+    "revokedOthers_one": "{{count}} perangkat lain telah dikeluarkan.",
+    "revokedOthers_other": "{{count}} perangkat lain telah dikeluarkan.",
+    "onlyThis": "Akun Anda hanya masuk di perangkat ini."
+  },
+  "groupUsers": {
+    "title": "Pengguna",
+    "description": "Semua akun di grup: sesi aktif, perusahaan, dan status akun.",
+    "list": "Pengguna",
+    "detail": "Detail pengguna",
+    "closeDetail": "Tutup detail",
+    "search": "Cari pengguna",
+    "searchPlaceholder": "Nama atau email",
+    "statusFilter": "Status akun",
+    "statusChip": "Status: {{value}}",
+    "status": {
+      "active": "Aktif",
+      "disabled": "Nonaktif"
+    },
+    "empty": "Belum ada pengguna.",
+    "noResults": "Tidak ada pengguna yang cocok.",
+    "notFound": "Pengguna tidak ditemukan",
+    "columns": {
+      "name": "Nama",
+      "status": "Status",
+      "lastLogin": "Terakhir masuk"
+    },
+    "lastLogin": "Terakhir masuk",
+    "lastLoginAgo": "Masuk {{time}}",
+    "neverSignedIn": "Belum pernah masuk",
+    "createdAt": "Akun dibuat",
+    "phone": "Telepon",
+    "companies": "Perusahaan",
+    "noCompanies": "Tidak terdaftar di perusahaan mana pun.",
+    "noEmployment": "Tanpa data kepegawaian",
+    "sessions": "Sesi aktif",
+    "noSessions": "Tidak ada sesi aktif.",
+    "manage": "Kelola akun",
+    "actions": "Kelola akun {{name}}",
+    "revokeAll": "Keluarkan dari semua sesi",
+    "revokeAllTitle": "Keluarkan {{name}} dari semua sesi?",
+    "revokeAllDescription": "{{name}} akan dikeluarkan dari semua perangkat dan perlu masuk kembali.",
+    "revokedAll_one": "{{name}} dikeluarkan dari {{count}} sesi.",
+    "revokedAll_other": "{{name}} dikeluarkan dari {{count}} sesi.",
+    "disable": "Nonaktifkan akun",
+    "disableTitle": "Nonaktifkan akun {{name}}?",
+    "disableDescription": "{{name}} tidak akan dapat masuk. Semua sesinya dan tautan yang belum dipakai dibatalkan. Data kepegawaian, peran, dan riwayatnya tetap tersimpan.",
+    "disabled": "Akun {{name}} dinonaktifkan.",
+    "enable": "Aktifkan akun",
+    "enableTitle": "Aktifkan kembali akun {{name}}?",
+    "enableDescription": "{{name}} dapat masuk lagi. Sesi lamanya tidak dipulihkan.",
+    "enabled": "Akun {{name}} aktif kembali.",
+    "cannotDisableSelf": "Anda tidak dapat menonaktifkan akun Anda sendiri.",
+    "lastSuperAdmin": "Ini Super Admin Grup aktif terakhir. Tambahkan Super Admin Grup lain sebelum menonaktifkan akun ini."
   }
 }

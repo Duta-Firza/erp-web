@@ -13,6 +13,7 @@ export const PermissionCode = {
   iamroleread: 'iam.role.read',
   iamrole_assignmentmanage: 'iam.role_assignment.manage',
   iamrole_assignmentread: 'iam.role_assignment.read',
+  iamusermanage: 'iam.user.manage',
   iamuserread: 'iam.user.read',
   orgcompanyaccess_any: 'org.company.access_any',
   orgcompanyarchive: 'org.company.archive',

@@ -53,6 +53,7 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'more', path: '/df/more', heading: 'Lainnya' },
   { name: 'account', path: '/account', heading: 'Akun saya' },
   { name: 'change-password', path: '/account/password', heading: 'Ubah kata sandi' },
+  { name: 'my-sessions', path: '/account/sessions', heading: 'Perangkat & sesi' },
   { name: 'my-companies', path: '/account/companies', heading: 'Perusahaan saya' },
   { name: 'my-employment', path: '/df18/more/employment', heading: 'Data kepegawaian saya' },
   { name: 'my-employment-none', path: '/df/more/employment', heading: 'Data kepegawaian saya' },
@@ -115,6 +116,17 @@ export const appRoutes: readonly AppRoute[] = [
     heading: 'Duta Firza 18',
   },
   { name: 'group-admins', path: '/group/admins', heading: 'Admin grup' },
+  { name: 'group-users', path: '/group/users', heading: 'Pengguna' },
+  {
+    name: 'group-users-panel',
+    path: '/group/users?user=01938000-0000-7000-8000-000000000004',
+    heading: 'Pengguna',
+  },
+  {
+    name: 'group-user',
+    path: '/group/users/01938000-0000-7000-8000-000000000004',
+    heading: 'Rina Wulandari',
+  },
   { name: 'group-audit', path: '/group/audit', heading: 'Log audit grup' },
   { name: 'group-settings', path: '/group/settings', heading: 'Pengaturan grup' },
   // Development showcase; enabled in the e2e build (VITE_ENABLE_SHOWCASE=true).

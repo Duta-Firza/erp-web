@@ -21,18 +21,20 @@ import type {
   GroupRoleAssignment,
   GroupRoleAssignmentList,
   GroupSettings,
+  GroupUser,
   Invitation,
   JobLevel,
   LoginRequest,
   LoginResponse,
   MeResponse,
+  MySession,
   PermissionCode,
   Position,
   UpdateCompanyRequest,
   UpdateCompanySettingsRequest,
   UpdateGroupSettingsRequest,
   UserList,
-  UserRef,
+  UserSession,
   WorkLocation,
 } from '../../src/api/generated/model'
 import {
@@ -59,6 +61,7 @@ import { registerEmployees } from './mock-employees'
 import { type MockFile, type MockUpload, registerFiles, registerStorage } from './mock-files'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
 import { registerPositions } from './mock-positions'
+import { defaultSessions, registerSessions } from './mock-sessions'
 import { fieldProblem, registerWorkLocations } from './mock-work-locations'
 
 /*
@@ -130,7 +133,7 @@ export class MockApi {
   /** The group settings (ORG-01); `/branding` is derived from them. */
   groupSettings: GroupSettings = { ...groupSettingsFixture }
   /** Users of the group (`/group/users`). */
-  users: UserRef[] = Object.values(userFixtures)
+  users: GroupUser[] = Object.values(userFixtures)
   /** Group Super Admin assignments (IAM-05). */
   groupAdmins: GroupRoleAssignment[] = [superAdminAssignment(userFixtures.superAdmin, 'ga-1')]
   /** Companies (ORG-02), with their Company Admins by company ID. */
@@ -199,6 +202,10 @@ export class MockApi {
   storageDown = false
   /** Holds each upload to storage this long, so the progress bar can be seen. */
   storageDelayMs = 0
+  /** The signed-in user's sessions (IAM-04), the current one first. */
+  mySessions: MySession[] = defaultSessions()
+  /** Other users' active sessions (IAM-04), by user ID. */
+  userSessions = new Map<string, UserSession[]>()
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -223,6 +230,10 @@ export class MockApi {
       const account = this.accounts[key]
       if (!account || password !== (this.passwords[key] ?? MOCK_PASSWORD)) {
         return problemResponse(401, 'INVALID_CREDENTIALS')
+      }
+      // IAM-04: a disabled account cannot sign in.
+      if (this.users.some((user) => user.email === key && user.status === 'disabled')) {
+        return problemResponse(403, 'ACCOUNT_DISABLED')
       }
       this.me = account
       return { json: { user: account.user } satisfies LoginResponse }
@@ -272,6 +283,7 @@ export class MockApi {
     registerAccount(this)
     registerInvitations(this)
     registerFiles(this)
+    registerSessions(this)
   }
 
   /**

@@ -148,7 +148,7 @@ describe('group area', () => {
       within(tabs)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['Perusahaan', 'Admin', 'Audit', 'Pengaturan', 'Aplikasi'])
+    ).toEqual(['Perusahaan', 'Admin', 'Pengguna', 'Audit', 'Pengaturan', 'Aplikasi'])
   })
 
   it('shows the no-access state to users without group permissions', async () => {

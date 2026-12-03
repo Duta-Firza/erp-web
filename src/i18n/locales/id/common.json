@@ -35,7 +35,8 @@
       "workLocations": "Lokasi kerja",
       "departments": "Departemen",
       "positions": "Jabatan dan level",
-      "people": "Pegawai"
+      "people": "Pegawai",
+      "groupUsers": "Pengguna"
     }
   },
   "accountArea": {
@@ -44,12 +45,14 @@
     "items": {
       "profile": "Profil",
       "password": "Kata sandi",
-      "companies": "Perusahaan saya"
+      "companies": "Perusahaan saya",
+      "sessions": "Perangkat & sesi"
     },
     "descriptions": {
       "profile": "Foto, nama, telepon, dan bahasa",
       "password": "Ganti kata sandi untuk masuk",
-      "companies": "Tempat Anda bekerja dan perusahaan utama"
+      "companies": "Tempat Anda bekerja dan perusahaan utama",
+      "sessions": "Tempat akun Anda sedang masuk"
     }
   },
   "pages": {
@@ -248,7 +251,9 @@
     "UPLOAD_INCOMPLETE": "Unggahan belum selesai. Silakan unggah ulang.",
     "STORAGE_UNAVAILABLE": "Penyimpanan berkas sedang tidak tersedia. Silakan coba lagi nanti.",
     "COMPANY_REQUIRED": "Perusahaan untuk berkas ini belum ditentukan.",
-    "COMPANY_NOT_AVAILABLE": "Anda tidak dapat membuka perusahaan ini."
+    "COMPANY_NOT_AVAILABLE": "Anda tidak dapat membuka perusahaan ini.",
+    "CURRENT_SESSION": "Ini sesi di perangkat ini. Gunakan Keluar untuk keluar.",
+    "CANNOT_DISABLE_SELF": "Anda tidak dapat menonaktifkan akun Anda sendiri."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

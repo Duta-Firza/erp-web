@@ -115,6 +115,10 @@ export function registerInvitations(api: MockApi): void {
           skip('not_member')
           continue
         }
+        if (employee.accountStatus === 'disabled') {
+          skip('account_disabled')
+          continue
+        }
         if (employee.accountStatus === 'invited') {
           skip('already_invited')
           continue

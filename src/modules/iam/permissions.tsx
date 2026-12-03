@@ -52,6 +52,7 @@ export function Can({ permission, companyId, children, fallback = null }: CanPro
 export const groupAreaPermissions = [
   'org.company.read',
   'iam.group_role_assignment.manage',
+  'iam.user.read',
   'platform.audit_log.read',
   'org.group_settings.read',
 ] as const satisfies readonly PermissionCode[]

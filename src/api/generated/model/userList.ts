@@ -3,10 +3,10 @@
  * Regenerate with `pnpm gen:api`.
  * Duta Firza ERP API 1.0.0
  */
-import type { UserRef } from './userRef';
+import type { GroupUser } from './groupUser';
 
 export interface UserList {
-  data: UserRef[];
+  data: GroupUser[];
   /**
      * Null on the last page.
      * @nullable

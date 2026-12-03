@@ -165,7 +165,8 @@
       "invitedNoExpiry": "The invitation was sent and is waiting for activation.",
       "expired": "The invitation expired on {{date}}. Send it again to create a new link.",
       "expiredNoDate": "The invitation has expired. Send it again to create a new link.",
-      "active": "{{name}} can sign in to the app."
+      "active": "{{name}} can sign in to the app.",
+      "disabled": "{{name}}’s account was disabled by a Group Super Admin, so they cannot sign in."
     },
     "resultTitle": "Invitation results",
     "resultSent_one": "{{count}} activation invitation sent.",
@@ -177,7 +178,7 @@
     "unknownPerson": "Unknown person",
     "skipReasons": {
       "not_member": "Not a member of this company.",
-      "user_disabled": "Their account is disabled.",
+      "account_disabled": "The account is disabled.",
       "already_invited": "An earlier invitation is still valid. Use \"Send again\" on the employee page.",
       "rate_limited": "Already 5 invitations today for this person. Try again tomorrow."
     }
@@ -196,5 +197,79 @@
     "missingTitle": "The link is incomplete",
     "missingDescription": "Open the link from your invitation email again.",
     "signIn": "Sign in"
+  },
+  "sessions": {
+    "title": "Devices & sessions",
+    "description": "Where your account is signed in. Sign out any device you do not recognize.",
+    "list": "Active sessions",
+    "empty": "No active sessions.",
+    "current": "This device",
+    "unknownDevice": "Unknown device",
+    "ip": "IP {{ip}}",
+    "noIp": "IP unknown",
+    "lastSeen": "active {{time}}",
+    "signedIn": "Signed in {{time}}",
+    "revoke": "Sign out",
+    "revokeTitle": "Sign out this device?",
+    "revokeDescription": "{{device}} will be signed out and has to sign in again to use your account.",
+    "revoked": "{{device}} has been signed out.",
+    "gone": "That session had already ended.",
+    "revokeOthers": "Sign out all other devices",
+    "revokeOthersTitle": "Sign out all other devices?",
+    "revokeOthersDescription_one": "{{count}} other device will be signed out. You stay signed in on this one.",
+    "revokeOthersDescription_other": "{{count}} other devices will be signed out. You stay signed in on this one.",
+    "revokedOthers_one": "{{count}} other device has been signed out.",
+    "revokedOthers_other": "{{count}} other devices have been signed out.",
+    "onlyThis": "Your account is signed in on this device only."
+  },
+  "groupUsers": {
+    "title": "Users",
+    "description": "Every account of the group: active sessions, companies and account status.",
+    "list": "Users",
+    "detail": "User details",
+    "closeDetail": "Close details",
+    "search": "Search users",
+    "searchPlaceholder": "Name or email",
+    "statusFilter": "Account status",
+    "statusChip": "Status: {{value}}",
+    "status": {
+      "active": "Active",
+      "disabled": "Disabled"
+    },
+    "empty": "No users yet.",
+    "noResults": "No users match.",
+    "notFound": "User not found",
+    "columns": {
+      "name": "Name",
+      "status": "Status",
+      "lastLogin": "Last sign-in"
+    },
+    "lastLogin": "Last sign-in",
+    "lastLoginAgo": "Signed in {{time}}",
+    "neverSignedIn": "Never signed in",
+    "createdAt": "Account created",
+    "phone": "Phone",
+    "companies": "Companies",
+    "noCompanies": "Not registered with any company.",
+    "noEmployment": "No employment record",
+    "sessions": "Active sessions",
+    "noSessions": "No active sessions.",
+    "manage": "Manage account",
+    "actions": "Manage {{name}}'s account",
+    "revokeAll": "Sign out of all sessions",
+    "revokeAllTitle": "Sign {{name}} out of all sessions?",
+    "revokeAllDescription": "{{name}} will be signed out on every device and has to sign in again.",
+    "revokedAll_one": "{{name}} was signed out of {{count}} session.",
+    "revokedAll_other": "{{name}} was signed out of {{count}} sessions.",
+    "disable": "Disable account",
+    "disableTitle": "Disable {{name}}'s account?",
+    "disableDescription": "{{name}} will not be able to sign in. All their sessions and unused links are revoked. Their employment records, roles and history are kept.",
+    "disabled": "{{name}}'s account has been disabled.",
+    "enable": "Enable account",
+    "enableTitle": "Enable {{name}}'s account again?",
+    "enableDescription": "{{name}} can sign in again. Old sessions are not restored.",
+    "enabled": "{{name}}'s account is active again.",
+    "cannotDisableSelf": "You cannot disable your own account.",
+    "lastSuperAdmin": "This is the last active Group Super Admin. Add another Group Super Admin before disabling this account."
   }
 }

@@ -92,6 +92,8 @@ export function EmployeeAccountCard({ employee, canManage }: EmployeeAccountCard
     switch (accountStatus) {
       case 'active':
         return t('invitations.status.active', { name })
+      case 'disabled':
+        return t('invitations.status.disabled', { name })
       case 'invited':
         return invitation?.expiresAt
           ? t('invitations.status.invited', {
@@ -108,7 +110,7 @@ export function EmployeeAccountCard({ employee, canManage }: EmployeeAccountCard
     }
   })()
 
-  const actions = canManage && accountStatus !== 'active' && (
+  const actions = canManage && accountStatus !== 'active' && accountStatus !== 'disabled' && (
     <div className="grid gap-2 sm:flex sm:flex-wrap">
       {accountStatus === 'not_invited' && (
         <Button type="button" disabled={busy} onClick={() => void onSend()}>

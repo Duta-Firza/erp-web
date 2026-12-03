@@ -1,11 +1,15 @@
 import type { LucideIcon } from 'lucide-react'
-import { Building2Icon, KeyRoundIcon, UserRoundIcon } from 'lucide-react'
+import { Building2Icon, KeyRoundIcon, MonitorSmartphoneIcon, UserRoundIcon } from 'lucide-react'
 
 /** The pages of the account area (`/account/...`), outside any company. */
-export type AccountPath = '/account' | '/account/password' | '/account/companies'
+export type AccountPath =
+  | '/account'
+  | '/account/password'
+  | '/account/sessions'
+  | '/account/companies'
 
 export interface AccountSection {
-  id: 'profile' | 'password' | 'companies'
+  id: 'profile' | 'password' | 'sessions' | 'companies'
   to: AccountPath
   icon: LucideIcon
   /** Match the path exactly for the active state (the hub). */
@@ -19,5 +23,6 @@ export interface AccountSection {
 export const accountSections: readonly AccountSection[] = [
   { id: 'profile', to: '/account', icon: UserRoundIcon, exact: true },
   { id: 'password', to: '/account/password', icon: KeyRoundIcon },
+  { id: 'sessions', to: '/account/sessions', icon: MonitorSmartphoneIcon },
   { id: 'companies', to: '/account/companies', icon: Building2Icon },
 ]

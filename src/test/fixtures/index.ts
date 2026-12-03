@@ -11,6 +11,7 @@ import {
   type CompanySummary,
   type GroupRoleAssignment,
   type GroupSettings,
+  type GroupUser,
   type MeCompany,
   type MeResponse,
   PermissionCode,
@@ -195,26 +196,30 @@ export const userFixtures = {
     email: 'admin@example.test',
     fullName: 'Admin Grup',
     status: 'active',
+    lastLoginAt: '2026-12-02T01:00:00Z',
   },
   companyAdmin: {
     id: ids.companyAdmin,
     email: 'siti@example.test',
     fullName: 'Siti Rahma',
     status: 'active',
+    lastLoginAt: '2026-12-02T01:00:00Z',
   },
   employee: {
     id: ids.employee,
     email: 'budi@example.test',
     fullName: 'Budi Santoso',
     status: 'active',
+    lastLoginAt: '2026-12-02T01:00:00Z',
   },
   member: {
     id: ids.member,
     email: 'rina@example.test',
     fullName: 'Rina Wulandari',
     status: 'active',
+    lastLoginAt: '2026-12-02T01:00:00Z',
   },
-} satisfies Record<string, UserRef>
+} satisfies Record<string, GroupUser>
 
 /** A Group Super Admin role assignment. */
 export function superAdminAssignment(user: UserRef, id: string): GroupRoleAssignment {

@@ -75,6 +75,7 @@ import { type MockFile, type MockUpload, registerFiles, registerStorage } from '
 import { defaultHolidays, registerHolidays } from './mock-holidays'
 import { type MockImport, registerImports } from './mock-imports'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
+import { type MockLeaveState, registerLeave } from './mock-leave'
 import { type MockNotificationState, registerNotifications } from './mock-notifications'
 import { registerPositions } from './mock-positions'
 import { registerReports } from './mock-reports'
@@ -275,6 +276,8 @@ export class MockApi {
   approvalResponder:
     | ((approval: MockApproval, outcome: 'approve' | 'reject') => MockResponse | undefined)
     | undefined
+  /** Leave types, policies and settings (LEV-01, LEV-02) by company ID. */
+  leave = new Map<string, MockLeaveState>()
   /** Notifications, settings and push devices (PLT-04) by user ID. */
   notificationStates = new Map<string, MockNotificationState>()
   /** Whether the server has VAPID keys (PLT-04): false answers `enabled: false`. */
@@ -370,6 +373,7 @@ export class MockApi {
     registerReports(this)
     registerNotifications(this)
     registerApprovals(this)
+    registerLeave(this)
   }
 
   /**

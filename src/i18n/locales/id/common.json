@@ -45,6 +45,7 @@
       "schedules": "Jadwal kerja",
       "attendancePolicy": "Kebijakan absensi",
       "approvalFlows": "Alur persetujuan",
+      "leaveSettings": "Pengaturan cuti",
       "groupMore": "Lainnya"
     }
   },
@@ -114,7 +115,8 @@
       "holidaysDescription": "Libur nasional, cuti bersama, dan libur perusahaan",
       "schedulesDescription": "Jam kerja tetap dan fleksibel untuk pegawai",
       "attendancePolicyDescription": "Lokasi, akurasi, waktu, dan privasi absensi",
-      "approvalFlowsDescription": "Siapa yang menyetujui cuti dan koreksi absensi"
+      "approvalFlowsDescription": "Siapa yang menyetujui cuti dan koreksi absensi",
+      "leaveSettingsDescription": "Jenis cuti, aturan, dan tahun cuti"
     },
     "groupMore": {
       "title": "Lainnya",
@@ -144,6 +146,7 @@
   },
   "actions": {
     "back": "Kembali",
+    "add": "Tambah",
     "cancel": "Batal",
     "close": "Tutup",
     "confirm": "Konfirmasi",
@@ -330,7 +333,14 @@
     "REASSIGN_TARGET_INVALID": "Penyetuju baru harus anggota perusahaan dan bukan pengaju.",
     "PUSH_DISABLED": "Notifikasi push belum tersedia.",
     "PUSH_ENDPOINT_NOT_ALLOWED": "Peramban ini tidak dapat menerima notifikasi push dari aplikasi.",
-    "NOTIFICATION_TYPE_UNKNOWN": "Jenis notifikasi ini tidak dikenal."
+    "NOTIFICATION_TYPE_UNKNOWN": "Jenis notifikasi ini tidak dikenal.",
+    "LEAVE_TYPE_CODE_TAKEN": "Kode ini sudah dipakai jenis cuti lain.",
+    "LEAVE_TYPE_ALREADY_ARCHIVED": "Jenis cuti ini sudah diarsipkan.",
+    "LEAVE_TYPE_NOT_ARCHIVED": "Jenis cuti ini tidak diarsipkan.",
+    "LEAVE_TYPE_IN_USE": "Saldo tidak dapat dimatikan karena sudah ada catatan saldo.",
+    "LEAVE_YEAR_BASIS_LOCKED": "Tahun cuti tidak dapat diubah karena saldo cuti sudah ada.",
+    "LEAVE_START_DATE_LOCKED": "Tanggal mulai tidak dapat diubah karena pemberian saldo sudah tercatat.",
+    "LEAVE_START_DATE_INVALID": "Tanggal mulai harus dalam satu tahun dari hari ini."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

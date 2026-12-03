@@ -207,6 +207,18 @@ export const appRoutes: readonly AppRoute[] = [
   },
   { name: 'attendance-policy', path: '/df/settings/attendance', heading: 'Kebijakan absensi' },
   { name: 'approval-flows', path: '/df/settings/approvals', heading: 'Alur persetujuan' },
+  { name: 'leave-settings', path: '/df/settings/leave', heading: 'Pengaturan cuti' },
+  {
+    name: 'leave-type',
+    path: '/df/settings/leave/01938000-0000-7000-8000-00000000d001',
+    heading: 'Cuti tahunan',
+  },
+  { name: 'leave-type-new', path: '/df/settings/leave/new', heading: 'Jenis cuti baru' },
+  {
+    name: 'leave-settings-general',
+    path: '/df/settings/leave/general',
+    heading: 'Pengaturan umum cuti',
+  },
   {
     name: 'approval-flow',
     path: '/df/settings/approvals/attendance_correction',

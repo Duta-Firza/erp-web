@@ -17,6 +17,7 @@ import {
   MapPinIcon,
   NetworkIcon,
   SlidersHorizontalIcon,
+  SlidersVerticalIcon,
   UsersIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -57,6 +58,7 @@ function MorePage() {
   const schedules = admin('attendance.schedule.read', 'attendance.schedule.manage')
   const attendancePolicy = admin('attendance.policy.read', 'attendance.policy.update')
   const approvalFlows = admin('approvals.flow.read', 'approvals.flow.manage')
+  const leaveSettings = admin('leave.type.read', 'leave.type.manage')
   const departments = admin('org.department.read', 'org.department.manage')
   const positions = admin('org.position.read', 'org.position.manage')
   const companyAccess = admin('iam.role_assignment.read', 'iam.role_assignment.manage')
@@ -70,6 +72,7 @@ function MorePage() {
     schedules ||
     attendancePolicy ||
     approvalFlows ||
+    leaveSettings ||
     departments ||
     positions ||
     companyAccess ||
@@ -193,6 +196,15 @@ function MorePage() {
                   title={t('nav.items.approvalFlows')}
                   description={t('pages.more.approvalFlowsDescription')}
                   to="/$company/settings/approvals"
+                  params={{ company: code }}
+                />
+              )}
+              {leaveSettings && (
+                <ListItem
+                  leading={<SlidersVerticalIcon />}
+                  title={t('nav.items.leaveSettings')}
+                  description={t('pages.more.leaveSettingsDescription')}
+                  to="/$company/settings/leave"
                   params={{ company: code }}
                 />
               )}

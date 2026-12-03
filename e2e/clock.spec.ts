@@ -165,7 +165,12 @@ test('clock-in too early says when it opens', async ({ page, context, api }) => 
   await expect(card.getByRole('alert')).toHaveText('Absen masuk baru dibuka pukul 06.00.')
 })
 
-test('offline: the button is disabled with a notice', async ({ page, context }) => {
+test('offline without offline events allowed: the button is disabled with a notice', async ({
+  page,
+  context,
+  api,
+}) => {
+  api.attendancePolicies.set(ids.df, { ...policyFixture(), allowOffline: false })
   await page.goto('/df')
   const card = todayCard(page)
   await expect(card.getByRole('button', { name: 'Absen Masuk' })).toBeEnabled()

@@ -193,6 +193,8 @@ export function registerClock(api: MockApi): void {
       return problemResponse(409, 'NOT_CLOCKED_IN')
     }
     const policy = policyOf(companyId)
+    const offline = body.source === 'offline'
+    if (offline && !policy.allowOffline) return problemResponse(422, 'OFFLINE_NOT_ALLOWED')
     if (!body.location && policy.requireLocation) {
       return {
         status: 422,
@@ -221,7 +223,9 @@ export function registerClock(api: MockApi): void {
       flags.push('outside_location')
     }
     if (location && location.accuracyM > policy.accuracyThresholdM) flags.push('low_accuracy')
-    if (flags.length > 0 && policy.noteRequiredWhenFlagged && !body.note) {
+    if (offline) flags.push('offline')
+    // NOTE_REQUIRED does not apply to offline events (ATT-06).
+    if (flags.length > 0 && policy.noteRequiredWhenFlagged && !body.note && !offline) {
       return {
         status: 422,
         json: {
@@ -232,10 +236,15 @@ export function registerClock(api: MockApi): void {
       }
     }
     const now = new Date().toISOString()
+    // Offline events happened at the device time, corrected by the clock offset (ATT-06).
+    const occurredAt = offline
+      ? new Date(Date.parse(body.deviceTime) + (body.clockOffsetMs ?? 0)).toISOString()
+      : now
     const event = eventFixture({
       id: `01938000-0000-7000-8000-${String(Date.now()).slice(-12).padStart(12, '0')}`,
       kind: body.kind,
-      occurredAt: now,
+      occurredAt,
+      source: offline ? 'offline' : 'online',
       deviceTime: body.deviceTime,
       localDate:
         body.kind === 'out' && today.openEvent ? today.openEvent.localDate : today.localDate,

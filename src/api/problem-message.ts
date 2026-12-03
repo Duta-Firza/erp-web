@@ -14,6 +14,14 @@ function hasMessage(code: string): code is ErrorMessageCode {
  * errors. Add a translation when the API introduces a code users can act on.
  */
 export function problemMessage(t: TFunction, error: unknown): string {
-  if (isApiProblem(error) && hasMessage(error.code)) return t(`errors.${error.code}`)
+  return codeMessage(t, isApiProblem(error) ? error.code : undefined)
+}
+
+/**
+ * The user-facing message for an error code kept without its response (for example a refused
+ * offline clock event stored on the device), or the generic message for unknown codes.
+ */
+export function codeMessage(t: TFunction, code: string | null | undefined): string {
+  if (code && hasMessage(code)) return t(`errors.${code}`)
   return t('errors.default')
 }

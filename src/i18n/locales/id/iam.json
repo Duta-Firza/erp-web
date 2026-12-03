@@ -18,7 +18,11 @@
     "action": "Keluar",
     "confirmTitle": "Keluar dari aplikasi?",
     "confirmDescription": "Anda perlu masuk kembali untuk menggunakan aplikasi di perangkat ini.",
-    "done": "Anda telah keluar."
+    "done": "Anda telah keluar.",
+    "queuedTitle_one": "{{count}} absen belum terkirim",
+    "queuedTitle_other": "{{count}} absen belum terkirim",
+    "queuedDescription": "Jika Anda keluar, absen ini dihapus dari perangkat ini.",
+    "queuedConfirm": "Tetap keluar"
   },
   "session": {
     "expired": "Sesi Anda telah berakhir. Silakan masuk kembali.",

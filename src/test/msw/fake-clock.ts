@@ -75,16 +75,27 @@ export function fakeClockApi({ today, respond }: FakeClockOptions = {}) {
           flags.push('low_accuracy')
         }
       }
-      if (flags.length > 0 && state.today.policy.noteRequiredWhenFlagged && !body.note) {
+      if (
+        flags.length > 0 &&
+        state.today.policy.noteRequiredWhenFlagged &&
+        !body.note &&
+        body.source !== 'offline'
+      ) {
         return clockProblem(422, 'NOTE_REQUIRED', {
           errors: [{ path: 'note', code: 'NOTE_REQUIRED', message: flags.join(', ') }],
           flags,
         })
       }
+      const offline = body.source === 'offline'
+      if (offline) flags.push('offline')
       const event: AttendanceEvent = eventFixture({
         id: `01938000-0000-7000-8000-0000000070${String(state.sent.length).padStart(2, '0')}`,
         kind: body.kind,
-        occurredAt: new Date().toISOString(),
+        source: offline ? 'offline' : 'online',
+        // Offline events happened at the device time, corrected by the clock offset (ATT-06).
+        occurredAt: offline
+          ? new Date(Date.parse(body.deviceTime) + (body.clockOffsetMs ?? 0)).toISOString()
+          : new Date().toISOString(),
         location: body.location,
         nearestLocation: nearest
           ? { id: nearest.area.id, code: nearest.area.code, name: nearest.area.name }

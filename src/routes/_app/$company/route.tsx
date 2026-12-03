@@ -1,6 +1,8 @@
 import { createFileRoute, notFound, Outlet, redirect } from '@tanstack/react-router'
 import { ArchiveIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { isEmployed } from '@/app/navigation'
+import { OfflineQueueSync } from '@/modules/attendance/offline/offline-queue'
 import { can } from '@/modules/iam/permissions'
 import { useMe } from '@/modules/iam/session'
 import {
@@ -50,6 +52,10 @@ function CompanyLayout() {
   }
   return (
     <>
+      {/* Clock events captured offline are sent while any page of the company is open (ATT-06). */}
+      {me && isEmployed(me, company) && (
+        <OfflineQueueSync userId={me.user.id} companyId={company.id} />
+      )}
       {company.status === 'archived' && (
         <p className="mb-6 flex items-start gap-2 rounded-lg bg-warning/12 px-3 py-2.5 text-sm font-medium text-warning">
           <ArchiveIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />

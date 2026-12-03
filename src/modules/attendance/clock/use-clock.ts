@@ -25,6 +25,8 @@ import {
 import { uuidv7 } from '@/lib/uuid'
 import { formatTime } from '../dates'
 import { roundCoordinate } from '../geo'
+import { enqueueClockEvent, runQueueSync, storedClockOffset } from '../offline/offline-queue'
+import { clockQueueStore } from '../offline/queue-store'
 import { eventPlace } from './place'
 
 /** A sheet the clock flow is waiting on. */
@@ -67,6 +69,9 @@ function locationOf(fix: Extract<PositionResult, { status: 'success' }>) {
 
 interface UseClockOptions {
   today: AttendanceToday
+  /** Whose queue offline events go to (ATT-06). */
+  userId: string
+  companyId: string
   /** The note typed with "Tambah catatan", sent with the next event. */
   note: string
   /** The note was sent with an event. */
@@ -79,7 +84,7 @@ interface UseClockOptions {
  * an `Idempotency-Key`. A `NOTE_REQUIRED` answer asks for a note and sends the same request again
  * with the same key.
  */
-export function useClock({ today, note, onNoteSent }: UseClockOptions) {
+export function useClock({ today, userId, companyId, note, onNoteSent }: UseClockOptions) {
   const { t, i18n } = useTranslation('attendance')
   const { t: tc } = useTranslation()
   const language = i18n.resolvedLanguage ?? 'id'
@@ -102,6 +107,27 @@ export function useClock({ today, note, onNoteSent }: UseClockOptions) {
       place: eventPlace(t, event, language),
     })
 
+  /** Keeps the event on the device until the page can send it (ATT-06), with the same key. */
+  const queueOffline = async (next: Attempt) => {
+    attempt.current = undefined
+    await enqueueClockEvent({
+      key: next.key,
+      userId,
+      companyId,
+      kind: next.body.kind,
+      deviceTime: next.body.deviceTime,
+      clockOffsetMs: storedClockOffset(),
+      location: next.body.location,
+      note: next.body.note ?? null,
+      status: 'queued',
+      attempts: 0,
+      lastError: null,
+      nextAttemptAt: 0,
+    })
+    if (next.body.note) onNoteSent()
+    toast.success(t('offline.saved'))
+  }
+
   const send = async (next: Attempt) => {
     attempt.current = next
     setPhase('sending')
@@ -115,7 +141,10 @@ export function useClock({ today, note, onNoteSent }: UseClockOptions) {
       toast.success(confirmation(result.event))
     } catch (error) {
       const code = isApiProblem(error) ? error.code : undefined
-      if (code === 'NOTE_REQUIRED') {
+      if (code === 'NETWORK_ERROR' && today.policy.allowOffline) {
+        // The request may or may not have arrived: the same key makes a replay harmless.
+        await queueOffline(next)
+      } else if (code === 'NOTE_REQUIRED') {
         // Kept: the same request goes again with the note and the same key.
         setSheet({ kind: 'noteRequired', flags: flagsOf(error) })
       } else if (code === 'CONSENT_REQUIRED') {
@@ -147,9 +176,9 @@ export function useClock({ today, note, onNoteSent }: UseClockOptions) {
     }
   }
 
-  const sendNew = (location: CreateAttendanceEventRequest['location']) => {
+  const sendNew = async (location: CreateAttendanceEventRequest['location']) => {
     const trimmed = note.trim()
-    return send({
+    const next: Attempt = {
       key: uuidv7(),
       body: {
         kind: kind.current,
@@ -157,7 +186,27 @@ export function useClock({ today, note, onNoteSent }: UseClockOptions) {
         deviceTime: new Date().toISOString(),
         ...(trimmed !== '' && { note: trimmed }),
       },
-    })
+    }
+    if (!navigator.onLine) {
+      if (today.policy.allowOffline) await queueOffline(next)
+      else toast.error(t('offline.notAllowed'))
+      setPhase('idle')
+      return
+    }
+    // Events still queued go first: the server checks the in/out order around each one.
+    const queue = await clockQueueStore().list(userId, companyId)
+    if (queue.some((entry) => entry.status === 'queued')) {
+      setPhase('sending')
+      await runQueueSync(userId, companyId, today.policy.offlineMaxAgeHours)
+      const left = await clockQueueStore().list(userId, companyId)
+      if (left.some((entry) => entry.status === 'queued') && today.policy.allowOffline) {
+        await queueOffline(next)
+        setPhase('idle')
+        return
+      }
+      void queryClient.invalidateQueries({ queryKey: todayKey })
+    }
+    await send(next)
   }
 
   const locateAndSend = async () => {
@@ -187,6 +236,11 @@ export function useClock({ today, note, onNoteSent }: UseClockOptions) {
     kind.current = next
     attempt.current = undefined
     setNotice(undefined)
+    if (today.consent.required && !navigator.onLine) {
+      // Consent is recorded by the server: the first clock-in needs a connection.
+      toast.error(t('offline.consentNeedsNetwork'))
+      return
+    }
     if (today.consent.required) setSheet({ kind: 'consent' })
     else void locateAndSend()
   }

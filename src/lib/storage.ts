@@ -27,4 +27,6 @@ export const storageKeys = {
   lastCompany: 'erp.company.last',
   /** "Kalender" or "Daftar" in My attendance (ATT-08). */
   attendanceView: 'erp.attendance.view',
+  /** The last known server time minus device time, for offline clock events (ATT-06). */
+  clockOffset: 'erp.attendance.clock-offset',
 } as const

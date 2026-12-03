@@ -12,6 +12,7 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Avatar } from '@/components/avatar'
+import { ClockButton } from '@/components/clock-button'
 import { ConfirmSheet } from '@/components/confirm-sheet'
 import { DateChip } from '@/components/date-chip'
 import { EmptyState } from '@/components/empty-state'
@@ -224,6 +225,14 @@ export function ComponentShowcase() {
                 </div>
               </div>
             ))}
+          </div>
+        </Section>
+
+        <Section title={t('showcase.sections.clock')}>
+          <div className="grid max-w-md gap-3">
+            <ClockButton kind="in" onClick={() => toast(tc('clockButton.in'))} />
+            <ClockButton kind="out" phase="locating" onClick={() => {}} />
+            <ClockButton kind="in" disabled onClick={() => {}} />
           </div>
         </Section>
 

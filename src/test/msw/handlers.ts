@@ -67,6 +67,8 @@ export const handlers: AnyHandler[] = [
           request.headers.has('X-Company-Id') ? 'TENANT_FORBIDDEN' : 'TENANT_REQUIRED',
         )
   }),
+  // The default user (a Group Super Admin) has no employment: Home hides the Today card (ATT-04).
+  http.get('/api/v1/me/attendance/today', () => problemResponse(403, 'NOT_AN_EMPLOYEE')),
   http.get('/api/v1/group/users', () =>
     HttpResponse.json<UserList>({ data: Object.values(userFixtures), nextCursor: null }),
   ),

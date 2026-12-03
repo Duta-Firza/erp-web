@@ -282,7 +282,19 @@
     "SCHEDULE_BEFORE_JOIN": "The start date is before the employee joined.",
     "EMPLOYMENT_ENDED": "This employment ends before that date.",
     "EMPLOYEE_NOT_FOUND": "Employee not found in this company.",
-    "LOCATION_MODE_NOT_AVAILABLE": "Enforcing the location needs the native app, which is not available yet."
+    "LOCATION_MODE_NOT_AVAILABLE": "Enforcing the location needs the native app, which is not available yet.",
+    "CONSENT_REQUIRED": "Read and accept the location notice before your first clock-in.",
+    "CONSENT_VERSION_INVALID": "The consent notice has changed. Reload the page.",
+    "ALREADY_CLOCKED_IN": "You are already clocked in. Use Clock out.",
+    "NOT_CLOCKED_IN": "You are not clocked in.",
+    "CLOCK_IN_TOO_EARLY": "Clock-in is not open yet.",
+    "NOTE_REQUIRED": "This clock event needs a note.",
+    "NOT_AN_EMPLOYEE": "You have no active employment in this company.",
+    "EMPLOYMENT_NOT_STARTED": "Your employment has not started yet.",
+    "LOCATION_REQUIRED": "A location is required. Allow location access, then try again.",
+    "DAILY_EVENT_LIMIT": "The limit of 20 clock events a day has been reached.",
+    "IDEMPOTENCY_KEY_REUSED": "This clock event was already sent with other data. Reload and try again.",
+    "IDEMPOTENCY_KEY_REQUIRED": "The clock event could not be sent. Reload and try again."
   },
   "notFound": {
     "title": "Page not found",

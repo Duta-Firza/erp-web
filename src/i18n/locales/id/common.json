@@ -282,7 +282,19 @@
     "SCHEDULE_BEFORE_JOIN": "Tanggal mulai sebelum tanggal bergabung pegawai.",
     "EMPLOYMENT_ENDED": "Kepegawaian ini berakhir sebelum tanggal tersebut.",
     "EMPLOYEE_NOT_FOUND": "Pegawai tidak ditemukan di perusahaan ini.",
-    "LOCATION_MODE_NOT_AVAILABLE": "Mode wajib lokasi memerlukan aplikasi native dan belum tersedia."
+    "LOCATION_MODE_NOT_AVAILABLE": "Mode wajib lokasi memerlukan aplikasi native dan belum tersedia.",
+    "CONSENT_REQUIRED": "Baca dan setujui informasi lokasi sebelum absen pertama.",
+    "CONSENT_VERSION_INVALID": "Informasi persetujuan telah diperbarui. Muat ulang halaman.",
+    "ALREADY_CLOCKED_IN": "Anda sudah absen masuk. Gunakan Absen Pulang.",
+    "NOT_CLOCKED_IN": "Anda belum absen masuk.",
+    "CLOCK_IN_TOO_EARLY": "Absen masuk belum dibuka.",
+    "NOTE_REQUIRED": "Absen ini memerlukan catatan.",
+    "NOT_AN_EMPLOYEE": "Anda tidak memiliki kepegawaian aktif di perusahaan ini.",
+    "EMPLOYMENT_NOT_STARTED": "Kepegawaian Anda belum dimulai.",
+    "LOCATION_REQUIRED": "Absen memerlukan lokasi. Izinkan akses lokasi, lalu coba lagi.",
+    "DAILY_EVENT_LIMIT": "Batas 20 absen per hari sudah tercapai.",
+    "IDEMPOTENCY_KEY_REUSED": "Absen ini sudah dikirim dengan data lain. Muat ulang, lalu coba lagi.",
+    "IDEMPOTENCY_KEY_REQUIRED": "Absen tidak dapat dikirim. Muat ulang, lalu coba lagi."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

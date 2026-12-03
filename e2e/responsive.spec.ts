@@ -9,6 +9,7 @@ for (const route of appRoutes) {
     api,
   }, testInfo) => {
     if (route.signedOut) api.signOut()
+    if (route.persona) api.me = api.accounts[route.persona] ?? null
     await page.goto(route.path)
     await expect(page.getByRole('main')).toBeVisible()
     await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible()

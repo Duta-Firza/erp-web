@@ -275,7 +275,7 @@
   "locationHelp": {
     "title": "Allow location access",
     "open": "How to allow location",
-    "close": "Close",
+    "close": "Done",
     "retry": "Try again",
     "notSent": "Your company requires a location for clock events, so nothing was sent.",
     "sentWithout": "Your company does not require a location, so the event was sent without one.",
@@ -329,5 +329,63 @@
     "cancel": "Cancel",
     "save": "Save note",
     "send": "Send clock event"
+  },
+  "kinds": {
+    "in": "In",
+    "out": "Out"
+  },
+  "flags": {
+    "outside_location": "Outside location",
+    "low_accuracy": "Low accuracy",
+    "no_location": "No location",
+    "offline": "Offline"
+  },
+  "today": {
+    "title": "Today",
+    "serverTime": "Server time",
+    "offlineLoading": "You are offline. Today's attendance loads once the device is connected.",
+    "schedule": "Schedule {{start}}–{{end}}",
+    "flexibleSchedule": "Flexible schedule · {{hours}}",
+    "holiday": "Holiday: {{name}}",
+    "notWorkingDay": "Today is not a working day",
+    "dayOffNotice": "Today is a day off. Clock events are still recorded.",
+    "notClockedIn": "Not clocked in yet",
+    "clockedIn": "Clocked in at {{time}}",
+    "clockedOut": "Clocked out at {{time}}",
+    "offline": "You are offline. You can clock in or out once the device is connected again.",
+    "addNote": "Add a note",
+    "editNote": "Edit note",
+    "pendingNote": "Note for the next clock event: {{note}}",
+    "events": "Today's clock events",
+    "eventNote": "Note: {{note}}",
+    "showMap": "Show map",
+    "hideMap": "Hide map",
+    "map": "Map of the last clock event",
+    "gps": {
+      "idle": "Your location is taken only when you tap the clock button.",
+      "locating": "Finding your location…",
+      "accuracy": "Accuracy ±{{meters}} m",
+      "blocked": "Location access is blocked in this browser.",
+      "sentWithout": "{{reason}} The event was sent without a location.",
+      "errors": {
+        "denied": "Location access was denied.",
+        "timeout": "No location within 15 seconds.",
+        "unavailable": "The device location is not available.",
+        "unsupported": "This browser does not support location."
+      }
+    }
+  },
+  "clock": {
+    "recordedIn": "Clocked in at {{time}} · {{place}}",
+    "recordedOut": "Clocked out at {{time}} · {{place}}",
+    "tooEarly": "Clock-in opens at {{time}}.",
+    "place": {
+      "none": "No location",
+      "recorded": "Location recorded",
+      "inside": "At {{name}}",
+      "insideDistance": "At {{name}} · {{distance}}",
+      "outside": "Outside work locations · {{distance}} from {{name}}",
+      "outsideNoDistance": "Outside work locations"
+    }
   }
 }

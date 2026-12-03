@@ -1,0 +1,246 @@
+import { act, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { eventFixture } from '@/test/fixtures/attendance'
+import { type FakePosition, fakeGeolocation } from '@/test/geolocation'
+import { clockProblem, fakeClockApi } from '@/test/msw/fake-clock'
+import { renderRoute } from '@/test/render'
+
+/** Near "Kantor Pusat Jakarta" (radius 100 m): about 33 m north of it. */
+const atHq: FakePosition = { latitude: -6.175092, longitude: 106.827153, accuracy: 12 }
+/** About 3 km away from every DF location. */
+const outside: FakePosition = { latitude: -6.2, longitude: 106.84, accuracy: 15 }
+
+let uninstall: (() => void) | undefined
+function geolocation(answer: FakePosition) {
+  const fake = fakeGeolocation(answer)
+  uninstall = fake.uninstall
+  return fake
+}
+
+afterEach(() => {
+  uninstall?.()
+  uninstall = undefined
+})
+
+async function todayCard() {
+  return screen.findByRole('region', { name: 'Hari ini' })
+}
+
+describe('Today card', () => {
+  it('is hidden for a member without an employment', async () => {
+    renderRoute('/df')
+    await screen.findByRole('heading', { level: 1, name: 'Beranda' })
+    await waitFor(() => expect(screen.getByText('Segera hadir')).toBeVisible())
+    expect(screen.queryByRole('heading', { name: 'Hari ini' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Absen Masuk' })).not.toBeInTheDocument()
+  })
+
+  it('shows the schedule, the state and where the location comes from', async () => {
+    fakeClockApi()
+    renderRoute('/df')
+    const card = await todayCard()
+    expect(within(card).getByText('Jadwal 08:00–17:00')).toBeVisible()
+    expect(within(card).getByText('Belum absen masuk')).toBeVisible()
+    expect(
+      within(card).getByText('Lokasi diambil hanya saat Anda menekan tombol absen.'),
+    ).toBeVisible()
+    expect(within(card).getByRole('button', { name: 'Absen Masuk' })).toBeEnabled()
+  })
+
+  it('asks for consent first, then sends the position with an idempotency key', async () => {
+    const api = fakeClockApi({ today: { consent: { required: true, version: 1 } } })
+    const geo = geolocation(atHq)
+    const user = userEvent.setup()
+    renderRoute('/df')
+    const card = await todayCard()
+
+    await user.click(within(card).getByRole('button', { name: 'Absen Masuk' }))
+    const consent = await screen.findByRole('dialog', { name: 'Sebelum absen pertama' })
+    expect(within(consent).getByText(/disimpan selama 365 hari/)).toBeVisible()
+    await user.click(within(consent).getByRole('button', { name: 'Saya mengerti' }))
+
+    await waitFor(() => expect(api.sent).toHaveLength(1))
+    expect(api.consents).toEqual([{ version: 1 }])
+    expect(geo.state.requests[0]).toEqual({
+      enableHighAccuracy: true,
+      maximumAge: 0,
+      timeout: 15000,
+    })
+    const [sent] = api.sent
+    expect(sent?.key).toMatch(/^[0-9a-f-]{36}$/)
+    expect(sent?.body).toMatchObject({
+      kind: 'in',
+      location: { latitude: -6.175092, longitude: 106.827153, accuracyM: 12 },
+    })
+    expect(
+      await screen.findByText(/^Absen masuk tercatat pukul .* · Di Kantor Pusat Jakarta · 33 m$/),
+    ).toBeVisible()
+    expect(within(card).getByRole('button', { name: 'Absen Pulang' })).toBeVisible()
+    expect(within(card).getByText(/^Absen masuk pukul/)).toBeVisible()
+    expect(within(card).getByText('Akurasi ±12 m · Di Kantor Pusat Jakarta · 33 m')).toBeVisible()
+    const events = within(card).getByRole('list')
+    expect(within(events).getByText('Di Kantor Pusat Jakarta · 33 m')).toBeVisible()
+  })
+
+  it('asks for a required note and sends again with the same key', async () => {
+    const api = fakeClockApi({
+      today: {
+        policy: {
+          requireLocation: true,
+          accuracyThresholdM: 100,
+          noteRequiredWhenFlagged: true,
+          locationMode: 'flag',
+          locationRetentionDays: 365,
+        },
+      },
+    })
+    geolocation(outside)
+    const user = userEvent.setup()
+    renderRoute('/df')
+    const card = await todayCard()
+
+    await user.click(within(card).getByRole('button', { name: 'Absen Masuk' }))
+    const sheet = await screen.findByRole('dialog', { name: 'Catatan wajib diisi' })
+    expect(sheet).toHaveAccessibleDescription(/Di luar lokasi/)
+    await user.type(within(sheet).getByRole('textbox', { name: /^Catatan/ }), 'Kunjungan klien')
+    await user.click(within(sheet).getByRole('button', { name: 'Kirim absen' }))
+
+    await waitFor(() => expect(api.sent).toHaveLength(2))
+    const [first, second] = api.sent
+    expect(second?.key).toBe(first?.key)
+    expect(second?.body).toEqual({ ...first?.body, note: 'Kunjungan klien' })
+    expect(
+      await screen.findByText(
+        /^Absen masuk tercatat .* Di luar lokasi kerja · \d+,\d km dari Kantor Pusat Jakarta$/,
+      ),
+    ).toBeVisible()
+    expect(within(card).getByText('Catatan: Kunjungan klien')).toBeVisible()
+  })
+
+  it('offers to try again or send anyway when the accuracy is low', async () => {
+    const api = fakeClockApi()
+    geolocation({ ...atHq, accuracy: 250 })
+    const user = userEvent.setup()
+    renderRoute('/df')
+    const card = await todayCard()
+
+    await user.click(within(card).getByRole('button', { name: 'Absen Masuk' }))
+    const sheet = await screen.findByRole('dialog', { name: 'Akurasi lokasi ±250 m' })
+    expect(api.sent).toHaveLength(0)
+    await user.click(within(sheet).getByRole('button', { name: 'Tetap kirim' }))
+
+    await waitFor(() => expect(api.sent).toHaveLength(1))
+    expect(api.sent[0]?.body.location?.accuracyM).toBe(250)
+    const events = await within(card).findByRole('list')
+    expect(within(events).getByText('Akurasi rendah')).toBeVisible()
+  })
+
+  it('explains how to allow location and sends nothing when it is required', async () => {
+    const api = fakeClockApi()
+    geolocation({ error: 1 })
+    const user = userEvent.setup()
+    renderRoute('/df')
+    const card = await todayCard()
+
+    await user.click(within(card).getByRole('button', { name: 'Absen Masuk' }))
+    const help = await screen.findByRole('dialog', { name: 'Izinkan akses lokasi' })
+    expect(within(help).getByText(/absen belum dikirim/)).toBeVisible()
+    expect(within(help).getByRole('heading', { name: 'iPhone (Safari)' })).toBeVisible()
+    expect(api.sent).toHaveLength(0)
+    await user.click(within(help).getByRole('button', { name: 'Selesai' }))
+    expect(within(card).getByText('Akses lokasi ditolak.')).toBeVisible()
+    expect(within(card).getByRole('button', { name: 'Cara mengizinkan lokasi' })).toBeVisible()
+  })
+
+  it('sends without coordinates when the company does not require a location', async () => {
+    const api = fakeClockApi({
+      today: {
+        policy: {
+          requireLocation: false,
+          accuracyThresholdM: 100,
+          noteRequiredWhenFlagged: false,
+          locationMode: 'flag',
+          locationRetentionDays: 365,
+        },
+      },
+    })
+    geolocation({ error: 3 })
+    const user = userEvent.setup()
+    renderRoute('/df')
+    const card = await todayCard()
+
+    await user.click(within(card).getByRole('button', { name: 'Absen Masuk' }))
+    await waitFor(() => expect(api.sent).toHaveLength(1))
+    expect(api.sent[0]?.body.location).toBeNull()
+    expect(
+      await within(card).findByText(
+        'Lokasi tidak ditemukan dalam 15 detik. Absen dikirim tanpa lokasi.',
+      ),
+    ).toBeVisible()
+    expect(
+      within(within(card).getByRole('list')).getByText('Tanpa lokasi', { selector: 'p' }),
+    ).toBeVisible()
+  })
+
+  it('says when clock-in opens when it is too early', async () => {
+    fakeClockApi({
+      respond: () => clockProblem(422, 'CLOCK_IN_TOO_EARLY', { opensAt: '2026-12-03T23:00:00Z' }),
+    })
+    geolocation(atHq)
+    const user = userEvent.setup()
+    renderRoute('/df')
+    const card = await todayCard()
+
+    await user.click(within(card).getByRole('button', { name: 'Absen Masuk' }))
+    expect(await within(card).findByRole('alert')).toHaveTextContent(
+      'Absen masuk baru dibuka pukul 06.00.',
+    )
+  })
+
+  it('shows a holiday and that clocking in is still recorded', async () => {
+    fakeClockApi({
+      today: {
+        holiday: { id: 'h', name: 'Hari Raya Natal', type: 'national', scope: 'group' },
+        expectedToWork: false,
+      },
+    })
+    renderRoute('/df')
+    const card = await todayCard()
+    expect(within(card).getByText('Libur: Hari Raya Natal')).toBeVisible()
+    expect(within(card).getByText('Hari ini libur. Absen tetap dicatat.')).toBeVisible()
+  })
+
+  it('offers clock-out after a clock-in, with the event listed', async () => {
+    const event = eventFixture({
+      id: '01938000-0000-7000-8000-000000007100',
+      kind: 'in',
+      occurredAt: '2026-12-03T01:02:00Z',
+      location: { latitude: -6.175092, longitude: 106.827153, accuracyM: 10 },
+      nearestLocation: { id: 'x', code: 'JKT-HQ', name: 'Kantor Pusat Jakarta' },
+      distanceM: 33,
+      withinLocation: true,
+    })
+    fakeClockApi({ today: { state: 'clocked_in', openEvent: event, events: [event] } })
+    renderRoute('/df')
+    const card = await todayCard()
+    expect(within(card).getByText('Absen masuk pukul 08.02')).toBeVisible()
+    expect(within(card).getByRole('button', { name: 'Absen Pulang' })).toBeVisible()
+    expect(within(card).getByText('08.02')).toBeVisible()
+    expect(within(card).getByRole('button', { name: 'Lihat peta' })).toBeVisible()
+  })
+
+  it('disables the button with a notice while offline', async () => {
+    fakeClockApi()
+    renderRoute('/df')
+    const card = await todayCard()
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    act(() => {
+      window.dispatchEvent(new Event('offline'))
+    })
+    const button = within(card).getByRole('button', { name: 'Absen Masuk' })
+    expect(button).toBeDisabled()
+    expect(button).toHaveAccessibleDescription(/Anda sedang offline/)
+    online.mockRestore()
+  })
+})

@@ -292,7 +292,12 @@ export function NoteSheet({
 export function LocationHelpButton({ onClick }: { onClick: () => void }) {
   const { t } = useTranslation('attendance')
   return (
-    <Button type="button" variant="link" className="h-11 self-start px-0 lg:h-9" onClick={onClick}>
+    <Button
+      type="button"
+      variant="link"
+      className="h-11 self-start px-0 lg:h-9 lg:px-0"
+      onClick={onClick}
+    >
       <CircleHelpIcon aria-hidden="true" />
       {t('locationHelp.open')}
     </Button>

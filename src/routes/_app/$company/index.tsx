@@ -1,20 +1,49 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { HouseIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { ComingSoonPage } from '@/components/coming-soon-page'
+import { useGetMyAttendanceToday } from '@/api/generated/endpoints/attendance/attendance'
+import { isEmployed, useActiveCompany } from '@/app/navigation'
+import { EmptyState } from '@/components/empty-state'
+import { PageHeader } from '@/components/page-header'
+import { isNotAnEmployee, TodayCard } from '@/modules/attendance/clock/today-card'
+import { useMe } from '@/modules/iam/session'
 
 export const Route = createFileRoute('/_app/$company/')({
   component: HomePage,
 })
 
+/**
+ * Home: the Today card with the clock button (ATT-04) for employees of the company, in the
+ * dashboard grid from 768 px; the rest of the dashboard is still to come.
+ */
 function HomePage() {
   const { t } = useTranslation()
-  return (
-    <ComingSoonPage
-      title={t('pages.home.title')}
-      description={t('pages.home.description')}
-      message={t('pages.home.comingSoon')}
+  const me = useMe()
+  const company = useActiveCompany()
+  // The card fetches the same query; here it only decides the layout. Until the API answers,
+  // `/me` says whether the member is employed here, so nobody sees the layout jump.
+  const today = useGetMyAttendanceToday()
+  const employee = today.isPending
+    ? Boolean(me && company && isEmployed(me, company))
+    : !isNotAnEmployee(today.error)
+  const comingSoon = (
+    <EmptyState
       icon={HouseIcon}
+      title={t('states.comingSoon')}
+      description={t('pages.home.comingSoon')}
     />
+  )
+  return (
+    <>
+      <PageHeader title={t('pages.home.title')} description={t('pages.home.description')} />
+      {employee ? (
+        <div className="grid items-start gap-4 md:grid-cols-2">
+          <TodayCard />
+          {comingSoon}
+        </div>
+      ) : (
+        comingSoon
+      )}
+    </>
   )
 }

@@ -13,7 +13,8 @@
       "overlays": "Sheets and dialogs",
       "topBar": "Top bar",
       "map": "Map",
-      "calendar": "Calendar"
+      "calendar": "Calendar",
+      "clock": "Clock button"
     },
     "buttons": {
       "primary": "Request leave",

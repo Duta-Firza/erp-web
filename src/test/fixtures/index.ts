@@ -90,6 +90,7 @@ export const employeePermissions: PermissionCode[] = [
   'org.department.read',
   'people.directory.read',
   'attendance.holiday.read',
+  'attendance.event.create',
 ]
 
 /** Every permission in the catalog (IAM-05), as the API lists it for a Group Super Admin. */

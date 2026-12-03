@@ -275,7 +275,7 @@
   "locationHelp": {
     "title": "Izinkan akses lokasi",
     "open": "Cara mengizinkan lokasi",
-    "close": "Tutup",
+    "close": "Selesai",
     "retry": "Coba lagi",
     "notSent": "Perusahaan Anda mewajibkan lokasi saat absen, jadi absen belum dikirim.",
     "sentWithout": "Perusahaan Anda tidak mewajibkan lokasi, jadi absen dikirim tanpa lokasi.",
@@ -329,5 +329,63 @@
     "cancel": "Batal",
     "save": "Simpan catatan",
     "send": "Kirim absen"
+  },
+  "kinds": {
+    "in": "Masuk",
+    "out": "Pulang"
+  },
+  "flags": {
+    "outside_location": "Di luar lokasi",
+    "low_accuracy": "Akurasi rendah",
+    "no_location": "Tanpa lokasi",
+    "offline": "Offline"
+  },
+  "today": {
+    "title": "Hari ini",
+    "serverTime": "Waktu server",
+    "offlineLoading": "Anda sedang offline. Data absensi hari ini akan dimuat setelah perangkat terhubung.",
+    "schedule": "Jadwal {{start}}–{{end}}",
+    "flexibleSchedule": "Jadwal fleksibel · {{hours}}",
+    "holiday": "Libur: {{name}}",
+    "notWorkingDay": "Hari ini bukan hari kerja",
+    "dayOffNotice": "Hari ini libur. Absen tetap dicatat.",
+    "notClockedIn": "Belum absen masuk",
+    "clockedIn": "Absen masuk pukul {{time}}",
+    "clockedOut": "Absen pulang pukul {{time}}",
+    "offline": "Anda sedang offline. Absen dapat dilakukan setelah perangkat terhubung kembali.",
+    "addNote": "Tambah catatan",
+    "editNote": "Ubah catatan",
+    "pendingNote": "Catatan untuk absen berikutnya: {{note}}",
+    "events": "Absen hari ini",
+    "eventNote": "Catatan: {{note}}",
+    "showMap": "Lihat peta",
+    "hideMap": "Sembunyikan peta",
+    "map": "Peta absen terakhir",
+    "gps": {
+      "idle": "Lokasi diambil hanya saat Anda menekan tombol absen.",
+      "locating": "Mencari lokasi Anda…",
+      "accuracy": "Akurasi ±{{meters}} m",
+      "blocked": "Akses lokasi diblokir di browser ini.",
+      "sentWithout": "{{reason}} Absen dikirim tanpa lokasi.",
+      "errors": {
+        "denied": "Akses lokasi ditolak.",
+        "timeout": "Lokasi tidak ditemukan dalam 15 detik.",
+        "unavailable": "Lokasi perangkat tidak tersedia.",
+        "unsupported": "Browser ini tidak mendukung lokasi."
+      }
+    }
+  },
+  "clock": {
+    "recordedIn": "Absen masuk tercatat pukul {{time}} · {{place}}",
+    "recordedOut": "Absen pulang tercatat pukul {{time}} · {{place}}",
+    "tooEarly": "Absen masuk baru dibuka pukul {{time}}.",
+    "place": {
+      "none": "Tanpa lokasi",
+      "recorded": "Lokasi tercatat",
+      "inside": "Di {{name}}",
+      "insideDistance": "Di {{name}} · {{distance}}",
+      "outside": "Di luar lokasi kerja · {{distance}} dari {{name}}",
+      "outsideNoDistance": "Di luar lokasi kerja"
+    }
   }
 }

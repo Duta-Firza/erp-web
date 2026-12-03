@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import type {
   AttendanceDayDetail,
   AttendanceMonth,
+  AttendanceToday,
   DirectoryProfile,
   TeamAttendance,
   TeamAttendanceMap,
@@ -14,6 +15,7 @@ import type {
   WorkLocationList,
 } from '@/api/generated/model'
 import { ids, meFixtures } from '@/test/fixtures'
+import { todayFixture } from '@/test/fixtures/attendance'
 import { attendanceDayDetailFixture, attendanceMonthFixture } from '@/test/fixtures/attendance-days'
 import {
   directoryCardOf,
@@ -157,6 +159,26 @@ describe('team attendance', () => {
       'true',
     )
     expect(asked.at(-1)?.get('status')).toBe('late')
+  })
+
+  it("uses a manager's own attendance timezone, without asking for the company", async () => {
+    fakeTeamApi()
+    const companyRequests: string[] = []
+    server.use(
+      signedInAs(andiAccount),
+      http.get('/api/v1/company', ({ request }) => {
+        companyRequests.push(request.url)
+        return problemResponse(403, 'FORBIDDEN')
+      }),
+      http.get('/api/v1/me/attendance/today', () =>
+        HttpResponse.json<AttendanceToday>(todayFixture({ timezone: 'Asia/Makassar' })),
+      ),
+    )
+    renderRoute('/df/attendance/team')
+    const people = await screen.findByRole('list', { name: 'Orang dalam cakupan' })
+    // Siti clocked in at 07:55 in Jakarta: 08.55 in Makassar.
+    expect(await within(people).findByText('Masuk 08.55')).toBeVisible()
+    expect(companyRequests).toEqual([])
   })
 
   it('shows the map with markers and the list beside it from 768 px', async () => {

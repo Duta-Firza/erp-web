@@ -24,6 +24,8 @@ describe('eventAddress', () => {
 
   it('says nothing for events inside a location or without coordinates', () => {
     expect(eventAddress({ ...outside, withinLocation: true, address: 'x' }, 'id')).toBeUndefined()
+    // Queued offline, not judged yet: no coordinates under "Lokasi tercatat".
+    expect(eventAddress({ ...outside, withinLocation: null, address: null }, 'id')).toBeUndefined()
     expect(eventAddress({ ...outside, location: null }, 'id')).toBeUndefined()
   })
 })

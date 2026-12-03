@@ -94,7 +94,7 @@ export function ClockEventRow({ event, timeZone, badges }: ClockEventRowProps) {
  * address is shown. The provider's own wording, not translated.
  */
 export function GeocodingAttribution({ events }: { events: readonly AttendanceEvent[] }) {
-  if (!events.some((event) => event.withinLocation !== true && event.address)) return null
+  if (!events.some((event) => event.withinLocation === false && event.address)) return null
   return (
     <p className="text-xs text-muted-foreground">
       Powered by Geoapify · © OpenStreetMap contributors

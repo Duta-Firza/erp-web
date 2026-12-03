@@ -28,7 +28,10 @@ export interface LocationMapProps {
   value?: MapPoint & { radiusM: number }
   /** Other locations, as circles (the overview map). The map fits them on load. */
   circles?: readonly MapCircle[]
-  /** Labelled pins (several points). The map fits them, with the circles, on load. */
+  /**
+   * Labelled pins (several points), named on hover and kept out of the tab order: list the same
+   * points next to the map. The map fits them, with the circles, on load.
+   */
   markers?: readonly MapMarker[]
   /** Makes the map pickable: a tap or click moves the pin there. */
   onPick?: (point: MapPoint) => void

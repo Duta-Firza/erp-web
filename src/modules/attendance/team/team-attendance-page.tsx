@@ -4,6 +4,7 @@ import { ListIcon, MapIcon, SearchIcon, UsersIcon } from 'lucide-react'
 import { useEffect, useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
+  useGetMyAttendanceToday,
   useGetTeamAttendance,
   useGetTeamAttendanceMap,
 } from '@/api/generated/endpoints/attendance/attendance'
@@ -16,6 +17,7 @@ import type {
   TeamAttendancePerson,
   TeamFilter,
   TeamScope,
+  Timezone,
 } from '@/api/generated/model'
 import { useActiveCompany } from '@/app/navigation'
 import { Avatar } from '@/components/avatar'
@@ -75,6 +77,18 @@ export function lastTeamSearch(company: string): TeamAttendanceSearch {
   return lastSearches.get(company) ?? {}
 }
 
+/**
+ * The timezone of the team's days: the company's, or for a manager who may not read the company,
+ * their own attendance timezone (the Today card's, usually cached).
+ */
+export function useTeamTimezone(): Timezone {
+  const company = useActiveCompany()
+  const can = useCan()
+  const readsCompany = Boolean(company && can('org.company.read', company.id))
+  const own = useGetMyAttendanceToday({ query: { enabled: !readsCompany, retry: false } })
+  return useCompanyTimezone(own.data?.timezone)
+}
+
 /** Whether the "Tim" sub-tab applies: the user has reports, or may read the company's records. */
 export function useShowsTeam(): boolean {
   const company = useActiveCompany()
@@ -99,7 +113,7 @@ export function TeamAttendancePage({ search, onSearchChange }: TeamAttendancePag
   const can = useCan()
   const isTablet = useMediaQuery(mediaQueries.md)
   const isDesktop = useMediaQuery(mediaQueries.lg)
-  const timezone = useCompanyTimezone()
+  const timezone = useTeamTimezone()
   const today = todayIn(timezone)
   const searchId = useId()
   const departmentId = useId()
@@ -335,7 +349,7 @@ interface PersonProps {
 function useTimes() {
   const { t, i18n } = useTranslation('attendance')
   const language = i18n.resolvedLanguage ?? 'id'
-  const timezone = useCompanyTimezone()
+  const timezone = useTeamTimezone()
   return (person: TeamAttendancePerson) =>
     [
       person.firstInAt && t('team.in', { time: formatTime(person.firstInAt, language, timezone) }),
@@ -409,7 +423,7 @@ function TeamTable({
 }) {
   const { t, i18n } = useTranslation('attendance')
   const language = i18n.resolvedLanguage ?? 'id'
-  const timezone = useCompanyTimezone()
+  const timezone = useTeamTimezone()
   const time = (iso: string | null) => (iso ? formatTime(iso, language, timezone) : '—')
   return (
     <div className="overflow-hidden rounded-xl border bg-card">
@@ -485,7 +499,7 @@ interface TeamMapProps {
  */
 function TeamMap({ query, language }: TeamMapProps) {
   const { t } = useTranslation('attendance')
-  const timezone = useCompanyTimezone()
+  const timezone = useTeamTimezone()
   const data = query.data
   const markers = useMemo<MapMarker[]>(
     () =>

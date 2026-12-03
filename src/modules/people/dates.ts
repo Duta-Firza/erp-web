@@ -1,6 +1,8 @@
 import { useGetCompany } from '@/api/generated/endpoints/company/company'
 import type { Timezone } from '@/api/generated/model'
+import { useActiveCompany } from '@/app/navigation'
 import { formatDate } from '@/lib/format'
+import { useCan } from '@/modules/iam/permissions'
 
 /** Today as `YYYY-MM-DD` in an IANA timezone (the company's, for employment dates). */
 export function todayIn(timeZone: string, now = new Date()): string {
@@ -24,8 +26,15 @@ export function isDay(value: string): boolean {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value)
 }
 
-/** The active company's timezone (employment dates are company-local), Jakarta until it loads. */
-export function useCompanyTimezone(): Timezone {
-  const company = useGetCompany()
-  return company.data?.defaultTimezone ?? 'Asia/Jakarta'
+/**
+ * The active company's timezone (employment dates are company-local), Jakarta until it loads.
+ * Only holders of `org.company.read` may read the company: others get `fallback`, without a
+ * request that would be refused.
+ */
+export function useCompanyTimezone(fallback?: Timezone): Timezone {
+  const active = useActiveCompany()
+  const can = useCan()
+  const readable = Boolean(active && can('org.company.read', active.id))
+  const company = useGetCompany({ query: { enabled: readable } })
+  return company.data?.defaultTimezone ?? fallback ?? 'Asia/Jakarta'
 }

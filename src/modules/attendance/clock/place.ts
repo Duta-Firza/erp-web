@@ -59,11 +59,12 @@ export function formatCoordinates(latitude: number, longitude: number, language:
 
 /**
  * Where an event outside every work location was (ATT-05): its geocoded address, or the
- * coordinates while there is none. Undefined for events inside a location (its name says it) or
- * without coordinates.
+ * coordinates while there is none. Undefined for events inside a location (its name says it),
+ * events not judged yet (queued offline, or a company without locations) and events without
+ * coordinates.
  */
 export function eventAddress(event: AttendanceEvent, language: string): string | undefined {
-  if (event.withinLocation === true) return undefined
+  if (event.withinLocation !== false) return undefined
   if (event.address) return event.address
   return event.location
     ? formatCoordinates(event.location.latitude, event.location.longitude, language)

@@ -167,13 +167,16 @@ export default function LeafletMap({ value, circles, markers, onPick }: Location
             <Tooltip>{circle.label}</Tooltip>
           </Circle>
         ))}
+        {/* Hover shows the label; keyboard and screen-reader users get the same facts from
+            the list every marker map sits next to, so the pins stay out of the tab order
+            (close pins would otherwise be overlapping touch targets). */}
         {markers?.map((marker) => (
           <Marker
             key={marker.id}
             position={[marker.latitude, marker.longitude]}
             icon={markerIcon(marker.tone ?? 'default')}
             title={marker.label}
-            alt={marker.label}
+            keyboard={false}
           >
             <Tooltip>{marker.label}</Tooltip>
           </Marker>

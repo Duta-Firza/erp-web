@@ -40,10 +40,14 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       VitePWA({
+        // Our own worker, src/sw.ts (ADR 0013): the precache and offline shell, plus Web Push.
+        strategies: 'injectManifest',
+        srcDir: 'src',
+        filename: 'sw.ts',
         // A new service worker waits until the user accepts the update ("prompt"), so a form in
-        // progress is never reloaded under the user. The prompt UI arrives with the toast (FND-08).
+        // progress is never reloaded under the user. src/sw.ts handles the SKIP_WAITING message.
         registerType: 'prompt',
-        // Registration happens in src/app/pwa.ts.
+        // Registration happens in src/app/pwa-update-prompt.tsx.
         injectRegister: false,
         // public/ is covered by the precache glob below.
         includeManifestIcons: false,
@@ -71,15 +75,13 @@ export default defineConfig(({ mode }) => {
             },
           ],
         },
-        workbox: {
+        injectManifest: {
           // App shell precache.
           globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}'],
           // Inter: precache the Latin subsets only. Others load on demand if a page needs them.
           globIgnores: ['**/inter-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
-          cleanupOutdatedCaches: true,
-          // SPA: unknown navigations get the app shell, but never API calls.
-          navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/api(?:\/|$)/],
+          // One classic script with no imports, like the worker generateSW built.
+          rollupFormat: 'iife',
         },
         devOptions: { enabled: false },
       }),

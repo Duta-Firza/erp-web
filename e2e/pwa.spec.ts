@@ -27,9 +27,13 @@ test('the web app manifest describes an installable app', async ({ page, request
   )
 })
 
-test('the service worker never precaches or caches map tiles', async ({ request }) => {
+test('the service worker precaches the app shell and never caches map tiles', async ({
+  request,
+}) => {
   const worker = await (await request.get('/sw.js')).text()
-  expect(worker).toContain('precacheAndRoute')
+  // injectManifest (ADR 0013): the build replaced the placeholder with the precache list.
+  expect(worker).not.toContain('__WB_MANIFEST')
+  expect(worker).toContain('"url":"index.html"')
   // Only the precache and the navigation fallback: no runtime caching of cross-origin requests.
   expect(worker).not.toMatch(/openstreetmap|CacheFirst|StaleWhileRevalidate|NetworkFirst/)
 })
@@ -60,5 +64,53 @@ test.describe('offline app shell', () => {
     await expect(page.goto('/api/health')).rejects.toThrow()
 
     await context.setOffline(false)
+  })
+})
+
+test.describe('web push', () => {
+  test.use({ serviceWorkers: 'allow' })
+
+  test('hands a push to the worker, which tells the open app', async ({ page, context }) => {
+    const cdp = await context.newCDPSession(page)
+    await cdp.send('ServiceWorker.enable')
+    const registered = new Promise<string>((resolve) => {
+      cdp.on('ServiceWorker.workerRegistrationUpdated', ({ registrations }) => {
+        const registration = registrations.find((candidate) => !candidate.isDeleted)
+        if (registration) resolve(registration.registrationId)
+      })
+    })
+    await page.goto('/account')
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready
+    })
+    await page.reload()
+    await expect
+      .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
+      .toBe(true)
+
+    // The app hears about the push (to refresh its counts). Headless Chromium never grants the
+    // notification permission, so the notification itself is covered by the unit tests.
+    await page.evaluate(() => {
+      const messages: unknown[] = []
+      Object.assign(window, { swMessages: messages })
+      navigator.serviceWorker.addEventListener('message', (event) => messages.push(event.data))
+    })
+
+    await cdp.send('ServiceWorker.deliverPushMessage', {
+      origin: new URL(page.url()).origin,
+      registrationId: await registered,
+      data: JSON.stringify({
+        v: 1,
+        id: 'n-1',
+        title: 'Persetujuan baru',
+        body: 'Andi Pratama mengajukan cuti untuk 10–12 Des 2026.',
+        url: '/df18/approvals/a-1',
+        tag: 'approval:a-1',
+      }),
+    })
+
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { swMessages: unknown[] }).swMessages))
+      .toContainEqual({ type: 'erp:push-received' })
   })
 })

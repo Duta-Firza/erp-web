@@ -380,7 +380,8 @@
         "unavailable": "The device location is not available.",
         "unsupported": "This browser does not support location."
       }
-    }
+    },
+    "offlineQueue": "You are offline. Clock events are sent when you are online."
   },
   "clock": {
     "recordedIn": "Clocked in at {{time}} · {{place}}",
@@ -485,5 +486,17 @@
     "monthLabel": "Attendance month",
     "offline": "You are offline. Showing the data loaded last.",
     "emptyMonth": "No attendance data for this month."
+  },
+  "offline": {
+    "saved": "Clock event saved on this device. It is sent when you are online.",
+    "notAllowed": "Your company does not accept offline clock events. Connect the device and try again.",
+    "consentNeedsNetwork": "Your first clock-in needs a connection to accept the location notice. Connect the device and try again.",
+    "pending": "Waiting to send",
+    "sending": "Sending {{done}} of {{total}}…",
+    "sent_one": "{{count}} offline clock event sent.",
+    "sent_other": "{{count}} offline clock events sent.",
+    "rejectedTitle_one": "{{count}} clock event not sent",
+    "rejectedTitle_other": "{{count}} clock events not sent",
+    "dismiss": "Close"
   }
 }

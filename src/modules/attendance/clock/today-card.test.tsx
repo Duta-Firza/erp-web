@@ -1,9 +1,16 @@
 import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import {
+  createMemoryQueueStore,
+  setClockQueueStore,
+} from '@/modules/attendance/offline/queue-store'
+import { meFixtures } from '@/test/fixtures'
 import { eventFixture } from '@/test/fixtures/attendance'
 import { type FakePosition, fakeGeolocation } from '@/test/geolocation'
 import { clockProblem, fakeClockApi } from '@/test/msw/fake-clock'
+import { signedInAs } from '@/test/msw/handlers'
+import { server } from '@/test/msw/server'
 import { renderRoute } from '@/test/render'
 
 /** Near "Kantor Pusat Jakarta" (radius 100 m): about 33 m north of it. */
@@ -19,6 +26,7 @@ function geolocation(answer: FakePosition) {
 }
 
 afterEach(() => {
+  setClockQueueStore(createMemoryQueueStore())
   uninstall?.()
   uninstall = undefined
 })
@@ -234,7 +242,7 @@ describe('Today card', () => {
     expect(within(card).getByRole('button', { name: 'Lihat peta' })).toBeVisible()
   })
 
-  it('disables the button with a notice while offline', async () => {
+  it('keeps the button usable offline when the company accepts offline events', async () => {
     fakeClockApi()
     renderRoute('/df')
     const card = await todayCard()
@@ -243,8 +251,107 @@ describe('Today card', () => {
       window.dispatchEvent(new Event('offline'))
     })
     const button = within(card).getByRole('button', { name: 'Absen Masuk' })
+    expect(button).toBeEnabled()
+    expect(button).toHaveAccessibleDescription(/Absen akan dikirim saat online/)
+    online.mockRestore()
+  })
+
+  it('disables the button with a notice offline when offline events are not allowed', async () => {
+    fakeClockApi({
+      today: {
+        policy: {
+          requireLocation: true,
+          accuracyThresholdM: 100,
+          noteRequiredWhenFlagged: false,
+          locationMode: 'flag',
+          locationRetentionDays: 365,
+          allowOffline: false,
+          offlineMaxAgeHours: 72,
+        },
+      },
+    })
+    renderRoute('/df')
+    const card = await todayCard()
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    act(() => {
+      window.dispatchEvent(new Event('offline'))
+    })
+    const button = within(card).getByRole('button', { name: 'Absen Masuk' })
     expect(button).toBeDisabled()
-    expect(button).toHaveAccessibleDescription(/Anda sedang offline/)
+    expect(button).toHaveAccessibleDescription(/Absen dapat dilakukan setelah perangkat terhubung/)
+    online.mockRestore()
+  })
+})
+
+describe('Today card offline (ATT-06)', () => {
+  it('queues a clock-in offline and sends it with the same key once online', async () => {
+    const api = fakeClockApi()
+    geolocation(atHq)
+    server.use(signedInAs(meFixtures.companyAdmin))
+    const user = userEvent.setup()
+    renderRoute('/df')
+    const card = await todayCard()
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    act(() => {
+      window.dispatchEvent(new Event('offline'))
+    })
+
+    await user.click(within(card).getByRole('button', { name: 'Absen Masuk' }))
+    expect(
+      await screen.findByText('Absen disimpan di perangkat. Akan dikirim saat online.'),
+    ).toBeVisible()
+    expect(await within(card).findByText('Menunggu dikirim')).toBeVisible()
+    expect(within(card).getByRole('button', { name: 'Absen Pulang' })).toBeVisible()
+    expect(api.sent).toHaveLength(0)
+
+    online.mockReturnValue(true)
+    act(() => {
+      window.dispatchEvent(new Event('online'))
+    })
+    await waitFor(() => expect(api.sent).toHaveLength(1))
+    expect(api.sent[0]?.key).toMatch(/^[0-9a-f-]{36}$/)
+    expect(api.sent[0]?.body).toMatchObject({
+      kind: 'in',
+      source: 'offline',
+      location: { latitude: -6.175092, longitude: 106.827153, accuracyM: 12 },
+    })
+    expect(typeof api.sent[0]?.body.clockOffsetMs).toBe('number')
+    expect(await screen.findByText('1 absen offline terkirim.')).toBeVisible()
+    await waitFor(() =>
+      expect(within(card).queryByText('Menunggu dikirim')).not.toBeInTheDocument(),
+    )
+    expect(within(within(card).getByRole('list')).getByText('Offline')).toBeVisible()
+    online.mockRestore()
+  })
+
+  it('lists a refused offline event under "Tidak terkirim" until it is closed', async () => {
+    fakeClockApi({
+      respond: ({ body }) =>
+        body.source === 'offline' ? clockProblem(409, 'OFFLINE_EVENT_CONFLICT') : undefined,
+    })
+    geolocation(atHq)
+    server.use(signedInAs(meFixtures.companyAdmin))
+    const user = userEvent.setup()
+    renderRoute('/df')
+    const card = await todayCard()
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    act(() => {
+      window.dispatchEvent(new Event('offline'))
+    })
+    await user.click(within(card).getByRole('button', { name: 'Absen Masuk' }))
+    await within(card).findByText('Menunggu dikirim')
+
+    online.mockReturnValue(true)
+    act(() => {
+      window.dispatchEvent(new Event('online'))
+    })
+    const notice = await within(card).findByRole('region', { name: '1 absen tidak terkirim' })
+    expect(notice).toHaveTextContent(/Masuk: Urutan absen masuk dan pulang tidak sesuai/)
+    expect(within(card).getByRole('button', { name: 'Absen Masuk' })).toBeVisible()
+    await user.click(within(notice).getByRole('button', { name: 'Tutup' }))
+    await waitFor(() =>
+      expect(within(card).queryByRole('region', { name: /tidak terkirim/ })).toBeNull(),
+    )
     online.mockRestore()
   })
 })

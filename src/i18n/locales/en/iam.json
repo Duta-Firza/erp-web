@@ -18,7 +18,11 @@
     "action": "Sign out",
     "confirmTitle": "Sign out of the app?",
     "confirmDescription": "You will need to sign in again to use the app on this device.",
-    "done": "You have signed out."
+    "done": "You have signed out.",
+    "queuedTitle_one": "{{count}} clock event not sent yet",
+    "queuedTitle_other": "{{count}} clock events not sent yet",
+    "queuedDescription": "If you sign out, they are removed from this device.",
+    "queuedConfirm": "Sign out anyway"
   },
   "session": {
     "expired": "Your session has ended. Please sign in again.",

@@ -380,7 +380,8 @@
         "unavailable": "Lokasi perangkat tidak tersedia.",
         "unsupported": "Browser ini tidak mendukung lokasi."
       }
-    }
+    },
+    "offlineQueue": "Anda sedang offline. Absen akan dikirim saat online."
   },
   "clock": {
     "recordedIn": "Absen masuk tercatat pukul {{time}} · {{place}}",
@@ -485,5 +486,17 @@
     "monthLabel": "Bulan absensi",
     "offline": "Anda sedang offline. Menampilkan data terakhir yang dimuat.",
     "emptyMonth": "Tidak ada data absensi untuk bulan ini."
+  },
+  "offline": {
+    "saved": "Absen disimpan di perangkat. Akan dikirim saat online.",
+    "notAllowed": "Perusahaan Anda tidak menerima absen offline. Hubungkan perangkat, lalu coba lagi.",
+    "consentNeedsNetwork": "Absen pertama memerlukan koneksi untuk menyetujui informasi lokasi. Hubungkan perangkat, lalu coba lagi.",
+    "pending": "Menunggu dikirim",
+    "sending": "Mengirim {{done}} dari {{total}}…",
+    "sent_one": "{{count}} absen offline terkirim.",
+    "sent_other": "{{count}} absen offline terkirim.",
+    "rejectedTitle_one": "{{count}} absen tidak terkirim",
+    "rejectedTitle_other": "{{count}} absen tidak terkirim",
+    "dismiss": "Tutup"
   }
 }

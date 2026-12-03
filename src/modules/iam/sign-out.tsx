@@ -1,11 +1,13 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useLogout } from '@/api/generated/endpoints/auth/auth'
 import { problemMessage } from '@/api/problem-message'
 import { ConfirmSheet } from '@/components/confirm-sheet'
-import { isUnauthenticated } from './session'
+import { clearQueueForUser, queuedCountForUser } from '@/modules/attendance/offline/offline-queue'
+import { isUnauthenticated, useMe } from './session'
 import { whileEndingSession } from './session-events'
 
 /**
@@ -44,20 +46,36 @@ interface SignOutConfirmProps {
   onOpenChange: (open: boolean) => void
 }
 
-/** "Sign out?" confirmation: a bottom sheet on mobile, an alert dialog from 768px. */
+/**
+ * "Sign out?" confirmation: a bottom sheet on mobile, an alert dialog from 768px. With clock events
+ * still waiting on the device (ATT-06), it warns that signing out removes them.
+ */
 export function SignOutConfirm({ open, onOpenChange }: SignOutConfirmProps) {
   const { t } = useTranslation('iam')
   const { signOut } = useSignOut()
+  const me = useMe()
+  const userId = me?.user.id
+  const [queued, setQueued] = useState(0)
+
+  useEffect(() => {
+    if (open && userId) void queuedCountForUser(userId).then(setQueued)
+  }, [open, userId])
 
   return (
     <ConfirmSheet
       open={open}
       onOpenChange={onOpenChange}
-      title={t('logout.confirmTitle')}
-      description={t('logout.confirmDescription')}
-      confirmLabel={t('logout.action')}
+      title={queued > 0 ? t('logout.queuedTitle', { count: queued }) : t('logout.confirmTitle')}
+      description={queued > 0 ? t('logout.queuedDescription') : t('logout.confirmDescription')}
+      confirmLabel={queued > 0 ? t('logout.queuedConfirm') : t('logout.action')}
       destructive
-      onConfirm={() => void signOut()}
+      onConfirm={() => {
+        void (async () => {
+          // The queue is keyed by user: confirming clears it from this device.
+          if (queued > 0 && userId) await clearQueueForUser(userId)
+          await signOut()
+        })()
+      }}
     />
   )
 }

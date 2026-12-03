@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom/vitest'
+import { onlineManager } from '@tanstack/react-query'
 import '@/i18n'
 import { cleanup } from '@testing-library/react'
 import { toast } from 'sonner'
@@ -25,6 +26,8 @@ beforeAll(() => {
 
 afterEach(async () => {
   cleanup()
+  // TanStack Query's online state is global: a test that went offline must not pause the next.
+  onlineManager.setOnline(true)
   // Sonner keeps toasts in module state: drop them so they do not show up in the next test.
   toast.dismiss()
   resetActiveCompany()

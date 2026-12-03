@@ -4,7 +4,10 @@ import {
   CircleCheckIcon,
   CircleDashedIcon,
   ClockIcon,
+  CloudOffIcon,
+  CloudUploadIcon,
   InfoIcon,
+  LoaderCircleIcon,
   LocateFixedIcon,
   LogOutIcon,
   MapIcon,
@@ -12,24 +15,30 @@ import {
   TriangleAlertIcon,
   WifiOffIcon,
 } from 'lucide-react'
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGetMyAttendanceToday } from '@/api/generated/endpoints/attendance/attendance'
 import { useListWorkLocations } from '@/api/generated/endpoints/work-locations/work-locations'
 import type { AttendanceToday } from '@/api/generated/model'
 import { isApiProblem } from '@/api/problem'
-import { problemMessage } from '@/api/problem-message'
+import { codeMessage, problemMessage } from '@/api/problem-message'
+import { useActiveCompany } from '@/app/navigation'
 import { ClockButton } from '@/components/clock-button'
 import { ErrorState } from '@/components/error-state'
 import { LocationMap, type MapCircle } from '@/components/map'
+import { StatusBadge } from '@/components/status-badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useGeolocationPermission } from '@/lib/use-current-position'
 import { useOnlineStatus } from '@/lib/use-online-status'
 import { cn } from '@/lib/utils'
+import { useMe } from '@/modules/iam/session'
 import { deviceTimeZone, formatTime, formatToday, shortTime } from '../dates'
 import { nearestArea } from '../geo'
+import { dismissRejected, storeClockOffset, useOfflineQueue } from '../offline/offline-queue'
+import { combineToday, correctedTime } from '../offline/queue'
+import type { QueuedClockEvent } from '../offline/queue-store'
 import { dayTimes } from '../schedules/schedule-format'
 import {
   ConsentSheet,
@@ -107,7 +116,19 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
   const [note, setNote] = useState('')
   const [noteOpen, setNoteOpen] = useState(false)
   const [mapOpen, setMapOpen] = useState(false)
-  const clock = useClock({ today, note, onNoteSent: () => setNote('') })
+  const me = useMe()
+  const company = useActiveCompany()
+  const userId = me?.user.id ?? ''
+  const companyId = company?.id ?? ''
+  const clock = useClock({ today, userId, companyId, note, onNoteSent: () => setNote('') })
+  const queue = useOfflineQueue(userId, companyId)
+  // The server's state with the events still waiting on the device (ATT-06).
+  const combined = combineToday(today, queue.queued)
+  const canQueue = today.policy.allowOffline
+  // Offline events carry the last known offset between the server and device clocks.
+  useEffect(() => {
+    storeClockOffset(serverOffsetMs(today.serverTime, receivedAt))
+  }, [today.serverTime, receivedAt])
   // The nearest work location is shown before sending (the API decides it again on receipt).
   const locations = useListWorkLocations({ limit: 100 })
   const areas = useMemo(
@@ -122,10 +143,10 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
     [locations.data],
   )
 
-  const kind = today.state === 'clocked_in' ? 'out' : 'in'
+  const kind = combined.state === 'clocked_in' ? 'out' : 'in'
   const fix = clock.position
   const nearest = fix.status === 'success' ? nearestArea(fix, areas) : undefined
-  const lastOut = [...today.events].reverse().find((event) => event.kind === 'out')
+  const lastOut = [...combined.events].reverse().find((event) => event.kind === 'out')
   const time = (iso: string) => formatTime(iso, language, today.timezone)
   const located = today.events.filter((event) => event.location !== null)
   const lastLocated = located[located.length - 1]
@@ -140,15 +161,15 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
     return t('today.flexibleSchedule', { hours: dayTimes(t, day) })
   })()
   const stateLine =
-    today.state === 'clocked_in' && today.openEvent
-      ? t('today.clockedIn', { time: time(today.openEvent.occurredAt) })
-      : today.state === 'clocked_out' && lastOut
+    combined.state === 'clocked_in' && combined.openEvent
+      ? t('today.clockedIn', { time: time(combined.openEvent.occurredAt) })
+      : combined.state === 'clocked_out' && lastOut
         ? t('today.clockedOut', { time: time(lastOut.occurredAt) })
         : t('today.notClockedIn')
   const StateIcon =
-    today.state === 'clocked_in'
+    combined.state === 'clocked_in'
       ? CircleCheckIcon
-      : today.state === 'clocked_out'
+      : combined.state === 'clocked_out'
         ? LogOutIcon
         : CircleDashedIcon
 
@@ -206,7 +227,7 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
             <StateIcon
               className={cn(
                 'mt-0.5 size-4 shrink-0',
-                today.state === 'clocked_in' ? 'text-success' : 'text-muted-foreground',
+                combined.state === 'clocked_in' ? 'text-success' : 'text-muted-foreground',
               )}
               aria-hidden="true"
             />
@@ -235,15 +256,28 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
             className="flex items-start gap-2 rounded-lg bg-warning/12 px-3 py-2.5 text-sm font-medium text-warning"
           >
             <WifiOffIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            {t('today.offline')}
+            {canQueue ? t('today.offlineQueue') : t('today.offline')}
           </p>
+        )}
+        {queue.progress && (
+          <p aria-live="polite" className="flex items-center gap-2 text-sm text-muted-foreground">
+            <LoaderCircleIcon className="size-4 shrink-0 animate-spin" aria-hidden="true" />
+            {t('offline.sending', { done: queue.progress.done, total: queue.progress.total })}
+          </p>
+        )}
+        {queue.rejected.length > 0 && (
+          <RejectedNotice
+            entries={queue.rejected}
+            timeZone={today.timezone}
+            onDismiss={() => void dismissRejected(userId, companyId)}
+          />
         )}
 
         <div className="grid gap-2">
           <ClockButton
             kind={kind}
             phase={clock.phase}
-            disabled={!online}
+            disabled={!online && !canQueue}
             describedBy={online ? ids.status : ids.offline}
             onClick={() => clock.start(kind)}
           />
@@ -283,14 +317,25 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
           )}
         </div>
 
-        {today.events.length > 0 && (
+        {combined.events.length > 0 && (
           <section aria-labelledby={ids.events} className="grid gap-2">
             <h3 id={ids.events} className="text-sm font-semibold">
               {t('today.events')}
             </h3>
             <ol className="divide-y overflow-hidden rounded-xl border">
-              {today.events.map((event) => (
-                <ClockEventRow key={event.id} event={event} timeZone={today.timezone} />
+              {combined.events.map((event) => (
+                <ClockEventRow
+                  key={event.id}
+                  event={event}
+                  timeZone={today.timezone}
+                  badges={
+                    combined.pendingKeys.has(event.id) ? (
+                      <StatusBadge status="neutral" icon={CloudUploadIcon}>
+                        {t('offline.pending')}
+                      </StatusBadge>
+                    ) : undefined
+                  }
+                />
               ))}
             </ol>
             {lastLocated?.location && (
@@ -415,5 +460,49 @@ function TodayHeader({ today, receivedAt, titleId }: TodayHeaderProps) {
         {zone && <span className="ml-1 text-sm text-muted-foreground">{zone}</span>}
       </p>
     </div>
+  )
+}
+
+interface RejectedNoticeProps {
+  entries: readonly QueuedClockEvent[]
+  timeZone: string
+  onDismiss: () => void
+}
+
+/** "Tidak terkirim": offline events the server refused (or too old), until the employee closes it. */
+function RejectedNotice({ entries, timeZone, onDismiss }: RejectedNoticeProps) {
+  const { t, i18n } = useTranslation('attendance')
+  const { t: tc } = useTranslation()
+  const language = i18n.resolvedLanguage ?? 'id'
+  const headingId = useId()
+  return (
+    <section
+      aria-labelledby={headingId}
+      className="grid gap-2 rounded-lg border border-destructive/40 bg-destructive/12 px-3 py-2.5"
+    >
+      <h3 id={headingId} className="flex items-center gap-2 text-sm font-semibold text-destructive">
+        <CloudOffIcon className="size-4 shrink-0" aria-hidden="true" />
+        {t('offline.rejectedTitle', { count: entries.length })}
+      </h3>
+      <ul className="grid gap-1.5 text-sm">
+        {entries.map((entry) => (
+          <li key={entry.key}>
+            <span className="font-medium tabular-nums">
+              {formatTime(new Date(correctedTime(entry)), language, timeZone)}
+            </span>{' '}
+            · {t(`kinds.${entry.kind}`)}: {codeMessage(tc, entry.lastError)}
+          </li>
+        ))}
+      </ul>
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="justify-self-start"
+        onClick={onDismiss}
+      >
+        {t('offline.dismiss')}
+      </Button>
+    </section>
   )
 }

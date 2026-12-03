@@ -308,7 +308,11 @@
     "IDEMPOTENCY_KEY_REQUIRED": "The clock event could not be sent. Reload and try again.",
     "DATE_RANGE_INVALID": "The end date cannot be before the start date.",
     "DATE_RANGE_TOO_LONG": "The date range is too long. Choose a shorter period.",
-    "ATTENDANCE_START_DATE_INVALID": "The attendance start date cannot be in the future."
+    "ATTENDANCE_START_DATE_INVALID": "The attendance start date cannot be in the future.",
+    "OFFLINE_NOT_ALLOWED": "The company does not accept offline clock events.",
+    "OFFLINE_EVENT_TOO_OLD": "The offline clock event is too old to send.",
+    "DEVICE_TIME_INVALID": "The device clock is wrong. Check the phone's time settings.",
+    "OFFLINE_EVENT_CONFLICT": "The clock-in and clock-out order does not fit the other events around that time."
   },
   "notFound": {
     "title": "Page not found",

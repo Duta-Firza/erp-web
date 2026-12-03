@@ -308,7 +308,11 @@
     "IDEMPOTENCY_KEY_REQUIRED": "Absen tidak dapat dikirim. Muat ulang, lalu coba lagi.",
     "DATE_RANGE_INVALID": "Tanggal akhir tidak boleh sebelum tanggal mulai.",
     "DATE_RANGE_TOO_LONG": "Rentang tanggal terlalu panjang. Pilih periode yang lebih pendek.",
-    "ATTENDANCE_START_DATE_INVALID": "Tanggal mulai absensi tidak boleh di masa depan."
+    "ATTENDANCE_START_DATE_INVALID": "Tanggal mulai absensi tidak boleh di masa depan.",
+    "OFFLINE_NOT_ALLOWED": "Perusahaan tidak menerima absen offline.",
+    "OFFLINE_EVENT_TOO_OLD": "Absen offline sudah terlalu lama untuk dikirim.",
+    "DEVICE_TIME_INVALID": "Jam perangkat tidak sesuai. Periksa pengaturan jam ponsel.",
+    "OFFLINE_EVENT_CONFLICT": "Urutan absen masuk dan pulang tidak sesuai dengan absen lain di sekitar waktu itu."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

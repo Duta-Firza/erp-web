@@ -351,7 +351,8 @@
     "low_accuracy": "Low accuracy",
     "no_location": "No location",
     "offline": "Offline",
-    "manual": "Recorded by HR"
+    "manual": "Recorded by HR",
+    "clocked_on_leave": "Clocked on leave"
   },
   "today": {
     "title": "Today",
@@ -362,6 +363,13 @@
     "holiday": "Holiday: {{name}}",
     "notWorkingDay": "Today is not a working day",
     "dayOffNotice": "Today is a day off. Clock events are still recorded.",
+    "leave": {
+      "full": "You are on leave today ({{type}}). Clock events are still recorded.",
+      "halfStart": "Half-day leave ({{portion}}). Your working hours start at {{time}}.",
+      "halfEnd": "Half-day leave ({{portion}}). Your working hours end at {{time}}.",
+      "halfFlexible": "Half-day leave ({{portion}}). Your required working time is {{duration}}.",
+      "half": "Half-day leave ({{portion}})."
+    },
     "notClockedIn": "Not clocked in yet",
     "clockedIn": "Clocked in at {{time}}",
     "clockedOut": "Clocked out at {{time}}",
@@ -449,8 +457,8 @@
     "late": "Late {{minutes}} min",
     "earlyOut": "Left early {{minutes}} min",
     "short": "Short {{minutes}} min",
-    "dayCount_one": "{{count}} day",
-    "dayCount_other": "{{count}} days",
+    "dayCount_one": "{{count, number}} day",
+    "dayCount_other": "{{count, number}} days",
     "minutesTotal": "{{minutes}} min in total",
     "summary": {
       "label": "This month's summary",
@@ -459,6 +467,7 @@
       "earlyOut": "Left early",
       "absent": "Absent",
       "incomplete": "Incomplete",
+      "onLeave": "Leave",
       "worked": "Hours worked",
       "holiday": "Holidays"
     },
@@ -494,7 +503,20 @@
     "notAnEmployee": "You are not registered as an employee of this company yet.",
     "monthLabel": "Attendance month",
     "offline": "You are offline. Showing the data loaded last.",
-    "emptyMonth": "No attendance data for this month."
+    "emptyMonth": "No attendance data for this month.",
+    "leave": {
+      "label": "Leave",
+      "half": "½ leave",
+      "halfOf": "{{type}} · half day ({{portion}})",
+      "portions": {
+        "full": "full day",
+        "first_half": "morning",
+        "second_half": "afternoon"
+      },
+      "viewRequest": "View leave request",
+      "clockedOnLeave": "You clocked in on a leave day. Ask to cancel the leave if you worked.",
+      "clockedOnLeaveOther": "Clock events were recorded on this leave day."
+    }
   },
   "offline": {
     "saved": "Clock event saved on this device. It is sent when you are online.",
@@ -534,6 +556,7 @@
       "pending": "Not clocked in",
       "absent": "Absent",
       "incomplete": "Incomplete",
+      "onLeave": "On leave",
       "off": "Day off"
     },
     "view": "View",
@@ -616,7 +639,7 @@
     "recap": {
       "employee": "Employee",
       "present": "Present",
-      "presentOf": "{{present}} of {{expected}}",
+      "presentOf": "{{present, number}} of {{expected, number}}",
       "late": "Late",
       "earlyOut": "Left early",
       "short": "Short",
@@ -626,7 +649,7 @@
       "onLeave": "On leave",
       "worked": "Hours worked",
       "flagged": "Flagged",
-      "days": "{{count}} d",
+      "days": "{{count, number}} d",
       "minutes": "{{minutes}} min",
       "flaggedOutside": "{{count}} outside",
       "flaggedOffline": "{{count}} offline",
@@ -640,6 +663,7 @@
       "in": "In",
       "out": "Out",
       "worked": "Hours worked",
+      "leave": "Leave",
       "marks": "Flags",
       "presence": "Present {{value}}",
       "workedValue": "Worked {{value}}",

@@ -61,12 +61,24 @@ export function registerReports(api: MockApi): void {
 
   api.on('GET', '/api/v1/attendance/reports/recap', (request) =>
     report('recap', request, (filters, companyId) =>
-      recapRowsFixture(employeesOf(companyId), filters, jakartaToday(), api.hrClockOuts),
+      recapRowsFixture(
+        employeesOf(companyId),
+        filters,
+        jakartaToday(),
+        api.hrClockOuts,
+        api.attendanceLeave,
+      ),
     ),
   )
   api.on('GET', '/api/v1/attendance/reports/daily', (request) =>
     report('daily', request, (filters, companyId) =>
-      dailyRowsFixture(employeesOf(companyId), filters, jakartaToday(), api.hrClockOuts),
+      dailyRowsFixture(
+        employeesOf(companyId),
+        filters,
+        jakartaToday(),
+        api.hrClockOuts,
+        api.attendanceLeave,
+      ),
     ),
   )
   api.on('GET', '/api/v1/attendance/reports/events', (request) =>

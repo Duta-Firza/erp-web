@@ -4,6 +4,7 @@ import { HttpResponse, http } from 'msw'
 import { describe, expect, it, vi } from 'vitest'
 import type {
   AttendanceDailyReport,
+  AttendanceDayLeave,
   AttendanceEventsReport,
   AttendanceRecapReport,
   DepartmentList,
@@ -12,7 +13,11 @@ import type {
   WorkLocationList,
 } from '@/api/generated/model'
 import { ids, problem } from '@/test/fixtures'
-import { employeeDayDetail, hrClockOutEventFixture } from '@/test/fixtures/attendance-days'
+import {
+  dayLeaveFixture,
+  employeeDayDetail,
+  hrClockOutEventFixture,
+} from '@/test/fixtures/attendance-days'
 import {
   dailyRowsFixture,
   eventRowsFixture,
@@ -20,7 +25,7 @@ import {
   recapRowsFixture,
 } from '@/test/fixtures/attendance-reports'
 import { departmentFixtures, departmentIds } from '@/test/fixtures/departments'
-import { dewiAccount, employeeFixtures } from '@/test/fixtures/employees'
+import { dewiAccount, employeeFixtures, employeeIds } from '@/test/fixtures/employees'
 import { workLocationFixtures } from '@/test/fixtures/work-locations'
 import { setViewportWidth } from '@/test/media'
 import { signedInAs } from '@/test/msw/handlers'
@@ -45,14 +50,14 @@ function filtersOf(url: URL): ReportFilters {
   }
 }
 
-function fakeReportsApi() {
+function fakeReportsApi(leaveDays?: ReadonlyMap<string, AttendanceDayLeave>) {
   const asked: URL[] = []
   server.use(
     http.get('/api/v1/attendance/reports/recap', ({ request }) => {
       const url = new URL(request.url)
       asked.push(url)
       return HttpResponse.json<AttendanceRecapReport>({
-        data: recapRowsFixture(df(), filtersOf(url), TODAY),
+        data: recapRowsFixture(df(), filtersOf(url), TODAY, undefined, leaveDays),
         nextCursor: null,
       })
     }),
@@ -60,7 +65,7 @@ function fakeReportsApi() {
       const url = new URL(request.url)
       asked.push(url)
       return HttpResponse.json<AttendanceDailyReport>({
-        data: dailyRowsFixture(df(), filtersOf(url), TODAY),
+        data: dailyRowsFixture(df(), filtersOf(url), TODAY, undefined, leaveDays),
         nextCursor: null,
       })
     }),
@@ -117,6 +122,66 @@ describe('attendance reports (ATT-10)', () => {
     )
     expect(within(screen.getByRole('table')).getByText('Dewi Lestari')).toBeVisible()
     expect(asked.at(-1)?.searchParams.get('departmentId')).toBe(departmentIds.accounting)
+  })
+
+  it('counts leave in halves in the recap (ATT-13)', async () => {
+    setViewportWidth(1280)
+    // Siti: a full day on the 10th, and half a day on the 4th, a day she was absent.
+    fakeReportsApi(
+      new Map([
+        [`${employeeIds.siti}:2026-11-10`, dayLeaveFixture()],
+        [`${employeeIds.siti}:2026-11-04`, dayLeaveFixture({ portion: 'second_half' })],
+      ]),
+    )
+    renderRoute('/df/attendance/reports')
+    const table = await screen.findByRole('table', { name: 'Rekap per pegawai' })
+    const row = within(table).getByText('Siti Rahma').closest('tr') as HTMLElement
+    const cells = within(row).getAllByRole('cell')
+    const column = (name: string) =>
+      within(table)
+        .getAllByRole('columnheader')
+        .findIndex((header) => header.textContent === name)
+    expect(cells[column('Hadir')]).toHaveTextContent('18 dari 18,5')
+    expect(cells[column('Tidak hadir')]).toHaveTextContent('0,5')
+    expect(cells[column('Cuti')]).toHaveTextContent('1,5')
+  })
+
+  it('shows the leave type in daily cards on phones (ATT-13)', async () => {
+    const leave = new Map([
+      [
+        `${employeeIds.siti}:2026-11-10`,
+        dayLeaveFixture({ leaveTypeName: 'Cuti sakit', leaveTypeColor: 'red' }),
+      ],
+      [`${employeeIds.siti}:2026-11-11`, dayLeaveFixture({ portion: 'first_half' })],
+    ])
+    fakeReportsApi(leave)
+    renderRoute('/df/attendance/reports?view=daily&q=Siti')
+    const cards = await screen.findByRole('list', { name: 'Absensi harian' })
+    const full = within(cards).getByText('Selasa, 10 Nov 2026').closest('li') as HTMLElement
+    expect(within(full).getByText('Cuti')).toBeVisible()
+    expect(within(full).getByText('Cuti sakit')).toBeVisible()
+    const half = within(cards).getByText('Rabu, 11 Nov 2026').closest('li') as HTMLElement
+    expect(within(half).getByText('½ cuti')).toBeVisible()
+    expect(within(half).getByText('Cuti tahunan · setengah hari (pagi)')).toBeVisible()
+  })
+
+  it('gives the leave its own daily column from 1280 px (ATT-13)', async () => {
+    setViewportWidth(1280)
+    fakeReportsApi(
+      new Map([
+        [
+          `${employeeIds.siti}:2026-11-10`,
+          dayLeaveFixture({ leaveTypeName: 'Cuti sakit', leaveTypeColor: 'red' }),
+        ],
+      ]),
+    )
+    renderRoute('/df/attendance/reports?view=daily&q=Siti')
+    const table = await screen.findByRole('table', { name: 'Absensi harian' })
+    const headers = within(table).getAllByRole('columnheader')
+    const leaveColumn = headers.findIndex((header) => header.textContent === 'Cuti')
+    expect(leaveColumn).toBeGreaterThan(0)
+    const row = within(table).getByText('10 Nov 2026').closest('tr') as HTMLElement
+    expect(within(row).getAllByRole('cell')[leaveColumn]).toHaveTextContent('Cuti sakit')
   })
 
   it('asks for a shorter period instead of loading a daily view over 31 days', async () => {

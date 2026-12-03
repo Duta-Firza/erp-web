@@ -5,7 +5,7 @@
  */
 
 /**
- * `pending` (expected, not clocked in yet), `open` (clocked in), `present`, `incomplete` (a clock-in never closed), `absent`, `holiday`, `day_off`; `on_leave` later (ATT-13).
+ * `pending` (expected, not clocked in yet), `open` (clocked in), `present`, `incomplete` (a clock-in never closed), `absent`, `holiday`, `day_off`, `on_leave` (a full day of approved leave, ATT-13).
  */
 export type AttendanceDayStatus = typeof AttendanceDayStatus[keyof typeof AttendanceDayStatus];
 

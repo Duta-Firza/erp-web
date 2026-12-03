@@ -3,14 +3,15 @@
  * Regenerate with `pnpm gen:api`.
  * Duta Firza ERP API 1.0.0
  */
+import type { AttendanceDayFlag } from './attendanceDayFlag';
 import type { AttendanceDayHoliday } from './attendanceDayHoliday';
+import type { AttendanceDayLeave } from './attendanceDayLeave';
 import type { AttendanceDaySchedule } from './attendanceDaySchedule';
 import type { AttendanceDayStatus } from './attendanceDayStatus';
-import type { AttendanceEventFlag } from './attendanceEventFlag';
 import type { Timezone } from './timezone';
 
 /**
- * One attendance day (ATT-07, ATT-08).
+ * One attendance day (ATT-07, ATT-08, ATT-13).
  */
 export interface AttendanceDay {
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$ */
@@ -25,7 +26,7 @@ export interface AttendanceDay {
      * @maximum 9007199254740991
      */
   eventCount: number;
-  /** A working day, no holiday, employed. */
+  /** A working day, no holiday, employed, not a full day of leave. */
   expected: boolean;
   /**
      * @nullable
@@ -33,7 +34,7 @@ export interface AttendanceDay {
      */
   firstInAt: string | null;
   /** The union of the day's flags. */
-  flags: AttendanceEventFlag[];
+  flags: AttendanceDayFlag[];
   /** @nullable */
   holiday: AttendanceDayHoliday;
   /**
@@ -46,6 +47,7 @@ export interface AttendanceDay {
      * @maximum 9007199254740991
      */
   lateMinutes: number;
+  leave: AttendanceDayLeave | null;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -61,7 +63,7 @@ export interface AttendanceDay {
      * @maximum 9007199254740991
      */
   shortMinutes: number;
-  /** Null for future days and days without a computed row: the plan only. */
+  /** Null for future days and days without a computed row: the plan only (`on_leave` for a full day of approved leave). */
   status: AttendanceDayStatus | null;
   timezone: Timezone;
   /**

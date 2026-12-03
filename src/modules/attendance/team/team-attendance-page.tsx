@@ -10,7 +10,7 @@ import {
 import { useListDepartments } from '@/api/generated/endpoints/departments/departments'
 import { useGetMyTeam } from '@/api/generated/endpoints/me/me'
 import type {
-  AttendanceEventFlag,
+  AttendanceDayFlag,
   TeamAttendanceCounts,
   TeamAttendanceMap,
   TeamAttendancePerson,
@@ -47,7 +47,7 @@ import { todayIn } from '@/modules/people/dates'
 import { FlagBadges } from '../clock/event-row'
 import { formatCoordinates, teamPlace } from '../clock/place'
 import { formatTime } from '../dates'
-import { DayStatusBadge, DayTimingBadges } from '../days/day-parts'
+import { DayLeaveLine, DayStatusBadge, DayTimingBadges, HalfLeaveBadge } from '../days/day-parts'
 
 export interface TeamAttendanceSearch {
   /** `YYYY-MM-DD`; today when missing. */
@@ -65,7 +65,15 @@ interface TeamAttendancePageProps {
   onSearchChange: (search: TeamAttendanceSearch) => void
 }
 
-const filters: readonly TeamFilter[] = ['present', 'late', 'pending', 'absent', 'incomplete', 'off']
+const filters: readonly TeamFilter[] = [
+  'present',
+  'late',
+  'pending',
+  'absent',
+  'incomplete',
+  'onLeave',
+  'off',
+]
 
 /** The team view's last search per company in this tab, for "Kembali ke tim" (memory only). */
 const lastSearches = new Map<string, TeamAttendanceSearch>()
@@ -299,11 +307,17 @@ interface CountTilesProps {
   onToggle: (filter: TeamFilter) => void
 }
 
-/** Hadir, Terlambat, Belum absen, Tidak hadir, Tidak lengkap and Libur; a tap filters the list. */
+/**
+ * Hadir, Terlambat, Belum absen, Tidak hadir, Tidak lengkap, Cuti (ATT-13) and Libur; a tap filters
+ * the list.
+ */
 function CountTiles({ counts, active, onToggle }: CountTilesProps) {
   const { t } = useTranslation('attendance')
   return (
-    <ul aria-label={t('team.counts')} className="grid grid-cols-3 gap-2 md:grid-cols-6">
+    <ul
+      aria-label={t('team.counts')}
+      className="grid grid-cols-3 gap-2 md:grid-cols-4 xl:grid-cols-7"
+    >
       {filters.map((filter) => (
         <li key={filter}>
           <button
@@ -376,8 +390,10 @@ function PersonCard({ person, code, date, timezone, onImageError }: PersonProps)
           )}
           <div className="flex flex-wrap items-center gap-1.5">
             {person.status && <DayStatusBadge status={person.status} />}
+            <HalfLeaveBadge leave={person.leave} />
             <PersonTimingBadges person={person} />
           </div>
+          <DayLeaveLine leave={person.leave} />
           {times(person) && <p className="text-sm tabular-nums">{times(person)}</p>}
           {place && <p className="text-sm text-pretty text-muted-foreground">{place}</p>}
           <FlagBadges flags={person.flags} />
@@ -454,10 +470,12 @@ function TeamTable({
                   </div>
                 </div>
               </TableCell>
-              <TableCell>
+              <TableCell className="whitespace-normal">
                 <div className="flex flex-col items-start gap-1">
                   {person.status ? <DayStatusBadge status={person.status} /> : '—'}
+                  <HalfLeaveBadge leave={person.leave} />
                   <PersonTimingBadges person={person} />
+                  <DayLeaveLine leave={person.leave} className="text-xs" />
                 </div>
               </TableCell>
               <TableCell className="tabular-nums">{time(person.firstInAt)}</TableCell>
@@ -560,7 +578,7 @@ function TeamMap({ query, language }: TeamMapProps) {
   )
 }
 
-function FlagList({ flags }: { flags: readonly AttendanceEventFlag[] }) {
+function FlagList({ flags }: { flags: readonly AttendanceDayFlag[] }) {
   const { t } = useTranslation('attendance')
   if (flags.length === 0) return null
   return <> · {flags.map((flag) => t(`flags.${flag}`)).join(', ')}</>

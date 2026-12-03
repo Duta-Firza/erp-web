@@ -15,8 +15,10 @@ import { cn } from '@/lib/utils'
 import { formatLongDay } from '../dates'
 import {
   DayFlagIcons,
+  DayLeaveLine,
   DayStatusBadge,
   DayTimingBadges,
+  HalfLeaveBadge,
   useDayPlan,
   useHoursMinutes,
   useInOut,
@@ -76,17 +78,25 @@ export function DayList({ days, selected, onSelect, isDesktop }: DayListProps) {
                   </button>
                 </TableCell>
                 <TableCell>
-                  {day.status ? <DayStatusBadge status={day.status} /> : plan(day)}
+                  {day.status ? (
+                    <DayStatusBadge status={day.status} />
+                  ) : day.leave?.portion === 'full' ? (
+                    <DayStatusBadge status="on_leave" />
+                  ) : (
+                    plan(day)
+                  )}
                 </TableCell>
                 <TableCell className="tabular-nums">{inOut(day)}</TableCell>
                 <TableCell className="text-right tabular-nums">
                   {day.workedMinutes > 0 ? hours(day.workedMinutes) : '—'}
                 </TableCell>
-                <TableCell className="px-4">
+                <TableCell className="px-4 whitespace-normal">
                   <div className="flex flex-wrap items-center gap-1.5">
+                    <HalfLeaveBadge leave={day.leave} />
                     <DayTimingBadges day={day} />
                     <DayFlagIcons flags={day.flags} />
                   </div>
+                  <DayLeaveLine leave={day.leave} className="mt-1" />
                 </TableCell>
               </TableRow>
             ))}
@@ -118,9 +128,11 @@ export function DayList({ days, selected, onSelect, isDesktop }: DayListProps) {
               </p>
               <div className="flex flex-wrap items-center gap-1.5">
                 {day.status && <DayStatusBadge status={day.status} />}
+                <HalfLeaveBadge leave={day.leave} />
                 <DayTimingBadges day={day} />
                 <DayFlagIcons flags={day.flags} />
               </div>
+              <DayLeaveLine leave={day.leave} />
             </div>
           </button>
         </li>

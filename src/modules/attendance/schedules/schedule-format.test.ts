@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { i18n } from '@/i18n'
 import { week } from '@/test/fixtures/schedules'
-import { formatDuration, weekSummary } from './schedule-format'
+import { formatDuration, halfDayMidpoint, weekSummary } from './schedule-format'
 
 const t = i18n.getFixedT('id')
 const ta = i18n.getFixedT('id', 'attendance')
@@ -57,5 +57,17 @@ describe('formatDuration', () => {
     expect(formatDuration(ta, 60)).toBe('1 jam')
     expect(formatDuration(ta, 45)).toBe('45 menit')
     expect(formatDuration(ta, 0)).toBe('0 menit')
+  })
+})
+
+describe('halfDayMidpoint', () => {
+  it('splits a fixed day in the middle, rounded down to the minute', () => {
+    expect(halfDayMidpoint('08:00', '17:00')).toBe('12:30')
+    expect(halfDayMidpoint('08:00', '16:59')).toBe('12:29')
+    expect(halfDayMidpoint('07:30', '12:00')).toBe('09:45')
+  })
+
+  it('handles a day that ends after midnight', () => {
+    expect(halfDayMidpoint('22:00', '06:00')).toBe('02:00')
   })
 })

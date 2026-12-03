@@ -3,7 +3,7 @@ import type { AttendanceDay, AttendanceDayStatus } from '@/api/generated/model'
 import { isoWeekdays } from '@/components/weekday-picker'
 import { cn } from '@/lib/utils'
 import { formatLongDay, formatMonth } from '../dates'
-import { legendStatuses, StatusDot } from './day-parts'
+import { HalfLeaveMarker, isHalfLeave, legendStatuses, StatusDot, useLeaveWords } from './day-parts'
 import { monthGrid } from './month'
 
 interface AttendanceCalendarProps {
@@ -17,10 +17,14 @@ interface AttendanceCalendarProps {
   onSelect: (date: string) => void
 }
 
-/** The dot a day shows: its status, or for days to come the plan (a holiday or a day off). */
+/**
+ * The dot a day shows: its status, or for days to come the plan (approved leave, a holiday or a
+ * day off).
+ */
 function dotOf(day: AttendanceDay | undefined): AttendanceDayStatus | undefined {
   if (!day) return undefined
   if (day.status) return day.status
+  if (day.leave?.portion === 'full') return 'on_leave'
   if (day.holiday && day.workingDay) return 'holiday'
   if (!day.workingDay) return 'day_off'
   return undefined
@@ -40,15 +44,18 @@ export function AttendanceCalendar({
   const { t, i18n } = useTranslation('attendance')
   const { t: tc } = useTranslation()
   const language = i18n.resolvedLanguage ?? 'id'
+  const leaveWords = useLeaveWords()
   const byDate = new Map(days.map((day) => [day.date, day]))
   const holidays = days.filter((day) => day.holiday)
 
   const nameOf = (date: string, day: AttendanceDay | undefined) => {
     const dot = dotOf(day)
     const parts = [formatLongDay(date, language)]
-    if (day?.status) parts.push(t(`days.status.${day.status}`))
+    const status = day?.status ?? (dot === 'on_leave' ? dot : undefined)
+    if (status) parts.push(t(`days.status.${status}`))
     else if (day?.holiday) parts.push(t('today.holiday', { name: day.holiday.name }))
     else if (dot === 'day_off') parts.push(t('days.status.day_off'))
+    if (day?.leave) parts.push(leaveWords(day.leave))
     if (date === today) parts.push(t('days.today'))
     return parts.join(', ')
   }
@@ -101,7 +108,10 @@ export function AttendanceCalendar({
                       >
                         {number}
                       </span>
-                      {dot ? <StatusDot status={dot} /> : <span className="size-2.5" />}
+                      <span className="flex items-center gap-0.5">
+                        {dot ? <StatusDot status={dot} /> : <span className="size-2.5" />}
+                        {isHalfLeave(day.leave) && <HalfLeaveMarker />}
+                      </span>
                       {day.holiday && (
                         <span
                           aria-hidden="true"
@@ -131,6 +141,10 @@ export function AttendanceCalendar({
             {t(`days.status.${status}`)}
           </li>
         ))}
+        <li className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <HalfLeaveMarker />
+          {t('days.leave.half')}
+        </li>
       </ul>
 
       {holidays.length > 0 && (

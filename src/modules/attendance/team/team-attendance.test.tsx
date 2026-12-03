@@ -4,6 +4,7 @@ import { HttpResponse, http } from 'msw'
 import { describe, expect, it } from 'vitest'
 import type {
   AttendanceDayDetail,
+  AttendanceDayLeave,
   AttendanceMonth,
   DirectoryProfile,
   TeamAttendance,
@@ -14,7 +15,11 @@ import type {
   WorkLocationList,
 } from '@/api/generated/model'
 import { ids, meFixtures } from '@/test/fixtures'
-import { attendanceDayDetailFixture, attendanceMonthFixture } from '@/test/fixtures/attendance-days'
+import {
+  attendanceDayDetailFixture,
+  attendanceMonthFixture,
+  dayLeaveFixture,
+} from '@/test/fixtures/attendance-days'
 import {
   directoryCardOf,
   teamAttendanceFixture,
@@ -32,7 +37,7 @@ const df = () =>
   (employeeFixtures().get(ids.df) ?? []).filter((employee) => employee.status === 'active')
 
 /** Andi's direct report is Siti; Dewi reports to Siti. */
-function fakeTeamApi() {
+function fakeTeamApi(leaveDays?: ReadonlyMap<string, AttendanceDayLeave>) {
   const asked: URLSearchParams[] = []
   const inScope = (scope: TeamScope) =>
     scope === 'company'
@@ -66,6 +71,7 @@ function fakeTeamApi() {
           scope,
           (params.get('status') as TeamFilter | null) ?? undefined,
           params.get('q') ?? undefined,
+          leaveDays,
         ),
       )
     }),
@@ -131,6 +137,31 @@ describe('team attendance', () => {
     expect(within(people).getAllByRole('link')).toHaveLength(1)
     expect(within(people).getByText('Siti Rahma')).toBeVisible()
     expect(within(people).getByText('Di Kantor Pusat Jakarta · 20 m')).toBeVisible()
+  })
+
+  it('lists people on leave as "Cuti" with the type, and half a day as "½ cuti" (ATT-13)', async () => {
+    fakeTeamApi(
+      new Map([
+        [
+          `${employeeIds.siti}:${DATE}`,
+          dayLeaveFixture({ leaveTypeName: 'Cuti sakit', leaveTypeColor: 'red' }),
+        ],
+        [`${employeeIds.dewi}:${DATE}`, dayLeaveFixture({ portion: 'second_half' })],
+      ]),
+    )
+    server.use(signedInAs(andiAccount))
+    renderRoute(`/df/attendance/team?scope=all&date=${DATE}`)
+
+    const counts = await screen.findByRole('list', { name: 'Jumlah per status' })
+    expect(within(counts).getByRole('button', { name: /Cuti 1/ })).toBeVisible()
+    const people = screen.getByRole('list', { name: 'Orang dalam cakupan' })
+    const siti = within(people).getByRole('link', { name: /Siti Rahma/ })
+    expect(within(siti).getByText('Cuti')).toBeVisible()
+    expect(within(siti).getByText('Cuti sakit')).toBeVisible()
+    const dewi = within(people).getByRole('link', { name: /Dewi/ })
+    expect(within(dewi).getByText('Sedang bekerja')).toBeVisible()
+    expect(within(dewi).getByText('½ cuti')).toBeVisible()
+    expect(within(dewi).getByText('Cuti tahunan · setengah hari (siang)')).toBeVisible()
   })
 
   it('adds indirect reports and filters with a tap on a count', async () => {

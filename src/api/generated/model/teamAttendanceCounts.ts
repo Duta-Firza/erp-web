@@ -29,6 +29,11 @@ export interface TeamAttendanceCounts {
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
+  onLeave: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
   pending: number;
   /**
      * @minimum -9007199254740991

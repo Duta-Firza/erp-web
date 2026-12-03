@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next'
 import type {
+  AttendanceDayFlag,
   AttendanceEvent,
-  AttendanceEventFlag,
   TeamAttendancePersonPlace,
 } from '@/api/generated/model'
 import { formatLocale } from '@/lib/format'
@@ -111,7 +111,7 @@ export function placeWords(
 export function teamPlace(
   t: TFunction<'attendance'>,
   place: NonNullable<TeamAttendancePersonPlace>,
-  flags: readonly AttendanceEventFlag[],
+  flags: readonly AttendanceDayFlag[],
   language: string,
 ): string {
   if (flags.includes('no_location') && !place.nearestLocation) return t('clock.place.none')

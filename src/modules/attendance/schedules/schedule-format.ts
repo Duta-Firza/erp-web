@@ -26,6 +26,21 @@ export function dayTimes(t: TFunction<'attendance'>, day: ScheduleDay): string {
     : required
 }
 
+/**
+ * The middle of a fixed working day, where half a day of leave (ATT-13) moves the start (morning
+ * leave) or the end (afternoon leave): start + (end − start) / 2, rounded down to the minute.
+ * "08:00"–"17:00" gives "12:30".
+ */
+export function halfDayMidpoint(start: string, end: string): string {
+  const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5))
+  const from = minutes(start)
+  let to = minutes(end)
+  if (to <= from) to += 24 * 60
+  const middle = (from + Math.floor((to - from) / 2)) % (24 * 60)
+  const pad = (value: number) => String(value).padStart(2, '0')
+  return `${pad(Math.floor(middle / 60))}:${pad(middle % 60)}`
+}
+
 /** "Sen", "Sen, Sel" or "Sen–Jum" for a run of consecutive weekdays. */
 function runLabel(t: TFunction, run: number[]): string {
   const first = run[0] ?? 1

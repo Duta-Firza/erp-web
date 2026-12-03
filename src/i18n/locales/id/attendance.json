@@ -351,7 +351,8 @@
     "low_accuracy": "Akurasi rendah",
     "no_location": "Tanpa lokasi",
     "offline": "Offline",
-    "manual": "Dicatat oleh HR"
+    "manual": "Dicatat oleh HR",
+    "clocked_on_leave": "Absen saat cuti"
   },
   "today": {
     "title": "Hari ini",
@@ -362,6 +363,13 @@
     "holiday": "Libur: {{name}}",
     "notWorkingDay": "Hari ini bukan hari kerja",
     "dayOffNotice": "Hari ini libur. Absen tetap dicatat.",
+    "leave": {
+      "full": "Hari ini Anda cuti ({{type}}). Absen tetap dicatat.",
+      "halfStart": "Cuti setengah hari ({{portion}}). Jam kerja Anda mulai {{time}}.",
+      "halfEnd": "Cuti setengah hari ({{portion}}). Jam kerja Anda selesai {{time}}.",
+      "halfFlexible": "Cuti setengah hari ({{portion}}). Waktu kerja wajib Anda {{duration}}.",
+      "half": "Cuti setengah hari ({{portion}})."
+    },
     "notClockedIn": "Belum absen masuk",
     "clockedIn": "Absen masuk pukul {{time}}",
     "clockedOut": "Absen pulang pukul {{time}}",
@@ -449,8 +457,8 @@
     "late": "Terlambat {{minutes}} mnt",
     "earlyOut": "Pulang cepat {{minutes}} mnt",
     "short": "Kurang {{minutes}} mnt",
-    "dayCount_one": "{{count}} hari",
-    "dayCount_other": "{{count}} hari",
+    "dayCount_one": "{{count, number}} hari",
+    "dayCount_other": "{{count, number}} hari",
     "minutesTotal": "Total {{minutes}} mnt",
     "summary": {
       "label": "Ringkasan bulan ini",
@@ -459,6 +467,7 @@
       "earlyOut": "Pulang cepat",
       "absent": "Tidak hadir",
       "incomplete": "Tidak lengkap",
+      "onLeave": "Cuti",
       "worked": "Total jam kerja",
       "holiday": "Libur"
     },
@@ -494,7 +503,20 @@
     "notAnEmployee": "Anda belum terdaftar sebagai pegawai di perusahaan ini.",
     "monthLabel": "Bulan absensi",
     "offline": "Anda sedang offline. Menampilkan data terakhir yang dimuat.",
-    "emptyMonth": "Tidak ada data absensi untuk bulan ini."
+    "emptyMonth": "Tidak ada data absensi untuk bulan ini.",
+    "leave": {
+      "label": "Cuti",
+      "half": "½ cuti",
+      "halfOf": "{{type}} · setengah hari ({{portion}})",
+      "portions": {
+        "full": "sehari penuh",
+        "first_half": "pagi",
+        "second_half": "siang"
+      },
+      "viewRequest": "Lihat pengajuan cuti",
+      "clockedOnLeave": "Anda absen pada hari cuti. Ajukan pembatalan cuti jika Anda bekerja.",
+      "clockedOnLeaveOther": "Ada absen pada hari cuti ini."
+    }
   },
   "offline": {
     "saved": "Absen disimpan di perangkat. Akan dikirim saat online.",
@@ -534,6 +556,7 @@
       "pending": "Belum absen",
       "absent": "Tidak hadir",
       "incomplete": "Tidak lengkap",
+      "onLeave": "Cuti",
       "off": "Libur"
     },
     "view": "Tampilan",
@@ -616,7 +639,7 @@
     "recap": {
       "employee": "Pegawai",
       "present": "Hadir",
-      "presentOf": "{{present}} dari {{expected}}",
+      "presentOf": "{{present, number}} dari {{expected, number}}",
       "late": "Terlambat",
       "earlyOut": "Pulang cepat",
       "short": "Kurang",
@@ -626,7 +649,7 @@
       "onLeave": "Cuti",
       "worked": "Jam kerja",
       "flagged": "Ditandai",
-      "days": "{{count}} hari",
+      "days": "{{count, number}} hari",
       "minutes": "{{minutes}} mnt",
       "flaggedOutside": "{{count}} di luar lokasi",
       "flaggedOffline": "{{count}} offline",
@@ -640,6 +663,7 @@
       "in": "Masuk",
       "out": "Pulang",
       "worked": "Jam kerja",
+      "leave": "Cuti",
       "marks": "Penanda",
       "presence": "Kehadiran {{value}}",
       "workedValue": "Kerja {{value}}",

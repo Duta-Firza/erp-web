@@ -128,6 +128,7 @@ export function TeamMemberPage({ employeeId, search, onSearchChange }: TeamMembe
                       variant={variant}
                       onClose={() => onSearchChange({ ...search, day: undefined })}
                       query={day}
+                      perspective="other"
                       actions={
                         canRecordOut &&
                         day.data?.day.status === 'incomplete' && (

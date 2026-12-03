@@ -41,6 +41,7 @@ import { Route as AppCompanyPeopleIndexRouteImport } from './routes/_app/$compan
 import { Route as AppCompanyPeopleImportRouteImport } from './routes/_app/$company/people/import'
 import { Route as AppCompanyPeopleNewRouteImport } from './routes/_app/$company/people/new'
 import { Route as AppCompanySettingsAccessRouteImport } from './routes/_app/$company/settings/access'
+import { Route as AppCompanySettingsAttendanceRouteImport } from './routes/_app/$company/settings/attendance'
 import { Route as AppCompanySettingsAuditRouteImport } from './routes/_app/$company/settings/audit'
 import { Route as AppCompanySettingsCompanyRouteImport } from './routes/_app/$company/settings/company'
 import { Route as AppCompanySettingsDepartmentsRouteImport } from './routes/_app/$company/settings/departments'
@@ -220,6 +221,12 @@ const AppCompanySettingsAccessRoute =
     path: '/settings/access',
     getParentRoute: () => AppCompanyRouteRoute,
   } as any)
+const AppCompanySettingsAttendanceRoute =
+  AppCompanySettingsAttendanceRouteImport.update({
+    id: '/settings/attendance',
+    path: '/settings/attendance',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
 const AppCompanySettingsAuditRoute = AppCompanySettingsAuditRouteImport.update({
   id: '/settings/audit',
   path: '/settings/audit',
@@ -336,6 +343,7 @@ export interface FileRoutesByFullPath {
   '/$company/people/import': typeof AppCompanyPeopleImportRoute
   '/$company/people/new': typeof AppCompanyPeopleNewRoute
   '/$company/settings/access': typeof AppCompanySettingsAccessRoute
+  '/$company/settings/attendance': typeof AppCompanySettingsAttendanceRoute
   '/$company/settings/audit': typeof AppCompanySettingsAuditRoute
   '/$company/settings/company': typeof AppCompanySettingsCompanyRoute
   '/$company/settings/departments': typeof AppCompanySettingsDepartmentsRoute
@@ -381,6 +389,7 @@ export interface FileRoutesByTo {
   '/$company/people/import': typeof AppCompanyPeopleImportRoute
   '/$company/people/new': typeof AppCompanyPeopleNewRoute
   '/$company/settings/access': typeof AppCompanySettingsAccessRoute
+  '/$company/settings/attendance': typeof AppCompanySettingsAttendanceRoute
   '/$company/settings/audit': typeof AppCompanySettingsAuditRoute
   '/$company/settings/company': typeof AppCompanySettingsCompanyRoute
   '/$company/settings/departments': typeof AppCompanySettingsDepartmentsRoute
@@ -431,6 +440,7 @@ export interface FileRoutesById {
   '/_app/$company/people/import': typeof AppCompanyPeopleImportRoute
   '/_app/$company/people/new': typeof AppCompanyPeopleNewRoute
   '/_app/$company/settings/access': typeof AppCompanySettingsAccessRoute
+  '/_app/$company/settings/attendance': typeof AppCompanySettingsAttendanceRoute
   '/_app/$company/settings/audit': typeof AppCompanySettingsAuditRoute
   '/_app/$company/settings/company': typeof AppCompanySettingsCompanyRoute
   '/_app/$company/settings/departments': typeof AppCompanySettingsDepartmentsRoute
@@ -481,6 +491,7 @@ export interface FileRouteTypes {
     | '/$company/people/import'
     | '/$company/people/new'
     | '/$company/settings/access'
+    | '/$company/settings/attendance'
     | '/$company/settings/audit'
     | '/$company/settings/company'
     | '/$company/settings/departments'
@@ -526,6 +537,7 @@ export interface FileRouteTypes {
     | '/$company/people/import'
     | '/$company/people/new'
     | '/$company/settings/access'
+    | '/$company/settings/attendance'
     | '/$company/settings/audit'
     | '/$company/settings/company'
     | '/$company/settings/departments'
@@ -575,6 +587,7 @@ export interface FileRouteTypes {
     | '/_app/$company/people/import'
     | '/_app/$company/people/new'
     | '/_app/$company/settings/access'
+    | '/_app/$company/settings/attendance'
     | '/_app/$company/settings/audit'
     | '/_app/$company/settings/company'
     | '/_app/$company/settings/departments'
@@ -829,6 +842,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanySettingsAccessRouteImport
       parentRoute: typeof AppCompanyRouteRoute
     }
+    '/_app/$company/settings/attendance': {
+      id: '/_app/$company/settings/attendance'
+      path: '/settings/attendance'
+      fullPath: '/$company/settings/attendance'
+      preLoaderRoute: typeof AppCompanySettingsAttendanceRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
     '/_app/$company/settings/audit': {
       id: '/_app/$company/settings/audit'
       path: '/settings/audit'
@@ -948,6 +968,7 @@ interface AppCompanyRouteRouteChildren {
   AppCompanyPeopleImportRoute: typeof AppCompanyPeopleImportRoute
   AppCompanyPeopleNewRoute: typeof AppCompanyPeopleNewRoute
   AppCompanySettingsAccessRoute: typeof AppCompanySettingsAccessRoute
+  AppCompanySettingsAttendanceRoute: typeof AppCompanySettingsAttendanceRoute
   AppCompanySettingsAuditRoute: typeof AppCompanySettingsAuditRoute
   AppCompanySettingsCompanyRoute: typeof AppCompanySettingsCompanyRoute
   AppCompanySettingsDepartmentsRoute: typeof AppCompanySettingsDepartmentsRoute
@@ -975,6 +996,7 @@ const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
   AppCompanyPeopleImportRoute: AppCompanyPeopleImportRoute,
   AppCompanyPeopleNewRoute: AppCompanyPeopleNewRoute,
   AppCompanySettingsAccessRoute: AppCompanySettingsAccessRoute,
+  AppCompanySettingsAttendanceRoute: AppCompanySettingsAttendanceRoute,
   AppCompanySettingsAuditRoute: AppCompanySettingsAuditRoute,
   AppCompanySettingsCompanyRoute: AppCompanySettingsCompanyRoute,
   AppCompanySettingsDepartmentsRoute: AppCompanySettingsDepartmentsRoute,

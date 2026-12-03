@@ -110,6 +110,7 @@ export const appRoutes: readonly AppRoute[] = [
     path: '/df/settings/schedules/01938000-0000-7000-8000-0000000050a2',
     heading: 'Fleksibel Kantor',
   },
+  { name: 'attendance-policy', path: '/df/settings/attendance', heading: 'Kebijakan absensi' },
   { name: 'departments', path: '/df/settings/departments', heading: 'Departemen' },
   {
     name: 'departments-archived',

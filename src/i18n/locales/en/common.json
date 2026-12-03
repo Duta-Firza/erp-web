@@ -41,7 +41,8 @@
       "groupUsers": "Users",
       "holidays": "Holidays",
       "groupHolidays": "National holidays",
-      "schedules": "Work schedules"
+      "schedules": "Work schedules",
+      "attendancePolicy": "Attendance policy"
     }
   },
   "accountArea": {
@@ -105,7 +106,8 @@
       "directoryDescription": "Find colleagues and see their profiles",
       "teamDescription": "The people who report to you",
       "holidaysDescription": "National holidays, collective leave and company holidays",
-      "schedulesDescription": "Fixed and flexible working hours for employees"
+      "schedulesDescription": "Fixed and flexible working hours for employees",
+      "attendancePolicyDescription": "Location, accuracy, timing and privacy of attendance"
     }
   },
   "states": {
@@ -279,7 +281,8 @@
     "SCHEDULE_END_INVALID": "The end date cannot be before the start date.",
     "SCHEDULE_BEFORE_JOIN": "The start date is before the employee joined.",
     "EMPLOYMENT_ENDED": "This employment ends before that date.",
-    "EMPLOYEE_NOT_FOUND": "Employee not found in this company."
+    "EMPLOYEE_NOT_FOUND": "Employee not found in this company.",
+    "LOCATION_MODE_NOT_AVAILABLE": "Enforcing the location needs the native app, which is not available yet."
   },
   "notFound": {
     "title": "Page not found",

@@ -213,5 +213,54 @@
       "currentOption": "{{name}} (saat ini)",
       "changed": "Jadwal diubah ke {{name}} mulai {{date}}."
     }
+  },
+  "policy": {
+    "title": "Kebijakan absensi",
+    "description": "Aturan lokasi, akurasi, waktu, absen offline, dan penyimpanan data lokasi untuk perusahaan ini.",
+    "sectionNav": "Bagian kebijakan",
+    "readOnly": "Anda dapat melihat kebijakan ini, tetapi tidak dapat mengubahnya.",
+    "saved": "Kebijakan absensi disimpan. Berlaku untuk absen berikutnya.",
+    "sections": {
+      "location": "Lokasi",
+      "time": "Waktu",
+      "offline": "Offline",
+      "privacy": "Privasi"
+    },
+    "requireLocation": "Wajib lokasi saat absen",
+    "requireLocationHint": "Absen tanpa lokasi ditolak. Jika dimatikan, absen tanpa lokasi tetap diterima dan ditandai Tanpa lokasi.",
+    "locationMode": "Lokasi di luar area kerja",
+    "modes": {
+      "record": "Catat jaraknya",
+      "flag": "Tandai absennya"
+    },
+    "modeHints": {
+      "record": "Jarak ke lokasi kerja terdekat dicatat dan ditampilkan, tanpa tanda.",
+      "flag": "Absen di luar semua lokasi kerja ditandai Di luar lokasi untuk pola kerja di bawah. Absen tetap diterima."
+    },
+    "arrangements": "Pola kerja yang ditandai",
+    "arrangementsHint": "Hanya berlaku saat absen di luar lokasi ditandai. Pegawai jarak jauh dan lapangan biasanya tidak ditandai.",
+    "noteRequired": "Catatan wajib untuk absen yang ditandai",
+    "noteRequiredHint": "Pegawai diminta menulis catatan, misalnya alasan berada di luar lokasi. Absen tetap diterima.",
+    "accuracy": "Batas akurasi GPS (meter)",
+    "accuracyHint": "Lokasi yang kurang akurat dari batas ini ditandai Akurasi rendah, tetapi tetap diterima. 10–1000 meter.",
+    "accuracyRange": "Isi angka bulat 10–1000.",
+    "noEarlyLimit": "Tanpa batas absen masuk lebih awal",
+    "noEarlyLimitHint": "Jika menyala, pegawai dapat absen masuk kapan saja.",
+    "early": "Absen masuk paling cepat (menit sebelum jam masuk)",
+    "earlyHint": "Hanya untuk jadwal tetap pada hari kerja. 0–720 menit.",
+    "earlyRange": "Isi angka bulat 0–720.",
+    "maxShift": "Lama shift maksimum (jam)",
+    "maxShiftHint": "Absen masuk yang terbuka lebih lama dari ini dianggap tidak lengkap. 4–24 jam.",
+    "maxShiftRange": "Isi angka bulat 4–24.",
+    "allowOffline": "Izinkan absen offline",
+    "allowOfflineHint": "Absen yang dibuat tanpa koneksi dikirim saat perangkat kembali online.",
+    "offlineMaxAge": "Umur absen offline maksimum (jam)",
+    "offlineMaxAgeHint": "Absen offline yang lebih lama dari ini ditolak saat dikirim. 1–168 jam.",
+    "offlineMaxAgeRange": "Isi angka bulat 1–168.",
+    "retention": "Simpan data lokasi (hari)",
+    "retentionHint": "Setelah masa ini, koordinat, jarak, alamat, dan perangkat dihapus dari data absen. Status kehadiran harian tetap disimpan. 90–1825 hari.",
+    "retentionRange": "Isi angka bulat 90–1825.",
+    "retentionWarning": "Data lokasi yang sudah dianonimkan tidak dapat dikembalikan.",
+    "retentionShorter": "Masa simpan lebih pendek berlaku pada proses malam berikutnya. Data lokasi yang sudah dianonimkan tidak dapat dikembalikan."
   }
 }

@@ -41,7 +41,8 @@
       "groupUsers": "Pengguna",
       "holidays": "Hari libur",
       "groupHolidays": "Hari libur nasional",
-      "schedules": "Jadwal kerja"
+      "schedules": "Jadwal kerja",
+      "attendancePolicy": "Kebijakan absensi"
     }
   },
   "accountArea": {
@@ -105,7 +106,8 @@
       "directoryDescription": "Cari rekan kerja dan lihat profilnya",
       "teamDescription": "Orang yang melapor kepada Anda",
       "holidaysDescription": "Libur nasional, cuti bersama, dan libur perusahaan",
-      "schedulesDescription": "Jam kerja tetap dan fleksibel untuk pegawai"
+      "schedulesDescription": "Jam kerja tetap dan fleksibel untuk pegawai",
+      "attendancePolicyDescription": "Lokasi, akurasi, waktu, dan privasi absensi"
     }
   },
   "states": {
@@ -279,7 +281,8 @@
     "SCHEDULE_END_INVALID": "Tanggal akhir tidak boleh sebelum tanggal mulai.",
     "SCHEDULE_BEFORE_JOIN": "Tanggal mulai sebelum tanggal bergabung pegawai.",
     "EMPLOYMENT_ENDED": "Kepegawaian ini berakhir sebelum tanggal tersebut.",
-    "EMPLOYEE_NOT_FOUND": "Pegawai tidak ditemukan di perusahaan ini."
+    "EMPLOYEE_NOT_FOUND": "Pegawai tidak ditemukan di perusahaan ini.",
+    "LOCATION_MODE_NOT_AVAILABLE": "Mode wajib lokasi memerlukan aplikasi native dan belum tersedia."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

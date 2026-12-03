@@ -12,6 +12,7 @@ import {
   InfoIcon,
   KeyRoundIcon,
   LayoutGridIcon,
+  MapPinCheckIcon,
   MapPinIcon,
   NetworkIcon,
   SlidersHorizontalIcon,
@@ -53,6 +54,7 @@ function MorePage() {
   const locationsInformation = Boolean(me && company && showsLocationsAsInformation(me, company))
   const holidays = admin('attendance.holiday.read', 'attendance.holiday.manage')
   const schedules = admin('attendance.schedule.read', 'attendance.schedule.manage')
+  const attendancePolicy = admin('attendance.policy.read', 'attendance.policy.update')
   const departments = admin('org.department.read', 'org.department.manage')
   const positions = admin('org.position.read', 'org.position.manage')
   const companyAccess = admin('iam.role_assignment.read', 'iam.role_assignment.manage')
@@ -64,6 +66,7 @@ function MorePage() {
     workLocations ||
     holidays ||
     schedules ||
+    attendancePolicy ||
     departments ||
     positions ||
     companyAccess ||
@@ -169,6 +172,15 @@ function MorePage() {
                   title={t('nav.items.schedules')}
                   description={t('pages.more.schedulesDescription')}
                   to="/$company/settings/schedules"
+                  params={{ company: code }}
+                />
+              )}
+              {attendancePolicy && (
+                <ListItem
+                  leading={<MapPinCheckIcon />}
+                  title={t('nav.items.attendancePolicy')}
+                  description={t('pages.more.attendancePolicyDescription')}
+                  to="/$company/settings/attendance"
                   params={{ company: code }}
                 />
               )}

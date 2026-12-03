@@ -2,6 +2,7 @@ import type { BrowserContext, Request, Route } from '@playwright/test'
 import type {
   ArchiveCompanyRequest,
   AssignCompanyAdminRequest,
+  AttendancePolicy,
   AuditLogEntry,
   AuditLogList,
   Branding,
@@ -58,6 +59,7 @@ import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/posi
 import { employeeScheduleFixtures, scheduleFixtures } from '../../src/test/fixtures/schedules'
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { type MockEmail, registerAccount } from './mock-account'
+import { registerAttendancePolicy } from './mock-attendance'
 import { registerDepartments } from './mock-departments'
 import { registerDirectory } from './mock-directory'
 import { registerEmployees } from './mock-employees'
@@ -224,6 +226,8 @@ export class MockApi {
   /** Work schedules (ATT-02) and assignments by company ID. */
   schedules = scheduleFixtures()
   employeeSchedules = employeeScheduleFixtures()
+  /** Saved attendance policies (ATT-03) by company ID; others get the defaults. */
+  attendancePolicies = new Map<string, AttendancePolicy>()
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -307,6 +311,7 @@ export class MockApi {
     registerImports(this)
     registerHolidays(this)
     registerSchedules(this)
+    registerAttendancePolicy(this)
   }
 
   /**

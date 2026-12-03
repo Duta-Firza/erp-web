@@ -7,6 +7,7 @@ import type {
   HealthResponse,
   LoginResponse,
   MeResponse,
+  NotificationUnreadCount,
   TeamList,
   UserList,
 } from '@/api/generated/model'
@@ -72,6 +73,10 @@ export const handlers: AnyHandler[] = [
   http.get('/api/v1/me/attendance/today', () => problemResponse(403, 'NOT_AN_EMPLOYEE')),
   // …and no reports, so the attendance tab has no "Tim" from the team (ATT-09).
   http.get('/api/v1/me/team', () => HttpResponse.json<TeamList>({ data: [] })),
+  // The bell in the shell (PLT-04): nothing unread.
+  http.get('/api/v1/notifications/unread-count', () =>
+    HttpResponse.json<NotificationUnreadCount>({ count: 0 }),
+  ),
   http.get('/api/v1/group/users', () =>
     HttpResponse.json<UserList>({ data: Object.values(userFixtures), nextCursor: null }),
   ),

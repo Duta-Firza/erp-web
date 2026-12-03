@@ -72,6 +72,7 @@ import { type MockFile, type MockUpload, registerFiles, registerStorage } from '
 import { defaultHolidays, registerHolidays } from './mock-holidays'
 import { type MockImport, registerImports } from './mock-imports'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
+import { type MockNotificationState, registerNotifications } from './mock-notifications'
 import { registerPositions } from './mock-positions'
 import { registerReports } from './mock-reports'
 import { registerSchedules } from './mock-schedules'
@@ -259,6 +260,10 @@ export class MockApi {
   readonly recomputes: RecomputeAttendanceDaysRequest[] = []
   /** Answers clock events instead of the mock, for example with CLOCK_IN_TOO_EARLY. */
   clockResponder: ((body: CreateAttendanceEventRequest) => MockResponse | undefined) | undefined
+  /** Notifications, settings and push devices (PLT-04) by user ID. */
+  notificationStates = new Map<string, MockNotificationState>()
+  /** Whether the server has VAPID keys (PLT-04): false answers `enabled: false`. */
+  pushEnabled = true
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -347,6 +352,7 @@ export class MockApi {
     registerDays(this)
     registerTeam(this)
     registerReports(this)
+    registerNotifications(this)
   }
 
   /**

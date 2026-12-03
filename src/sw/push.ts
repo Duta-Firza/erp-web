@@ -1,8 +1,21 @@
+import type { PushSubscriptionInput } from '@/api/generated/model'
+
 /*
  * The service worker's push and click logic as plain functions (PLT-04, ADR 0013), so it can be
- * unit-tested without a service worker. `src/sw.ts` wires them to the worker's events. This file
- * uses no DOM or WebWorker globals: it is type-checked with both libraries.
+ * unit-tested without a service worker. `src/sw.ts` wires them to the worker's events, and the
+ * app's push settings share the subscription helpers. This file uses only what both the DOM and
+ * the WebWorker libraries have, and is type-checked with both.
  */
+
+/**
+ * The API paths the worker calls itself. The worker cannot load the generated client (it pulls in
+ * the app's i18n and query code), so a unit test keeps these equal to the generated URLs.
+ */
+export const workerPaths = {
+  pushConfig: '/api/v1/push/config',
+  pushSubscriptions: '/api/v1/me/push-subscriptions',
+  markRead: (id: string) => `/api/v1/notifications/${encodeURIComponent(id)}/read`,
+}
 
 /** The JSON body of a Web Push from erp-api (PLT-04 "Privacy"): at most 2 KB, already translated. */
 export interface PushPayload {
@@ -145,4 +158,22 @@ export function isServiceWorkerMessage(data: unknown): data is ServiceWorkerMess
   if (!isRecord(data)) return false
   if (data.type === 'erp:push-received') return true
   return data.type === 'erp:navigate' && typeof data.url === 'string'
+}
+
+/** A VAPID public key (base64url, as `GET /push/config` sends it) as the bytes the browser takes. */
+export function applicationServerKey(base64url: string): Uint8Array<ArrayBuffer> {
+  const padded = `${base64url}${'='.repeat((4 - (base64url.length % 4)) % 4)}`
+  const binary = atob(padded.replace(/-/g, '+').replace(/_/g, '/'))
+  const bytes = new Uint8Array(new ArrayBuffer(binary.length))
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index)
+  return bytes
+}
+
+/** The endpoint and keys of a subscription, as `PUT /me/push-subscriptions` takes them. */
+export function subscriptionParts(subscription: PushSubscription): PushSubscriptionInput | null {
+  const json = subscription.toJSON()
+  const p256dh = json.keys?.p256dh
+  const auth = json.keys?.auth
+  if (!json.endpoint || !p256dh || !auth) return null
+  return { endpoint: json.endpoint, keys: { p256dh, auth } }
 }

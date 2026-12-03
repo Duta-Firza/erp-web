@@ -7,6 +7,7 @@ import { useLogout } from '@/api/generated/endpoints/auth/auth'
 import { problemMessage } from '@/api/problem-message'
 import { ConfirmSheet } from '@/components/confirm-sheet'
 import { clearQueueForUser, queuedCountForUser } from '@/modules/attendance/offline/offline-queue'
+import { unsubscribeDevice } from '@/modules/platform/notifications/push-device'
 import { isUnauthenticated, useMe } from './session'
 import { whileEndingSession } from './session-events'
 
@@ -30,6 +31,9 @@ export function useSignOut() {
         return
       }
     }
+    // The server already drops the session's push subscriptions; the browser forgets it too, so a
+    // shared device stops receiving them (PLT-04).
+    await unsubscribeDevice().catch(() => null)
     await whileEndingSession(async () => {
       await queryClient.cancelQueries()
       queryClient.clear()

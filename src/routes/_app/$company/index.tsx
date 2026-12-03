@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/empty-state'
 import { PageHeader } from '@/components/page-header'
 import { isNotAnEmployee, TodayCard } from '@/modules/attendance/clock/today-card'
 import { useMe } from '@/modules/iam/session'
+import { PushPromptCard } from '@/modules/platform/notifications/push-cards'
 
 export const Route = createFileRoute('/_app/$company/')({
   component: HomePage,
@@ -36,6 +37,8 @@ function HomePage() {
   return (
     <>
       <PageHeader title={t('pages.home.title')} description={t('pages.home.description')} />
+      {/* Push notifications (PLT-04): only while supported and still undecided on this device. */}
+      <PushPromptCard className="mb-4" />
       {employee ? (
         <div className="grid items-start gap-4 md:grid-cols-2">
           <TodayCard />

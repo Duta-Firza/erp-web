@@ -53,13 +53,15 @@
       "profile": "Profile",
       "password": "Password",
       "companies": "My companies",
-      "sessions": "Devices & sessions"
+      "sessions": "Devices & sessions",
+      "notifications": "Notifications"
     },
     "descriptions": {
       "profile": "Photo, name, phone and language",
       "password": "Change the password you sign in with",
       "companies": "Where you work, and your main company",
-      "sessions": "Where your account is signed in"
+      "sessions": "Where your account is signed in",
+      "notifications": "Email, push and devices"
     }
   },
   "pages": {

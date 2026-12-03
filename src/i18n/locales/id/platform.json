@@ -140,5 +140,102 @@
     "empty": "Berkas ini kosong. Pilih gambar lain.",
     "contentMismatch": "Isi berkas tidak sesuai dengan jenisnya. Simpan ulang gambar sebagai PNG, JPEG, atau WebP, lalu coba lagi.",
     "uploadFailed": "Gambar tidak dapat diunggah. Periksa koneksi Anda, lalu coba lagi."
+  },
+  "notifications": {
+    "bell": {
+      "label": "Notifikasi",
+      "labelUnread": "Notifikasi, {{count}} belum dibaca",
+      "badge": "{{count}}",
+      "badgeMany": "9+"
+    },
+    "title": "Notifikasi",
+    "description": "Kabar terbaru dari semua perusahaan Anda.",
+    "listLabel": "Daftar notifikasi",
+    "filters": {
+      "label": "Tampilkan",
+      "all": "Semua",
+      "unread": "Belum dibaca"
+    },
+    "markAllRead": "Tandai semua dibaca",
+    "markedAllRead": "Semua notifikasi ditandai sudah dibaca.",
+    "seeAll": "Lihat semua",
+    "empty": "Belum ada notifikasi.",
+    "emptyUnread": "Tidak ada notifikasi yang belum dibaca.",
+    "unread": "Belum dibaca",
+    "categories": {
+      "approvals": "Persetujuan",
+      "requests": "Pengajuan",
+      "attendance": "Absensi",
+      "leave": "Cuti",
+      "account": "Akun"
+    },
+    "settings": {
+      "title": "Notifikasi",
+      "description": "Pilih notifikasi yang dikirim lewat email dan push. Berlaku di semua perusahaan.",
+      "alwaysInApp": "Selalu tampil di aplikasi",
+      "noInApp": "Tidak tampil di daftar notifikasi",
+      "email": "Email",
+      "push": "Push",
+      "emailFor": "Email untuk {{type}}",
+      "pushFor": "Push untuk {{type}}",
+      "saved": "Pengaturan notifikasi disimpan.",
+      "empty": "Belum ada jenis notifikasi untuk Anda.",
+      "types": {
+        "approval_requested": "Pengajuan baru menunggu persetujuan Anda",
+        "approval_reminder": "Pengingat pengajuan yang masih menunggu",
+        "approval_cancelled": "Pengajuan yang menunggu Anda dibatalkan",
+        "approval_unassigned": "Pengajuan tanpa penyetuju",
+        "approval_decided": "Pengajuan Anda disetujui atau ditolak",
+        "attendance_clock_out_reminder": "Pengingat absen pulang",
+        "attendance_correction_applied": "Absensi Anda dikoreksi HR",
+        "leave_balance_expiring": "Sisa cuti akan hangus",
+        "leave_handover_assigned": "Anda ditunjuk sebagai pengganti",
+        "leave_request_recounted": "Jumlah hari cuti berubah",
+        "leave_balance_adjusted": "Saldo cuti diperbarui HR",
+        "leave_request_recorded": "HR mencatat cuti untuk Anda",
+        "leave_request_cancelled_by_hr": "HR membatalkan cuti Anda"
+      }
+    },
+    "push": {
+      "title": "Notifikasi push di perangkat ini",
+      "unavailable": "Notifikasi push belum tersedia.",
+      "unsupported": "Peramban ini tidak mendukung notifikasi push. Anda tetap menerima notifikasi di aplikasi dan lewat email.",
+      "iosInstall": "Di iPhone dan iPad, notifikasi push hanya berfungsi setelah aplikasi ditambahkan ke Layar Utama (iOS 16.4 atau lebih baru).",
+      "iosInstallAction": "Cara memasang",
+      "denied": "Notifikasi diblokir untuk aplikasi ini. Izinkan notifikasi di pengaturan peramban, lalu muat ulang halaman.",
+      "off": "Aktifkan agar perangkat ini memberi tahu Anda saat ada pengajuan baru, meski aplikasi tertutup.",
+      "on": "Aktif di perangkat ini.",
+      "enable": "Aktifkan",
+      "disable": "Nonaktifkan di perangkat ini",
+      "test": "Kirim notifikasi uji",
+      "testSent": "Notifikasi uji dikirim ke perangkat ini.",
+      "enabled": "Notifikasi push aktif di perangkat ini.",
+      "disabled": "Notifikasi push dinonaktifkan di perangkat ini.",
+      "notGranted": "Izin notifikasi tidak diberikan.",
+      "failed": "Notifikasi push tidak dapat diaktifkan. Silakan coba lagi.",
+      "devices": "Perangkat dengan notifikasi push",
+      "devicesEmpty": "Belum ada perangkat dengan notifikasi push.",
+      "thisDevice": "Perangkat ini",
+      "unknownDevice": "Perangkat tidak dikenal",
+      "since": "Sejak {{date}}",
+      "lastSuccess": "Terakhir menerima {{date}}",
+      "remove": "Hapus",
+      "removeLabel": "Hapus {{device}}",
+      "removed": "Perangkat dihapus dari notifikasi push."
+    },
+    "prompt": {
+      "title": "Aktifkan notifikasi",
+      "description": "Aktifkan notifikasi agar Anda tahu saat ada pengajuan baru.",
+      "enable": "Aktifkan",
+      "later": "Nanti saja"
+    },
+    "installGuide": {
+      "title": "Pasang aplikasi di Layar Utama",
+      "description": "Notifikasi push di iPhone dan iPad memerlukan iOS 16.4 atau lebih baru.",
+      "step1": "Ketuk tombol Bagikan di Safari.",
+      "step2": "Pilih \"Tambahkan ke Layar Utama\".",
+      "step3": "Buka aplikasi dari Layar Utama.",
+      "step4": "Buka Akun saya → Notifikasi, lalu ketuk \"Aktifkan\"."
+    }
   }
 }

@@ -14,6 +14,11 @@
     "moduleDetection": "force",
     "noEmit": true,
 
+    /* Paths (type-only imports of the generated API models) */
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
     /* Type checking */
     "strict": true,
     "noUncheckedIndexedAccess": true,

@@ -28,6 +28,11 @@ interface AppShellProps {
   topBarIdentity?: ReactNode
   /** Replaces the app identity at the top of the sidebar or rail (tablet, desktop). */
   sidebarHeader?: (props: { expanded: boolean }) => ReactNode
+  /**
+   * Actions at the top right of the content (tablet, desktop), for example the notification bell.
+   * On mobile they belong in `topBarActions`.
+   */
+  headerActions?: ReactNode
 }
 
 export function AppShell({
@@ -36,6 +41,7 @@ export function AppShell({
   topBarActions,
   topBarIdentity,
   sidebarHeader,
+  headerActions,
 }: AppShellProps) {
   const { t } = useTranslation()
   const router = useRouter()
@@ -98,13 +104,26 @@ export function AppShell({
         )}
       >
         <TopAppBar actions={topBarActions} identity={topBarIdentity} />
+        {/* Scrolls with the page: side panels stick to the top of the viewport (md:top-8). */}
+        {headerActions && (
+          <div className="hidden h-14 items-center justify-end gap-2 border-b px-page md:flex">
+            {headerActions}
+          </div>
+        )}
         <OfflineBanner />
         <main
           id={MAIN_CONTENT_ID}
           tabIndex={-1}
           className="flex-1 pb-[calc(var(--tab-bar-height)+var(--safe-bottom))] outline-none md:pb-0"
         >
-          <div className="mx-auto w-full max-w-6xl px-page pt-5 pb-8 md:pt-8">{children}</div>
+          <div
+            className={cn(
+              'mx-auto w-full max-w-6xl px-page pt-5 pb-8 md:pt-8',
+              headerActions && 'md:pt-6',
+            )}
+          >
+            {children}
+          </div>
         </main>
       </div>
       <BottomTabBar items={items} />

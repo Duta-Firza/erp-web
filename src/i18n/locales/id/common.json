@@ -53,13 +53,15 @@
       "profile": "Profil",
       "password": "Kata sandi",
       "companies": "Perusahaan saya",
-      "sessions": "Perangkat & sesi"
+      "sessions": "Perangkat & sesi",
+      "notifications": "Notifikasi"
     },
     "descriptions": {
       "profile": "Foto, nama, telepon, dan bahasa",
       "password": "Ganti kata sandi untuk masuk",
       "companies": "Tempat Anda bekerja dan perusahaan utama",
-      "sessions": "Tempat akun Anda sedang masuk"
+      "sessions": "Tempat akun Anda sedang masuk",
+      "notifications": "Email, push, dan perangkat"
     }
   },
   "pages": {

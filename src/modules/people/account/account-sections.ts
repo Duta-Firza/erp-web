@@ -1,5 +1,11 @@
 import type { LucideIcon } from 'lucide-react'
-import { Building2Icon, KeyRoundIcon, MonitorSmartphoneIcon, UserRoundIcon } from 'lucide-react'
+import {
+  BellIcon,
+  Building2Icon,
+  KeyRoundIcon,
+  MonitorSmartphoneIcon,
+  UserRoundIcon,
+} from 'lucide-react'
 
 /** The pages of the account area (`/account/...`), outside any company. */
 export type AccountPath =
@@ -7,9 +13,10 @@ export type AccountPath =
   | '/account/password'
   | '/account/sessions'
   | '/account/companies'
+  | '/account/notifications'
 
 export interface AccountSection {
-  id: 'profile' | 'password' | 'sessions' | 'companies'
+  id: 'profile' | 'password' | 'sessions' | 'companies' | 'notifications'
   to: AccountPath
   icon: LucideIcon
   /** Match the path exactly for the active state (the hub). */
@@ -18,11 +25,12 @@ export interface AccountSection {
 
 /**
  * The account area's sections, in display order: the desktop section menu and the hub's links on
- * smaller screens both read this list (PPL-05; IAM-04 and PPL-02 add theirs).
+ * smaller screens both read this list (PPL-05; IAM-04, PPL-02 and PLT-04 add theirs).
  */
 export const accountSections: readonly AccountSection[] = [
   { id: 'profile', to: '/account', icon: UserRoundIcon, exact: true },
   { id: 'password', to: '/account/password', icon: KeyRoundIcon },
   { id: 'sessions', to: '/account/sessions', icon: MonitorSmartphoneIcon },
   { id: 'companies', to: '/account/companies', icon: Building2Icon },
+  { id: 'notifications', to: '/account/notifications', icon: BellIcon },
 ]

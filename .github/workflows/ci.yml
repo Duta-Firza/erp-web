@@ -16,7 +16,8 @@ jobs:
   ci:
     name: CI
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The e2e suite runs every route at three widths and in both themes (axe), on 2 workers.
+    timeout-minutes: 30
     steps:
       - name: Check out
         uses: actions/checkout@v7

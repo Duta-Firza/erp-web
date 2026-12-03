@@ -25,4 +25,6 @@ export const storageKeys = {
   sidebarCollapsed: 'erp.sidebar.collapsed',
   /** Code (lower case) of the company last opened on this device, for `/` (ORG-03). */
   lastCompany: 'erp.company.last',
+  /** "Kalender" or "Daftar" in My attendance (ATT-08). */
+  attendanceView: 'erp.attendance.view',
 } as const

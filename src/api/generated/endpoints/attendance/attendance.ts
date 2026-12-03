@@ -26,8 +26,10 @@ import type {
   AcceptAttendanceConsentRequest,
   AssignScheduleRequest,
   AssignScheduleResult,
+  AttendanceDayDetail,
   AttendanceEventList,
   AttendanceEventResult,
+  AttendanceMonth,
   AttendancePolicy,
   AttendanceToday,
   CreateAttendanceEventRequest,
@@ -39,6 +41,7 @@ import type {
   EmployeeScheduleList,
   EndEmployeeScheduleRequest,
   GetEmployeeScheduleParams,
+  GetMyAttendanceMonthParams,
   Holiday,
   HolidayBatch,
   HolidayCalendar,
@@ -47,6 +50,8 @@ import type {
   ListScheduleAssignmentsParams,
   ListWorkSchedulesParams,
   Problem,
+  RecomputeAttendanceDaysAccepted,
+  RecomputeAttendanceDaysRequest,
   SetHolidayObservanceRequest,
   UpdateAttendancePolicyRequest,
   UpdateHolidayRequest,
@@ -361,6 +366,81 @@ export const useAcceptAttendanceConsent = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getAcceptAttendanceConsentMutationOptions(options), queryClient);
     }
+    export const getRecomputeAttendanceDaysUrl = () => {
+
+
+
+
+  return `/api/v1/attendance/days/recompute`
+}
+
+/**
+ * The employees (all when absent) over the range are recomputed in the background. Audited as attendance_day · recompute.
+ * @summary Recompute attendance days ("Hitung ulang absensi")
+ */
+export const recomputeAttendanceDays = async (recomputeAttendanceDaysRequest: RecomputeAttendanceDaysRequest, options?: Parameters<typeof apiFetch>[1]): Promise<RecomputeAttendanceDaysAccepted> => {
+
+  return apiFetch<RecomputeAttendanceDaysAccepted>(getRecomputeAttendanceDaysUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(recomputeAttendanceDaysRequest)
+  }
+);}
+
+
+
+
+
+export const getRecomputeAttendanceDaysMutationKey = () => ['recomputeAttendanceDays'] as const;
+
+export const getRecomputeAttendanceDaysMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recomputeAttendanceDays>>, TError,RecomputeAttendanceDaysMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof recomputeAttendanceDays>>, TError,RecomputeAttendanceDaysMutationVariables, TContext> => {
+
+const mutationKey = getRecomputeAttendanceDaysMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recomputeAttendanceDays>>, RecomputeAttendanceDaysMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  recomputeAttendanceDays(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecomputeAttendanceDaysMutationResult = NonNullable<Awaited<ReturnType<typeof recomputeAttendanceDays>>>
+    export type RecomputeAttendanceDaysMutationBody = RecomputeAttendanceDaysRequest
+    export type RecomputeAttendanceDaysMutationError = ErrorType<Problem>
+    export type RecomputeAttendanceDaysMutationVariables = {data: RecomputeAttendanceDaysRequest}
+
+    /**
+ * The employees (all when absent) over the range are recomputed in the background. Audited as attendance_day · recompute.
+ * @summary Recompute attendance days ("Hitung ulang absensi")
+ */
+export const useRecomputeAttendanceDays = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recomputeAttendanceDays>>, TError,RecomputeAttendanceDaysMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof recomputeAttendanceDays>>,
+        TError,
+        RecomputeAttendanceDaysMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRecomputeAttendanceDaysMutationOptions(options), queryClient);
+    }
     export const getCreateAttendanceEventUrl = () => {
 
 
@@ -370,7 +450,7 @@ export const useAcceptAttendanceConsent = <TError = ErrorType<Problem>,
 }
 
 /**
- * Stored with the server time, the attendance day and timezone, the nearest active work location and the policy flags. The same Idempotency-Key and payload again answers 200 with the original event and stores nothing.
+ * Stored with the server time (offline events: the corrected device time), the attendance day and timezone, the nearest active work location and the policy flags. The same Idempotency-Key and payload again answers 200 with the original event and stores nothing.
  * @summary Clock in or out
  */
 export const createAttendanceEvent = async (createAttendanceEventRequest: CreateAttendanceEventRequest, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceEventResult> => {
@@ -423,7 +503,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CreateAttendanceEventMutationVariables = {data: CreateAttendanceEventRequest}
 
     /**
- * Stored with the server time, the attendance day and timezone, the nearest active work location and the policy flags. The same Idempotency-Key and payload again answers 200 with the original event and stores nothing.
+ * Stored with the server time (offline events: the corrected device time), the attendance day and timezone, the nearest active work location and the policy flags. The same Idempotency-Key and payload again answers 200 with the original event and stores nothing.
  * @summary Clock in or out
  */
 export const useCreateAttendanceEvent = <TError = ErrorType<Problem>,
@@ -1225,7 +1305,240 @@ export const useRestoreHoliday = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRestoreHolidayMutationOptions(options), queryClient);
     }
-    export const getListMyAttendanceEventsUrl = (params?: ListMyAttendanceEventsParams,) => {
+    export const getGetMyAttendanceMonthUrl = (params?: GetMyAttendanceMonthParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/me/attendance/days?${stringifiedParams}` : `/api/v1/me/attendance/days`
+}
+
+/**
+ * The summary (up to today) and the days of the month. Future days and days not computed yet have no status: only the plan (expected, holiday, day off).
+ * @summary My attendance of a month
+ */
+export const getMyAttendanceMonth = async (params?: GetMyAttendanceMonthParams, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceMonth> => {
+
+  return apiFetch<AttendanceMonth>(getGetMyAttendanceMonthUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyAttendanceMonthQueryKey = (params?: GetMyAttendanceMonthParams,) => {
+    return [
+    `/api/v1/me/attendance/days`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetMyAttendanceMonthQueryOptions = <TData = Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError = ErrorType<Problem>>(params?: GetMyAttendanceMonthParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyAttendanceMonthQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyAttendanceMonth>>> = ({ signal }) => getMyAttendanceMonth(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyAttendanceMonthQueryResult = NonNullable<Awaited<ReturnType<typeof getMyAttendanceMonth>>>
+export type GetMyAttendanceMonthQueryError = ErrorType<Problem>
+
+
+/**
+ * The summary (up to today) and the days of the month. Future days and days not computed yet have no status: only the plan (expected, holiday, day off).
+ * @summary My attendance of a month
+ */
+export function useGetMyAttendanceMonth<TData = Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError = ErrorType<Problem>>(
+ params: undefined |  GetMyAttendanceMonthParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyAttendanceMonth>>,
+          TError,
+          Awaited<ReturnType<typeof getMyAttendanceMonth>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The summary (up to today) and the days of the month. Future days and days not computed yet have no status: only the plan (expected, holiday, day off).
+ * @summary My attendance of a month
+ */
+export function useGetMyAttendanceMonth<TData = Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError = ErrorType<Problem>>(
+ params?: GetMyAttendanceMonthParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyAttendanceMonth>>,
+          TError,
+          Awaited<ReturnType<typeof getMyAttendanceMonth>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The summary (up to today) and the days of the month. Future days and days not computed yet have no status: only the plan (expected, holiday, day off).
+ * @summary My attendance of a month
+ */
+export function useGetMyAttendanceMonth<TData = Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError = ErrorType<Problem>>(
+ params?: GetMyAttendanceMonthParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The summary (up to today) and the days of the month. Future days and days not computed yet have no status: only the plan (expected, holiday, day off).
+ * @summary My attendance of a month
+ */
+export function useGetMyAttendanceMonth<TData = Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError = ErrorType<Problem>>(
+ params?: GetMyAttendanceMonthParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceMonth>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyAttendanceMonthQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetMyAttendanceDayUrl = (date: string,) => {
+
+
+
+
+  return `/api/v1/me/attendance/days/${date}`
+}
+
+/**
+ * The day and its clock events, with my own coordinates.
+ * @summary One day of my attendance
+ */
+export const getMyAttendanceDay = async (date: string, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceDayDetail> => {
+
+  return apiFetch<AttendanceDayDetail>(getGetMyAttendanceDayUrl(date),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyAttendanceDayQueryKey = (date: string,) => {
+    return [
+    `/api/v1/me/attendance/days/${date}`
+    ] as const;
+    }
+
+
+export const getGetMyAttendanceDayQueryOptions = <TData = Awaited<ReturnType<typeof getMyAttendanceDay>>, TError = ErrorType<Problem>>(date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceDay>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyAttendanceDayQueryKey(date);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyAttendanceDay>>> = ({ signal }) => getMyAttendanceDay(date, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: date !== null && date !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceDay>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyAttendanceDayQueryResult = NonNullable<Awaited<ReturnType<typeof getMyAttendanceDay>>>
+export type GetMyAttendanceDayQueryError = ErrorType<Problem>
+
+
+/**
+ * The day and its clock events, with my own coordinates.
+ * @summary One day of my attendance
+ */
+export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAttendanceDay>>, TError = ErrorType<Problem>>(
+ date: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceDay>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyAttendanceDay>>,
+          TError,
+          Awaited<ReturnType<typeof getMyAttendanceDay>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The day and its clock events, with my own coordinates.
+ * @summary One day of my attendance
+ */
+export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAttendanceDay>>, TError = ErrorType<Problem>>(
+ date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceDay>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyAttendanceDay>>,
+          TError,
+          Awaited<ReturnType<typeof getMyAttendanceDay>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The day and its clock events, with my own coordinates.
+ * @summary One day of my attendance
+ */
+export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAttendanceDay>>, TError = ErrorType<Problem>>(
+ date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceDay>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The day and its clock events, with my own coordinates.
+ * @summary One day of my attendance
+ */
+export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAttendanceDay>>, TError = ErrorType<Problem>>(
+ date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceDay>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyAttendanceDayQueryOptions(date,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListMyAttendanceEventsUrl = (params?: ListMyAttendanceEventsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {

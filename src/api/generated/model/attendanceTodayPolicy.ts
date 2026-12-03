@@ -11,6 +11,8 @@ export interface AttendanceTodayPolicy {
      * @maximum 9007199254740991
      */
   accuracyThresholdM: number;
+  /** ATT-06: offline events are accepted. */
+  allowOffline: boolean;
   locationMode: LocationMode;
   /**
      * How long location data is kept, for the consent notice.
@@ -19,5 +21,11 @@ export interface AttendanceTodayPolicy {
      */
   locationRetentionDays: number;
   noteRequiredWhenFlagged: boolean;
+  /**
+     * ATT-06: queued events older than this are dropped by the app.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  offlineMaxAgeHours: number;
   requireLocation: boolean;
 }

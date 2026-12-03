@@ -92,6 +92,8 @@ describe('Today card', () => {
           noteRequiredWhenFlagged: true,
           locationMode: 'flag',
           locationRetentionDays: 365,
+          allowOffline: true,
+          offlineMaxAgeHours: 72,
         },
       },
     })
@@ -162,6 +164,8 @@ describe('Today card', () => {
           noteRequiredWhenFlagged: false,
           locationMode: 'flag',
           locationRetentionDays: 365,
+          allowOffline: true,
+          offlineMaxAgeHours: 72,
         },
       },
     })

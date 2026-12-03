@@ -1,0 +1,81 @@
+import { LogInIcon, LogOutIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import type { AttendanceEvent, AttendanceEventFlag } from '@/api/generated/model'
+import { type Status, StatusBadge } from '@/components/status-badge'
+import { formatTime } from '../dates'
+import { eventPlace } from './place'
+
+/** The tone of each clock-event flag badge. */
+export const flagStatus: Record<AttendanceEventFlag, Status> = {
+  outside_location: 'warning',
+  low_accuracy: 'warning',
+  no_location: 'neutral',
+  offline: 'info',
+}
+
+/** A clock event's flags as badges with words. */
+export function FlagBadges({ flags }: { flags: readonly AttendanceEventFlag[] }) {
+  const { t } = useTranslation('attendance')
+  if (flags.length === 0) return null
+  return (
+    <div className="mt-1.5 flex flex-wrap gap-1.5">
+      {flags.map((flag) => (
+        <StatusBadge key={flag} status={flagStatus[flag]}>
+          {t(`flags.${flag}`)}
+        </StatusBadge>
+      ))}
+    </div>
+  )
+}
+
+interface ClockEventRowProps {
+  event: AttendanceEvent
+  /** The attendance timezone the time is shown in. */
+  timeZone: string
+  /** Extra badges, for example "Menunggu dikirim" for a queued event. */
+  badges?: ReactNode
+}
+
+/**
+ * One clock event (Today card, day details): the time and kind, the place in words, the
+ * accuracy, flag badges and the note.
+ */
+export function ClockEventRow({ event, timeZone, badges }: ClockEventRowProps) {
+  const { t, i18n } = useTranslation('attendance')
+  const language = i18n.resolvedLanguage ?? 'id'
+  const Icon = event.kind === 'in' ? LogInIcon : LogOutIcon
+  const place = eventPlace(t, event, language)
+  return (
+    <li className="flex items-start gap-3 px-3 py-2.5">
+      <Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-medium">
+          <span className="tabular-nums">{formatTime(event.occurredAt, language, timeZone)}</span> ·{' '}
+          {t(`kinds.${event.kind}`)}
+        </p>
+        {place && <p className="text-sm text-pretty text-muted-foreground">{place}</p>}
+        {event.location?.accuracyM != null && (
+          <p className="text-xs text-muted-foreground tabular-nums">
+            {t('today.gps.accuracy', { meters: event.location.accuracyM })}
+          </p>
+        )}
+        {(event.flags.length > 0 || badges) && (
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {badges}
+            {event.flags.map((flag) => (
+              <StatusBadge key={flag} status={flagStatus[flag]}>
+                {t(`flags.${flag}`)}
+              </StatusBadge>
+            ))}
+          </div>
+        )}
+        {event.note && (
+          <p className="mt-1.5 text-sm text-pretty break-words">
+            {t('today.eventNote', { note: event.note })}
+          </p>
+        )}
+      </div>
+    </li>
+  )
+}

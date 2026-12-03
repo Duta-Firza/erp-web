@@ -1,0 +1,183 @@
+/*
+ * Attendance days (ATT-07, ATT-08) for the MSW handlers and the Playwright API mock: a month of a
+ * DF employee on "Reguler" (08:00–17:00) with present, late, absent and incomplete days, a holiday
+ * on the 25th and an outside clock event with a note on the 2nd. Relative imports only.
+ */
+import type {
+  AttendanceDay,
+  AttendanceDayDetail,
+  AttendanceDayStatus,
+  AttendanceEvent,
+  AttendanceMonth,
+  AttendanceMonthSummary,
+} from '../../api/generated/model'
+import { eventFixture } from './attendance'
+
+const officeDay = {
+  working: true,
+  start: '08:00',
+  end: '17:00',
+  requiredMinutes: null,
+  latestStart: null,
+}
+const snapshot = {
+  type: 'fixed' as const,
+  day: officeDay,
+  breakMinutes: 60,
+  lateGraceMinutes: 0,
+  earlyOutGraceMinutes: 0,
+}
+
+function daysOf(month: string): string[] {
+  const [year, index] = month.split('-').map(Number)
+  const count = new Date(Date.UTC(year ?? 2000, index ?? 1, 0)).getUTCDate()
+  return Array.from({ length: count }, (_, day) => `${month}-${String(day + 1).padStart(2, '0')}`)
+}
+
+function weekday(date: string): number {
+  const day = new Date(`${date}T00:00:00Z`).getUTCDay()
+  return day === 0 ? 7 : day
+}
+
+/** UTC time of a Jakarta (UTC+7) local time on a date. */
+function at(date: string, time: string): string {
+  const [hours, minutes] = time.split(':').map(Number)
+  const value = new Date(`${date}T00:00:00Z`)
+  value.setUTCHours((hours ?? 0) - 7, minutes ?? 0)
+  return value.toISOString()
+}
+
+/** One day of the fixture month. `today` decides what is past, in progress and to come. */
+export function attendanceDayFixture(date: string, today: string): AttendanceDay {
+  const workingDay = weekday(date) <= 5
+  const holiday = date.endsWith('-25')
+    ? {
+        id: '01938000-0000-7000-8000-000000009925',
+        name: 'Hari Raya Natal',
+        type: 'national' as const,
+        scope: 'group' as const,
+      }
+    : null
+  const expected = workingDay && !holiday
+  const base: AttendanceDay = {
+    date,
+    timezone: 'Asia/Jakarta',
+    status: null,
+    expected,
+    workingDay,
+    holiday,
+    schedule: workingDay
+      ? snapshot
+      : { ...snapshot, day: { ...officeDay, working: false, start: null, end: null } },
+    firstInAt: null,
+    lastOutAt: null,
+    presenceMinutes: 0,
+    workedMinutes: 0,
+    lateMinutes: 0,
+    earlyOutMinutes: 0,
+    shortMinutes: 0,
+    eventCount: 0,
+    flags: [],
+  }
+  if (date > today) return base
+  if (!workingDay) return { ...base, status: 'day_off' }
+  if (holiday) return { ...base, status: 'holiday' }
+  const day = date.slice(8)
+  const status: AttendanceDayStatus =
+    date === today ? 'open' : day === '04' ? 'absent' : day === '05' ? 'incomplete' : 'present'
+  if (status === 'absent') return { ...base, status }
+  const lateMinutes = day === '03' ? 12 : 0
+  const firstInAt = at(date, lateMinutes > 0 ? '08:12' : '07:58')
+  const lastOutAt = status === 'present' ? at(date, '17:05') : null
+  const presence = lastOutAt
+    ? Math.round((Date.parse(lastOutAt) - Date.parse(firstInAt)) / 60000)
+    : 0
+  return {
+    ...base,
+    status,
+    firstInAt,
+    lastOutAt,
+    presenceMinutes: presence,
+    workedMinutes: presence > 240 ? presence - 60 : presence,
+    lateMinutes,
+    eventCount: lastOutAt ? 2 : 1,
+    flags: day === '02' ? ['outside_location'] : [],
+  }
+}
+
+function summaryOf(days: readonly AttendanceDay[], today: string): AttendanceMonthSummary {
+  const past = days.filter((day) => day.date <= today)
+  const count = (statuses: AttendanceDayStatus[]) =>
+    past.filter((day) => day.status !== null && statuses.includes(day.status)).length
+  return {
+    presentDays: count(['present', 'open', 'incomplete']),
+    lateDays: past.filter((day) => day.lateMinutes > 0).length,
+    lateMinutes: past.reduce((sum, day) => sum + day.lateMinutes, 0),
+    earlyOutDays: past.filter((day) => day.earlyOutMinutes > 0).length,
+    absentDays: count(['absent']),
+    incompleteDays: count(['incomplete']),
+    workedMinutes: past.reduce((sum, day) => sum + day.workedMinutes, 0),
+    holidayDays: past.filter((day) => day.holiday && day.workingDay).length,
+  }
+}
+
+/** A month (`GET /me/attendance/days`) as of `today`. */
+export function attendanceMonthFixture(month: string, today: string): AttendanceMonth {
+  const days = daysOf(month).map((date) => attendanceDayFixture(date, today))
+  return {
+    month,
+    timezone: 'Asia/Jakarta',
+    attendanceStartDate: '2025-07-01',
+    employment: { joinDate: '2025-07-01', endDate: null },
+    summary: summaryOf(days, today),
+    days,
+  }
+}
+
+/** A day with its clock events (`GET /me/attendance/days/{date}`). */
+export function attendanceDayDetailFixture(date: string, today: string): AttendanceDayDetail {
+  const day = attendanceDayFixture(date, today)
+  const outside = date.endsWith('-02')
+  const events: AttendanceEvent[] = []
+  if (day.firstInAt) {
+    events.push(
+      eventFixture({
+        id: `01938000-0000-7000-8000-${date.replaceAll('-', '')}0001`,
+        kind: 'in',
+        occurredAt: day.firstInAt,
+        localDate: date,
+        location: outside
+          ? { latitude: -6.2, longitude: 106.84, accuracyM: 15 }
+          : { latitude: -6.175092, longitude: 106.827153, accuracyM: 12 },
+        nearestLocation: {
+          id: '01938000-0000-7000-8000-0000000010a1',
+          code: 'JKT-HQ',
+          name: 'Kantor Pusat Jakarta',
+        },
+        distanceM: outside ? 3084 : 33,
+        withinLocation: !outside,
+        flags: outside ? ['outside_location'] : [],
+        note: outside ? 'Kunjungan ke klien di Kuningan' : null,
+      }),
+    )
+  }
+  if (day.lastOutAt) {
+    events.push(
+      eventFixture({
+        id: `01938000-0000-7000-8000-${date.replaceAll('-', '')}0002`,
+        kind: 'out',
+        occurredAt: day.lastOutAt,
+        localDate: date,
+        location: { latitude: -6.175092, longitude: 106.827153, accuracyM: 10 },
+        nearestLocation: {
+          id: '01938000-0000-7000-8000-0000000010a1',
+          code: 'JKT-HQ',
+          name: 'Kantor Pusat Jakarta',
+        },
+        distanceM: 33,
+        withinLocation: true,
+      }),
+    )
+  }
+  return { day, events }
+}

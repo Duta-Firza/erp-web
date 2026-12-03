@@ -12,6 +12,15 @@ export interface MapCircle extends MapPoint {
   label: string
 }
 
+/** A labelled point, drawn as a small pin (clock events, people on the team map). */
+export interface MapMarker extends MapPoint {
+  id: string
+  /** Shown in the marker's tooltip, for example "08.02 · Masuk". */
+  label: string
+  /** `warning` for a point that needs attention, for example outside every work location. */
+  tone?: 'default' | 'warning'
+}
+
 export interface LocationMapProps {
   /** The accessible name of the map, for example "Peta lokasi". */
   label: string
@@ -19,6 +28,8 @@ export interface LocationMapProps {
   value?: MapPoint & { radiusM: number }
   /** Other locations, as circles (the overview map). The map fits them on load. */
   circles?: readonly MapCircle[]
+  /** Labelled pins (several points). The map fits them, with the circles, on load. */
+  markers?: readonly MapMarker[]
   /** Makes the map pickable: a tap or click moves the pin there. */
   onPick?: (point: MapPoint) => void
   className?: string

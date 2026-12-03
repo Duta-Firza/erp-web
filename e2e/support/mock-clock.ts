@@ -46,28 +46,35 @@ function distanceM(
 }
 
 /**
+ * The signed-in member's active employment in the request's company (`X-Company-Id`), or the
+ * problem the API answers: 401, a tenant 403, or `403 NOT_AN_EMPLOYEE`.
+ */
+export function signedInEmployee(
+  api: MockApi,
+  request: MockRequest,
+): { companyId: string; employee: Employee } | MockResponse {
+  if (!api.me) return problemResponse(401, 'UNAUTHENTICATED')
+  const companyId = request.request.headers()['x-company-id']
+  if (!companyId) return problemResponse(403, 'TENANT_REQUIRED')
+  const membership = api.me.companies.find((company) => company.id === companyId)
+  if (!membership) return problemResponse(403, 'TENANT_FORBIDDEN')
+  const email = api.me.user.email
+  const employee = (api.employees.get(companyId) ?? []).find(
+    (candidate) => candidate.status === 'active' && candidate.person.email === email,
+  )
+  if (!employee || !membership.roles.includes('employee')) {
+    return problemResponse(403, 'NOT_AN_EMPLOYEE')
+  }
+  return { companyId, employee }
+}
+
+/**
  * Clock in and out (ATT-04) for the signed-in employee of the active company: the Today state,
  * consent, and clock events with idempotency, nearest location, flags and the policy checks.
  * Members without an employment get `403 NOT_AN_EMPLOYEE`, as from the API.
  */
 export function registerClock(api: MockApi): void {
-  const employeeOf = (
-    request: MockRequest,
-  ): { companyId: string; employee: Employee } | MockResponse => {
-    if (!api.me) return problemResponse(401, 'UNAUTHENTICATED')
-    const companyId = request.request.headers()['x-company-id']
-    if (!companyId) return problemResponse(403, 'TENANT_REQUIRED')
-    const membership = api.me.companies.find((company) => company.id === companyId)
-    if (!membership) return problemResponse(403, 'TENANT_FORBIDDEN')
-    const email = api.me.user.email
-    const employee = (api.employees.get(companyId) ?? []).find(
-      (candidate) => candidate.status === 'active' && candidate.person.email === email,
-    )
-    if (!employee || !membership.roles.includes('employee')) {
-      return problemResponse(403, 'NOT_AN_EMPLOYEE')
-    }
-    return { companyId, employee }
-  }
+  const employeeOf = (request: MockRequest) => signedInEmployee(api, request)
   const policyOf = (companyId: string) => api.attendancePolicies.get(companyId) ?? policyFixture()
 
   const todayOf = (companyId: string, employee: Employee): AttendanceToday => {
@@ -126,6 +133,8 @@ export function registerClock(api: MockApi): void {
         noteRequiredWhenFlagged: policy.noteRequiredWhenFlagged,
         locationMode: policy.locationMode,
         locationRetentionDays: policy.locationRetentionDays,
+        allowOffline: policy.allowOffline,
+        offlineMaxAgeHours: policy.offlineMaxAgeHours,
       },
       consent: {
         required: !api.attendanceConsents.has(employee.id),

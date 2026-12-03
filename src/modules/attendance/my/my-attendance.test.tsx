@@ -1,0 +1,140 @@
+import { screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { HttpResponse, http } from 'msw'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { AttendanceDayDetail, AttendanceMonth, WorkLocationList } from '@/api/generated/model'
+import { ids } from '@/test/fixtures'
+import { attendanceDayDetailFixture, attendanceMonthFixture } from '@/test/fixtures/attendance-days'
+import { workLocationFixtures } from '@/test/fixtures/work-locations'
+import { setViewportWidth } from '@/test/media'
+import { problemResponse } from '@/test/msw/handlers'
+import { server } from '@/test/msw/server'
+import { renderRoute } from '@/test/render'
+
+// "Today" is 10 December 2026, 10:00 in Jakarta.
+const TODAY = '2026-12-10'
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-12-10T03:00:00Z'))
+})
+afterEach(() => {
+  vi.useRealTimers()
+})
+
+function fakeMyDays() {
+  const asked: (string | null)[] = []
+  server.use(
+    http.get('/api/v1/me/attendance/days', ({ request }) => {
+      const month = new URL(request.url).searchParams.get('month')
+      asked.push(month)
+      return HttpResponse.json<AttendanceMonth>(attendanceMonthFixture(month ?? '2026-12', TODAY))
+    }),
+    http.get('/api/v1/me/attendance/days/:date', ({ params }) =>
+      HttpResponse.json<AttendanceDayDetail>(
+        attendanceDayDetailFixture(String(params.date), TODAY),
+      ),
+    ),
+    http.get('/api/v1/work-locations', () =>
+      HttpResponse.json<WorkLocationList>({
+        data: workLocationFixtures().get(ids.df) ?? [],
+        nextCursor: null,
+      }),
+    ),
+  )
+  return asked
+}
+
+describe('My attendance', () => {
+  it('shows the month summary and a Monday-first calendar with statuses', async () => {
+    fakeMyDays()
+    renderRoute('/df/attendance')
+
+    const summary = await screen.findByRole('list', { name: 'Ringkasan bulan ini' })
+    expect(within(summary).getByText('Hadir').nextSibling).toHaveTextContent('7 hari')
+    expect(within(summary).getByText('Terlambat').parentElement).toHaveTextContent('Total 12 mnt')
+    expect(within(summary).getByText('Tidak hadir').nextSibling).toHaveTextContent('1 hari')
+    const calendar = screen.getByRole('list', { name: 'Kalender Desember 2026' })
+    // 1 December 2026 is a Tuesday: one empty cell before it.
+    expect(calendar.querySelectorAll('li')[0]).toBeEmptyDOMElement()
+    expect(within(calendar).getAllByRole('listitem')[0]).toHaveTextContent(/^1/)
+    expect(
+      within(calendar).getByRole('button', { name: /^Kamis, 3 Des 2026, Hadir$/ }),
+    ).toBeVisible()
+    expect(
+      within(calendar).getByRole('button', {
+        name: /^Kamis, 10 Des 2026, Sedang bekerja, hari ini$/,
+      }),
+    ).toBeVisible()
+    expect(
+      within(calendar).getByRole('button', {
+        name: /^Jumat, 25 Des 2026, Libur: Hari Raya Natal$/,
+      }),
+    ).toBeVisible()
+    expect(screen.getByRole('list', { name: 'Keterangan warna' })).toHaveTextContent(
+      'Tidak lengkap',
+    )
+  })
+
+  it('opens a day with an outside event and its note in a bottom sheet', async () => {
+    fakeMyDays()
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    renderRoute('/df/attendance')
+
+    await user.click(await screen.findByRole('button', { name: /^Rabu, 2 Des 2026, Hadir$/ }))
+    const sheet = await screen.findByRole('dialog', { name: 'Rabu, 2 Des 2026' })
+    expect(await within(sheet).findByText('Jadwal 08:00–17:00')).toBeVisible()
+    expect(
+      within(sheet).getByText('Di luar lokasi kerja · 3,1 km dari Kantor Pusat Jakarta'),
+    ).toBeVisible()
+    expect(within(sheet).getByText('Catatan: Kunjungan ke klien di Kuningan')).toBeVisible()
+    expect(within(sheet).getByText('Di luar lokasi')).toBeVisible()
+    expect(within(sheet).getByText('Jam kerja').nextSibling).toHaveTextContent('8 j 7 m')
+  })
+
+  it('lists the days so far, newest first, with timing badges, and remembers the choice', async () => {
+    fakeMyDays()
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    renderRoute('/df/attendance')
+
+    await user.click(await screen.findByText('Daftar'))
+    const list = screen.getByRole('list', { name: 'Daftar hari' })
+    const rows = within(list).getAllByRole('button')
+    expect(rows).toHaveLength(10)
+    expect(rows[0]).toHaveTextContent('Kamis, 10 Des 2026')
+    expect(rows[7]).toHaveTextContent('Terlambat 12 mnt')
+    expect(window.localStorage.getItem('erp.attendance.view')).toBe('list')
+  })
+
+  it('moves between months and stops at the current month', async () => {
+    const asked = fakeMyDays()
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    const { router } = renderRoute('/df/attendance')
+
+    await screen.findByRole('list', { name: 'Kalender Desember 2026' })
+    expect(screen.getByRole('button', { name: 'Bulan berikutnya' })).toBeDisabled()
+    await user.click(screen.getByRole('button', { name: 'Bulan sebelumnya' }))
+    await waitFor(() => expect(router.state.location.search).toEqual({ month: '2026-11' }))
+    expect(await screen.findByRole('list', { name: 'Kalender November 2026' })).toBeVisible()
+    expect(asked).toContain('2026-11')
+  })
+
+  it('shows a side panel from 768 px', async () => {
+    fakeMyDays()
+    setViewportWidth(1280)
+    renderRoute(`/df/attendance?day=2026-12-03`)
+    const panel = await screen.findByRole('complementary', { name: 'Detail hari' })
+    expect(within(panel).getByRole('heading', { name: 'Kamis, 3 Des 2026' })).toBeVisible()
+    expect(await within(panel).findByText('Terlambat 12 mnt')).toBeVisible()
+  })
+
+  it('tells a member without an employment that they are not an employee here', async () => {
+    server.use(
+      http.get('/api/v1/me/attendance/days', () => problemResponse(403, 'NOT_AN_EMPLOYEE')),
+    )
+    renderRoute('/df/attendance')
+    expect(
+      await screen.findByText('Anda belum terdaftar sebagai pegawai di perusahaan ini.'),
+    ).toBeVisible()
+  })
+})

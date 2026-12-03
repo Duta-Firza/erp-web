@@ -110,7 +110,9 @@ describe('company settings', () => {
   })
 
   it('shows no access without the read permission', async () => {
-    server.use(signedInAs(meFixtures.member))
+    const [df18] = meFixtures.member.companies
+    if (!df18) throw new Error('The member fixture has no company')
+    server.use(signedInAs({ ...meFixtures.member, companies: [{ ...df18, permissions: [] }] }))
     renderRoute('/df18/settings/general')
 
     expect(await screen.findByText('Tidak ada akses')).toBeVisible()

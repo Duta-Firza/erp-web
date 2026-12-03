@@ -68,11 +68,15 @@ export const hrAdminPermissions: PermissionCode[] = [
 ]
 
 /**
- * The directory permission of the implicit employee role (PPL-03), which every fixture member with
- * an active employment holds. (The real role also reads the company settings and work locations;
- * the fixtures leave them out, so "a member without roles" stays one.)
+ * Permissions of the implicit employee role (an active employment): the company settings and work
+ * locations (ORG-04, ORG-07), the department tree and the directory (PPL-03).
  */
-export const employeePermissions: PermissionCode[] = ['people.directory.read']
+export const employeePermissions: PermissionCode[] = [
+  'org.company_settings.read',
+  'org.work_location.read',
+  'org.department.read',
+  'people.directory.read',
+]
 
 /** Every permission in the catalog (IAM-05), as the API lists it for a Group Super Admin. */
 export const allPermissions: PermissionCode[] = Object.values(PermissionCode)

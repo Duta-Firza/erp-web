@@ -16,8 +16,9 @@ import {
   UsersIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import type { PermissionCode } from '@/api/generated/model'
 import { showcaseEnabled } from '@/app/dev/showcase'
-import { isEmployed } from '@/app/navigation'
+import { adminEntryVisible, isEmployed, showsLocationsAsInformation } from '@/app/navigation'
 import { List, ListItem } from '@/components/list'
 import { PageHeader } from '@/components/page-header'
 import { AccountSection } from '@/modules/iam/account-section'
@@ -38,15 +39,20 @@ function MorePage() {
   const me = useMe()
   const { company: code } = Route.useParams()
   const company = me?.companies.find((candidate) => candidate.code.toLowerCase() === code)
-  const people = company && can(me, 'people.employee.read', company.id)
+  // Administration entries: the read permission, and an admin role or the manage permission
+  // (see adminEntryVisible). Their pages still open by URL, read-only, for anyone who may read.
+  const admin = (read: PermissionCode, manage: PermissionCode | null) =>
+    Boolean(me && company && can(me, read, company.id) && adminEntryVisible(me, company, manage))
+  const people = admin('people.employee.read', 'people.employee.manage')
   const directory = company && can(me, 'people.directory.read', company.id)
-  const companyProfile = company && can(me, 'org.company.read', company.id)
-  const companySettings = company && can(me, 'org.company_settings.read', company.id)
-  const workLocations = company && can(me, 'org.work_location.read', company.id)
-  const departments = company && can(me, 'org.department.read', company.id)
-  const positions = company && can(me, 'org.position.read', company.id)
-  const companyAccess = company && can(me, 'iam.role_assignment.read', company.id)
-  const companyAudit = company && can(me, 'platform.audit_log.read', company.id)
+  const companyProfile = admin('org.company.read', 'org.company.update')
+  const companySettings = admin('org.company_settings.read', 'org.company_settings.update')
+  const workLocations = admin('org.work_location.read', 'org.work_location.manage')
+  const locationsInformation = Boolean(me && company && showsLocationsAsInformation(me, company))
+  const departments = admin('org.department.read', 'org.department.manage')
+  const positions = admin('org.position.read', 'org.position.manage')
+  const companyAccess = admin('iam.role_assignment.read', 'iam.role_assignment.manage')
+  const companyAudit = admin('platform.audit_log.read', null)
   const companyLinks =
     people ||
     companyProfile ||
@@ -79,6 +85,15 @@ function MorePage() {
                 title={t('nav.items.team')}
                 description={t('pages.more.teamDescription')}
                 to="/$company/team"
+                params={{ company: code }}
+              />
+            )}
+            {locationsInformation && (
+              <ListItem
+                leading={<MapPinIcon />}
+                title={t('nav.items.workLocations')}
+                description={t('pages.more.workLocationsDescription')}
+                to="/$company/settings/locations"
                 params={{ company: code }}
               />
             )}

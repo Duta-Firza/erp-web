@@ -97,6 +97,11 @@ interface CompanyNavDefinition extends NavItemBase {
   /** Shown only with this permission in the active company (display only). */
   permission?: PermissionCode
   visible?: (me: MeResponse, company: MeCompany) => boolean
+  /**
+   * An administration page: listed only for admins (see `isCompanyAdmin`) or holders of this
+   * permission, which changes the page's data. `null`: admins only (a page with nothing to change).
+   */
+  admin?: { manage: PermissionCode | null }
 }
 
 interface GroupNavDefinition extends NavItemBase {
@@ -117,6 +122,14 @@ function approvesSomething(me: MeResponse, company: MeCompany): boolean {
 /** "Tim saya" (PPL-03) is for members with an active employment (the implicit `employee` role). */
 export function isEmployed(_me: MeResponse, company: MeCompany): boolean {
   return company.roles.includes('employee')
+}
+
+/** Company roles that administer a company. The implicit `employee` role is not one of them. */
+const ADMIN_ROLES: readonly string[] = ['company_admin', 'hr_admin']
+
+/** An admin of the company: an admin role there, or any group role. */
+export function isCompanyAdmin(me: MeResponse, company: MeCompany): boolean {
+  return me.groupRoles.length > 0 || company.roles.some((role) => ADMIN_ROLES.includes(role))
 }
 
 /** The app's navigation inside a company (`/$company/...`), in display order. */
@@ -154,6 +167,7 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: UsersIcon,
     group: 'main',
     permission: 'people.employee.read',
+    admin: { manage: 'people.employee.manage' },
     desktopOnly: true,
   },
   {
@@ -162,6 +176,7 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: BuildingIcon,
     group: 'company',
     permission: 'org.company.read',
+    admin: { manage: 'org.company.update' },
     desktopOnly: true,
   },
   {
@@ -170,6 +185,7 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: SlidersHorizontalIcon,
     group: 'company',
     permission: 'org.company_settings.read',
+    admin: { manage: 'org.company_settings.update' },
     desktopOnly: true,
   },
   {
@@ -178,6 +194,7 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: MapPinIcon,
     group: 'company',
     permission: 'org.work_location.read',
+    admin: { manage: 'org.work_location.manage' },
     desktopOnly: true,
   },
   {
@@ -186,6 +203,7 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: FolderTreeIcon,
     group: 'company',
     permission: 'org.department.read',
+    admin: { manage: 'org.department.manage' },
     desktopOnly: true,
   },
   {
@@ -194,6 +212,7 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: BriefcaseIcon,
     group: 'company',
     permission: 'org.position.read',
+    admin: { manage: 'org.position.manage' },
     desktopOnly: true,
   },
   {
@@ -202,6 +221,7 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: KeyRoundIcon,
     group: 'company',
     permission: 'iam.role_assignment.read',
+    admin: { manage: 'iam.role_assignment.manage' },
     desktopOnly: true,
   },
   {
@@ -210,6 +230,7 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: HistoryIcon,
     group: 'company',
     permission: 'platform.audit_log.read',
+    admin: { manage: null },
     desktopOnly: true,
   },
   { id: 'more', to: '/$company/more', icon: MenuIcon, group: 'account' },
@@ -255,6 +276,38 @@ const groupNavDefinitions: readonly GroupNavDefinition[] = [
   { id: 'backToApp', to: '/', icon: ArrowLeftIcon, group: 'account', exact: true },
 ]
 
+/**
+ * Whether an administration entry is listed (the sidebar and More's "Administrasi"): for admins of
+ * the company (an admin role there or any group role) or holders of the page's manage permission.
+ * The implicit employee role alone never lists them; their pages still open by URL, read-only.
+ */
+export function adminEntryVisible(
+  me: MeResponse,
+  company: MeCompany,
+  manage: PermissionCode | null,
+): boolean {
+  return isCompanyAdmin(me, company) || (manage !== null && can(me, manage, company.id))
+}
+
+/**
+ * Work locations for a member who may read them but does not administer them (ORG-04: employees
+ * see which locations are known): listed with the company information, next to the directory.
+ */
+export function showsLocationsAsInformation(me: MeResponse, company: MeCompany): boolean {
+  return (
+    can(me, 'org.work_location.read', company.id) &&
+    !adminEntryVisible(me, company, 'org.work_location.manage')
+  )
+}
+
+const workLocationsInformation: Omit<NavItem, 'params'> & { to: '/$company/settings/locations' } = {
+  id: 'workLocations',
+  to: '/$company/settings/locations',
+  icon: MapPinIcon,
+  group: 'main',
+  desktopOnly: true,
+}
+
 /** The link into the group area from the app, on tablet and desktop. */
 const groupAreaItem: NavItem = {
   id: 'groupArea',
@@ -289,10 +342,18 @@ export function companyNavItems(
   if (!me) return []
   const items: NavItem[] = []
   if (company) {
-    for (const { permission, visible, ...item } of companyNavDefinitions) {
+    const params = { company: company.code.toLowerCase() }
+    for (const { permission, visible, admin, ...item } of companyNavDefinitions) {
       if (permission && !can(me, permission, company.id)) continue
       if (visible && !visible(me, company)) continue
-      items.push({ ...item, params: { company: company.code.toLowerCase() } })
+      if (admin && !adminEntryVisible(me, company, admin.manage)) continue
+      items.push({ ...item, params })
+    }
+    // Work locations for everyone else (ORG-04): with the company information, read-only, after
+    // the directory and "Tim saya".
+    if (showsLocationsAsInformation(me, company)) {
+      const after = Math.max(...items.map((item, index) => (item.group === 'main' ? index : -1)))
+      items.splice(after + 1, 0, { ...workLocationsInformation, params })
     }
   } else {
     items.push({ id: 'home', to: '/', icon: HouseIcon, group: 'main', exact: true })

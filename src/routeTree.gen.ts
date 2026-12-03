@@ -31,6 +31,7 @@ import { Route as AppDevComponentsRouteImport } from './routes/_app/dev/componen
 import { Route as AppGroupIndexRouteImport } from './routes/_app/group/index'
 import { Route as AppGroupAdminsRouteImport } from './routes/_app/group/admins'
 import { Route as AppGroupAuditRouteImport } from './routes/_app/group/audit'
+import { Route as AppGroupHolidaysRouteImport } from './routes/_app/group/holidays'
 import { Route as AppGroupSettingsRouteImport } from './routes/_app/group/settings'
 import { Route as AppCompanyDirectoryIndexRouteImport } from './routes/_app/$company/directory/index'
 import { Route as AppCompanyDirectoryEmployeeIdRouteImport } from './routes/_app/$company/directory/$employeeId'
@@ -44,6 +45,7 @@ import { Route as AppCompanySettingsAuditRouteImport } from './routes/_app/$comp
 import { Route as AppCompanySettingsCompanyRouteImport } from './routes/_app/$company/settings/company'
 import { Route as AppCompanySettingsDepartmentsRouteImport } from './routes/_app/$company/settings/departments'
 import { Route as AppCompanySettingsGeneralRouteImport } from './routes/_app/$company/settings/general'
+import { Route as AppCompanySettingsHolidaysRouteImport } from './routes/_app/$company/settings/holidays'
 import { Route as AppCompanySettingsLocationsRouteImport } from './routes/_app/$company/settings/locations'
 import { Route as AppCompanySettingsPositionsRouteImport } from './routes/_app/$company/settings/positions'
 import { Route as AppGroupCompaniesIndexRouteImport } from './routes/_app/group/companies/index'
@@ -162,6 +164,11 @@ const AppGroupAuditRoute = AppGroupAuditRouteImport.update({
   path: '/audit',
   getParentRoute: () => AppGroupRouteRoute,
 } as any)
+const AppGroupHolidaysRoute = AppGroupHolidaysRouteImport.update({
+  id: '/holidays',
+  path: '/holidays',
+  getParentRoute: () => AppGroupRouteRoute,
+} as any)
 const AppGroupSettingsRoute = AppGroupSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -234,6 +241,12 @@ const AppCompanySettingsGeneralRoute =
     path: '/settings/general',
     getParentRoute: () => AppCompanyRouteRoute,
   } as any)
+const AppCompanySettingsHolidaysRoute =
+  AppCompanySettingsHolidaysRouteImport.update({
+    id: '/settings/holidays',
+    path: '/settings/holidays',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
 const AppCompanySettingsLocationsRoute =
   AppCompanySettingsLocationsRouteImport.update({
     id: '/settings/locations',
@@ -299,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/dev/components': typeof AppDevComponentsRoute
   '/group/admins': typeof AppGroupAdminsRoute
   '/group/audit': typeof AppGroupAuditRoute
+  '/group/holidays': typeof AppGroupHolidaysRoute
   '/group/settings': typeof AppGroupSettingsRoute
   '/$company/': typeof AppCompanyIndexRoute
   '/account/': typeof AppAccountIndexRoute
@@ -312,6 +326,7 @@ export interface FileRoutesByFullPath {
   '/$company/settings/company': typeof AppCompanySettingsCompanyRoute
   '/$company/settings/departments': typeof AppCompanySettingsDepartmentsRoute
   '/$company/settings/general': typeof AppCompanySettingsGeneralRoute
+  '/$company/settings/holidays': typeof AppCompanySettingsHolidaysRoute
   '/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
@@ -340,6 +355,7 @@ export interface FileRoutesByTo {
   '/dev/components': typeof AppDevComponentsRoute
   '/group/admins': typeof AppGroupAdminsRoute
   '/group/audit': typeof AppGroupAuditRoute
+  '/group/holidays': typeof AppGroupHolidaysRoute
   '/group/settings': typeof AppGroupSettingsRoute
   '/$company': typeof AppCompanyIndexRoute
   '/account': typeof AppAccountIndexRoute
@@ -353,6 +369,7 @@ export interface FileRoutesByTo {
   '/$company/settings/company': typeof AppCompanySettingsCompanyRoute
   '/$company/settings/departments': typeof AppCompanySettingsDepartmentsRoute
   '/$company/settings/general': typeof AppCompanySettingsGeneralRoute
+  '/$company/settings/holidays': typeof AppCompanySettingsHolidaysRoute
   '/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
@@ -386,6 +403,7 @@ export interface FileRoutesById {
   '/_app/dev/components': typeof AppDevComponentsRoute
   '/_app/group/admins': typeof AppGroupAdminsRoute
   '/_app/group/audit': typeof AppGroupAuditRoute
+  '/_app/group/holidays': typeof AppGroupHolidaysRoute
   '/_app/group/settings': typeof AppGroupSettingsRoute
   '/_app/$company/': typeof AppCompanyIndexRoute
   '/_app/account/': typeof AppAccountIndexRoute
@@ -399,6 +417,7 @@ export interface FileRoutesById {
   '/_app/$company/settings/company': typeof AppCompanySettingsCompanyRoute
   '/_app/$company/settings/departments': typeof AppCompanySettingsDepartmentsRoute
   '/_app/$company/settings/general': typeof AppCompanySettingsGeneralRoute
+  '/_app/$company/settings/holidays': typeof AppCompanySettingsHolidaysRoute
   '/_app/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/_app/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/_app/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
@@ -432,6 +451,7 @@ export interface FileRouteTypes {
     | '/dev/components'
     | '/group/admins'
     | '/group/audit'
+    | '/group/holidays'
     | '/group/settings'
     | '/$company/'
     | '/account/'
@@ -445,6 +465,7 @@ export interface FileRouteTypes {
     | '/$company/settings/company'
     | '/$company/settings/departments'
     | '/$company/settings/general'
+    | '/$company/settings/holidays'
     | '/$company/settings/locations'
     | '/$company/settings/positions'
     | '/group/companies/$companyId'
@@ -473,6 +494,7 @@ export interface FileRouteTypes {
     | '/dev/components'
     | '/group/admins'
     | '/group/audit'
+    | '/group/holidays'
     | '/group/settings'
     | '/$company'
     | '/account'
@@ -486,6 +508,7 @@ export interface FileRouteTypes {
     | '/$company/settings/company'
     | '/$company/settings/departments'
     | '/$company/settings/general'
+    | '/$company/settings/holidays'
     | '/$company/settings/locations'
     | '/$company/settings/positions'
     | '/group/companies/$companyId'
@@ -518,6 +541,7 @@ export interface FileRouteTypes {
     | '/_app/dev/components'
     | '/_app/group/admins'
     | '/_app/group/audit'
+    | '/_app/group/holidays'
     | '/_app/group/settings'
     | '/_app/$company/'
     | '/_app/account/'
@@ -531,6 +555,7 @@ export interface FileRouteTypes {
     | '/_app/$company/settings/company'
     | '/_app/$company/settings/departments'
     | '/_app/$company/settings/general'
+    | '/_app/$company/settings/holidays'
     | '/_app/$company/settings/locations'
     | '/_app/$company/settings/positions'
     | '/_app/group/companies/$companyId'
@@ -708,6 +733,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGroupAuditRouteImport
       parentRoute: typeof AppGroupRouteRoute
     }
+    '/_app/group/holidays': {
+      id: '/_app/group/holidays'
+      path: '/holidays'
+      fullPath: '/group/holidays'
+      preLoaderRoute: typeof AppGroupHolidaysRouteImport
+      parentRoute: typeof AppGroupRouteRoute
+    }
     '/_app/group/settings': {
       id: '/_app/group/settings'
       path: '/settings'
@@ -799,6 +831,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanySettingsGeneralRouteImport
       parentRoute: typeof AppCompanyRouteRoute
     }
+    '/_app/$company/settings/holidays': {
+      id: '/_app/$company/settings/holidays'
+      path: '/settings/holidays'
+      fullPath: '/$company/settings/holidays'
+      preLoaderRoute: typeof AppCompanySettingsHolidaysRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
     '/_app/$company/settings/locations': {
       id: '/_app/$company/settings/locations'
       path: '/settings/locations'
@@ -873,6 +912,7 @@ interface AppCompanyRouteRouteChildren {
   AppCompanySettingsCompanyRoute: typeof AppCompanySettingsCompanyRoute
   AppCompanySettingsDepartmentsRoute: typeof AppCompanySettingsDepartmentsRoute
   AppCompanySettingsGeneralRoute: typeof AppCompanySettingsGeneralRoute
+  AppCompanySettingsHolidaysRoute: typeof AppCompanySettingsHolidaysRoute
   AppCompanySettingsLocationsRoute: typeof AppCompanySettingsLocationsRoute
   AppCompanySettingsPositionsRoute: typeof AppCompanySettingsPositionsRoute
   AppCompanyDirectoryIndexRoute: typeof AppCompanyDirectoryIndexRoute
@@ -897,6 +937,7 @@ const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
   AppCompanySettingsCompanyRoute: AppCompanySettingsCompanyRoute,
   AppCompanySettingsDepartmentsRoute: AppCompanySettingsDepartmentsRoute,
   AppCompanySettingsGeneralRoute: AppCompanySettingsGeneralRoute,
+  AppCompanySettingsHolidaysRoute: AppCompanySettingsHolidaysRoute,
   AppCompanySettingsLocationsRoute: AppCompanySettingsLocationsRoute,
   AppCompanySettingsPositionsRoute: AppCompanySettingsPositionsRoute,
   AppCompanyDirectoryIndexRoute: AppCompanyDirectoryIndexRoute,
@@ -931,6 +972,7 @@ const AppAccountRouteRouteWithChildren = AppAccountRouteRoute._addFileChildren(
 interface AppGroupRouteRouteChildren {
   AppGroupAdminsRoute: typeof AppGroupAdminsRoute
   AppGroupAuditRoute: typeof AppGroupAuditRoute
+  AppGroupHolidaysRoute: typeof AppGroupHolidaysRoute
   AppGroupSettingsRoute: typeof AppGroupSettingsRoute
   AppGroupIndexRoute: typeof AppGroupIndexRoute
   AppGroupCompaniesCompanyIdRoute: typeof AppGroupCompaniesCompanyIdRoute
@@ -942,6 +984,7 @@ interface AppGroupRouteRouteChildren {
 const AppGroupRouteRouteChildren: AppGroupRouteRouteChildren = {
   AppGroupAdminsRoute: AppGroupAdminsRoute,
   AppGroupAuditRoute: AppGroupAuditRoute,
+  AppGroupHolidaysRoute: AppGroupHolidaysRoute,
   AppGroupSettingsRoute: AppGroupSettingsRoute,
   AppGroupIndexRoute: AppGroupIndexRoute,
   AppGroupCompaniesCompanyIdRoute: AppGroupCompaniesCompanyIdRoute,

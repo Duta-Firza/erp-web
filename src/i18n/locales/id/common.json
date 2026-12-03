@@ -38,7 +38,9 @@
       "departments": "Departemen",
       "positions": "Jabatan dan level",
       "people": "Pegawai",
-      "groupUsers": "Pengguna"
+      "groupUsers": "Pengguna",
+      "holidays": "Hari libur",
+      "groupHolidays": "Hari libur nasional"
     }
   },
   "accountArea": {
@@ -100,7 +102,8 @@
       "myEmployment": "Data kepegawaian saya",
       "myEmploymentDescription": "Nomor pegawai, jabatan, dan penempatan Anda",
       "directoryDescription": "Cari rekan kerja dan lihat profilnya",
-      "teamDescription": "Orang yang melapor kepada Anda"
+      "teamDescription": "Orang yang melapor kepada Anda",
+      "holidaysDescription": "Libur nasional, cuti bersama, dan libur perusahaan"
     }
   },
   "states": {
@@ -257,7 +260,12 @@
     "COMPANY_REQUIRED": "Perusahaan untuk berkas ini belum ditentukan.",
     "COMPANY_NOT_AVAILABLE": "Anda tidak dapat membuka perusahaan ini.",
     "CURRENT_SESSION": "Ini sesi di perangkat ini. Gunakan Keluar untuk keluar.",
-    "CANNOT_DISABLE_SELF": "Anda tidak dapat menonaktifkan akun Anda sendiri."
+    "CANNOT_DISABLE_SELF": "Anda tidak dapat menonaktifkan akun Anda sendiri.",
+    "HOLIDAY_DUPLICATE": "Sudah ada hari libur dengan nama yang sama pada tanggal tersebut.",
+    "HOLIDAY_RANGE_TOO_LONG": "Rentang tanggal paling lama 31 hari.",
+    "HOLIDAY_RANGE_INVALID": "Tanggal selesai tidak boleh sebelum tanggal mulai.",
+    "HOLIDAY_ALREADY_ARCHIVED": "Hari libur ini sudah diarsipkan.",
+    "HOLIDAY_NOT_ARCHIVED": "Hari libur ini tidak sedang diarsipkan."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -335,5 +343,9 @@
     "count_one": "{{count}} dipilih",
     "count_other": "{{count}} dipilih",
     "clear": "Batalkan pilihan"
+  },
+  "yearSwitcher": {
+    "previous": "Tahun sebelumnya",
+    "next": "Tahun berikutnya"
   }
 }

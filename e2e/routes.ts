@@ -92,6 +92,8 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'my-company', path: '/df/settings/company', heading: 'Profil perusahaan' },
   { name: 'company-settings', path: '/df/settings/general', heading: 'Pengaturan perusahaan' },
   { name: 'work-locations', path: '/df/settings/locations', heading: 'Lokasi kerja' },
+  { name: 'holidays', path: '/df/settings/holidays', heading: 'Hari libur' },
+  { name: 'holidays-archived', path: '/df/settings/holidays?status=all', heading: 'Hari libur' },
   { name: 'departments', path: '/df/settings/departments', heading: 'Departemen' },
   {
     name: 'departments-archived',
@@ -140,6 +142,7 @@ export const appRoutes: readonly AppRoute[] = [
     path: '/group/users/01938000-0000-7000-8000-000000000004',
     heading: 'Rina Wulandari',
   },
+  { name: 'group-holidays', path: '/group/holidays', heading: 'Hari libur nasional' },
   { name: 'group-audit', path: '/group/audit', heading: 'Log audit grup' },
   { name: 'group-settings', path: '/group/settings', heading: 'Pengaturan grup' },
   // Development showcase; enabled in the e2e build (VITE_ENABLE_SHOWCASE=true).

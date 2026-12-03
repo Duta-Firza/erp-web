@@ -5,6 +5,7 @@ import {
   BriefcaseIcon,
   Building2Icon,
   BuildingIcon,
+  CalendarDaysIcon,
   ClipboardListIcon,
   ClockIcon,
   ContactIcon,
@@ -38,6 +39,7 @@ export type NavItemId =
   | 'companyProfile'
   | 'companySettings'
   | 'workLocations'
+  | 'holidays'
   | 'departments'
   | 'positions'
   | 'companyAccess'
@@ -47,6 +49,7 @@ export type NavItemId =
   | 'groupCompanies'
   | 'groupAdmins'
   | 'groupUsers'
+  | 'groupHolidays'
   | 'groupAudit'
   | 'groupSettings'
   | 'backToApp'
@@ -64,6 +67,7 @@ type CompanyPath =
   | '/$company/settings/company'
   | '/$company/settings/general'
   | '/$company/settings/locations'
+  | '/$company/settings/holidays'
   | '/$company/settings/departments'
   | '/$company/settings/positions'
   | '/$company/settings/access'
@@ -74,6 +78,7 @@ type PlainPath =
   | '/group/companies'
   | '/group/admins'
   | '/group/users'
+  | '/group/holidays'
   | '/group/audit'
   | '/group/settings'
 
@@ -86,6 +91,8 @@ interface NavItemBase {
   exact?: boolean
   /** Left out of the mobile bottom tab bar (on mobile, the More page links to it). */
   desktopOnly?: boolean
+  /** A shorter label for the mobile tab bar: the label of this item instead of its own. */
+  tabLabel?: NavItemId
 }
 
 /** A navigation item, ready for `<Link to={item.to} params={item.params}>`. */
@@ -198,6 +205,15 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     desktopOnly: true,
   },
   {
+    id: 'holidays',
+    to: '/$company/settings/holidays',
+    icon: CalendarDaysIcon,
+    group: 'company',
+    permission: 'attendance.holiday.read',
+    admin: { manage: 'attendance.holiday.manage' },
+    desktopOnly: true,
+  },
+  {
     id: 'departments',
     to: '/$company/settings/departments',
     icon: FolderTreeIcon,
@@ -258,6 +274,15 @@ const groupNavDefinitions: readonly GroupNavDefinition[] = [
     icon: UsersRoundIcon,
     group: 'group',
     permission: 'iam.user.read',
+  },
+  {
+    id: 'groupHolidays',
+    to: '/group/holidays',
+    icon: CalendarDaysIcon,
+    group: 'group',
+    // "Hari libur nasional" does not fit a tab: in the group area, "Hari libur" is clear.
+    tabLabel: 'holidays',
+    permission: 'attendance.national_holiday.manage',
   },
   {
     id: 'groupAudit',

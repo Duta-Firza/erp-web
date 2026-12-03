@@ -12,7 +12,8 @@
       "states": "System states",
       "overlays": "Sheets and dialogs",
       "topBar": "Top bar",
-      "map": "Map"
+      "map": "Map",
+      "calendar": "Calendar"
     },
     "buttons": {
       "primary": "Request leave",
@@ -84,6 +85,9 @@
     "skeleton": "Loading example",
     "map": {
       "label": "Sample location map"
+    },
+    "calendar": {
+      "year": "Sample year"
     }
   }
 }

@@ -49,6 +49,8 @@ export const companyAdminPermissions: PermissionCode[] = [
   'iam.invitation.manage',
   'platform.audit_log.read',
   'people.directory.read',
+  'attendance.holiday.read',
+  'attendance.holiday.manage',
 ]
 
 /** Permissions of the hr_admin system role (IAM-05). */
@@ -65,17 +67,21 @@ export const hrAdminPermissions: PermissionCode[] = [
   'iam.role_assignment.read',
   'iam.invitation.manage',
   'people.directory.read',
+  'attendance.holiday.read',
+  'attendance.holiday.manage',
 ]
 
 /**
  * Permissions of the implicit employee role (an active employment): the company settings and work
- * locations (ORG-04, ORG-07), the department tree and the directory (PPL-03).
+ * locations (ORG-04, ORG-07), the department tree and the directory (PPL-03), and the holiday
+ * calendar (ATT-01).
  */
 export const employeePermissions: PermissionCode[] = [
   'org.company_settings.read',
   'org.work_location.read',
   'org.department.read',
   'people.directory.read',
+  'attendance.holiday.read',
 ]
 
 /** Every permission in the catalog (IAM-05), as the API lists it for a Group Super Admin. */

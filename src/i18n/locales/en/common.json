@@ -38,7 +38,9 @@
       "departments": "Departments",
       "positions": "Positions and levels",
       "people": "Employees",
-      "groupUsers": "Users"
+      "groupUsers": "Users",
+      "holidays": "Holidays",
+      "groupHolidays": "National holidays"
     }
   },
   "accountArea": {
@@ -100,7 +102,8 @@
       "myEmployment": "My employment",
       "myEmploymentDescription": "Your employee number, positions and placement",
       "directoryDescription": "Find colleagues and see their profiles",
-      "teamDescription": "The people who report to you"
+      "teamDescription": "The people who report to you",
+      "holidaysDescription": "National holidays, collective leave and company holidays"
     }
   },
   "states": {
@@ -257,7 +260,12 @@
     "COMPANY_REQUIRED": "The company for this file is missing.",
     "COMPANY_NOT_AVAILABLE": "You cannot open this company.",
     "CURRENT_SESSION": "This is the session of this device. Use Sign out instead.",
-    "CANNOT_DISABLE_SELF": "You cannot disable your own account."
+    "CANNOT_DISABLE_SELF": "You cannot disable your own account.",
+    "HOLIDAY_DUPLICATE": "A holiday with the same name already exists on that date.",
+    "HOLIDAY_RANGE_TOO_LONG": "A date range covers at most 31 days.",
+    "HOLIDAY_RANGE_INVALID": "The end date cannot be before the start date.",
+    "HOLIDAY_ALREADY_ARCHIVED": "This holiday is already archived.",
+    "HOLIDAY_NOT_ARCHIVED": "This holiday is not archived."
   },
   "notFound": {
     "title": "Page not found",
@@ -335,5 +343,9 @@
     "count_one": "{{count}} selected",
     "count_other": "{{count}} selected",
     "clear": "Clear the selection"
+  },
+  "yearSwitcher": {
+    "previous": "Previous year",
+    "next": "Next year"
   }
 }

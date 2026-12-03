@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Avatar } from '@/components/avatar'
 import { ConfirmSheet } from '@/components/confirm-sheet'
+import { DateChip } from '@/components/date-chip'
 import { EmptyState } from '@/components/empty-state'
 import { ErrorState } from '@/components/error-state'
 import { FormField } from '@/components/form-field'
@@ -31,6 +32,7 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import { WeekdayPicker } from '@/components/weekday-picker'
+import { YearSwitcher } from '@/components/year-switcher'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = useId()
@@ -49,6 +51,7 @@ export function ComponentShowcase() {
   const { t } = useTranslation('dev')
   const { t: tc } = useTranslation()
   const [workWeek, setWorkWeek] = useState<number[]>([1, 2, 3, 4, 5])
+  const [year, setYear] = useState(2027)
 
   return (
     <>
@@ -221,6 +224,15 @@ export function ComponentShowcase() {
                 </div>
               </div>
             ))}
+          </div>
+        </Section>
+
+        <Section title={t('showcase.sections.calendar')}>
+          <YearSwitcher label={t('showcase.calendar.year')} year={year} onYearChange={setYear} />
+          <div className="flex flex-wrap gap-3">
+            <DateChip date={`${year}-01-01`} />
+            <DateChip date={`${year}-08-17`} />
+            <DateChip date={`${year}-12-24`} muted />
           </div>
         </Section>
 

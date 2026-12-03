@@ -364,5 +364,11 @@
   "yearSwitcher": {
     "previous": "Previous year",
     "next": "Next year"
+  },
+  "clockButton": {
+    "in": "Clock in",
+    "out": "Clock out",
+    "locating": "Finding your location…",
+    "sending": "Sending…"
   }
 }

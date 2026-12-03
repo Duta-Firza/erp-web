@@ -262,5 +262,72 @@
     "retentionRange": "Enter a whole number from 90 to 1825.",
     "retentionWarning": "Location data that has been anonymized cannot be restored.",
     "retentionShorter": "A shorter period applies at the next nightly run. Location data that has been anonymized cannot be restored."
+  },
+  "lowAccuracy": {
+    "title": "Location accuracy ±{{meters}} m",
+    "description": "Your location is not accurate enough (the company limit is ±{{threshold}} m). You can try again or send anyway; the event is marked as low accuracy.",
+    "tipOutside": "Move to an open space or near a window.",
+    "tipGps": "Make sure your phone's GPS or location service is on with high accuracy.",
+    "tipWait": "Wait a few seconds, then try again.",
+    "retry": "Try again",
+    "sendAnyway": "Send anyway"
+  },
+  "locationHelp": {
+    "title": "Allow location access",
+    "open": "How to allow location",
+    "close": "Close",
+    "retry": "Try again",
+    "notSent": "Your company requires a location for clock events, so nothing was sent.",
+    "sentWithout": "Your company does not require a location, so the event was sent without one.",
+    "reason": {
+      "denied": "Location access for this app was denied. Allow location in your browser, then try again.",
+      "timeout": "No location was found within 15 seconds. Move to an open space or near a window, then try again.",
+      "unavailable": "The device location is not available. Make sure your phone's location service is on.",
+      "unsupported": "This browser does not support location. Use a recent Chrome or Safari."
+    },
+    "android": {
+      "title": "Android (Chrome)",
+      "step1": "Tap the icon to the left of the site address (the lock or settings icon).",
+      "step2": "Choose Permissions, then Location, and choose Allow.",
+      "step3": "Make sure Location is on in your phone settings, with location accuracy on.",
+      "step4": "Go back to the app and tap the clock button again."
+    },
+    "ios": {
+      "title": "iPhone (Safari)",
+      "step1": "Open Settings, then Privacy & Security, then Location Services, and make sure it is on.",
+      "step2": "In the same list, choose Safari Websites, choose While Using the App, and turn on Precise Location.",
+      "step3": "In Safari, tap the aA icon in the address bar, choose Website Settings, then allow Location.",
+      "step4": "Reload the page and tap the clock button again."
+    }
+  },
+  "consent": {
+    "title": "Before your first clock-in",
+    "description": "Please read how your location data is used.",
+    "headings": {
+      "what": "What is recorded",
+      "why": "Why",
+      "who": "Who can see it",
+      "howLong": "How long it is kept"
+    },
+    "what": "Your location only when you clock in and clock out, and the type of device you use. Your location is not tracked between clock events.",
+    "why": "To record your attendance and match it with the company's work locations.",
+    "who": "You, your managers and the company's HR team.",
+    "howLong_one": "Coordinates are kept for {{count}} day, then removed. Your daily attendance status is kept.",
+    "howLong_other": "Coordinates are kept for {{count}} days, then removed. Your daily attendance status is kept.",
+    "howLongUnknown": "Coordinates are kept as the company policy says, then removed. Your daily attendance status is kept.",
+    "accept": "I understand"
+  },
+  "note": {
+    "title": "Add a note",
+    "description": "The note is sent with your next clock event, for example the purpose of a field visit.",
+    "requiredTitle": "A note is required",
+    "requiredDescription": "This event is flagged: {{flags}}. Your company asks for a note on flagged events.",
+    "flaggedFallback": "needs review",
+    "label": "Note",
+    "counter": "{{count}}/{{max}} characters",
+    "requiredError": "Write a note first.",
+    "cancel": "Cancel",
+    "save": "Save note",
+    "send": "Send clock event"
   }
 }

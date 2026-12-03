@@ -364,5 +364,11 @@
   "yearSwitcher": {
     "previous": "Tahun sebelumnya",
     "next": "Tahun berikutnya"
+  },
+  "clockButton": {
+    "in": "Absen Masuk",
+    "out": "Absen Pulang",
+    "locating": "Mencari lokasi…",
+    "sending": "Mengirim…"
   }
 }

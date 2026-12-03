@@ -262,5 +262,72 @@
     "retentionRange": "Isi angka bulat 90–1825.",
     "retentionWarning": "Data lokasi yang sudah dianonimkan tidak dapat dikembalikan.",
     "retentionShorter": "Masa simpan lebih pendek berlaku pada proses malam berikutnya. Data lokasi yang sudah dianonimkan tidak dapat dikembalikan."
+  },
+  "lowAccuracy": {
+    "title": "Akurasi lokasi ±{{meters}} m",
+    "description": "Lokasi Anda kurang akurat (batas perusahaan ±{{threshold}} m). Anda dapat mencoba lagi atau tetap mengirim absen; absen akan ditandai akurasi rendah.",
+    "tipOutside": "Pindah ke tempat terbuka atau dekat jendela.",
+    "tipGps": "Pastikan GPS atau layanan lokasi ponsel menyala dengan akurasi tinggi.",
+    "tipWait": "Tunggu beberapa detik, lalu coba lagi.",
+    "retry": "Coba lagi",
+    "sendAnyway": "Tetap kirim"
+  },
+  "locationHelp": {
+    "title": "Izinkan akses lokasi",
+    "open": "Cara mengizinkan lokasi",
+    "close": "Tutup",
+    "retry": "Coba lagi",
+    "notSent": "Perusahaan Anda mewajibkan lokasi saat absen, jadi absen belum dikirim.",
+    "sentWithout": "Perusahaan Anda tidak mewajibkan lokasi, jadi absen dikirim tanpa lokasi.",
+    "reason": {
+      "denied": "Akses lokasi untuk aplikasi ini ditolak. Izinkan lokasi di browser, lalu coba lagi.",
+      "timeout": "Lokasi tidak ditemukan dalam 15 detik. Pindah ke tempat terbuka atau dekat jendela, lalu coba lagi.",
+      "unavailable": "Lokasi perangkat tidak tersedia. Pastikan layanan lokasi ponsel menyala.",
+      "unsupported": "Browser ini tidak mendukung lokasi. Gunakan Chrome atau Safari versi terbaru."
+    },
+    "android": {
+      "title": "Android (Chrome)",
+      "step1": "Ketuk ikon di sebelah kiri alamat situs (ikon gembok atau pengaturan).",
+      "step2": "Pilih Izin, lalu Lokasi, dan pilih Izinkan.",
+      "step3": "Pastikan Lokasi di pengaturan ponsel menyala, dengan akurasi lokasi aktif.",
+      "step4": "Kembali ke aplikasi, lalu ketuk tombol absen lagi."
+    },
+    "ios": {
+      "title": "iPhone (Safari)",
+      "step1": "Buka Pengaturan, lalu Privasi & Keamanan, lalu Layanan Lokasi, dan pastikan menyala.",
+      "step2": "Di daftar yang sama, pilih Situs Web Safari, pilih Saat Menggunakan App, dan nyalakan Lokasi Akurat.",
+      "step3": "Di Safari, ketuk ikon aA di bilah alamat, pilih Pengaturan Situs Web, lalu izinkan Lokasi.",
+      "step4": "Muat ulang halaman, lalu ketuk tombol absen lagi."
+    }
+  },
+  "consent": {
+    "title": "Sebelum absen pertama",
+    "description": "Baca informasi berikut tentang data lokasi Anda.",
+    "headings": {
+      "what": "Apa yang dicatat",
+      "why": "Untuk apa",
+      "who": "Siapa yang dapat melihat",
+      "howLong": "Berapa lama disimpan"
+    },
+    "what": "Lokasi Anda hanya pada saat absen masuk dan absen pulang, serta jenis perangkat yang dipakai. Lokasi Anda tidak dilacak di antara waktu absen.",
+    "why": "Untuk mencatat kehadiran Anda dan mencocokkannya dengan lokasi kerja perusahaan.",
+    "who": "Anda sendiri, atasan Anda, dan tim HR perusahaan.",
+    "howLong_one": "Koordinat lokasi disimpan selama {{count}} hari, lalu dihapus. Status kehadiran harian tetap disimpan.",
+    "howLong_other": "Koordinat lokasi disimpan selama {{count}} hari, lalu dihapus. Status kehadiran harian tetap disimpan.",
+    "howLongUnknown": "Koordinat lokasi disimpan sesuai kebijakan perusahaan, lalu dihapus. Status kehadiran harian tetap disimpan.",
+    "accept": "Saya mengerti"
+  },
+  "note": {
+    "title": "Tambah catatan",
+    "description": "Catatan dikirim bersama absen berikutnya, misalnya tujuan kunjungan lapangan.",
+    "requiredTitle": "Catatan wajib diisi",
+    "requiredDescription": "Absen ini ditandai: {{flags}}. Perusahaan Anda meminta catatan untuk absen yang ditandai.",
+    "flaggedFallback": "perlu ditinjau",
+    "label": "Catatan",
+    "counter": "{{count}}/{{max}} karakter",
+    "requiredError": "Tulis catatan terlebih dahulu.",
+    "cancel": "Batal",
+    "save": "Simpan catatan",
+    "send": "Kirim absen"
   }
 }

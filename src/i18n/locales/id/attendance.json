@@ -268,7 +268,12 @@
     "startDateRequired": "Pilih tanggal.",
     "startDateFuture": "Tanggal mulai tidak boleh di masa depan.",
     "recompute": "Hitung ulang absensi",
-    "recomputeHint": "Hitung ulang status harian setelah perubahan data, misalnya jadwal atau hari libur yang diubah belakangan."
+    "recomputeHint": "Hitung ulang status harian setelah perubahan data, misalnya jadwal atau hari libur yang diubah belakangan.",
+    "clockOutReminder": "Pengingat absen pulang",
+    "clockOutReminderHint": "Kirim email kepada pegawai yang belum absen pulang setelah jam pulang yang diharapkan.",
+    "clockOutReminderMinutes": "Kirim setelah (menit)",
+    "clockOutReminderMinutesHint": "Menit setelah jam pulang yang diharapkan, 15–480.",
+    "clockOutReminderRange": "Isi 15 sampai 480 menit."
   },
   "lowAccuracy": {
     "title": "Akurasi lokasi ±{{meters}} m",
@@ -345,7 +350,8 @@
     "outside_location": "Di luar lokasi",
     "low_accuracy": "Akurasi rendah",
     "no_location": "Tanpa lokasi",
-    "offline": "Offline"
+    "offline": "Offline",
+    "manual": "Dicatat oleh HR"
   },
   "today": {
     "title": "Hari ini",
@@ -381,7 +387,10 @@
         "unsupported": "Browser ini tidak mendukung lokasi."
       }
     },
-    "offlineQueue": "Anda sedang offline. Absen akan dikirim saat online."
+    "offlineQueue": "Anda sedang offline. Absen akan dikirim saat online.",
+    "hrReason": "Alasan: {{reason}}",
+    "incomplete": "Absensi {{date}} tidak lengkap: tidak ada absen pulang. Hubungi HR.",
+    "incompleteLabel": "Hari yang tidak lengkap"
   },
   "clock": {
     "recordedIn": "Absen masuk tercatat pukul {{time}} · {{place}}",
@@ -547,5 +556,121 @@
     "withoutLocation": "Tanpa lokasi",
     "back": "Kembali ke tim",
     "notInScope": "Pegawai ini tidak ada dalam cakupan Anda."
+  },
+  "hrClockOut": {
+    "open": "Catat absen pulang",
+    "title": "Catat absen pulang",
+    "description": "{{name}}, {{date}}. Absen masuk pukul {{time}} belum ditutup.",
+    "descriptionNoTime": "{{name}}, {{date}}.",
+    "time": "Jam pulang",
+    "timeHint": "Waktu setempat pada hari itu. Jam sebelum absen masuk dibaca sebagai hari berikutnya.",
+    "timeRequired": "Isi jam pulang.",
+    "reason": "Alasan",
+    "reasonHint": "Paling sedikit {{min}} karakter. Pegawai dapat membaca alasan ini. {{count}}/{{max}}",
+    "reasonTooShort": "Alasan paling sedikit {{min}} karakter.",
+    "saved": "Absen pulang {{name}} dicatat."
+  },
+  "reports": {
+    "views": {
+      "label": "Tampilan laporan",
+      "recap": "Rekap",
+      "daily": "Harian",
+      "events": "Kejadian"
+    },
+    "period": "Periode",
+    "periodButton": "Periode {{period}}",
+    "from": "Dari",
+    "to": "Sampai",
+    "periodRequired": "Isi tanggal.",
+    "periodInvalid": "Tanggal akhir tidak boleh sebelum tanggal mulai.",
+    "periodTooLongRecap": "Rekap paling lama 3 bulan. Pilih periode yang lebih pendek.",
+    "periodTooLongDetail": "Tampilan harian dan kejadian paling lama 31 hari. Pilih periode yang lebih pendek.",
+    "search": "Cari pegawai",
+    "searchPlaceholder": "Nama atau nomor pegawai",
+    "department": "Departemen",
+    "allDepartments": "Semua departemen",
+    "workLocation": "Lokasi kerja",
+    "allWorkLocations": "Semua lokasi kerja",
+    "employmentType": "Status kepegawaian",
+    "allEmploymentTypes": "Semua status kepegawaian",
+    "workArrangement": "Pola kerja",
+    "allWorkArrangements": "Semua pola kerja",
+    "status": "Status hari",
+    "allStatuses": "Semua status",
+    "flags": "Penanda",
+    "flagsHint": "Kejadian dengan salah satu penanda yang dipilih.",
+    "chips": {
+      "department": "Departemen: {{value}}",
+      "workLocation": "Lokasi: {{value}}",
+      "employmentType": "Status kepegawaian: {{value}}",
+      "workArrangement": "Pola kerja: {{value}}",
+      "status": "Status: {{value}}",
+      "flag": "Penanda: {{value}}"
+    },
+    "empty": "Tidak ada data untuk periode dan filter ini.",
+    "lists": {
+      "recap": "Rekap per pegawai",
+      "daily": "Absensi harian",
+      "events": "Kejadian absen"
+    },
+    "recap": {
+      "employee": "Pegawai",
+      "present": "Hadir",
+      "presentOf": "{{present}} dari {{expected}}",
+      "late": "Terlambat",
+      "earlyOut": "Pulang cepat",
+      "short": "Kurang",
+      "absent": "Tidak hadir",
+      "incomplete": "Tidak lengkap",
+      "holiday": "Libur",
+      "onLeave": "Cuti",
+      "worked": "Jam kerja",
+      "flagged": "Ditandai",
+      "days": "{{count}} hari",
+      "minutes": "{{minutes}} mnt",
+      "flaggedOutside": "{{count}} di luar lokasi",
+      "flaggedOffline": "{{count}} offline",
+      "flaggedLowAccuracy": "{{count}} akurasi rendah"
+    },
+    "daily": {
+      "date": "Tanggal",
+      "employee": "Pegawai",
+      "status": "Status",
+      "schedule": "Jadwal",
+      "in": "Masuk",
+      "out": "Pulang",
+      "worked": "Jam kerja",
+      "marks": "Penanda",
+      "presence": "Kehadiran {{value}}",
+      "workedValue": "Kerja {{value}}",
+      "inAt": "Masuk {{time}}",
+      "outAt": "Pulang {{time}}"
+    },
+    "events": {
+      "time": "Waktu",
+      "employee": "Pegawai",
+      "kind": "Jenis",
+      "place": "Tempat",
+      "details": "Penanda dan catatan",
+      "accuracy": "Akurasi ±{{meters}} m",
+      "anonymized": "Lokasi sudah dianonimkan",
+      "device": "Perangkat: {{label}}",
+      "note": "Catatan: {{note}}"
+    },
+    "sources": {
+      "online": "Online",
+      "offline": "Dikirim offline",
+      "native": "Aplikasi",
+      "hr": "Dicatat oleh HR"
+    },
+    "export": {
+      "button": "Ekspor",
+      "title": "Ekspor laporan",
+      "description": "{{view}}, {{period}}, dengan filter yang sedang dipakai.",
+      "xlsx": "Excel (XLSX)",
+      "csv": "CSV",
+      "preparing": "Menyiapkan file…",
+      "done": "Laporan diunduh."
+    }
   }
 }

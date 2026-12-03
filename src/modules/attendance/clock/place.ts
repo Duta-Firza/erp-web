@@ -70,17 +70,23 @@ export function eventAddress(event: AttendanceEvent, language: string): string |
     : undefined
 }
 
+/** The facts a place in words needs: the nearest location, inside or not, distance, address. */
+export interface PlaceFacts {
+  nearestLocation: { name: string } | null
+  withinLocation: boolean | null
+  distanceM: number | null
+  address: string | null
+}
+
 /**
- * The place of a person's latest event in the team view (ATT-09), which carries no coordinates:
- * the location's name and distance, "Di luar lokasi kerja" with the address, or "Tanpa lokasi".
+ * A place from its nearest work location and distance (ATT-09, ATT-10): "Di Kantor Pusat · 20 m",
+ * or "Di luar lokasi kerja · 3,1 km dari Kantor Pusat" followed by the address.
  */
-export function teamPlace(
+export function placeWords(
   t: TFunction<'attendance'>,
-  place: NonNullable<TeamAttendancePersonPlace>,
-  flags: readonly AttendanceEventFlag[],
+  place: PlaceFacts,
   language: string,
 ): string {
-  if (flags.includes('no_location') && !place.nearestLocation) return t('clock.place.none')
   const nearest = place.nearestLocation
   let label: string
   if (!nearest) label = t('clock.place.recorded')
@@ -95,4 +101,18 @@ export function teamPlace(
       : t('clock.place.outside', { name: nearest.name, distance })
   }
   return place.withinLocation !== true && place.address ? `${label} · ${place.address}` : label
+}
+
+/**
+ * The place of a person's latest event in the team view (ATT-09), which carries no coordinates:
+ * the location's name and distance, "Di luar lokasi kerja" with the address, or "Tanpa lokasi".
+ */
+export function teamPlace(
+  t: TFunction<'attendance'>,
+  place: NonNullable<TeamAttendancePersonPlace>,
+  flags: readonly AttendanceEventFlag[],
+  language: string,
+): string {
+  if (flags.includes('no_location') && !place.nearestLocation) return t('clock.place.none')
+  return placeWords(t, place, language)
 }

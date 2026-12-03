@@ -73,6 +73,7 @@ import { defaultHolidays, registerHolidays } from './mock-holidays'
 import { type MockImport, registerImports } from './mock-imports'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
 import { registerPositions } from './mock-positions'
+import { registerReports } from './mock-reports'
 import { registerSchedules } from './mock-schedules'
 import { defaultSessions, registerSessions } from './mock-sessions'
 import { registerTeam } from './mock-team'
@@ -246,6 +247,12 @@ export class MockApi {
     kind: 'in' | 'out'
     event: AttendanceEvent
   }[] = []
+  /** Incomplete days (ATT-11) the Today card reports for every employee, `YYYY-MM-DD`. */
+  incompleteDays: string[] = []
+  /** Clock-outs HR recorded (ATT-11), by `<employeeId>:<date>`. */
+  hrClockOuts = new Map<string, AttendanceEvent>()
+  /** Whether report exports (ATT-10) answer 422 EXPORT_TOO_LARGE. */
+  exportTooLarge = false
   /** Every clock event request the page sent, with its Idempotency-Key. */
   readonly clockRequests: ClockRequest[] = []
   /** Recompute requests (ATT-07) the page sent, in order. */
@@ -339,6 +346,7 @@ export class MockApi {
     registerClock(this)
     registerDays(this)
     registerTeam(this)
+    registerReports(this)
   }
 
   /**

@@ -223,6 +223,18 @@ describe('Today card', () => {
     expect(within(card).getByText('Hari ini libur. Absen tetap dicatat.')).toBeVisible()
   })
 
+  it('lists incomplete days of the last week, linking to each day (ATT-11)', async () => {
+    fakeClockApi({ today: { incompleteDays: [{ date: '2026-11-27' }, { date: '2026-12-01' }] } })
+    renderRoute('/df')
+    const card = await todayCard()
+    const days = within(card).getByRole('list', { name: 'Hari yang tidak lengkap' })
+    const link = within(days).getByRole('link', {
+      name: 'Absensi 1 Des 2026 tidak lengkap: tidak ada absen pulang. Hubungi HR.',
+    })
+    expect(link).toHaveAttribute('href', '/df/attendance?month=2026-12&day=2026-12-01')
+    expect(within(days).getAllByRole('link')).toHaveLength(2)
+  })
+
   it('offers clock-out after a clock-in, with the event listed', async () => {
     const event = eventFixture({
       id: '01938000-0000-7000-8000-000000007100',

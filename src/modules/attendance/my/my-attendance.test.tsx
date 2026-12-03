@@ -4,7 +4,13 @@ import { HttpResponse, http } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AttendanceDayDetail, AttendanceMonth, WorkLocationList } from '@/api/generated/model'
 import { ids } from '@/test/fixtures'
-import { attendanceDayDetailFixture, attendanceMonthFixture } from '@/test/fixtures/attendance-days'
+import {
+  attendanceDayDetailFixture,
+  attendanceMonthFixture,
+  employeeDayDetail,
+  hrClockOutEventFixture,
+} from '@/test/fixtures/attendance-days'
+import { employeeIds } from '@/test/fixtures/employees'
 import { workLocationFixtures } from '@/test/fixtures/work-locations'
 import { setViewportWidth } from '@/test/media'
 import { problemResponse } from '@/test/msw/handlers'
@@ -133,6 +139,37 @@ describe('My attendance', () => {
     const panel = await screen.findByRole('complementary', { name: 'Detail hari' })
     expect(within(panel).getByRole('heading', { name: 'Kamis, 3 Des 2026' })).toBeVisible()
     expect(await within(panel).findByText('Terlambat 12 mnt')).toBeVisible()
+  })
+
+  it('shows a clock-out recorded by HR with its reason (ATT-11)', async () => {
+    fakeMyDays()
+    const event = hrClockOutEventFixture(
+      employeeIds.dewi,
+      '2026-11-05',
+      '17:30',
+      'Lupa absen pulang, dikonfirmasi atasan',
+    )
+    server.use(
+      http.get('/api/v1/me/attendance/days/:date', ({ params }) =>
+        HttpResponse.json<AttendanceDayDetail>(
+          employeeDayDetail(
+            employeeIds.dewi,
+            String(params.date),
+            TODAY,
+            new Map([[`${employeeIds.dewi}:2026-11-05`, event]]),
+          ),
+        ),
+      ),
+    )
+    setViewportWidth(1280)
+    renderRoute('/df/attendance?month=2026-11&day=2026-11-05')
+    const panel = await screen.findByRole('complementary', { name: 'Detail hari' })
+    const events = await within(panel).findByRole('region', { name: 'Absen pada hari ini' })
+    const hr = within(events).getAllByRole('listitem')[1] as HTMLElement
+    expect(within(hr).getByText('Dicatat oleh HR')).toBeVisible()
+    expect(within(hr).getByText('Alasan: Lupa absen pulang, dikonfirmasi atasan')).toBeVisible()
+    expect(within(hr).queryByText('Tanpa lokasi')).toBeNull()
+    expect(within(panel).getByText('Hadir')).toBeVisible()
   })
 
   it('tells a member without an employment that they are not an employee here', async () => {

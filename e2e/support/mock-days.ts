@@ -4,10 +4,7 @@ import type {
   RecomputeAttendanceDaysAccepted,
   RecomputeAttendanceDaysRequest,
 } from '../../src/api/generated/model'
-import {
-  attendanceDayDetailFixture,
-  attendanceMonthFixture,
-} from '../../src/test/fixtures/attendance-days'
+import { employeeDayDetail, employeeMonth } from '../../src/test/fixtures/attendance-days'
 import type { MockApi } from './api'
 import { problemResponse } from './api'
 import { signedInEmployee } from './mock-clock'
@@ -28,14 +25,28 @@ export function registerDays(api: MockApi): void {
     if (!('employee' in found)) return found
     const today = jakartaToday()
     const month = request.url.searchParams.get('month') ?? today.slice(0, 7)
-    return { json: attendanceMonthFixture(month, today) satisfies AttendanceMonth }
+    return {
+      json: employeeMonth(
+        found.employee.id,
+        month,
+        today,
+        api.hrClockOuts,
+      ) satisfies AttendanceMonth,
+    }
   })
   api.on('GET', '/api/v1/me/attendance/days/:date', (request) => {
     const found = signedInEmployee(api, request)
     if (!('employee' in found)) return found
     const date = request.params.date ?? ''
     if (date < found.employee.joinDate) return problemResponse(404, 'NOT_FOUND')
-    return { json: attendanceDayDetailFixture(date, jakartaToday()) satisfies AttendanceDayDetail }
+    return {
+      json: employeeDayDetail(
+        found.employee.id,
+        date,
+        jakartaToday(),
+        api.hrClockOuts,
+      ) satisfies AttendanceDayDetail,
+    }
   })
   api.on('POST', '/api/v1/attendance/days/recompute', (request) =>
     api.requireTenant(request, 'attendance.day.recompute', (companyId) => {

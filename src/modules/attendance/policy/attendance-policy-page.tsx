@@ -42,6 +42,8 @@ const FORM_ID = 'attendance-policy-form'
 const ARRANGEMENTS = Object.values(WorkArrangement)
 /** The early clock-in limit shown when "Tanpa batas" is switched off again. */
 const DEFAULT_EARLY_MINUTES = 120
+/** The reminder delay (ATT-11) suggested when an admin turns the reminder on. */
+const DEFAULT_REMINDER_MINUTES = 60
 
 /**
  * "Kebijakan absensi" (ATT-03): how strict attendance is about location, accuracy and timing,
@@ -99,6 +101,8 @@ function valuesOf(policy: AttendancePolicy) {
     offlineMaxAgeHours: String(policy.offlineMaxAgeHours),
     locationRetentionDays: String(policy.locationRetentionDays),
     attendanceStartDate: policy.attendanceStartDate,
+    clockOutReminder: policy.clockOutReminderMinutes !== null,
+    clockOutReminderMinutes: String(policy.clockOutReminderMinutes ?? DEFAULT_REMINDER_MINUTES),
   }
 }
 
@@ -147,6 +151,8 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
         offlineMaxAgeHours: whole(1, 168, t('policy.offlineMaxAgeRange')),
         locationRetentionDays: whole(90, 1825, t('policy.retentionRange')),
         attendanceStartDate: z.string().refine(isDay, { error: t('policy.startDateRequired') }),
+        clockOutReminder: z.boolean(),
+        clockOutReminderMinutes: z.string(),
       })
       .superRefine((values, context) => {
         if (isDay(values.attendanceStartDate) && values.attendanceStartDate > today) {
@@ -155,6 +161,21 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
             path: ['attendanceStartDate'],
             message: t('policy.startDateFuture'),
           })
+        }
+        if (values.clockOutReminder) {
+          const reminder = Number(values.clockOutReminderMinutes)
+          if (
+            values.clockOutReminderMinutes.trim() === '' ||
+            !Number.isInteger(reminder) ||
+            reminder < 15 ||
+            reminder > 480
+          ) {
+            context.addIssue({
+              code: 'custom',
+              path: ['clockOutReminderMinutes'],
+              message: t('policy.clockOutReminderRange'),
+            })
+          }
         }
         if (values.noEarlyLimit) return
         const minutes = Number(values.clockInEarlyMinutes)
@@ -190,9 +211,15 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
     if (!isDirty) reset(valuesOf(policy))
   }, [policy, isDirty, reset])
 
-  const [locationMode, noEarlyLimit, allowOffline, retention] = useWatch({
+  const [locationMode, noEarlyLimit, allowOffline, retention, clockOutReminder] = useWatch({
     control,
-    name: ['locationMode', 'noEarlyLimit', 'allowOffline', 'locationRetentionDays'],
+    name: [
+      'locationMode',
+      'noEarlyLimit',
+      'allowOffline',
+      'locationRetentionDays',
+      'clockOutReminder',
+    ],
   })
   const shortensRetention = Number(retention) < policy.locationRetentionDays
 
@@ -213,6 +240,8 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
     const early = values.noEarlyLimit ? null : Number(values.clockInEarlyMinutes)
     if (early !== policy.clockInEarlyMinutes) changes.clockInEarlyMinutes = early
     if (dirtyFields.maxShiftHours) changes.maxShiftHours = values.maxShiftHours
+    const reminder = values.clockOutReminder ? Number(values.clockOutReminderMinutes) : null
+    if (reminder !== policy.clockOutReminderMinutes) changes.clockOutReminderMinutes = reminder
     if (dirtyFields.allowOffline) changes.allowOffline = values.allowOffline
     if (dirtyFields.offlineMaxAgeHours) changes.offlineMaxAgeHours = values.offlineMaxAgeHours
     if (dirtyFields.locationRetentionDays) {
@@ -239,6 +268,7 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
         'offlineMaxAgeHours',
         'locationRetentionDays',
         'attendanceStartDate',
+        'clockOutReminderMinutes',
       ] as const
       if (!applyFieldErrors(tc, error, fields, setError)) toast.error(problemMessage(tc, error))
     }
@@ -257,7 +287,12 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
     { id: ids.calculation, label: t('policy.sections.calculation') },
   ]
   const switchField = (
-    name: 'requireLocation' | 'noteRequiredWhenFlagged' | 'noEarlyLimit' | 'allowOffline',
+    name:
+      | 'requireLocation'
+      | 'noteRequiredWhenFlagged'
+      | 'noEarlyLimit'
+      | 'allowOffline'
+      | 'clockOutReminder',
     label: string,
     hint: string,
     disabled = false,
@@ -282,6 +317,7 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
       | 'clockInEarlyMinutes'
       | 'maxShiftHours'
       | 'offlineMaxAgeHours'
+      | 'clockOutReminderMinutes'
       | 'locationRetentionDays',
     label: string,
     hint: string,
@@ -395,6 +431,18 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
                 min: 4,
                 max: 24,
               })}
+              {switchField(
+                'clockOutReminder',
+                t('policy.clockOutReminder'),
+                t('policy.clockOutReminderHint'),
+              )}
+              {clockOutReminder &&
+                numberField(
+                  'clockOutReminderMinutes',
+                  t('policy.clockOutReminderMinutes'),
+                  t('policy.clockOutReminderMinutesHint'),
+                  { min: 15, max: 480, step: 15 },
+                )}
             </PolicySection>
 
             <PolicySection id={ids.offline} title={t('policy.sections.offline')}>

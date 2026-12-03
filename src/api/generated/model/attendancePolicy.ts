@@ -28,6 +28,13 @@ export interface AttendancePolicy {
      * @nullable
      */
   clockInEarlyMinutes: number | null;
+  /**
+     * ATT-11: minutes after the expected end before the reminder. Null: off.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  clockOutReminderMinutes: number | null;
   flaggedArrangements: WorkArrangement[];
   locationMode: LocationMode;
   /**

@@ -1,6 +1,8 @@
+import { Link } from '@tanstack/react-router'
 import {
   CalendarClockIcon,
   CalendarOffIcon,
+  CalendarXIcon,
   CircleCheckIcon,
   CircleDashedIcon,
   ClockIcon,
@@ -34,6 +36,7 @@ import { useGeolocationPermission } from '@/lib/use-current-position'
 import { useOnlineStatus } from '@/lib/use-online-status'
 import { cn } from '@/lib/utils'
 import { useMe } from '@/modules/iam/session'
+import { formatDay } from '@/modules/people/dates'
 import { deviceTimeZone, formatTime, formatToday, shortTime } from '../dates'
 import { nearestArea } from '../geo'
 import { dismissRejected, storeClockOffset, useOfflineQueue } from '../offline/offline-queue'
@@ -240,6 +243,23 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
             <InfoIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             {t('today.dayOffNotice')}
           </p>
+        )}
+        {today.incompleteDays.length > 0 && company && (
+          <ul aria-label={t('today.incompleteLabel')} className="grid gap-2">
+            {today.incompleteDays.map(({ date }) => (
+              <li key={date}>
+                <Link
+                  to="/$company/attendance"
+                  params={{ company: company.code.toLowerCase() }}
+                  search={{ month: date.slice(0, 7), day: date }}
+                  className="flex min-h-11 items-start gap-2 rounded-lg bg-warning/12 px-3 py-2.5 text-sm font-medium text-warning underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  <CalendarXIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  {t('today.incomplete', { date: formatDay(date, language) })}
+                </Link>
+              </li>
+            ))}
+          </ul>
         )}
         {clock.notice && (
           <p

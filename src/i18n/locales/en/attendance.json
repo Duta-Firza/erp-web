@@ -268,7 +268,12 @@
     "startDateRequired": "Choose a date.",
     "startDateFuture": "The start date cannot be in the future.",
     "recompute": "Recompute attendance",
-    "recomputeHint": "Recompute the daily statuses after a change, for example a schedule or holiday edited afterwards."
+    "recomputeHint": "Recompute the daily statuses after a change, for example a schedule or holiday edited afterwards.",
+    "clockOutReminder": "Clock-out reminder",
+    "clockOutReminderHint": "Email employees who have not clocked out after their expected end time.",
+    "clockOutReminderMinutes": "Send after (minutes)",
+    "clockOutReminderMinutesHint": "Minutes after the expected end time, 15–480.",
+    "clockOutReminderRange": "Enter 15 to 480 minutes."
   },
   "lowAccuracy": {
     "title": "Location accuracy ±{{meters}} m",
@@ -345,7 +350,8 @@
     "outside_location": "Outside location",
     "low_accuracy": "Low accuracy",
     "no_location": "No location",
-    "offline": "Offline"
+    "offline": "Offline",
+    "manual": "Recorded by HR"
   },
   "today": {
     "title": "Today",
@@ -381,7 +387,10 @@
         "unsupported": "This browser does not support location."
       }
     },
-    "offlineQueue": "You are offline. Clock events are sent when you are online."
+    "offlineQueue": "You are offline. Clock events are sent when you are online.",
+    "hrReason": "Reason: {{reason}}",
+    "incomplete": "Attendance on {{date}} is incomplete: there is no clock-out. Contact HR.",
+    "incompleteLabel": "Incomplete days"
   },
   "clock": {
     "recordedIn": "Clocked in at {{time}} · {{place}}",
@@ -547,5 +556,121 @@
     "withoutLocation": "Without a location",
     "back": "Back to the team",
     "notInScope": "This employee is not in your scope."
+  },
+  "hrClockOut": {
+    "open": "Record clock-out",
+    "title": "Record a missing clock-out",
+    "description": "{{name}}, {{date}}. The clock-in at {{time}} was never closed.",
+    "descriptionNoTime": "{{name}}, {{date}}.",
+    "time": "Clock-out time",
+    "timeHint": "Local time on that day. A time before the clock-in is read as the next day.",
+    "timeRequired": "Enter the clock-out time.",
+    "reason": "Reason",
+    "reasonHint": "At least {{min}} characters. The employee can read this reason. {{count}}/{{max}}",
+    "reasonTooShort": "The reason needs at least {{min}} characters.",
+    "saved": "Clock-out recorded for {{name}}."
+  },
+  "reports": {
+    "views": {
+      "label": "Report view",
+      "recap": "Summary",
+      "daily": "Daily",
+      "events": "Events"
+    },
+    "period": "Period",
+    "periodButton": "Period {{period}}",
+    "from": "From",
+    "to": "To",
+    "periodRequired": "Enter a date.",
+    "periodInvalid": "The end date cannot be before the start date.",
+    "periodTooLongRecap": "The summary covers at most 3 months. Choose a shorter period.",
+    "periodTooLongDetail": "The daily and events views cover at most 31 days. Choose a shorter period.",
+    "search": "Search employees",
+    "searchPlaceholder": "Name or employee number",
+    "department": "Department",
+    "allDepartments": "All departments",
+    "workLocation": "Work location",
+    "allWorkLocations": "All work locations",
+    "employmentType": "Employment type",
+    "allEmploymentTypes": "All employment types",
+    "workArrangement": "Work arrangement",
+    "allWorkArrangements": "All work arrangements",
+    "status": "Day status",
+    "allStatuses": "All statuses",
+    "flags": "Flags",
+    "flagsHint": "Events with any of the chosen flags.",
+    "chips": {
+      "department": "Department: {{value}}",
+      "workLocation": "Location: {{value}}",
+      "employmentType": "Employment type: {{value}}",
+      "workArrangement": "Work arrangement: {{value}}",
+      "status": "Status: {{value}}",
+      "flag": "Flag: {{value}}"
+    },
+    "empty": "No data for this period and these filters.",
+    "lists": {
+      "recap": "Summary per employee",
+      "daily": "Daily attendance",
+      "events": "Clock events"
+    },
+    "recap": {
+      "employee": "Employee",
+      "present": "Present",
+      "presentOf": "{{present}} of {{expected}}",
+      "late": "Late",
+      "earlyOut": "Left early",
+      "short": "Short",
+      "absent": "Absent",
+      "incomplete": "Incomplete",
+      "holiday": "Holiday",
+      "onLeave": "On leave",
+      "worked": "Hours worked",
+      "flagged": "Flagged",
+      "days": "{{count}} d",
+      "minutes": "{{minutes}} min",
+      "flaggedOutside": "{{count}} outside",
+      "flaggedOffline": "{{count}} offline",
+      "flaggedLowAccuracy": "{{count}} low accuracy"
+    },
+    "daily": {
+      "date": "Date",
+      "employee": "Employee",
+      "status": "Status",
+      "schedule": "Schedule",
+      "in": "In",
+      "out": "Out",
+      "worked": "Hours worked",
+      "marks": "Flags",
+      "presence": "Present {{value}}",
+      "workedValue": "Worked {{value}}",
+      "inAt": "In {{time}}",
+      "outAt": "Out {{time}}"
+    },
+    "events": {
+      "time": "Time",
+      "employee": "Employee",
+      "kind": "Kind",
+      "place": "Place",
+      "details": "Flags and note",
+      "accuracy": "Accuracy ±{{meters}} m",
+      "anonymized": "Location anonymized",
+      "device": "Device: {{label}}",
+      "note": "Note: {{note}}"
+    },
+    "sources": {
+      "online": "Online",
+      "offline": "Sent offline",
+      "native": "App",
+      "hr": "Recorded by HR"
+    },
+    "export": {
+      "button": "Export",
+      "title": "Export report",
+      "description": "{{view}}, {{period}}, with the current filters.",
+      "xlsx": "Excel (XLSX)",
+      "csv": "CSV",
+      "preparing": "Preparing the file…",
+      "done": "Report downloaded."
+    }
   }
 }

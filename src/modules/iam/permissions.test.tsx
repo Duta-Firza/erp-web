@@ -44,6 +44,7 @@ describe('role-aware navigation', () => {
       'attendance',
       'requests',
       'approvals',
+      'directory',
       'people',
       'companyProfile',
       'companySettings',
@@ -71,10 +72,13 @@ describe('role-aware navigation', () => {
 
   it('hides Approvals and the company settings from a member without roles', () => {
     const member = meFixtures.member
+    // The directory and "Tim saya" (PPL-03) are in the sidebar; on phones, in More.
     expect(idsOf(companyNavItems(member, member.companies[0]))).toEqual([
       'home',
       'attendance',
       'requests',
+      'directory',
+      'team',
       'more',
     ])
   })
@@ -87,6 +91,7 @@ describe('role-aware navigation', () => {
       'attendance',
       'requests',
       'approvals',
+      'directory',
       'people',
       'companyProfile',
       'companySettings',

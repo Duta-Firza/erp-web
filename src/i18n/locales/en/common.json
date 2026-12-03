@@ -21,6 +21,8 @@
       "attendance": "Attendance",
       "requests": "Requests",
       "approvals": "Approvals",
+      "directory": "Directory",
+      "team": "My team",
       "more": "More",
       "groupArea": "Group admin",
       "groupSettings": "Settings",
@@ -96,7 +98,9 @@
       "positionsDescription": "Job titles and seniority levels",
       "peopleDescription": "Employment records in this company",
       "myEmployment": "My employment",
-      "myEmploymentDescription": "Your employee number, positions and placement"
+      "myEmploymentDescription": "Your employee number, positions and placement",
+      "directoryDescription": "Find colleagues and see their profiles",
+      "teamDescription": "The people who report to you"
     }
   },
   "states": {

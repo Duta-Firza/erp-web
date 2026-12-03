@@ -7,6 +7,7 @@ import {
   BuildingIcon,
   ClipboardListIcon,
   ClockIcon,
+  ContactIcon,
   FolderTreeIcon,
   HistoryIcon,
   HouseIcon,
@@ -14,6 +15,7 @@ import {
   ListChecksIcon,
   MapPinIcon,
   MenuIcon,
+  NetworkIcon,
   SettingsIcon,
   ShieldCheckIcon,
   SlidersHorizontalIcon,
@@ -31,6 +33,8 @@ export type NavItemId =
   | 'requests'
   | 'approvals'
   | 'people'
+  | 'directory'
+  | 'team'
   | 'companyProfile'
   | 'companySettings'
   | 'workLocations'
@@ -54,6 +58,8 @@ type CompanyPath =
   | '/$company/requests'
   | '/$company/approvals'
   | '/$company/people'
+  | '/$company/directory'
+  | '/$company/team'
   | '/$company/more'
   | '/$company/settings/company'
   | '/$company/settings/general'
@@ -104,7 +110,13 @@ interface GroupNavDefinition extends NavItemBase {
  * company or a group role (IAM-05). The manager tree (PPL-01) and approvals (Phase 3) refine it.
  */
 function approvesSomething(me: MeResponse, company: MeCompany): boolean {
-  return me.groupRoles.length > 0 || company.roles.length > 0
+  // The implicit `employee` role (an active employment) approves nothing by itself.
+  return me.groupRoles.length > 0 || company.roles.some((role) => role !== 'employee')
+}
+
+/** "Tim saya" (PPL-03) is for members with an active employment (the implicit `employee` role). */
+export function isEmployed(_me: MeResponse, company: MeCompany): boolean {
+  return company.roles.includes('employee')
 }
 
 /** The app's navigation inside a company (`/$company/...`), in display order. */
@@ -118,6 +130,23 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     icon: ListChecksIcon,
     group: 'main',
     visible: approvesSomething,
+  },
+  {
+    id: 'directory',
+    to: '/$company/directory',
+    icon: ContactIcon,
+    group: 'main',
+    permission: 'people.directory.read',
+    desktopOnly: true,
+  },
+  {
+    id: 'team',
+    to: '/$company/team',
+    icon: NetworkIcon,
+    group: 'main',
+    permission: 'people.directory.read',
+    visible: isEmployed,
+    desktopOnly: true,
   },
   {
     id: 'people',

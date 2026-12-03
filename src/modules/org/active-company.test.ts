@@ -1,7 +1,8 @@
+import type { Query } from '@tanstack/react-query'
 import { describe, expect, it } from 'vitest'
 import type { MeResponse } from '@/api/generated/model'
 import { ids, meFixtures } from '@/test/fixtures'
-import { findCompany, isCompanyCode, resolveHome } from './active-company'
+import { findCompany, isCompanyCode, isTenantScopedQuery, resolveHome } from './active-company'
 
 const oneCompany: MeResponse = {
   ...meFixtures.companyAdmin,
@@ -56,5 +57,21 @@ describe('resolveHome', () => {
     const noCompanies = { ...meFixtures.superAdmin, companies: [] }
     expect(resolveHome(noCompanies, undefined, true)).toEqual({ kind: 'group' })
     expect(resolveHome(meFixtures.employee, undefined, false)).toEqual({ kind: 'empty' })
+  })
+})
+
+describe('isTenantScopedQuery', () => {
+  const query = (key: string) => ({ queryKey: [key] }) as unknown as Query
+
+  it('covers the company data and the per-company /me endpoints, not the user or the group', () => {
+    expect(isTenantScopedQuery(query('/api/v1/employees'))).toBe(true)
+    expect(isTenantScopedQuery(query('/api/v1/directory'))).toBe(true)
+    expect(isTenantScopedQuery(query('/api/v1/me/team'))).toBe(true)
+    expect(isTenantScopedQuery(query('/api/v1/me/employment'))).toBe(true)
+    expect(isTenantScopedQuery(query('/api/v1/me'))).toBe(false)
+    expect(isTenantScopedQuery(query('/api/v1/me/companies'))).toBe(false)
+    expect(isTenantScopedQuery(query('/api/v1/me/sessions'))).toBe(false)
+    expect(isTenantScopedQuery(query('/api/v1/group/users'))).toBe(false)
+    expect(isTenantScopedQuery(query('/api/v1/branding'))).toBe(false)
   })
 })

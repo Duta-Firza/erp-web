@@ -10,7 +10,7 @@ import type {
   MeResponse,
 } from '../../api/generated/model'
 import { departmentIds } from './departments'
-import { ids } from './index'
+import { employeePermissions, ids } from './index'
 import { positionIds } from './positions'
 import { workLocationIds } from './work-locations'
 
@@ -50,8 +50,8 @@ export const dewiAccount: MeResponse = {
       brandColor: '#155dfc',
       logoUrl: null,
       status: 'active',
-      roles: [],
-      permissions: [],
+      roles: ['employee'],
+      permissions: employeePermissions,
     },
   ],
 }

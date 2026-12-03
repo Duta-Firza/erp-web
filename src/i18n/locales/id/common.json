@@ -21,6 +21,8 @@
       "attendance": "Absensi",
       "requests": "Pengajuan",
       "approvals": "Persetujuan",
+      "directory": "Direktori",
+      "team": "Tim saya",
       "more": "Lainnya",
       "groupArea": "Kelola grup",
       "groupSettings": "Pengaturan",
@@ -96,7 +98,9 @@
       "positionsDescription": "Nama jabatan dan level senioritas",
       "peopleDescription": "Data kepegawaian di perusahaan ini",
       "myEmployment": "Data kepegawaian saya",
-      "myEmploymentDescription": "Nomor pegawai, jabatan, dan penempatan Anda"
+      "myEmploymentDescription": "Nomor pegawai, jabatan, dan penempatan Anda",
+      "directoryDescription": "Cari rekan kerja dan lihat profilnya",
+      "teamDescription": "Orang yang melapor kepada Anda"
     }
   },
   "states": {

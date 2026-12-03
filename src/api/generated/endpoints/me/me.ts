@@ -25,6 +25,7 @@ import type {
 import type {
   ChangePasswordRequest,
   Employee,
+  GetMyTeamParams,
   MeResponse,
   MeUser,
   MyCompanyList,
@@ -32,6 +33,7 @@ import type {
   Problem,
   RevokedSessions,
   SetDefaultCompanyRequest,
+  TeamList,
   UpdateMeRequest
 } from '../../model';
 
@@ -905,3 +907,123 @@ export const useRevokeMySession = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRevokeMySessionMutationOptions(options), queryClient);
     }
+    export const getGetMyTeamUrl = (params?: GetMyTeamParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/me/team?${stringifiedParams}` : `/api/v1/me/team`
+}
+
+/**
+ * The caller’s active reports in the active company: direct ones, or with include=all also the indirect ones (up to 10 levels). Empty without an employment or reports.
+ * @summary My team
+ */
+export const getMyTeam = async (params?: GetMyTeamParams, options?: Parameters<typeof apiFetch>[1]): Promise<TeamList> => {
+
+  return apiFetch<TeamList>(getGetMyTeamUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyTeamQueryKey = (params?: GetMyTeamParams,) => {
+    return [
+    `/api/v1/me/team`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetMyTeamQueryOptions = <TData = Awaited<ReturnType<typeof getMyTeam>>, TError = ErrorType<Problem>>(params?: GetMyTeamParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyTeam>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyTeamQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyTeam>>> = ({ signal }) => getMyTeam(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyTeam>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyTeamQueryResult = NonNullable<Awaited<ReturnType<typeof getMyTeam>>>
+export type GetMyTeamQueryError = ErrorType<Problem>
+
+
+/**
+ * The caller’s active reports in the active company: direct ones, or with include=all also the indirect ones (up to 10 levels). Empty without an employment or reports.
+ * @summary My team
+ */
+export function useGetMyTeam<TData = Awaited<ReturnType<typeof getMyTeam>>, TError = ErrorType<Problem>>(
+ params: undefined |  GetMyTeamParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyTeam>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyTeam>>,
+          TError,
+          Awaited<ReturnType<typeof getMyTeam>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The caller’s active reports in the active company: direct ones, or with include=all also the indirect ones (up to 10 levels). Empty without an employment or reports.
+ * @summary My team
+ */
+export function useGetMyTeam<TData = Awaited<ReturnType<typeof getMyTeam>>, TError = ErrorType<Problem>>(
+ params?: GetMyTeamParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyTeam>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyTeam>>,
+          TError,
+          Awaited<ReturnType<typeof getMyTeam>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The caller’s active reports in the active company: direct ones, or with include=all also the indirect ones (up to 10 levels). Empty without an employment or reports.
+ * @summary My team
+ */
+export function useGetMyTeam<TData = Awaited<ReturnType<typeof getMyTeam>>, TError = ErrorType<Problem>>(
+ params?: GetMyTeamParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyTeam>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The caller’s active reports in the active company: direct ones, or with include=all also the indirect ones (up to 10 levels). Empty without an employment or reports.
+ * @summary My team
+ */
+export function useGetMyTeam<TData = Awaited<ReturnType<typeof getMyTeam>>, TError = ErrorType<Problem>>(
+ params?: GetMyTeamParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyTeam>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyTeamQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

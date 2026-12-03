@@ -22,6 +22,7 @@ import { Route as AppCompanyIndexRouteImport } from './routes/_app/$company/inde
 import { Route as AppCompanyApprovalsRouteImport } from './routes/_app/$company/approvals'
 import { Route as AppCompanyAttendanceRouteImport } from './routes/_app/$company/attendance'
 import { Route as AppCompanyRequestsRouteImport } from './routes/_app/$company/requests'
+import { Route as AppCompanyTeamRouteImport } from './routes/_app/$company/team'
 import { Route as AppAccountIndexRouteImport } from './routes/_app/account/index'
 import { Route as AppAccountCompaniesRouteImport } from './routes/_app/account/companies'
 import { Route as AppAccountPasswordRouteImport } from './routes/_app/account/password'
@@ -31,6 +32,8 @@ import { Route as AppGroupIndexRouteImport } from './routes/_app/group/index'
 import { Route as AppGroupAdminsRouteImport } from './routes/_app/group/admins'
 import { Route as AppGroupAuditRouteImport } from './routes/_app/group/audit'
 import { Route as AppGroupSettingsRouteImport } from './routes/_app/group/settings'
+import { Route as AppCompanyDirectoryIndexRouteImport } from './routes/_app/$company/directory/index'
+import { Route as AppCompanyDirectoryEmployeeIdRouteImport } from './routes/_app/$company/directory/$employeeId'
 import { Route as AppCompanyMoreIndexRouteImport } from './routes/_app/$company/more/index'
 import { Route as AppCompanyMoreEmploymentRouteImport } from './routes/_app/$company/more/employment'
 import { Route as AppCompanyPeopleIndexRouteImport } from './routes/_app/$company/people/index'
@@ -113,6 +116,11 @@ const AppCompanyRequestsRoute = AppCompanyRequestsRouteImport.update({
   path: '/requests',
   getParentRoute: () => AppCompanyRouteRoute,
 } as any)
+const AppCompanyTeamRoute = AppCompanyTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AppCompanyRouteRoute,
+} as any)
 const AppAccountIndexRoute = AppAccountIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -158,6 +166,18 @@ const AppGroupSettingsRoute = AppGroupSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AppGroupRouteRoute,
 } as any)
+const AppCompanyDirectoryIndexRoute =
+  AppCompanyDirectoryIndexRouteImport.update({
+    id: '/directory/',
+    path: '/directory/',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
+const AppCompanyDirectoryEmployeeIdRoute =
+  AppCompanyDirectoryEmployeeIdRouteImport.update({
+    id: '/directory/$employeeId',
+    path: '/directory/$employeeId',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
 const AppCompanyMoreIndexRoute = AppCompanyMoreIndexRouteImport.update({
   id: '/more/',
   path: '/more/',
@@ -266,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/$company/approvals': typeof AppCompanyApprovalsRoute
   '/$company/attendance': typeof AppCompanyAttendanceRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
+  '/$company/team': typeof AppCompanyTeamRoute
   '/account/companies': typeof AppAccountCompaniesRoute
   '/account/password': typeof AppAccountPasswordRoute
   '/account/sessions': typeof AppAccountSessionsRoute
@@ -276,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/$company/': typeof AppCompanyIndexRoute
   '/account/': typeof AppAccountIndexRoute
   '/group/': typeof AppGroupIndexRoute
+  '/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
   '/$company/people/new': typeof AppCompanyPeopleNewRoute
   '/$company/settings/access': typeof AppCompanySettingsAccessRoute
@@ -287,6 +309,7 @@ export interface FileRoutesByFullPath {
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/group/users/$userId': typeof AppGroupUsersUserIdRoute
+  '/$company/directory/': typeof AppCompanyDirectoryIndexRoute
   '/$company/more/': typeof AppCompanyMoreIndexRoute
   '/$company/people/': typeof AppCompanyPeopleIndexRoute
   '/group/companies/': typeof AppGroupCompaniesIndexRoute
@@ -303,6 +326,7 @@ export interface FileRoutesByTo {
   '/$company/approvals': typeof AppCompanyApprovalsRoute
   '/$company/attendance': typeof AppCompanyAttendanceRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
+  '/$company/team': typeof AppCompanyTeamRoute
   '/account/companies': typeof AppAccountCompaniesRoute
   '/account/password': typeof AppAccountPasswordRoute
   '/account/sessions': typeof AppAccountSessionsRoute
@@ -313,6 +337,7 @@ export interface FileRoutesByTo {
   '/$company': typeof AppCompanyIndexRoute
   '/account': typeof AppAccountIndexRoute
   '/group': typeof AppGroupIndexRoute
+  '/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
   '/$company/people/new': typeof AppCompanyPeopleNewRoute
   '/$company/settings/access': typeof AppCompanySettingsAccessRoute
@@ -324,6 +349,7 @@ export interface FileRoutesByTo {
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/group/users/$userId': typeof AppGroupUsersUserIdRoute
+  '/$company/directory': typeof AppCompanyDirectoryIndexRoute
   '/$company/more': typeof AppCompanyMoreIndexRoute
   '/$company/people': typeof AppCompanyPeopleIndexRoute
   '/group/companies': typeof AppGroupCompaniesIndexRoute
@@ -345,6 +371,7 @@ export interface FileRoutesById {
   '/_app/$company/approvals': typeof AppCompanyApprovalsRoute
   '/_app/$company/attendance': typeof AppCompanyAttendanceRoute
   '/_app/$company/requests': typeof AppCompanyRequestsRoute
+  '/_app/$company/team': typeof AppCompanyTeamRoute
   '/_app/account/companies': typeof AppAccountCompaniesRoute
   '/_app/account/password': typeof AppAccountPasswordRoute
   '/_app/account/sessions': typeof AppAccountSessionsRoute
@@ -355,6 +382,7 @@ export interface FileRoutesById {
   '/_app/$company/': typeof AppCompanyIndexRoute
   '/_app/account/': typeof AppAccountIndexRoute
   '/_app/group/': typeof AppGroupIndexRoute
+  '/_app/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/_app/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
   '/_app/$company/people/new': typeof AppCompanyPeopleNewRoute
   '/_app/$company/settings/access': typeof AppCompanySettingsAccessRoute
@@ -366,6 +394,7 @@ export interface FileRoutesById {
   '/_app/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/_app/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/_app/group/users/$userId': typeof AppGroupUsersUserIdRoute
+  '/_app/$company/directory/': typeof AppCompanyDirectoryIndexRoute
   '/_app/$company/more/': typeof AppCompanyMoreIndexRoute
   '/_app/$company/people/': typeof AppCompanyPeopleIndexRoute
   '/_app/group/companies/': typeof AppGroupCompaniesIndexRoute
@@ -387,6 +416,7 @@ export interface FileRouteTypes {
     | '/$company/approvals'
     | '/$company/attendance'
     | '/$company/requests'
+    | '/$company/team'
     | '/account/companies'
     | '/account/password'
     | '/account/sessions'
@@ -397,6 +427,7 @@ export interface FileRouteTypes {
     | '/$company/'
     | '/account/'
     | '/group/'
+    | '/$company/directory/$employeeId'
     | '/$company/more/employment'
     | '/$company/people/new'
     | '/$company/settings/access'
@@ -408,6 +439,7 @@ export interface FileRouteTypes {
     | '/$company/settings/positions'
     | '/group/companies/$companyId'
     | '/group/users/$userId'
+    | '/$company/directory/'
     | '/$company/more/'
     | '/$company/people/'
     | '/group/companies/'
@@ -424,6 +456,7 @@ export interface FileRouteTypes {
     | '/$company/approvals'
     | '/$company/attendance'
     | '/$company/requests'
+    | '/$company/team'
     | '/account/companies'
     | '/account/password'
     | '/account/sessions'
@@ -434,6 +467,7 @@ export interface FileRouteTypes {
     | '/$company'
     | '/account'
     | '/group'
+    | '/$company/directory/$employeeId'
     | '/$company/more/employment'
     | '/$company/people/new'
     | '/$company/settings/access'
@@ -445,6 +479,7 @@ export interface FileRouteTypes {
     | '/$company/settings/positions'
     | '/group/companies/$companyId'
     | '/group/users/$userId'
+    | '/$company/directory'
     | '/$company/more'
     | '/$company/people'
     | '/group/companies'
@@ -465,6 +500,7 @@ export interface FileRouteTypes {
     | '/_app/$company/approvals'
     | '/_app/$company/attendance'
     | '/_app/$company/requests'
+    | '/_app/$company/team'
     | '/_app/account/companies'
     | '/_app/account/password'
     | '/_app/account/sessions'
@@ -475,6 +511,7 @@ export interface FileRouteTypes {
     | '/_app/$company/'
     | '/_app/account/'
     | '/_app/group/'
+    | '/_app/$company/directory/$employeeId'
     | '/_app/$company/more/employment'
     | '/_app/$company/people/new'
     | '/_app/$company/settings/access'
@@ -486,6 +523,7 @@ export interface FileRouteTypes {
     | '/_app/$company/settings/positions'
     | '/_app/group/companies/$companyId'
     | '/_app/group/users/$userId'
+    | '/_app/$company/directory/'
     | '/_app/$company/more/'
     | '/_app/$company/people/'
     | '/_app/group/companies/'
@@ -595,6 +633,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanyRequestsRouteImport
       parentRoute: typeof AppCompanyRouteRoute
     }
+    '/_app/$company/team': {
+      id: '/_app/$company/team'
+      path: '/team'
+      fullPath: '/$company/team'
+      preLoaderRoute: typeof AppCompanyTeamRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
     '/_app/account/': {
       id: '/_app/account/'
       path: '/'
@@ -657,6 +702,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/group/settings'
       preLoaderRoute: typeof AppGroupSettingsRouteImport
       parentRoute: typeof AppGroupRouteRoute
+    }
+    '/_app/$company/directory/': {
+      id: '/_app/$company/directory/'
+      path: '/directory'
+      fullPath: '/$company/directory/'
+      preLoaderRoute: typeof AppCompanyDirectoryIndexRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
+    '/_app/$company/directory/$employeeId': {
+      id: '/_app/$company/directory/$employeeId'
+      path: '/directory/$employeeId'
+      fullPath: '/$company/directory/$employeeId'
+      preLoaderRoute: typeof AppCompanyDirectoryEmployeeIdRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
     }
     '/_app/$company/more/': {
       id: '/_app/$company/more/'
@@ -784,7 +843,9 @@ interface AppCompanyRouteRouteChildren {
   AppCompanyApprovalsRoute: typeof AppCompanyApprovalsRoute
   AppCompanyAttendanceRoute: typeof AppCompanyAttendanceRoute
   AppCompanyRequestsRoute: typeof AppCompanyRequestsRoute
+  AppCompanyTeamRoute: typeof AppCompanyTeamRoute
   AppCompanyIndexRoute: typeof AppCompanyIndexRoute
+  AppCompanyDirectoryEmployeeIdRoute: typeof AppCompanyDirectoryEmployeeIdRoute
   AppCompanyMoreEmploymentRoute: typeof AppCompanyMoreEmploymentRoute
   AppCompanyPeopleNewRoute: typeof AppCompanyPeopleNewRoute
   AppCompanySettingsAccessRoute: typeof AppCompanySettingsAccessRoute
@@ -794,6 +855,7 @@ interface AppCompanyRouteRouteChildren {
   AppCompanySettingsGeneralRoute: typeof AppCompanySettingsGeneralRoute
   AppCompanySettingsLocationsRoute: typeof AppCompanySettingsLocationsRoute
   AppCompanySettingsPositionsRoute: typeof AppCompanySettingsPositionsRoute
+  AppCompanyDirectoryIndexRoute: typeof AppCompanyDirectoryIndexRoute
   AppCompanyMoreIndexRoute: typeof AppCompanyMoreIndexRoute
   AppCompanyPeopleIndexRoute: typeof AppCompanyPeopleIndexRoute
   AppCompanyPeopleEmployeeIdEditRoute: typeof AppCompanyPeopleEmployeeIdEditRoute
@@ -804,7 +866,9 @@ const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
   AppCompanyApprovalsRoute: AppCompanyApprovalsRoute,
   AppCompanyAttendanceRoute: AppCompanyAttendanceRoute,
   AppCompanyRequestsRoute: AppCompanyRequestsRoute,
+  AppCompanyTeamRoute: AppCompanyTeamRoute,
   AppCompanyIndexRoute: AppCompanyIndexRoute,
+  AppCompanyDirectoryEmployeeIdRoute: AppCompanyDirectoryEmployeeIdRoute,
   AppCompanyMoreEmploymentRoute: AppCompanyMoreEmploymentRoute,
   AppCompanyPeopleNewRoute: AppCompanyPeopleNewRoute,
   AppCompanySettingsAccessRoute: AppCompanySettingsAccessRoute,
@@ -814,6 +878,7 @@ const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
   AppCompanySettingsGeneralRoute: AppCompanySettingsGeneralRoute,
   AppCompanySettingsLocationsRoute: AppCompanySettingsLocationsRoute,
   AppCompanySettingsPositionsRoute: AppCompanySettingsPositionsRoute,
+  AppCompanyDirectoryIndexRoute: AppCompanyDirectoryIndexRoute,
   AppCompanyMoreIndexRoute: AppCompanyMoreIndexRoute,
   AppCompanyPeopleIndexRoute: AppCompanyPeopleIndexRoute,
   AppCompanyPeopleEmployeeIdEditRoute: AppCompanyPeopleEmployeeIdEditRoute,

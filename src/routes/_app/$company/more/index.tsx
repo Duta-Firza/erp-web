@@ -3,6 +3,7 @@ import {
   BriefcaseIcon,
   Building2Icon,
   BuildingIcon,
+  ContactIcon,
   FolderTreeIcon,
   HistoryIcon,
   IdCardIcon,
@@ -10,11 +11,13 @@ import {
   KeyRoundIcon,
   LayoutGridIcon,
   MapPinIcon,
+  NetworkIcon,
   SlidersHorizontalIcon,
   UsersIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { showcaseEnabled } from '@/app/dev/showcase'
+import { isEmployed } from '@/app/navigation'
 import { List, ListItem } from '@/components/list'
 import { PageHeader } from '@/components/page-header'
 import { AccountSection } from '@/modules/iam/account-section'
@@ -36,6 +39,7 @@ function MorePage() {
   const { company: code } = Route.useParams()
   const company = me?.companies.find((candidate) => candidate.code.toLowerCase() === code)
   const people = company && can(me, 'people.employee.read', company.id)
+  const directory = company && can(me, 'people.directory.read', company.id)
   const companyProfile = company && can(me, 'org.company.read', company.id)
   const companySettings = company && can(me, 'org.company_settings.read', company.id)
   const workLocations = company && can(me, 'org.work_location.read', company.id)
@@ -60,6 +64,24 @@ function MorePage() {
         <AccountSection />
         {company && (
           <List>
+            {directory && (
+              <ListItem
+                leading={<ContactIcon />}
+                title={t('nav.items.directory')}
+                description={t('pages.more.directoryDescription')}
+                to="/$company/directory"
+                params={{ company: code }}
+              />
+            )}
+            {directory && me && isEmployed(me, company) && (
+              <ListItem
+                leading={<NetworkIcon />}
+                title={t('nav.items.team')}
+                description={t('pages.more.teamDescription')}
+                to="/$company/team"
+                params={{ company: code }}
+              />
+            )}
             <ListItem
               leading={<IdCardIcon />}
               title={t('pages.more.myEmployment')}

@@ -25,11 +25,11 @@ export function BottomTabBar({ items: allItems }: { items: readonly NavItem[] })
               activeOptions={{ exact: item.exact }}
               className="group flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg text-xs font-medium text-muted-foreground transition-colors focus-visible:outline-offset-[-2px] data-[status=active]:text-primary"
             >
-              <span className="flex h-8 w-14 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-primary/10">
+              <span className="flex h-8 w-full max-w-14 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-primary/10">
                 <item.icon className="size-6" aria-hidden="true" />
               </span>
               <span className="max-w-full truncate px-0.5 tracking-tight">
-                {t(`nav.items.${item.id}`)}
+                {t(`nav.items.${item.tabLabel ?? item.id}`)}
               </span>
             </Link>
           </li>

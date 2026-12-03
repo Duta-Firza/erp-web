@@ -61,6 +61,7 @@ import { registerDepartments } from './mock-departments'
 import { registerDirectory } from './mock-directory'
 import { registerEmployees } from './mock-employees'
 import { type MockFile, type MockUpload, registerFiles, registerStorage } from './mock-files'
+import { defaultHolidays, registerHolidays } from './mock-holidays'
 import { type MockImport, registerImports } from './mock-imports'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
 import { registerPositions } from './mock-positions'
@@ -216,6 +217,8 @@ export class MockApi {
   importFiles = new Map<string, string>()
   /** Polls a running import answers "still running" before it moves on (0: at once). */
   importPolls = 1
+  /** Holidays (ATT-01): the group calendar, company holidays and exclusions by company ID. */
+  holidays = defaultHolidays()
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -297,6 +300,7 @@ export class MockApi {
     registerSessions(this)
     registerDirectory(this)
     registerImports(this)
+    registerHolidays(this)
   }
 
   /**

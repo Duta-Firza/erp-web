@@ -53,6 +53,7 @@ export const groupAreaPermissions = [
   'org.company.read',
   'iam.group_role_assignment.manage',
   'iam.user.read',
+  'attendance.national_holiday.manage',
   'platform.audit_log.read',
   'org.group_settings.read',
 ] as const satisfies readonly PermissionCode[]

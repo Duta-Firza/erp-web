@@ -12,7 +12,8 @@
       "states": "Keadaan sistem",
       "overlays": "Lembar dan dialog",
       "topBar": "Bilah atas",
-      "map": "Peta"
+      "map": "Peta",
+      "calendar": "Kalender"
     },
     "buttons": {
       "primary": "Ajukan Cuti",
@@ -84,6 +85,9 @@
     "skeleton": "Memuat contoh",
     "map": {
       "label": "Contoh peta lokasi"
+    },
+    "calendar": {
+      "year": "Tahun contoh"
     }
   }
 }

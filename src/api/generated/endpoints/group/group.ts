@@ -32,19 +32,25 @@ import type {
   CompanyAdminList,
   CompanyList,
   CreateCompanyRequest,
+  CreateGroupHolidaysRequest,
   CreateGroupRoleAssignmentRequest,
   GroupRoleAssignment,
   GroupRoleAssignmentList,
   GroupSettings,
   GroupUserDetail,
+  Holiday,
+  HolidayBatch,
+  HolidayList,
   ListCompaniesParams,
   ListCompanyAdminsParams,
   ListGroupAuditLogsParams,
+  ListGroupHolidaysParams,
   ListGroupRoleAssignmentsParams,
   ListGroupUsersParams,
   Problem,
   RevokedSessions,
   UpdateCompanyRequest,
+  UpdateGroupHolidayRequest,
   UpdateGroupSettingsRequest,
   UserList
 } from '../../model';
@@ -1093,6 +1099,419 @@ export const useUnarchiveCompany = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getUnarchiveCompanyMutationOptions(options), queryClient);
+    }
+    export const getListGroupHolidaysUrl = (params?: ListGroupHolidaysParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/group/holidays?${stringifiedParams}` : `/api/v1/group/holidays`
+}
+
+/**
+ * Sorted by date. Archived holidays only with includeArchived=true.
+ * @summary List the group holidays of a year
+ */
+export const listGroupHolidays = async (params?: ListGroupHolidaysParams, options?: Parameters<typeof apiFetch>[1]): Promise<HolidayList> => {
+
+  return apiFetch<HolidayList>(getListGroupHolidaysUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListGroupHolidaysQueryKey = (params?: ListGroupHolidaysParams,) => {
+    return [
+    `/api/v1/group/holidays`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListGroupHolidaysQueryOptions = <TData = Awaited<ReturnType<typeof listGroupHolidays>>, TError = ErrorType<Problem>>(params?: ListGroupHolidaysParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupHolidays>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListGroupHolidaysQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listGroupHolidays>>> = ({ signal }) => listGroupHolidays(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listGroupHolidays>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListGroupHolidaysQueryResult = NonNullable<Awaited<ReturnType<typeof listGroupHolidays>>>
+export type ListGroupHolidaysQueryError = ErrorType<Problem>
+
+
+/**
+ * Sorted by date. Archived holidays only with includeArchived=true.
+ * @summary List the group holidays of a year
+ */
+export function useListGroupHolidays<TData = Awaited<ReturnType<typeof listGroupHolidays>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListGroupHolidaysParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupHolidays>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listGroupHolidays>>,
+          TError,
+          Awaited<ReturnType<typeof listGroupHolidays>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Sorted by date. Archived holidays only with includeArchived=true.
+ * @summary List the group holidays of a year
+ */
+export function useListGroupHolidays<TData = Awaited<ReturnType<typeof listGroupHolidays>>, TError = ErrorType<Problem>>(
+ params?: ListGroupHolidaysParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupHolidays>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listGroupHolidays>>,
+          TError,
+          Awaited<ReturnType<typeof listGroupHolidays>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Sorted by date. Archived holidays only with includeArchived=true.
+ * @summary List the group holidays of a year
+ */
+export function useListGroupHolidays<TData = Awaited<ReturnType<typeof listGroupHolidays>>, TError = ErrorType<Problem>>(
+ params?: ListGroupHolidaysParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupHolidays>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Sorted by date. Archived holidays only with includeArchived=true.
+ * @summary List the group holidays of a year
+ */
+export function useListGroupHolidays<TData = Awaited<ReturnType<typeof listGroupHolidays>>, TError = ErrorType<Problem>>(
+ params?: ListGroupHolidaysParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGroupHolidays>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListGroupHolidaysQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getCreateGroupHolidaysUrl = () => {
+
+
+
+
+  return `/api/v1/group/holidays`
+}
+
+/**
+ * One row per date of the range, all or nothing. It appears in every company calendar.
+ * @summary Add a group holiday
+ */
+export const createGroupHolidays = async (createGroupHolidaysRequest: CreateGroupHolidaysRequest, options?: Parameters<typeof apiFetch>[1]): Promise<HolidayBatch> => {
+
+  return apiFetch<HolidayBatch>(getCreateGroupHolidaysUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createGroupHolidaysRequest)
+  }
+);}
+
+
+
+
+
+export const getCreateGroupHolidaysMutationKey = () => ['createGroupHolidays'] as const;
+
+export const getCreateGroupHolidaysMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createGroupHolidays>>, TError,CreateGroupHolidaysMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createGroupHolidays>>, TError,CreateGroupHolidaysMutationVariables, TContext> => {
+
+const mutationKey = getCreateGroupHolidaysMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createGroupHolidays>>, CreateGroupHolidaysMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createGroupHolidays(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateGroupHolidaysMutationResult = NonNullable<Awaited<ReturnType<typeof createGroupHolidays>>>
+    export type CreateGroupHolidaysMutationBody = CreateGroupHolidaysRequest
+    export type CreateGroupHolidaysMutationError = ErrorType<Problem>
+    export type CreateGroupHolidaysMutationVariables = {data: CreateGroupHolidaysRequest}
+
+    /**
+ * One row per date of the range, all or nothing. It appears in every company calendar.
+ * @summary Add a group holiday
+ */
+export const useCreateGroupHolidays = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createGroupHolidays>>, TError,CreateGroupHolidaysMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createGroupHolidays>>,
+        TError,
+        CreateGroupHolidaysMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateGroupHolidaysMutationOptions(options), queryClient);
+    }
+    export const getUpdateGroupHolidayUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/holidays/${id}`
+}
+
+/**
+ * @summary Change a group holiday
+ */
+export const updateGroupHoliday = async (id: string,
+    updateGroupHolidayRequest: UpdateGroupHolidayRequest, options?: Parameters<typeof apiFetch>[1]): Promise<Holiday> => {
+
+  return apiFetch<Holiday>(getUpdateGroupHolidayUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateGroupHolidayRequest)
+  }
+);}
+
+
+
+
+
+export const getUpdateGroupHolidayMutationKey = () => ['updateGroupHoliday'] as const;
+
+export const getUpdateGroupHolidayMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateGroupHoliday>>, TError,UpdateGroupHolidayMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateGroupHoliday>>, TError,UpdateGroupHolidayMutationVariables, TContext> => {
+
+const mutationKey = getUpdateGroupHolidayMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateGroupHoliday>>, UpdateGroupHolidayMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateGroupHoliday(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateGroupHolidayMutationResult = NonNullable<Awaited<ReturnType<typeof updateGroupHoliday>>>
+    export type UpdateGroupHolidayMutationBody = UpdateGroupHolidayRequest
+    export type UpdateGroupHolidayMutationError = ErrorType<Problem>
+    export type UpdateGroupHolidayMutationVariables = {id: string;data: UpdateGroupHolidayRequest}
+
+    /** @summary Change a group holiday */
+export const useUpdateGroupHoliday = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateGroupHoliday>>, TError,UpdateGroupHolidayMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateGroupHoliday>>,
+        TError,
+        UpdateGroupHolidayMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateGroupHolidayMutationOptions(options), queryClient);
+    }
+    export const getArchiveGroupHolidayUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/holidays/${id}/archive`
+}
+
+/**
+ * It disappears from every calendar and computation.
+ * @summary Archive a group holiday
+ */
+export const archiveGroupHoliday = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<Holiday> => {
+
+  return apiFetch<Holiday>(getArchiveGroupHolidayUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getArchiveGroupHolidayMutationKey = () => ['archiveGroupHoliday'] as const;
+
+export const getArchiveGroupHolidayMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof archiveGroupHoliday>>, TError,ArchiveGroupHolidayMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof archiveGroupHoliday>>, TError,ArchiveGroupHolidayMutationVariables, TContext> => {
+
+const mutationKey = getArchiveGroupHolidayMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof archiveGroupHoliday>>, ArchiveGroupHolidayMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  archiveGroupHoliday(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ArchiveGroupHolidayMutationResult = NonNullable<Awaited<ReturnType<typeof archiveGroupHoliday>>>
+
+    export type ArchiveGroupHolidayMutationError = ErrorType<Problem>
+    export type ArchiveGroupHolidayMutationVariables = {id: string}
+
+    /**
+ * It disappears from every calendar and computation.
+ * @summary Archive a group holiday
+ */
+export const useArchiveGroupHoliday = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof archiveGroupHoliday>>, TError,ArchiveGroupHolidayMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof archiveGroupHoliday>>,
+        TError,
+        ArchiveGroupHolidayMutationVariables,
+        TContext
+      > => {
+      return useMutation(getArchiveGroupHolidayMutationOptions(options), queryClient);
+    }
+    export const getRestoreGroupHolidayUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/holidays/${id}/restore`
+}
+
+/**
+ * @summary Restore an archived group holiday
+ */
+export const restoreGroupHoliday = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<Holiday> => {
+
+  return apiFetch<Holiday>(getRestoreGroupHolidayUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRestoreGroupHolidayMutationKey = () => ['restoreGroupHoliday'] as const;
+
+export const getRestoreGroupHolidayMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreGroupHoliday>>, TError,RestoreGroupHolidayMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof restoreGroupHoliday>>, TError,RestoreGroupHolidayMutationVariables, TContext> => {
+
+const mutationKey = getRestoreGroupHolidayMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof restoreGroupHoliday>>, RestoreGroupHolidayMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  restoreGroupHoliday(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RestoreGroupHolidayMutationResult = NonNullable<Awaited<ReturnType<typeof restoreGroupHoliday>>>
+
+    export type RestoreGroupHolidayMutationError = ErrorType<Problem>
+    export type RestoreGroupHolidayMutationVariables = {id: string}
+
+    /** @summary Restore an archived group holiday */
+export const useRestoreGroupHoliday = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreGroupHoliday>>, TError,RestoreGroupHolidayMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof restoreGroupHoliday>>,
+        TError,
+        RestoreGroupHolidayMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRestoreGroupHolidayMutationOptions(options), queryClient);
     }
     export const getListGroupRoleAssignmentsUrl = (params?: ListGroupRoleAssignmentsParams,) => {
   const normalizedParams = new URLSearchParams();

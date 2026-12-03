@@ -1,8 +1,13 @@
 import type {
   ChangePasswordRequest,
+  Employee,
   MeUser,
+  MyCompany,
+  MyCompanyList,
+  MyEmploymentSummary,
   PasswordResetConfirmRequest,
   PasswordResetRequest,
+  SetDefaultCompanyRequest,
   UpdateMeRequest,
 } from '../../src/api/generated/model'
 import { problem } from '../../src/test/fixtures'
@@ -111,6 +116,68 @@ function registerProfile(api: MockApi): void {
   })
 }
 
+function employmentSummary(employee: Employee): MyEmploymentSummary {
+  const primary =
+    employee.positions.find((held) => held.active && held.isPrimary) ?? employee.positions.at(-1)
+  return {
+    id: employee.id,
+    employeeNo: employee.employeeNo,
+    employmentType: employee.employmentType,
+    status: employee.status,
+    joinDate: employee.joinDate,
+    endDate: employee.endDate,
+    endReason: employee.endReason,
+    department: employee.department,
+    primaryPosition: primary?.position ?? null,
+  }
+}
+
+/**
+ * My companies (PPL-02): the companies of `/me`, each with the roles, the active employment and
+ * the ended ones; the default company, which `/me` carries too.
+ */
+function registerMyCompanies(api: MockApi): void {
+  api.on('GET', '/api/v1/me/companies', () => {
+    const me = api.me
+    if (!me) return problemResponse(401, 'UNAUTHENTICATED')
+    const data = [...me.companies]
+      .sort((a, b) => a.code.localeCompare(b.code))
+      .map((company): MyCompany => {
+        const mine = (api.employees.get(company.id) ?? []).filter(
+          (employee) => employee.person.id === me.user.id,
+        )
+        const active = mine.find((employee) => employee.status === 'active')
+        return {
+          company: {
+            id: company.id,
+            code: company.code,
+            displayName: company.displayName,
+            brandColor: company.brandColor,
+            logoUrl: company.logoUrl,
+          },
+          roles: active ? [...company.roles, 'employee'] : company.roles,
+          isDefault: me.defaultCompanyId === company.id,
+          employment: active ? employmentSummary(active) : null,
+          endedEmployments: mine
+            .filter((employee) => employee.status === 'ended')
+            .map(employmentSummary),
+        }
+      })
+    return { json: { data } satisfies MyCompanyList }
+  })
+  api.on('PUT', '/api/v1/me/default-company', ({ body }) => {
+    if (!api.me) return problemResponse(401, 'UNAUTHENTICATED')
+    const { companyId } = body as SetDefaultCompanyRequest
+    if (companyId && !api.me.companies.some((company) => company.id === companyId)) {
+      return fieldProblem('COMPANY_NOT_AVAILABLE', 'companyId')
+    }
+    // A copy: `me` may be a shared fixture.
+    api.me = { ...api.me, defaultCompanyId: companyId }
+    api.accounts[api.me.user.email] = api.me
+    return { status: 204 }
+  })
+}
+
 /**
  * Own account (IAM-02): password reset request and confirm (public), and password change. Reset
  * tokens are "emailed" to `api.outbox`; a reset or change updates `api.passwords`, which the mock
@@ -118,6 +185,7 @@ function registerProfile(api: MockApi): void {
  */
 export function registerAccount(api: MockApi): void {
   registerProfile(api)
+  registerMyCompanies(api)
   let sequence = 0
   api.on('POST', '/api/v1/auth/password-reset/request', ({ body }) => {
     const email = (body as PasswordResetRequest).email.trim().toLowerCase()

@@ -27,7 +27,7 @@
       "backToApp": "App",
       "groupAdmins": "Admins",
       "groupCompanies": "Companies",
-      "companyProfile": "My company",
+      "companyProfile": "Company profile",
       "companyAccess": "Access",
       "companyAudit": "Audit log",
       "groupAudit": "Audit",
@@ -43,11 +43,13 @@
     "sections": "Account sections",
     "items": {
       "profile": "Profile",
-      "password": "Password"
+      "password": "Password",
+      "companies": "My companies"
     },
     "descriptions": {
       "profile": "Photo, name, phone and language",
-      "password": "Change the password you sign in with"
+      "password": "Change the password you sign in with",
+      "companies": "Where you work, and your main company"
     }
   },
   "pages": {
@@ -245,7 +247,8 @@
     "UPLOAD_NOT_FOUND": "The upload has expired. Please upload again.",
     "UPLOAD_INCOMPLETE": "The upload did not finish. Please upload again.",
     "STORAGE_UNAVAILABLE": "File storage is not available right now. Please try again later.",
-    "COMPANY_REQUIRED": "The company for this file is missing."
+    "COMPANY_REQUIRED": "The company for this file is missing.",
+    "COMPANY_NOT_AVAILABLE": "You cannot open this company."
   },
   "notFound": {
     "title": "Page not found",

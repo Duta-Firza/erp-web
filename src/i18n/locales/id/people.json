@@ -243,5 +243,29 @@
       "saved": "Foto profil Anda telah diperbarui.",
       "removed": "Foto profil Anda telah dihapus."
     }
+  },
+  "myCompanies": {
+    "title": "Perusahaan saya",
+    "description": "Perusahaan yang dapat Anda buka. Perusahaan utama dibuka lebih dulu di perangkat yang belum pernah Anda pakai.",
+    "list": "Perusahaan Anda",
+    "empty": "Belum ada perusahaan",
+    "emptyDescription": "Anda belum terdaftar di perusahaan mana pun. Hubungi HR perusahaan Anda.",
+    "default": "Utama",
+    "actions": "Tindakan untuk {{company}}",
+    "makeDefault": "Jadikan perusahaan utama",
+    "clearDefault": "Hapus sebagai perusahaan utama",
+    "defaultSet": "{{company}} sekarang perusahaan utama Anda.",
+    "defaultCleared": "{{company}} bukan lagi perusahaan utama Anda.",
+    "open": "Buka",
+    "roles": "Peran",
+    "groupAccess": "Anda dapat membuka perusahaan ini sebagai admin grup.",
+    "employeeNo": "Nomor pegawai",
+    "position": "Jabatan",
+    "department": "Departemen",
+    "joinDate": "Bergabung",
+    "status": "Status",
+    "history_one": "Riwayat ({{count}})",
+    "history_other": "Riwayat ({{count}})",
+    "endedOn": "Berakhir {{date}}"
   }
 }

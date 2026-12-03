@@ -27,7 +27,9 @@ import type {
   Employee,
   MeResponse,
   MeUser,
+  MyCompanyList,
   Problem,
+  SetDefaultCompanyRequest,
   UpdateMeRequest
 } from '../../model';
 
@@ -261,6 +263,194 @@ export const useUpdateMe = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getUpdateMeMutationOptions(options), queryClient);
+    }
+    export const getListMyCompaniesUrl = () => {
+
+
+
+
+  return `/api/v1/me/companies`
+}
+
+/**
+ * The companies of `GET /me` (ordered by code), each with the roles held there, the active employment summary and the ended employments ("Riwayat"). Nothing about companies the user cannot open.
+ * @summary My companies
+ */
+export const listMyCompanies = async ( options?: Parameters<typeof apiFetch>[1]): Promise<MyCompanyList> => {
+
+  return apiFetch<MyCompanyList>(getListMyCompaniesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListMyCompaniesQueryKey = () => {
+    return [
+    `/api/v1/me/companies`
+    ] as const;
+    }
+
+
+export const getListMyCompaniesQueryOptions = <TData = Awaited<ReturnType<typeof listMyCompanies>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyCompanies>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMyCompaniesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMyCompanies>>> = ({ signal }) => listMyCompanies({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMyCompanies>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMyCompaniesQueryResult = NonNullable<Awaited<ReturnType<typeof listMyCompanies>>>
+export type ListMyCompaniesQueryError = ErrorType<Problem>
+
+
+/**
+ * The companies of `GET /me` (ordered by code), each with the roles held there, the active employment summary and the ended employments ("Riwayat"). Nothing about companies the user cannot open.
+ * @summary My companies
+ */
+export function useListMyCompanies<TData = Awaited<ReturnType<typeof listMyCompanies>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyCompanies>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyCompanies>>,
+          TError,
+          Awaited<ReturnType<typeof listMyCompanies>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The companies of `GET /me` (ordered by code), each with the roles held there, the active employment summary and the ended employments ("Riwayat"). Nothing about companies the user cannot open.
+ * @summary My companies
+ */
+export function useListMyCompanies<TData = Awaited<ReturnType<typeof listMyCompanies>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyCompanies>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyCompanies>>,
+          TError,
+          Awaited<ReturnType<typeof listMyCompanies>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The companies of `GET /me` (ordered by code), each with the roles held there, the active employment summary and the ended employments ("Riwayat"). Nothing about companies the user cannot open.
+ * @summary My companies
+ */
+export function useListMyCompanies<TData = Awaited<ReturnType<typeof listMyCompanies>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyCompanies>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The companies of `GET /me` (ordered by code), each with the roles held there, the active employment summary and the ended employments ("Riwayat"). Nothing about companies the user cannot open.
+ * @summary My companies
+ */
+export function useListMyCompanies<TData = Awaited<ReturnType<typeof listMyCompanies>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyCompanies>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListMyCompaniesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getSetMyDefaultCompanyUrl = () => {
+
+
+
+
+  return `/api/v1/me/default-company`
+}
+
+/**
+ * The company `/` opens on a device without a last-used company (PPL-02). Only a company of `GET /me` `companies`; null clears it.
+ * @summary Set my default company
+ */
+export const setMyDefaultCompany = async (setDefaultCompanyRequest: SetDefaultCompanyRequest, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+
+  return apiFetch<void>(getSetMyDefaultCompanyUrl(),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(setDefaultCompanyRequest)
+  }
+);}
+
+
+
+
+
+export const getSetMyDefaultCompanyMutationKey = () => ['setMyDefaultCompany'] as const;
+
+export const getSetMyDefaultCompanyMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setMyDefaultCompany>>, TError,SetMyDefaultCompanyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof setMyDefaultCompany>>, TError,SetMyDefaultCompanyMutationVariables, TContext> => {
+
+const mutationKey = getSetMyDefaultCompanyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof setMyDefaultCompany>>, SetMyDefaultCompanyMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  setMyDefaultCompany(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SetMyDefaultCompanyMutationResult = NonNullable<Awaited<ReturnType<typeof setMyDefaultCompany>>>
+    export type SetMyDefaultCompanyMutationBody = SetDefaultCompanyRequest
+    export type SetMyDefaultCompanyMutationError = ErrorType<Problem>
+    export type SetMyDefaultCompanyMutationVariables = {data: SetDefaultCompanyRequest}
+
+    /**
+ * The company `/` opens on a device without a last-used company (PPL-02). Only a company of `GET /me` `companies`; null clears it.
+ * @summary Set my default company
+ */
+export const useSetMyDefaultCompany = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setMyDefaultCompany>>, TError,SetMyDefaultCompanyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof setMyDefaultCompany>>,
+        TError,
+        SetMyDefaultCompanyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSetMyDefaultCompanyMutationOptions(options), queryClient);
     }
     export const getGetMyEmploymentUrl = () => {
 

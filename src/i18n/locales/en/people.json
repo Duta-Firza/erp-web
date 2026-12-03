@@ -243,5 +243,29 @@
       "saved": "Your profile photo has been updated.",
       "removed": "Your profile photo has been removed."
     }
+  },
+  "myCompanies": {
+    "title": "My companies",
+    "description": "The companies you can open. Your main company opens first on a device you have not used before.",
+    "list": "Your companies",
+    "empty": "No companies yet",
+    "emptyDescription": "You are not registered with any company yet. Contact your company's HR.",
+    "default": "Main",
+    "actions": "Actions for {{company}}",
+    "makeDefault": "Make this my main company",
+    "clearDefault": "Remove as main company",
+    "defaultSet": "{{company}} is now your main company.",
+    "defaultCleared": "{{company}} is no longer your main company.",
+    "open": "Open",
+    "roles": "Roles",
+    "groupAccess": "You can open this company as a group admin.",
+    "employeeNo": "Employee number",
+    "position": "Position",
+    "department": "Department",
+    "joinDate": "Joined",
+    "status": "Status",
+    "history_one": "History ({{count}})",
+    "history_other": "History ({{count}})",
+    "endedOn": "Ended {{date}}"
   }
 }

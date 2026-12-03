@@ -76,9 +76,9 @@ export type HomeTarget =
   | { kind: 'empty' }
 
 /**
- * Where `/` leads (ORG-03): the company last used on this device if the user can still open it,
- * the only company, the picker when there are several, the group area for a super admin without
- * companies, otherwise the "no company yet" state.
+ * Where `/` leads (ORG-03, PPL-02): the company last used on this device if the user can still open
+ * it, then the user's default company, then the only company, the picker when there are several,
+ * the group area for a super admin without companies, otherwise the "no company yet" state.
  */
 export function resolveHome(
   me: MeResponse,
@@ -88,6 +88,9 @@ export function resolveHome(
   const openable = me.companies
   const last = lastCode ? findCompany(me, lastCode) : undefined
   if (last) return { kind: 'company', code: last.code.toLowerCase() }
+  // The API clears a default the user can no longer open, but the check costs nothing.
+  const preferred = openable.find((company) => company.id === me.defaultCompanyId)
+  if (preferred) return { kind: 'company', code: preferred.code.toLowerCase() }
   const [only] = openable
   if (openable.length === 1 && only) return { kind: 'company', code: only.code.toLowerCase() }
   if (openable.length > 1) return { kind: 'picker' }

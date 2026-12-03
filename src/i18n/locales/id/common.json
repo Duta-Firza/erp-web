@@ -27,7 +27,7 @@
       "backToApp": "Aplikasi",
       "groupAdmins": "Admin",
       "groupCompanies": "Perusahaan",
-      "companyProfile": "Perusahaan saya",
+      "companyProfile": "Profil perusahaan",
       "companyAccess": "Akses",
       "companyAudit": "Log audit",
       "groupAudit": "Audit",
@@ -43,11 +43,13 @@
     "sections": "Bagian akun",
     "items": {
       "profile": "Profil",
-      "password": "Kata sandi"
+      "password": "Kata sandi",
+      "companies": "Perusahaan saya"
     },
     "descriptions": {
       "profile": "Foto, nama, telepon, dan bahasa",
-      "password": "Ganti kata sandi untuk masuk"
+      "password": "Ganti kata sandi untuk masuk",
+      "companies": "Tempat Anda bekerja dan perusahaan utama"
     }
   },
   "pages": {
@@ -245,7 +247,8 @@
     "UPLOAD_NOT_FOUND": "Unggahan sudah kedaluwarsa. Silakan unggah ulang.",
     "UPLOAD_INCOMPLETE": "Unggahan belum selesai. Silakan unggah ulang.",
     "STORAGE_UNAVAILABLE": "Penyimpanan berkas sedang tidak tersedia. Silakan coba lagi nanti.",
-    "COMPANY_REQUIRED": "Perusahaan untuk berkas ini belum ditentukan."
+    "COMPANY_REQUIRED": "Perusahaan untuk berkas ini belum ditentukan.",
+    "COMPANY_NOT_AVAILABLE": "Anda tidak dapat membuka perusahaan ini."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

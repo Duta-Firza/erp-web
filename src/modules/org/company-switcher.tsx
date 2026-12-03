@@ -1,5 +1,5 @@
-import { useNavigate, useRouterState } from '@tanstack/react-router'
-import { CheckIcon, ChevronsUpDownIcon } from 'lucide-react'
+import { Link, useNavigate, useRouterState } from '@tanstack/react-router'
+import { Building2Icon, CheckIcon, ChevronsUpDownIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MeCompany } from '@/api/generated/model'
@@ -99,6 +99,23 @@ function CompanyOptions({ companies, activeId, onPick }: CompanyOptionsProps) {
   )
 }
 
+/** The way to "Perusahaan saya" (PPL-02) under the list: details and the default company. */
+function MyCompaniesLink({ onNavigate }: { onNavigate: () => void }) {
+  const { t } = useTranslation()
+  return (
+    <div className="mt-1 border-t pt-1">
+      <Link
+        to="/account/companies"
+        onClick={onNavigate}
+        className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-offset-[-2px] lg:min-h-10"
+      >
+        <Building2Icon className="size-4 shrink-0" aria-hidden="true" />
+        {t('accountArea.items.companies')}
+      </Link>
+    </div>
+  )
+}
+
 interface CompanySwitcherProps {
   company: MeCompany
   /** `topBar`: mobile top app bar (bottom sheet). `sidebar`: rail or sidebar header (popover). */
@@ -109,7 +126,7 @@ interface CompanySwitcherProps {
 
 /**
  * The company switcher (ORG-03): shows the active company and lists the companies the user can
- * open. Picking one opens the same page in that company, which changes the URL prefix and clears
+ * open, with a link to "Perusahaan saya" (PPL-02). Picking one opens the same page in that company, which changes the URL prefix and clears
  * the company's cached data (see active-company.ts).
  */
 export function CompanySwitcher({ company, variant, expanded = false }: CompanySwitcherProps) {
@@ -153,6 +170,7 @@ export function CompanySwitcher({ company, variant, expanded = false }: CompanyS
         }
       >
         <CompanyOptions companies={companies} activeId={company.id} onPick={pick} />
+        <MyCompaniesLink onNavigate={() => setOpen(false)} />
       </ResponsiveDialog>
     )
   }
@@ -194,6 +212,7 @@ export function CompanySwitcher({ company, variant, expanded = false }: CompanyS
           {t('switcher.title')}
         </p>
         <CompanyOptions companies={companies} activeId={company.id} onPick={pick} />
+        <MyCompaniesLink onNavigate={() => setOpen(false)} />
       </PopoverContent>
     </Popover>
   )

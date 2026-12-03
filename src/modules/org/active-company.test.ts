@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { MeResponse } from '@/api/generated/model'
-import { meFixtures } from '@/test/fixtures'
+import { ids, meFixtures } from '@/test/fixtures'
 import { findCompany, isCompanyCode, resolveHome } from './active-company'
 
 const oneCompany: MeResponse = {
@@ -30,6 +30,18 @@ describe('resolveHome', () => {
       code: 'df18',
     })
     expect(resolveHome(meFixtures.companyAdmin, 'dft', false)).toEqual({ kind: 'picker' })
+  })
+
+  it('then opens the default company (PPL-02)', () => {
+    const withDefault = { ...meFixtures.companyAdmin, defaultCompanyId: ids.df18 }
+    expect(resolveHome(withDefault, undefined, false)).toEqual({ kind: 'company', code: 'df18' })
+    // The last company used on this device still wins.
+    expect(resolveHome(withDefault, 'df', false)).toEqual({ kind: 'company', code: 'df' })
+    // A last company that can no longer be opened falls through to the default.
+    expect(resolveHome(withDefault, 'dft', false)).toEqual({ kind: 'company', code: 'df18' })
+    // A default the user cannot open is ignored.
+    const lost = { ...meFixtures.companyAdmin, defaultCompanyId: ids.dft }
+    expect(resolveHome(lost, undefined, false)).toEqual({ kind: 'picker' })
   })
 
   it('opens the only company', () => {

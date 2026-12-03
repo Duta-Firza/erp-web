@@ -39,6 +39,7 @@ export const dewiAccount: MeResponse = {
     phone: null,
     showPhoneInDirectory: false,
   },
+  defaultCompanyId: null,
   groupRoles: [],
   groupPermissions: [],
   companies: [

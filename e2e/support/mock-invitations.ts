@@ -230,6 +230,7 @@ export function registerInvitations(api: MockApi): void {
         phone: null,
         showPhoneInDirectory: false,
       },
+      defaultCompanyId: null,
       groupRoles: [],
       groupPermissions: [],
       companies: [],

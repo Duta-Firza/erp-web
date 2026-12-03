@@ -1,7 +1,10 @@
 import type {
   CreateLeaveType,
+  LeaveLedger,
   LeavePolicy,
   LeavePolicyPatch,
+  LeaveReconciliationLatest,
+  LeaveReconciliationStarted,
   LeaveSettings,
   LeaveType,
   LeaveTypeList,
@@ -11,10 +14,12 @@ import type {
 } from '../../src/api/generated/model'
 import { problem } from '../../src/test/fixtures'
 import {
+  annualLedgerFixture,
   archivedPilgrimage,
   leaveSettingsFixture,
   leaveTemplateFixtures,
   leaveTypeFixtures,
+  reconciliationFixture,
 } from '../../src/test/fixtures/leave'
 import { type MockApi, type MockResponse, problemResponse } from './api'
 
@@ -23,6 +28,10 @@ export interface MockLeaveState {
   types: LeaveType[]
   settings: LeaveSettings
   templates: LeaveTypeTemplateList
+  /** The latest reconciliation run (LEV-03). */
+  reconciliation: LeaveReconciliationLatest
+  /** Ledgers by `<employeeId>:<leaveTypeId>` (LEV-03); others are empty. */
+  ledgers: Map<string, LeaveLedger>
 }
 
 export function defaultLeaveState(): MockLeaveState {
@@ -30,6 +39,8 @@ export function defaultLeaveState(): MockLeaveState {
     types: [...leaveTypeFixtures(), archivedPilgrimage()],
     settings: leaveSettingsFixture(),
     templates: leaveTemplateFixtures(),
+    reconciliation: reconciliationFixture(),
+    ledgers: new Map(),
   }
 }
 
@@ -232,4 +243,59 @@ export function registerLeave(api: MockApi): void {
       return { json: state.settings }
     }),
   )
+  const ledgerOf = (companyId: string, employeeId: string, leaveTypeId: string): LeaveLedger =>
+    stateOf(companyId).ledgers.get(`${employeeId}:${leaveTypeId}`) ?? {
+      ...annualLedgerFixture(),
+      entries: leaveTypeId === leaveTypeFixtures()[0]?.id ? annualLedgerFixture().entries : [],
+    }
+  api.on('GET', '/api/v1/leave/reconciliation', (request) =>
+    api.requireTenant(request, 'leave.balance.read', (companyId) => ({
+      json: stateOf(companyId).reconciliation satisfies LeaveReconciliationLatest,
+    })),
+  )
+  api.on('POST', '/api/v1/leave/reconciliation/run', (request) =>
+    api.requireTenant(request, 'leave.balance.adjust', (companyId) => {
+      const state = stateOf(companyId)
+      const runId = `01938000-0000-7000-8000-${String(Date.now()).slice(-12)}`
+      const now = new Date().toISOString()
+      state.reconciliation = {
+        latest: {
+          id: runId,
+          trigger: 'manual',
+          status: 'completed',
+          startedAt: now,
+          finishedAt: now,
+          checkedCount: 36,
+          issueCount: 0,
+          errorCount: 0,
+          issues: [],
+        },
+      }
+      return { status: 202, json: { runId } satisfies LeaveReconciliationStarted }
+    }),
+  )
+  api.on('GET', '/api/v1/leave/employees/:id/ledger', (request) =>
+    api.requireTenant(request, 'leave.balance.read', (companyId) => ({
+      json: ledgerOf(
+        companyId,
+        request.params.id ?? '',
+        request.url.searchParams.get('leaveTypeId') ?? '',
+      ) satisfies LeaveLedger,
+    })),
+  )
+  api.on('GET', '/api/v1/me/leave/ledger', (request) => {
+    if (!api.me) return problemResponse(401, 'UNAUTHENTICATED')
+    const companyId = request.request.headers()['x-company-id'] ?? ''
+    const employee = (api.employees.get(companyId) ?? []).find(
+      (candidate) => candidate.person.id === api.me?.user.id,
+    )
+    if (!employee) return problemResponse(403, 'NOT_AN_EMPLOYEE')
+    return {
+      json: ledgerOf(
+        companyId,
+        employee.id,
+        request.url.searchParams.get('leaveTypeId') ?? '',
+      ) satisfies LeaveLedger,
+    }
+  })
 }

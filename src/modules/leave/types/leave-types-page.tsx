@@ -5,6 +5,7 @@ import {
   FilePlusIcon,
   LibraryIcon,
   PlusIcon,
+  ScaleIcon,
   SettingsIcon,
   ShieldAlertIcon,
   TreePalmIcon,
@@ -244,6 +245,24 @@ export function LeaveTypesPage() {
           </span>
           <ChevronRightIcon className="size-5 text-muted-foreground" aria-hidden="true" />
         </Link>
+        {company && can('leave.balance.read', company.id) && (
+          <Link
+            to="/$company/leave/manage/reconciliation"
+            params={{ company: code }}
+            className="-mt-3 flex items-center gap-3 rounded-xl border bg-card p-4 transition-colors hover:bg-accent focus-visible:outline-offset-[-2px]"
+          >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+              <ScaleIcon className="size-5" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-medium">{t('reconciliation.card')}</span>
+              <span className="block text-sm text-muted-foreground">
+                {t('reconciliation.cardDescription')}
+              </span>
+            </span>
+            <ChevronRightIcon className="size-5 text-muted-foreground" aria-hidden="true" />
+          </Link>
+        )}
         <div className="flex items-center justify-between gap-3">
           <Label htmlFor={archivedId}>{t('types.showArchived')}</Label>
           <div className="flex min-h-11 items-center lg:min-h-9">

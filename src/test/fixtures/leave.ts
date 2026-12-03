@@ -3,7 +3,9 @@
  * Relative imports only: the e2e project has no `@/` alias.
  */
 import type {
+  LeaveLedger,
   LeavePolicy,
+  LeaveReconciliationLatest,
   LeaveSettings,
   LeaveType,
   LeaveTypeTemplateList,
@@ -172,4 +174,86 @@ export function leaveTemplateFixtures(): LeaveTypeTemplateList {
       archivedTypeId: null,
     },
   ]
+}
+
+/** Dewi's annual leave in 2026: the grant, a carry-over, a leave and an adjustment. */
+export function annualLedgerFixture(): LeaveLedger {
+  return {
+    period: { start: '2026-01-01', end: '2026-12-31' },
+    entries: [
+      {
+        id: '01938000-0000-7000-8000-00000000e101',
+        entryType: 'carry_over',
+        days: 3,
+        effectiveDate: '2026-01-01',
+        expiresOn: '2026-06-30',
+        label: 'Sisa dari 2025',
+        reasonCode: null,
+        note: null,
+        leaveRequestId: null,
+        runningBalance: 3,
+      },
+      {
+        id: '01938000-0000-7000-8000-00000000e102',
+        entryType: 'grant',
+        days: 12,
+        effectiveDate: '2026-01-01',
+        expiresOn: null,
+        label: 'Hak cuti 2026',
+        reasonCode: null,
+        note: null,
+        leaveRequestId: null,
+        runningBalance: 15,
+      },
+      {
+        id: '01938000-0000-7000-8000-00000000e103',
+        entryType: 'usage',
+        days: -3,
+        effectiveDate: '2026-03-10',
+        expiresOn: null,
+        label: 'Cuti 10–12 Mar 2026',
+        reasonCode: 'approval',
+        note: null,
+        leaveRequestId: '01938000-0000-7000-8000-00000000b009',
+        runningBalance: 12,
+      },
+      {
+        id: '01938000-0000-7000-8000-00000000e104',
+        entryType: 'adjustment',
+        days: -3,
+        effectiveDate: '2026-07-01',
+        expiresOn: null,
+        label: 'Penyesuaian HR',
+        reasonCode: 'correction',
+        note: 'Koreksi cuti yang tercatat di sistem lama.',
+        leaveRequestId: null,
+        runningBalance: 9,
+      },
+    ],
+  }
+}
+
+export function reconciliationFixture(): LeaveReconciliationLatest {
+  return {
+    latest: {
+      id: '01938000-0000-7000-8000-00000000e201',
+      trigger: 'schedule',
+      status: 'completed',
+      startedAt: '2026-12-03T20:00:00Z',
+      finishedAt: '2026-12-03T20:00:05Z',
+      checkedCount: 36,
+      issueCount: 1,
+      errorCount: 0,
+      issues: [
+        {
+          code: 'BELOW_NEGATIVE_LIMIT',
+          severity: 'warning',
+          employeeId: '01938000-0000-7000-8000-0000000040a3',
+          leaveTypeId: leaveTypeIds.annual,
+          periodStart: '2026-01-01',
+          detail: 'Saldo −1 hari di bawah batas minus 0 hari.',
+        },
+      ],
+    },
+  }
 }

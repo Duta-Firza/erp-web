@@ -24,7 +24,12 @@ import type {
 
 import type {
   CreateLeaveType,
+  GetEmployeeLeaveLedgerParams,
+  GetMyLeaveLedgerParams,
+  LeaveLedger,
   LeavePolicyPatch,
+  LeaveReconciliationLatest,
+  LeaveReconciliationStarted,
   LeaveSettings,
   LeaveType,
   LeaveTypeList,
@@ -1064,3 +1069,439 @@ export const useRestoreLeaveType = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRestoreLeaveTypeMutationOptions(options), queryClient);
     }
+    export const getGetEmployeeLeaveLedgerUrl = (id: string,
+    params: GetEmployeeLeaveLedgerParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/leave/employees/${id}/ledger?${stringifiedParams}` : `/api/v1/leave/employees/${id}/ledger`
+}
+
+/**
+ * As `/me/leave/ledger`.
+ * @summary An employee’s leave ledger
+ */
+export const getEmployeeLeaveLedger = async (id: string,
+    params: GetEmployeeLeaveLedgerParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveLedger> => {
+
+  return apiFetch<LeaveLedger>(getGetEmployeeLeaveLedgerUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetEmployeeLeaveLedgerQueryKey = (id: string,
+    params?: GetEmployeeLeaveLedgerParams,) => {
+    return [
+    `/api/v1/leave/employees/${id}/ledger`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetEmployeeLeaveLedgerQueryOptions = <TData = Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError = ErrorType<Problem>>(id: string,
+    params: GetEmployeeLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetEmployeeLeaveLedgerQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>> = ({ signal }) => getEmployeeLeaveLedger(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetEmployeeLeaveLedgerQueryResult = NonNullable<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>>
+export type GetEmployeeLeaveLedgerQueryError = ErrorType<Problem>
+
+
+/**
+ * As `/me/leave/ledger`.
+ * @summary An employee’s leave ledger
+ */
+export function useGetEmployeeLeaveLedger<TData = Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: GetEmployeeLeaveLedgerParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEmployeeLeaveLedger>>,
+          TError,
+          Awaited<ReturnType<typeof getEmployeeLeaveLedger>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * As `/me/leave/ledger`.
+ * @summary An employee’s leave ledger
+ */
+export function useGetEmployeeLeaveLedger<TData = Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: GetEmployeeLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEmployeeLeaveLedger>>,
+          TError,
+          Awaited<ReturnType<typeof getEmployeeLeaveLedger>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * As `/me/leave/ledger`.
+ * @summary An employee’s leave ledger
+ */
+export function useGetEmployeeLeaveLedger<TData = Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: GetEmployeeLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * As `/me/leave/ledger`.
+ * @summary An employee’s leave ledger
+ */
+export function useGetEmployeeLeaveLedger<TData = Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: GetEmployeeLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetEmployeeLeaveLedgerQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetLeaveReconciliationUrl = () => {
+
+
+
+
+  return `/api/v1/leave/reconciliation`
+}
+
+/**
+ * With up to 500 issues.
+ * @summary The latest leave reconciliation
+ */
+export const getLeaveReconciliation = async ( options?: Parameters<typeof apiFetch>[1]): Promise<LeaveReconciliationLatest> => {
+
+  return apiFetch<LeaveReconciliationLatest>(getGetLeaveReconciliationUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLeaveReconciliationQueryKey = () => {
+    return [
+    `/api/v1/leave/reconciliation`
+    ] as const;
+    }
+
+
+export const getGetLeaveReconciliationQueryOptions = <TData = Awaited<ReturnType<typeof getLeaveReconciliation>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLeaveReconciliationQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeaveReconciliation>>> = ({ signal }) => getLeaveReconciliation({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetLeaveReconciliationQueryResult = NonNullable<Awaited<ReturnType<typeof getLeaveReconciliation>>>
+export type GetLeaveReconciliationQueryError = ErrorType<Problem>
+
+
+/**
+ * With up to 500 issues.
+ * @summary The latest leave reconciliation
+ */
+export function useGetLeaveReconciliation<TData = Awaited<ReturnType<typeof getLeaveReconciliation>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveReconciliation>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveReconciliation>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * With up to 500 issues.
+ * @summary The latest leave reconciliation
+ */
+export function useGetLeaveReconciliation<TData = Awaited<ReturnType<typeof getLeaveReconciliation>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLeaveReconciliation>>,
+          TError,
+          Awaited<ReturnType<typeof getLeaveReconciliation>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * With up to 500 issues.
+ * @summary The latest leave reconciliation
+ */
+export function useGetLeaveReconciliation<TData = Awaited<ReturnType<typeof getLeaveReconciliation>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * With up to 500 issues.
+ * @summary The latest leave reconciliation
+ */
+export function useGetLeaveReconciliation<TData = Awaited<ReturnType<typeof getLeaveReconciliation>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLeaveReconciliation>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetLeaveReconciliationQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getRunLeaveReconciliationUrl = () => {
+
+
+
+
+  return `/api/v1/leave/reconciliation/run`
+}
+
+/**
+ * "Jalankan sekarang".
+ * @summary Run the leave reconciliation now
+ */
+export const runLeaveReconciliation = async ( options?: Parameters<typeof apiFetch>[1]): Promise<LeaveReconciliationStarted> => {
+
+  return apiFetch<LeaveReconciliationStarted>(getRunLeaveReconciliationUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRunLeaveReconciliationMutationKey = () => ['runLeaveReconciliation'] as const;
+
+export const getRunLeaveReconciliationMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runLeaveReconciliation>>, TError,void, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof runLeaveReconciliation>>, TError,void, TContext> => {
+
+const mutationKey = getRunLeaveReconciliationMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof runLeaveReconciliation>>, void> = () => {
+
+
+          return  runLeaveReconciliation(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RunLeaveReconciliationMutationResult = NonNullable<Awaited<ReturnType<typeof runLeaveReconciliation>>>
+
+    export type RunLeaveReconciliationMutationError = ErrorType<Problem>
+
+
+    /**
+ * "Jalankan sekarang".
+ * @summary Run the leave reconciliation now
+ */
+export const useRunLeaveReconciliation = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runLeaveReconciliation>>, TError,void, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof runLeaveReconciliation>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getRunLeaveReconciliationMutationOptions(options), queryClient);
+    }
+    export const getGetMyLeaveLedgerUrl = (params: GetMyLeaveLedgerParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/me/leave/ledger?${stringifiedParams}` : `/api/v1/me/leave/ledger`
+}
+
+/**
+ * My rows of one type and leave year, with labels and a running balance.
+ * @summary My leave ledger
+ */
+export const getMyLeaveLedger = async (params: GetMyLeaveLedgerParams, options?: Parameters<typeof apiFetch>[1]): Promise<LeaveLedger> => {
+
+  return apiFetch<LeaveLedger>(getGetMyLeaveLedgerUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyLeaveLedgerQueryKey = (params?: GetMyLeaveLedgerParams,) => {
+    return [
+    `/api/v1/me/leave/ledger`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetMyLeaveLedgerQueryOptions = <TData = Awaited<ReturnType<typeof getMyLeaveLedger>>, TError = ErrorType<Problem>>(params: GetMyLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyLeaveLedgerQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyLeaveLedger>>> = ({ signal }) => getMyLeaveLedger(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyLeaveLedgerQueryResult = NonNullable<Awaited<ReturnType<typeof getMyLeaveLedger>>>
+export type GetMyLeaveLedgerQueryError = ErrorType<Problem>
+
+
+/**
+ * My rows of one type and leave year, with labels and a running balance.
+ * @summary My leave ledger
+ */
+export function useGetMyLeaveLedger<TData = Awaited<ReturnType<typeof getMyLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: GetMyLeaveLedgerParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyLeaveLedger>>,
+          TError,
+          Awaited<ReturnType<typeof getMyLeaveLedger>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My rows of one type and leave year, with labels and a running balance.
+ * @summary My leave ledger
+ */
+export function useGetMyLeaveLedger<TData = Awaited<ReturnType<typeof getMyLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: GetMyLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyLeaveLedger>>,
+          TError,
+          Awaited<ReturnType<typeof getMyLeaveLedger>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My rows of one type and leave year, with labels and a running balance.
+ * @summary My leave ledger
+ */
+export function useGetMyLeaveLedger<TData = Awaited<ReturnType<typeof getMyLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: GetMyLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My rows of one type and leave year, with labels and a running balance.
+ * @summary My leave ledger
+ */
+export function useGetMyLeaveLedger<TData = Awaited<ReturnType<typeof getMyLeaveLedger>>, TError = ErrorType<Problem>>(
+ params: GetMyLeaveLedgerParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyLeaveLedger>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyLeaveLedgerQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

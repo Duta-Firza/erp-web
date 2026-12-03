@@ -193,5 +193,44 @@
     "collective": "Cuti bersama tidak memotong cuti tahunan (UU 27/2026 Pasal 118 ayat 6).",
     "collectiveLink": "Atur di Hari libur",
     "saved": "Pengaturan cuti disimpan."
+  },
+  "ledger": {
+    "label": "Mutasi saldo",
+    "empty": "Belum ada mutasi pada tahun cuti ini.",
+    "balance": "Saldo {{days}}",
+    "columns": {
+      "date": "Tanggal",
+      "entry": "Keterangan",
+      "days": "Hari",
+      "balance": "Saldo"
+    }
+  },
+  "reconciliation": {
+    "title": "Rekonsiliasi saldo",
+    "description": "Pemeriksaan bahwa setiap saldo cocok dengan catatan mutasinya.",
+    "back": "Pengaturan cuti",
+    "run": "Jalankan sekarang",
+    "started": "Rekonsiliasi dijalankan. Hasilnya tampil di sini sebentar lagi.",
+    "never": "Rekonsiliasi belum pernah dijalankan.",
+    "running": "Sedang berjalan",
+    "failed": "Gagal",
+    "clean": "Semua saldo cocok",
+    "errors_one": "{{count}} kesalahan",
+    "errors_other": "{{count}} kesalahan",
+    "warnings_one": "{{count}} peringatan",
+    "warnings_other": "{{count}} peringatan",
+    "lastRun_one": "Terakhir {{date}} · {{count}} saldo diperiksa",
+    "lastRun_other": "Terakhir {{date}} · {{count}} saldo diperiksa",
+    "error": "Kesalahan",
+    "warning": "Peringatan",
+    "openEmployee": "Buka data pegawai",
+    "columns": {
+      "code": "Kode",
+      "type": "Jenis cuti",
+      "period": "Tahun cuti",
+      "detail": "Keterangan"
+    },
+    "card": "Rekonsiliasi saldo",
+    "cardDescription": "Periksa bahwa setiap saldo cocok dengan mutasinya."
   }
 }

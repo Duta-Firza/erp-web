@@ -74,3 +74,15 @@ test('the general settings save the expiry warning', async ({ page }) => {
   await expect(page.getByText('Pengaturan cuti disimpan.')).toBeVisible()
   await expectNoHorizontalOverflow(page)
 })
+
+test('HR runs the balance reconciliation', async ({ page, api }) => {
+  await page.goto('/df/settings/leave')
+  await page.getByRole('link', { name: /Rekonsiliasi saldo/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Rekonsiliasi saldo' })).toBeVisible()
+  await expect(page.getByText('Saldo −1 hari di bawah batas minus 0 hari.')).toBeVisible()
+  await expectNoHorizontalOverflow(page)
+  await page.getByRole('button', { name: 'Jalankan sekarang' }).click()
+  await expect(page.getByText(/Rekonsiliasi dijalankan/)).toBeVisible()
+  await expect(page.getByText('Semua saldo cocok')).toBeVisible()
+  expect(api.requestsTo('POST', '/api/v1/leave/reconciliation/run')).toHaveLength(1)
+})

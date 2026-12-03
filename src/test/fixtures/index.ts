@@ -66,6 +66,8 @@ export const companyAdminPermissions: PermissionCode[] = [
   'approvals.request.manage',
   'leave.type.read',
   'leave.type.manage',
+  'leave.balance.read',
+  'leave.balance.adjust',
 ]
 
 /** Permissions of the hr_admin system role (IAM-05). */
@@ -99,6 +101,8 @@ export const hrAdminPermissions: PermissionCode[] = [
   'approvals.request.manage',
   'leave.type.read',
   'leave.type.manage',
+  'leave.balance.read',
+  'leave.balance.adjust',
 ]
 
 /**

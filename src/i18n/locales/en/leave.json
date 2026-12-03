@@ -193,5 +193,44 @@
     "collective": "Collective leave does not reduce annual leave (UU 27/2026 Article 118(6)).",
     "collectiveLink": "Set it in Holidays",
     "saved": "Leave settings saved."
+  },
+  "ledger": {
+    "label": "Balance entries",
+    "empty": "No entries in this leave year yet.",
+    "balance": "Balance {{days}}",
+    "columns": {
+      "date": "Date",
+      "entry": "Entry",
+      "days": "Days",
+      "balance": "Balance"
+    }
+  },
+  "reconciliation": {
+    "title": "Balance reconciliation",
+    "description": "Checks that every balance matches its entries.",
+    "back": "Leave settings",
+    "run": "Run now",
+    "started": "Reconciliation started. The result shows here shortly.",
+    "never": "The reconciliation has never run.",
+    "running": "Running",
+    "failed": "Failed",
+    "clean": "Every balance matches",
+    "errors_one": "{{count}} error",
+    "errors_other": "{{count}} errors",
+    "warnings_one": "{{count}} warning",
+    "warnings_other": "{{count}} warnings",
+    "lastRun_one": "Last run {{date}} · {{count}} balance checked",
+    "lastRun_other": "Last run {{date}} · {{count}} balances checked",
+    "error": "Error",
+    "warning": "Warning",
+    "openEmployee": "Open the employee",
+    "columns": {
+      "code": "Code",
+      "type": "Leave type",
+      "period": "Leave year",
+      "detail": "Detail"
+    },
+    "card": "Balance reconciliation",
+    "cardDescription": "Check that every balance matches its entries."
   }
 }

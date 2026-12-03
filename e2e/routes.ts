@@ -215,6 +215,11 @@ export const appRoutes: readonly AppRoute[] = [
   },
   { name: 'leave-type-new', path: '/df/settings/leave/new', heading: 'Jenis cuti baru' },
   {
+    name: 'leave-reconciliation',
+    path: '/df/leave/manage/reconciliation',
+    heading: 'Rekonsiliasi saldo',
+  },
+  {
     name: 'leave-settings-general',
     path: '/df/settings/leave/general',
     heading: 'Pengaturan umum cuti',

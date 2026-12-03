@@ -30,3 +30,20 @@ export function useFormat() {
     dateTime: (iso: string, timeZone?: string) => formatDateTime(iso, language, timeZone),
   }
 }
+
+/**
+ * A period of calendar dates (`YYYY-MM-DD`), shortened where the parts repeat: "10–12 Des 2026",
+ * "28 Des 2026 – 2 Jan 2027", or one date ("3 Des 2026"). Formatted in UTC, so no timezone shifts a
+ * day.
+ */
+export function formatDayRange(from: string, to: string, language: string): string {
+  const format = new Intl.DateTimeFormat(formatLocale(language), {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+  const start = new Date(`${from}T00:00:00Z`)
+  if (to === from) return format.format(start)
+  return format.formatRange(start, new Date(`${to}T00:00:00Z`))
+}

@@ -101,6 +101,17 @@ export const appRoutes: readonly AppRoute[] = [
   },
   { name: 'requests', path: '/df/requests', heading: 'Pengajuan' },
   { name: 'approvals', path: '/df/approvals', heading: 'Persetujuan' },
+  {
+    name: 'approval-detail',
+    path: '/df/approvals/01938000-0000-7000-8000-00000000a001',
+    heading: 'Cuti tahunan',
+  },
+  {
+    name: 'approval-detail-approver',
+    path: '/df/approvals/01938000-0000-7000-8000-00000000a001',
+    heading: 'Cuti tahunan',
+    persona: 'siti@example.test',
+  },
   { name: 'more', path: '/df/more', heading: 'Lainnya' },
   { name: 'account', path: '/account', heading: 'Akun saya' },
   { name: 'change-password', path: '/account/password', heading: 'Ubah kata sandi' },
@@ -170,6 +181,12 @@ export const appRoutes: readonly AppRoute[] = [
     heading: 'Fleksibel Kantor',
   },
   { name: 'attendance-policy', path: '/df/settings/attendance', heading: 'Kebijakan absensi' },
+  { name: 'approval-flows', path: '/df/settings/approvals', heading: 'Alur persetujuan' },
+  {
+    name: 'approval-flow',
+    path: '/df/settings/approvals/attendance_correction',
+    heading: 'Alur Koreksi absensi',
+  },
   { name: 'departments', path: '/df/settings/departments', heading: 'Departemen' },
   {
     name: 'departments-archived',

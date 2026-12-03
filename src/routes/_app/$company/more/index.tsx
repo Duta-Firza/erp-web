@@ -7,6 +7,7 @@ import {
   CalendarDaysIcon,
   ContactIcon,
   FolderTreeIcon,
+  GitBranchIcon,
   HistoryIcon,
   IdCardIcon,
   InfoIcon,
@@ -55,6 +56,7 @@ function MorePage() {
   const holidays = admin('attendance.holiday.read', 'attendance.holiday.manage')
   const schedules = admin('attendance.schedule.read', 'attendance.schedule.manage')
   const attendancePolicy = admin('attendance.policy.read', 'attendance.policy.update')
+  const approvalFlows = admin('approvals.flow.read', 'approvals.flow.manage')
   const departments = admin('org.department.read', 'org.department.manage')
   const positions = admin('org.position.read', 'org.position.manage')
   const companyAccess = admin('iam.role_assignment.read', 'iam.role_assignment.manage')
@@ -67,6 +69,7 @@ function MorePage() {
     holidays ||
     schedules ||
     attendancePolicy ||
+    approvalFlows ||
     departments ||
     positions ||
     companyAccess ||
@@ -181,6 +184,15 @@ function MorePage() {
                   title={t('nav.items.attendancePolicy')}
                   description={t('pages.more.attendancePolicyDescription')}
                   to="/$company/settings/attendance"
+                  params={{ company: code }}
+                />
+              )}
+              {approvalFlows && (
+                <ListItem
+                  leading={<GitBranchIcon />}
+                  title={t('nav.items.approvalFlows')}
+                  description={t('pages.more.approvalFlowsDescription')}
+                  to="/$company/settings/approvals"
                   params={{ company: code }}
                 />
               )}

@@ -11,6 +11,7 @@ import {
   ClockIcon,
   ContactIcon,
   FolderTreeIcon,
+  GitBranchIcon,
   HistoryIcon,
   HouseIcon,
   KeyRoundIcon,
@@ -44,6 +45,7 @@ export type NavItemId =
   | 'holidays'
   | 'schedules'
   | 'attendancePolicy'
+  | 'approvalFlows'
   | 'departments'
   | 'positions'
   | 'companyAccess'
@@ -75,6 +77,7 @@ type CompanyPath =
   | '/$company/settings/holidays'
   | '/$company/settings/schedules'
   | '/$company/settings/attendance'
+  | '/$company/settings/approvals'
   | '/$company/settings/departments'
   | '/$company/settings/positions'
   | '/$company/settings/access'
@@ -239,6 +242,15 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     group: 'company',
     permission: 'attendance.policy.read',
     admin: { manage: 'attendance.policy.update' },
+    desktopOnly: true,
+  },
+  {
+    id: 'approvalFlows',
+    to: '/$company/settings/approvals',
+    icon: GitBranchIcon,
+    group: 'company',
+    permission: 'approvals.flow.read',
+    admin: { manage: 'approvals.flow.manage' },
     desktopOnly: true,
   },
   {

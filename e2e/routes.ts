@@ -12,6 +12,8 @@ export interface AppRoute {
   signedOut?: boolean
   /** Rendered without the app shell, so there is no primary navigation. */
   noShell?: boolean
+  /** Signed in as this mock account (email) instead of the Group Super Admin. */
+  persona?: string
 }
 
 export const appRoutes: readonly AppRoute[] = [
@@ -47,6 +49,8 @@ export const appRoutes: readonly AppRoute[] = [
   // The default persona (Group Super Admin) has several companies: `/` is the company picker.
   { name: 'company-picker', path: '/', heading: 'Pilih perusahaan' },
   { name: 'home', path: '/df', heading: 'Beranda' },
+  // An employee of DF sees the Today card with the clock button (ATT-04).
+  { name: 'home-employee', path: '/df', heading: 'Beranda', persona: 'dewi@example.test' },
   { name: 'attendance', path: '/df/attendance', heading: 'Absensi' },
   { name: 'requests', path: '/df/requests', heading: 'Pengajuan' },
   { name: 'approvals', path: '/df/approvals', heading: 'Persetujuan' },

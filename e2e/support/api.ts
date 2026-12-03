@@ -2,6 +2,7 @@ import type { BrowserContext, Request, Route } from '@playwright/test'
 import type {
   ArchiveCompanyRequest,
   AssignCompanyAdminRequest,
+  AttendanceEvent,
   AttendancePolicy,
   AuditLogEntry,
   AuditLogList,
@@ -14,6 +15,7 @@ import type {
   CompanyRoleAssignment,
   CompanyRoleAssignmentList,
   CompanySettings,
+  CreateAttendanceEventRequest,
   CreateCompanyRequest,
   CreateCompanyRoleAssignmentRequest,
   CreateGroupRoleAssignmentRequest,
@@ -60,6 +62,7 @@ import { employeeScheduleFixtures, scheduleFixtures } from '../../src/test/fixtu
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { type MockEmail, registerAccount } from './mock-account'
 import { registerAttendancePolicy } from './mock-attendance'
+import { type ClockRequest, registerClock } from './mock-clock'
 import { registerDepartments } from './mock-departments'
 import { registerDirectory } from './mock-directory'
 import { registerEmployees } from './mock-employees'
@@ -228,6 +231,20 @@ export class MockApi {
   employeeSchedules = employeeScheduleFixtures()
   /** Saved attendance policies (ATT-03) by company ID; others get the defaults. */
   attendancePolicies = new Map<string, AttendancePolicy>()
+  /** Employees who accepted the location consent (ATT-04), by employee ID. */
+  attendanceConsents = new Set<string>()
+  /** Stored clock events (ATT-04), oldest first, with the key and body they came with. */
+  clockEvents: {
+    employeeId: string
+    key: string
+    body: CreateAttendanceEventRequest
+    kind: 'in' | 'out'
+    event: AttendanceEvent
+  }[] = []
+  /** Every clock event request the page sent, with its Idempotency-Key. */
+  readonly clockRequests: ClockRequest[] = []
+  /** Answers clock events instead of the mock, for example with CLOCK_IN_TOO_EARLY. */
+  clockResponder: ((body: CreateAttendanceEventRequest) => MockResponse | undefined) | undefined
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -312,6 +329,7 @@ export class MockApi {
     registerHolidays(this)
     registerSchedules(this)
     registerAttendancePolicy(this)
+    registerClock(this)
   }
 
   /**

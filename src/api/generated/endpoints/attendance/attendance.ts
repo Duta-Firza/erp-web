@@ -23,9 +23,14 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AcceptAttendanceConsentRequest,
   AssignScheduleRequest,
   AssignScheduleResult,
+  AttendanceEventList,
+  AttendanceEventResult,
   AttendancePolicy,
+  AttendanceToday,
+  CreateAttendanceEventRequest,
   CreateHolidaysRequest,
   CreateWorkScheduleRequest,
   EmployeeSchedule,
@@ -38,6 +43,7 @@ import type {
   HolidayBatch,
   HolidayCalendar,
   ListHolidaysParams,
+  ListMyAttendanceEventsParams,
   ListScheduleAssignmentsParams,
   ListWorkSchedulesParams,
   Problem,
@@ -279,6 +285,156 @@ export const useUpdateAttendancePolicy = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getUpdateAttendancePolicyMutationOptions(options), queryClient);
+    }
+    export const getAcceptAttendanceConsentUrl = () => {
+
+
+
+
+  return `/api/v1/attendance/consent`
+}
+
+/**
+ * Recorded once per version; a repeat changes nothing.
+ * @summary Accept the location notice ("Saya mengerti")
+ */
+export const acceptAttendanceConsent = async (acceptAttendanceConsentRequest: AcceptAttendanceConsentRequest, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+
+  return apiFetch<void>(getAcceptAttendanceConsentUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(acceptAttendanceConsentRequest)
+  }
+);}
+
+
+
+
+
+export const getAcceptAttendanceConsentMutationKey = () => ['acceptAttendanceConsent'] as const;
+
+export const getAcceptAttendanceConsentMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof acceptAttendanceConsent>>, TError,AcceptAttendanceConsentMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof acceptAttendanceConsent>>, TError,AcceptAttendanceConsentMutationVariables, TContext> => {
+
+const mutationKey = getAcceptAttendanceConsentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof acceptAttendanceConsent>>, AcceptAttendanceConsentMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  acceptAttendanceConsent(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AcceptAttendanceConsentMutationResult = NonNullable<Awaited<ReturnType<typeof acceptAttendanceConsent>>>
+    export type AcceptAttendanceConsentMutationBody = AcceptAttendanceConsentRequest
+    export type AcceptAttendanceConsentMutationError = ErrorType<Problem>
+    export type AcceptAttendanceConsentMutationVariables = {data: AcceptAttendanceConsentRequest}
+
+    /**
+ * Recorded once per version; a repeat changes nothing.
+ * @summary Accept the location notice ("Saya mengerti")
+ */
+export const useAcceptAttendanceConsent = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof acceptAttendanceConsent>>, TError,AcceptAttendanceConsentMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof acceptAttendanceConsent>>,
+        TError,
+        AcceptAttendanceConsentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAcceptAttendanceConsentMutationOptions(options), queryClient);
+    }
+    export const getCreateAttendanceEventUrl = () => {
+
+
+
+
+  return `/api/v1/attendance/events`
+}
+
+/**
+ * Stored with the server time, the attendance day and timezone, the nearest active work location and the policy flags. The same Idempotency-Key and payload again answers 200 with the original event and stores nothing.
+ * @summary Clock in or out
+ */
+export const createAttendanceEvent = async (createAttendanceEventRequest: CreateAttendanceEventRequest, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceEventResult> => {
+
+  return apiFetch<AttendanceEventResult>(getCreateAttendanceEventUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createAttendanceEventRequest)
+  }
+);}
+
+
+
+
+
+export const getCreateAttendanceEventMutationKey = () => ['createAttendanceEvent'] as const;
+
+export const getCreateAttendanceEventMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAttendanceEvent>>, TError,CreateAttendanceEventMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAttendanceEvent>>, TError,CreateAttendanceEventMutationVariables, TContext> => {
+
+const mutationKey = getCreateAttendanceEventMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAttendanceEvent>>, CreateAttendanceEventMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createAttendanceEvent(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAttendanceEventMutationResult = NonNullable<Awaited<ReturnType<typeof createAttendanceEvent>>>
+    export type CreateAttendanceEventMutationBody = CreateAttendanceEventRequest
+    export type CreateAttendanceEventMutationError = ErrorType<Problem>
+    export type CreateAttendanceEventMutationVariables = {data: CreateAttendanceEventRequest}
+
+    /**
+ * Stored with the server time, the attendance day and timezone, the nearest active work location and the policy flags. The same Idempotency-Key and payload again answers 200 with the original event and stores nothing.
+ * @summary Clock in or out
+ */
+export const useCreateAttendanceEvent = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAttendanceEvent>>, TError,CreateAttendanceEventMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createAttendanceEvent>>,
+        TError,
+        CreateAttendanceEventMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateAttendanceEventMutationOptions(options), queryClient);
     }
     export const getEndEmployeeScheduleUrl = (id: string,) => {
 
@@ -1069,7 +1225,240 @@ export const useRestoreHoliday = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRestoreHolidayMutationOptions(options), queryClient);
     }
-    export const getListWorkSchedulesUrl = (params?: ListWorkSchedulesParams,) => {
+    export const getListMyAttendanceEventsUrl = (params?: ListMyAttendanceEventsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/me/attendance/events?${stringifiedParams}` : `/api/v1/me/attendance/events`
+}
+
+/**
+ * By attendance day, oldest first, with coordinates. At most 31 days.
+ * @summary My clock events between two dates
+ */
+export const listMyAttendanceEvents = async (params?: ListMyAttendanceEventsParams, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceEventList> => {
+
+  return apiFetch<AttendanceEventList>(getListMyAttendanceEventsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListMyAttendanceEventsQueryKey = (params?: ListMyAttendanceEventsParams,) => {
+    return [
+    `/api/v1/me/attendance/events`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListMyAttendanceEventsQueryOptions = <TData = Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError = ErrorType<Problem>>(params?: ListMyAttendanceEventsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMyAttendanceEventsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMyAttendanceEvents>>> = ({ signal }) => listMyAttendanceEvents(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMyAttendanceEventsQueryResult = NonNullable<Awaited<ReturnType<typeof listMyAttendanceEvents>>>
+export type ListMyAttendanceEventsQueryError = ErrorType<Problem>
+
+
+/**
+ * By attendance day, oldest first, with coordinates. At most 31 days.
+ * @summary My clock events between two dates
+ */
+export function useListMyAttendanceEvents<TData = Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListMyAttendanceEventsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyAttendanceEvents>>,
+          TError,
+          Awaited<ReturnType<typeof listMyAttendanceEvents>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * By attendance day, oldest first, with coordinates. At most 31 days.
+ * @summary My clock events between two dates
+ */
+export function useListMyAttendanceEvents<TData = Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError = ErrorType<Problem>>(
+ params?: ListMyAttendanceEventsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyAttendanceEvents>>,
+          TError,
+          Awaited<ReturnType<typeof listMyAttendanceEvents>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * By attendance day, oldest first, with coordinates. At most 31 days.
+ * @summary My clock events between two dates
+ */
+export function useListMyAttendanceEvents<TData = Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError = ErrorType<Problem>>(
+ params?: ListMyAttendanceEventsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * By attendance day, oldest first, with coordinates. At most 31 days.
+ * @summary My clock events between two dates
+ */
+export function useListMyAttendanceEvents<TData = Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError = ErrorType<Problem>>(
+ params?: ListMyAttendanceEventsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceEvents>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListMyAttendanceEventsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetMyAttendanceTodayUrl = () => {
+
+
+
+
+  return `/api/v1/me/attendance/today`
+}
+
+/**
+ * Server time, the attendance day, its schedule or holiday, the state, the open clock-in, the day's events, the policy fields the app needs and whether consent is required.
+ * @summary The Today card
+ */
+export const getMyAttendanceToday = async ( options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceToday> => {
+
+  return apiFetch<AttendanceToday>(getGetMyAttendanceTodayUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyAttendanceTodayQueryKey = () => {
+    return [
+    `/api/v1/me/attendance/today`
+    ] as const;
+    }
+
+
+export const getGetMyAttendanceTodayQueryOptions = <TData = Awaited<ReturnType<typeof getMyAttendanceToday>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceToday>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyAttendanceTodayQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyAttendanceToday>>> = ({ signal }) => getMyAttendanceToday({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceToday>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyAttendanceTodayQueryResult = NonNullable<Awaited<ReturnType<typeof getMyAttendanceToday>>>
+export type GetMyAttendanceTodayQueryError = ErrorType<Problem>
+
+
+/**
+ * Server time, the attendance day, its schedule or holiday, the state, the open clock-in, the day's events, the policy fields the app needs and whether consent is required.
+ * @summary The Today card
+ */
+export function useGetMyAttendanceToday<TData = Awaited<ReturnType<typeof getMyAttendanceToday>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceToday>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyAttendanceToday>>,
+          TError,
+          Awaited<ReturnType<typeof getMyAttendanceToday>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Server time, the attendance day, its schedule or holiday, the state, the open clock-in, the day's events, the policy fields the app needs and whether consent is required.
+ * @summary The Today card
+ */
+export function useGetMyAttendanceToday<TData = Awaited<ReturnType<typeof getMyAttendanceToday>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceToday>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyAttendanceToday>>,
+          TError,
+          Awaited<ReturnType<typeof getMyAttendanceToday>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Server time, the attendance day, its schedule or holiday, the state, the open clock-in, the day's events, the policy fields the app needs and whether consent is required.
+ * @summary The Today card
+ */
+export function useGetMyAttendanceToday<TData = Awaited<ReturnType<typeof getMyAttendanceToday>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceToday>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Server time, the attendance day, its schedule or holiday, the state, the open clock-in, the day's events, the policy fields the app needs and whether consent is required.
+ * @summary The Today card
+ */
+export function useGetMyAttendanceToday<TData = Awaited<ReturnType<typeof getMyAttendanceToday>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAttendanceToday>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyAttendanceTodayQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListWorkSchedulesUrl = (params?: ListWorkSchedulesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {

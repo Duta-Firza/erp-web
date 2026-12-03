@@ -322,7 +322,7 @@ export function LocationFormDialog({
                     variant="outline"
                     className="sm:justify-self-start"
                     disabled={fix.status === 'locating'}
-                    onClick={position.locate}
+                    onClick={() => void position.locate()}
                   >
                     <LocateFixedIcon aria-hidden="true" />
                     {fix.status === 'locating'

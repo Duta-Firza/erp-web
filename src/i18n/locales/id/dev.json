@@ -13,7 +13,8 @@
       "overlays": "Lembar dan dialog",
       "topBar": "Bilah atas",
       "map": "Peta",
-      "calendar": "Kalender"
+      "calendar": "Kalender",
+      "clock": "Tombol absen"
     },
     "buttons": {
       "primary": "Ajukan Cuti",

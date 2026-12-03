@@ -55,6 +55,7 @@ import {
 import { departmentFixtures } from '../../src/test/fixtures/departments'
 import { dewiAccount, employeeFixtures } from '../../src/test/fixtures/employees'
 import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/positions'
+import { employeeScheduleFixtures, scheduleFixtures } from '../../src/test/fixtures/schedules'
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { type MockEmail, registerAccount } from './mock-account'
 import { registerDepartments } from './mock-departments'
@@ -65,6 +66,7 @@ import { defaultHolidays, registerHolidays } from './mock-holidays'
 import { type MockImport, registerImports } from './mock-imports'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
 import { registerPositions } from './mock-positions'
+import { registerSchedules } from './mock-schedules'
 import { defaultSessions, registerSessions } from './mock-sessions'
 import { fieldProblem, registerWorkLocations } from './mock-work-locations'
 
@@ -219,6 +221,9 @@ export class MockApi {
   importPolls = 1
   /** Holidays (ATT-01): the group calendar, company holidays and exclusions by company ID. */
   holidays = defaultHolidays()
+  /** Work schedules (ATT-02) and assignments by company ID. */
+  schedules = scheduleFixtures()
+  employeeSchedules = employeeScheduleFixtures()
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -301,6 +306,7 @@ export class MockApi {
     registerDirectory(this)
     registerImports(this)
     registerHolidays(this)
+    registerSchedules(this)
   }
 
   /**

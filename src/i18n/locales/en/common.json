@@ -40,7 +40,8 @@
       "people": "Employees",
       "groupUsers": "Users",
       "holidays": "Holidays",
-      "groupHolidays": "National holidays"
+      "groupHolidays": "National holidays",
+      "schedules": "Work schedules"
     }
   },
   "accountArea": {
@@ -103,7 +104,8 @@
       "myEmploymentDescription": "Your employee number, positions and placement",
       "directoryDescription": "Find colleagues and see their profiles",
       "teamDescription": "The people who report to you",
-      "holidaysDescription": "National holidays, collective leave and company holidays"
+      "holidaysDescription": "National holidays, collective leave and company holidays",
+      "schedulesDescription": "Fixed and flexible working hours for employees"
     }
   },
   "states": {
@@ -265,7 +267,19 @@
     "HOLIDAY_RANGE_TOO_LONG": "A date range covers at most 31 days.",
     "HOLIDAY_RANGE_INVALID": "The end date cannot be before the start date.",
     "HOLIDAY_ALREADY_ARCHIVED": "This holiday is already archived.",
-    "HOLIDAY_NOT_ARCHIVED": "This holiday is not archived."
+    "HOLIDAY_NOT_ARCHIVED": "This holiday is not archived.",
+    "SCHEDULE_TIME_INVALID": "The end time must be after the start time.",
+    "SCHEDULE_NO_WORKING_DAY": "Choose at least one working day.",
+    "SCHEDULE_CODE_TAKEN": "Another schedule in this company already uses this code.",
+    "SCHEDULE_IS_DEFAULT": "The default schedule cannot be archived. Make another schedule the default first.",
+    "SCHEDULE_IN_USE": "Employees use this schedule now or later. Move them to another schedule first.",
+    "SCHEDULE_ARCHIVED": "This schedule is archived. Restore it first, or choose another schedule.",
+    "SCHEDULE_ALREADY_ARCHIVED": "This schedule is already archived.",
+    "SCHEDULE_NOT_ARCHIVED": "This schedule is not archived.",
+    "SCHEDULE_END_INVALID": "The end date cannot be before the start date.",
+    "SCHEDULE_BEFORE_JOIN": "The start date is before the employee joined.",
+    "EMPLOYMENT_ENDED": "This employment ends before that date.",
+    "EMPLOYEE_NOT_FOUND": "Employee not found in this company."
   },
   "notFound": {
     "title": "Page not found",

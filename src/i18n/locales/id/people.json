@@ -158,7 +158,8 @@
     "workArrangement": "Pola kerja",
     "endingNotice": "Kepegawaian ini berakhir pada {{date}}. Sampai hari itu pegawai tetap aktif.",
     "endedNotice": "Kepegawaian ini telah berakhir pada {{date}}.",
-    "notFound": "Pegawai tidak ditemukan"
+    "notFound": "Pegawai tidak ditemukan",
+    "schedule": "Jadwal kerja"
   },
   "positions": {
     "active": "Jabatan aktif",

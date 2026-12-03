@@ -3,6 +3,7 @@ import {
   BriefcaseIcon,
   Building2Icon,
   BuildingIcon,
+  CalendarClockIcon,
   CalendarDaysIcon,
   ContactIcon,
   FolderTreeIcon,
@@ -51,6 +52,7 @@ function MorePage() {
   const workLocations = admin('org.work_location.read', 'org.work_location.manage')
   const locationsInformation = Boolean(me && company && showsLocationsAsInformation(me, company))
   const holidays = admin('attendance.holiday.read', 'attendance.holiday.manage')
+  const schedules = admin('attendance.schedule.read', 'attendance.schedule.manage')
   const departments = admin('org.department.read', 'org.department.manage')
   const positions = admin('org.position.read', 'org.position.manage')
   const companyAccess = admin('iam.role_assignment.read', 'iam.role_assignment.manage')
@@ -61,6 +63,7 @@ function MorePage() {
     companySettings ||
     workLocations ||
     holidays ||
+    schedules ||
     departments ||
     positions ||
     companyAccess ||
@@ -157,6 +160,15 @@ function MorePage() {
                   title={t('nav.items.holidays')}
                   description={t('pages.more.holidaysDescription')}
                   to="/$company/settings/holidays"
+                  params={{ company: code }}
+                />
+              )}
+              {schedules && (
+                <ListItem
+                  leading={<CalendarClockIcon />}
+                  title={t('nav.items.schedules')}
+                  description={t('pages.more.schedulesDescription')}
+                  to="/$company/settings/schedules"
                   params={{ company: code }}
                 />
               )}

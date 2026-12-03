@@ -158,7 +158,8 @@
     "workArrangement": "Work arrangement",
     "endingNotice": "This employment ends on {{date}}. Until then the employee stays active.",
     "endedNotice": "This employment ended on {{date}}.",
-    "notFound": "Employee not found"
+    "notFound": "Employee not found",
+    "schedule": "Work schedule"
   },
   "positions": {
     "active": "Active positions",

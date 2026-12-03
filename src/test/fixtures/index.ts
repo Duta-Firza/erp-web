@@ -51,6 +51,8 @@ export const companyAdminPermissions: PermissionCode[] = [
   'people.directory.read',
   'attendance.holiday.read',
   'attendance.holiday.manage',
+  'attendance.schedule.read',
+  'attendance.schedule.manage',
 ]
 
 /** Permissions of the hr_admin system role (IAM-05). */
@@ -69,6 +71,8 @@ export const hrAdminPermissions: PermissionCode[] = [
   'people.directory.read',
   'attendance.holiday.read',
   'attendance.holiday.manage',
+  'attendance.schedule.read',
+  'attendance.schedule.manage',
 ]
 
 /**

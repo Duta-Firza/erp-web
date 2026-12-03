@@ -5,6 +5,7 @@ import {
   BriefcaseIcon,
   Building2Icon,
   BuildingIcon,
+  CalendarClockIcon,
   CalendarDaysIcon,
   ClipboardListIcon,
   ClockIcon,
@@ -40,6 +41,7 @@ export type NavItemId =
   | 'companySettings'
   | 'workLocations'
   | 'holidays'
+  | 'schedules'
   | 'departments'
   | 'positions'
   | 'companyAccess'
@@ -68,6 +70,7 @@ type CompanyPath =
   | '/$company/settings/general'
   | '/$company/settings/locations'
   | '/$company/settings/holidays'
+  | '/$company/settings/schedules'
   | '/$company/settings/departments'
   | '/$company/settings/positions'
   | '/$company/settings/access'
@@ -211,6 +214,15 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     group: 'company',
     permission: 'attendance.holiday.read',
     admin: { manage: 'attendance.holiday.manage' },
+    desktopOnly: true,
+  },
+  {
+    id: 'schedules',
+    to: '/$company/settings/schedules',
+    icon: CalendarClockIcon,
+    group: 'company',
+    permission: 'attendance.schedule.read',
+    admin: { manage: 'attendance.schedule.manage' },
     desktopOnly: true,
   },
   {

@@ -54,6 +54,8 @@ import { Route as AppGroupUsersIndexRouteImport } from './routes/_app/group/user
 import { Route as AppGroupUsersUserIdRouteImport } from './routes/_app/group/users/$userId'
 import { Route as AppCompanyPeopleEmployeeIdIndexRouteImport } from './routes/_app/$company/people/$employeeId/index'
 import { Route as AppCompanyPeopleEmployeeIdEditRouteImport } from './routes/_app/$company/people/$employeeId/edit'
+import { Route as AppCompanySettingsSchedulesIndexRouteImport } from './routes/_app/$company/settings/schedules/index'
+import { Route as AppCompanySettingsSchedulesScheduleIdRouteImport } from './routes/_app/$company/settings/schedules/$scheduleId'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -292,6 +294,18 @@ const AppCompanyPeopleEmployeeIdEditRoute =
     path: '/people/$employeeId/edit',
     getParentRoute: () => AppCompanyRouteRoute,
   } as any)
+const AppCompanySettingsSchedulesIndexRoute =
+  AppCompanySettingsSchedulesIndexRouteImport.update({
+    id: '/settings/schedules/',
+    path: '/settings/schedules/',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
+const AppCompanySettingsSchedulesScheduleIdRoute =
+  AppCompanySettingsSchedulesScheduleIdRouteImport.update({
+    id: '/settings/schedules/$scheduleId',
+    path: '/settings/schedules/$scheduleId',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -337,7 +351,9 @@ export interface FileRoutesByFullPath {
   '/group/companies/': typeof AppGroupCompaniesIndexRoute
   '/group/users/': typeof AppGroupUsersIndexRoute
   '/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
+  '/$company/settings/schedules/$scheduleId': typeof AppCompanySettingsSchedulesScheduleIdRoute
   '/$company/people/$employeeId/': typeof AppCompanyPeopleEmployeeIdIndexRoute
+  '/$company/settings/schedules/': typeof AppCompanySettingsSchedulesIndexRoute
 }
 export interface FileRoutesByTo {
   '/activate': typeof ActivateRoute
@@ -380,7 +396,9 @@ export interface FileRoutesByTo {
   '/group/companies': typeof AppGroupCompaniesIndexRoute
   '/group/users': typeof AppGroupUsersIndexRoute
   '/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
+  '/$company/settings/schedules/$scheduleId': typeof AppCompanySettingsSchedulesScheduleIdRoute
   '/$company/people/$employeeId': typeof AppCompanyPeopleEmployeeIdIndexRoute
+  '/$company/settings/schedules': typeof AppCompanySettingsSchedulesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -428,7 +446,9 @@ export interface FileRoutesById {
   '/_app/group/companies/': typeof AppGroupCompaniesIndexRoute
   '/_app/group/users/': typeof AppGroupUsersIndexRoute
   '/_app/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
+  '/_app/$company/settings/schedules/$scheduleId': typeof AppCompanySettingsSchedulesScheduleIdRoute
   '/_app/$company/people/$employeeId/': typeof AppCompanyPeopleEmployeeIdIndexRoute
+  '/_app/$company/settings/schedules/': typeof AppCompanySettingsSchedulesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -476,7 +496,9 @@ export interface FileRouteTypes {
     | '/group/companies/'
     | '/group/users/'
     | '/$company/people/$employeeId/edit'
+    | '/$company/settings/schedules/$scheduleId'
     | '/$company/people/$employeeId/'
+    | '/$company/settings/schedules/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/activate'
@@ -519,7 +541,9 @@ export interface FileRouteTypes {
     | '/group/companies'
     | '/group/users'
     | '/$company/people/$employeeId/edit'
+    | '/$company/settings/schedules/$scheduleId'
     | '/$company/people/$employeeId'
+    | '/$company/settings/schedules'
   id:
     | '__root__'
     | '/_app'
@@ -566,7 +590,9 @@ export interface FileRouteTypes {
     | '/_app/group/companies/'
     | '/_app/group/users/'
     | '/_app/$company/people/$employeeId/edit'
+    | '/_app/$company/settings/schedules/$scheduleId'
     | '/_app/$company/people/$employeeId/'
+    | '/_app/$company/settings/schedules/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -894,6 +920,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanyPeopleEmployeeIdEditRouteImport
       parentRoute: typeof AppCompanyRouteRoute
     }
+    '/_app/$company/settings/schedules/': {
+      id: '/_app/$company/settings/schedules/'
+      path: '/settings/schedules'
+      fullPath: '/$company/settings/schedules/'
+      preLoaderRoute: typeof AppCompanySettingsSchedulesIndexRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
+    '/_app/$company/settings/schedules/$scheduleId': {
+      id: '/_app/$company/settings/schedules/$scheduleId'
+      path: '/settings/schedules/$scheduleId'
+      fullPath: '/$company/settings/schedules/$scheduleId'
+      preLoaderRoute: typeof AppCompanySettingsSchedulesScheduleIdRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
   }
 }
 
@@ -919,7 +959,9 @@ interface AppCompanyRouteRouteChildren {
   AppCompanyMoreIndexRoute: typeof AppCompanyMoreIndexRoute
   AppCompanyPeopleIndexRoute: typeof AppCompanyPeopleIndexRoute
   AppCompanyPeopleEmployeeIdEditRoute: typeof AppCompanyPeopleEmployeeIdEditRoute
+  AppCompanySettingsSchedulesScheduleIdRoute: typeof AppCompanySettingsSchedulesScheduleIdRoute
   AppCompanyPeopleEmployeeIdIndexRoute: typeof AppCompanyPeopleEmployeeIdIndexRoute
+  AppCompanySettingsSchedulesIndexRoute: typeof AppCompanySettingsSchedulesIndexRoute
 }
 
 const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
@@ -944,7 +986,10 @@ const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
   AppCompanyMoreIndexRoute: AppCompanyMoreIndexRoute,
   AppCompanyPeopleIndexRoute: AppCompanyPeopleIndexRoute,
   AppCompanyPeopleEmployeeIdEditRoute: AppCompanyPeopleEmployeeIdEditRoute,
+  AppCompanySettingsSchedulesScheduleIdRoute:
+    AppCompanySettingsSchedulesScheduleIdRoute,
   AppCompanyPeopleEmployeeIdIndexRoute: AppCompanyPeopleEmployeeIdIndexRoute,
+  AppCompanySettingsSchedulesIndexRoute: AppCompanySettingsSchedulesIndexRoute,
 }
 
 const AppCompanyRouteRouteWithChildren = AppCompanyRouteRoute._addFileChildren(

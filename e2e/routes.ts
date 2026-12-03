@@ -73,6 +73,7 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'people-ended', path: '/df/people?status=ended', heading: 'Pegawai' },
   { name: 'people-not-invited', path: '/df/people?account=not_invited', heading: 'Pegawai' },
   { name: 'people-new', path: '/df/people/new', heading: 'Tambah pegawai' },
+  { name: 'people-import', path: '/df/people/import', heading: 'Impor pegawai' },
   {
     name: 'employee',
     path: '/df/people/01938000-0000-7000-8000-0000000040a3',

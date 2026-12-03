@@ -15,4 +15,6 @@ export const FileMimeType = {
   'image/jpeg': 'image/jpeg',
   'image/webp': 'image/webp',
   'application/pdf': 'application/pdf',
+  'application/vndopenxmlformats-officedocumentspreadsheetmlsheet': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'text/csv': 'text/csv',
 } as const;

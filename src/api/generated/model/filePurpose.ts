@@ -15,4 +15,5 @@ export const FilePurpose = {
   company_logo: 'company_logo',
   avatar: 'avatar',
   attachment: 'attachment',
+  import: 'import',
 } as const;

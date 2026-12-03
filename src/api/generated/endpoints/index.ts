@@ -2,6 +2,7 @@ export * from './auth/auth';
 export * from './company/company';
 export * from './departments/departments';
 export * from './directory/directory';
+export * from './employee-imports/employee-imports';
 export * from './employees/employees';
 export * from './files/files';
 export * from './group/group';

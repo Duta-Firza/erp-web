@@ -3,7 +3,7 @@ import { completeUpload, createUpload } from '@/api/generated/endpoints/files/fi
 import type { FilePurpose, UploadedFile } from '@/api/generated/model'
 import { ApiProblem } from '@/api/problem'
 import { putWithProgress, StorageUploadError } from './put-with-progress'
-import { uploadProblem, uploadRules } from './upload-rules'
+import { mimeTypeFor, uploadProblem } from './upload-rules'
 
 export type UploadState =
   | { status: 'idle' }
@@ -54,7 +54,7 @@ export function useFileUpload({ purpose, companyId }: UseFileUploadOptions) {
       controller.current = abort
       try {
         const problem = uploadProblem(file, purpose)
-        const mimeType = uploadRules[purpose].types.find((type) => type === file.type)
+        const mimeType = mimeTypeFor(file, purpose)
         if (problem || !mimeType) throw clientProblem(problem ?? 'FILE_TYPE_NOT_ALLOWED')
         setState({ status: 'uploading', progress: 0 })
         const intent = await createUpload(

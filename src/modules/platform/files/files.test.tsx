@@ -10,7 +10,7 @@ import { refetchOnImageError } from '@/lib/presigned-image'
 import { server } from '@/test/msw/server'
 import { createTestQueryClient } from '@/test/render'
 import { putWithProgress, StorageUploadError } from './put-with-progress'
-import { uploadProblem } from './upload-rules'
+import { acceptOf, mimeTypeFor, uploadProblem } from './upload-rules'
 import { useFileUpload } from './use-file-upload'
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
@@ -42,6 +42,29 @@ describe('upload rules', () => {
       undefined,
     )
     expect(uploadProblem({ type: 'image/png', size: 0 }, 'group_logo')).toBe('FILE_EMPTY')
+  })
+})
+
+describe('the type of an import file (PPL-04)', () => {
+  it('comes from the extension when the browser reports another type', () => {
+    // Windows browsers often call a .csv "application/vnd.ms-excel".
+    expect(mimeTypeFor({ name: 'pegawai.CSV', type: 'application/vnd.ms-excel' }, 'import')).toBe(
+      'text/csv',
+    )
+    expect(mimeTypeFor({ name: 'pegawai.xlsx', type: '' }, 'import')).toBe(
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    )
+    expect(mimeTypeFor({ name: 'cv.pdf', type: 'application/pdf' }, 'import')).toBeUndefined()
+    // An extension the purpose does not accept does not help.
+    expect(mimeTypeFor({ name: 'foto.csv', type: '' }, 'avatar')).toBeUndefined()
+  })
+
+  it('limits imports to 5 MB and lists the extensions for the picker', () => {
+    expect(
+      uploadProblem({ name: 'a.csv', type: 'text/csv', size: 5 * 1024 * 1024 + 1 }, 'import'),
+    ).toBe('FILE_TOO_LARGE')
+    expect(acceptOf('import')).toContain('.csv')
+    expect(acceptOf('import')).toContain('.xlsx')
   })
 })
 

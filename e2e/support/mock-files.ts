@@ -19,6 +19,7 @@ export interface MockUpload {
   purpose: FilePurpose
   mimeType: FileMimeType
   sizeBytes: number
+  companyId?: string
   /** What the browser `PUT` to storage, once it did. */
   body?: Buffer
   /** The headers of that `PUT`. */
@@ -29,6 +30,10 @@ export interface MockFile {
   purpose: FilePurpose
   mimeType: FileMimeType
   url: string
+  /** The bytes stored (the import reads them). */
+  body: Buffer
+  /** The company of a company file. */
+  companyId?: string
 }
 
 /** A 2 × 2 blue PNG, served for every stored image. */
@@ -42,6 +47,10 @@ const limits: Record<FilePurpose, { types: FileMimeType[]; maxBytes: number }> =
   company_logo: { types: ['image/png', 'image/jpeg', 'image/webp'], maxBytes: 2 * MB },
   avatar: { types: ['image/png', 'image/jpeg', 'image/webp'], maxBytes: 2 * MB },
   attachment: { types: ['application/pdf', 'image/png', 'image/jpeg'], maxBytes: 10 * MB },
+  import: {
+    types: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv'],
+    maxBytes: 5 * MB,
+  },
 }
 
 /** Whether the first bytes match the declared type, like the API's magic-number check. */
@@ -56,6 +65,10 @@ function contentMatches(body: Buffer, mimeType: FileMimeType): boolean {
       return body.subarray(8, 12).toString('ascii') === 'WEBP'
     case 'application/pdf':
       return body.subarray(0, 4).toString('ascii') === '%PDF'
+    case 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
+      return starts(0x50, 0x4b, 0x03, 0x04)
+    case 'text/csv':
+      return !body.includes(0)
   }
 }
 
@@ -83,8 +96,14 @@ export function registerFiles(api: MockApi): void {
     if (permission && !(api.me.groupPermissions as string[]).includes(permission)) {
       return problemResponse(403, 'FORBIDDEN')
     }
-    if (input.purpose === 'company_logo' && !input.companyId) {
+    if ((input.purpose === 'company_logo' || input.purpose === 'import') && !input.companyId) {
       return fieldProblem('COMPANY_REQUIRED', 'companyId')
+    }
+    if (input.purpose === 'import') {
+      const company = api.me.companies.find((candidate) => candidate.id === input.companyId)
+      if (!company?.permissions.includes('people.employee.manage')) {
+        return problemResponse(403, 'FORBIDDEN')
+      }
     }
     const rule = limits[input.purpose]
     if (!rule.types.includes(input.mimeType))
@@ -95,6 +114,7 @@ export function registerFiles(api: MockApi): void {
       purpose: input.purpose,
       mimeType: input.mimeType,
       sizeBytes: input.sizeBytes,
+      companyId: input.companyId,
     })
     return {
       status: 201,
@@ -116,9 +136,16 @@ export function registerFiles(api: MockApi): void {
       return problemResponse(422, 'FILE_CONTENT_MISMATCH')
     }
     const id = nextId('b')
-    const scope = upload.purpose === 'company_logo' ? 'company' : 'shared'
+    const scope =
+      upload.purpose === 'company_logo' || upload.purpose === 'import' ? 'company' : 'shared'
     const url = `${STORAGE_ORIGIN}/erp/${scope}/${upload.purpose}/${id}?X-Amz-Signature=e2e`
-    api.files.set(id, { purpose: upload.purpose, mimeType: upload.mimeType, url })
+    api.files.set(id, {
+      purpose: upload.purpose,
+      mimeType: upload.mimeType,
+      url,
+      body: upload.body,
+      companyId: upload.companyId,
+    })
     return { status: 201, json: { id, url } satisfies UploadedFile }
   })
 }

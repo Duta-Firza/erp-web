@@ -94,6 +94,32 @@ describe('attendance policy', () => {
     expect(api.updates).toHaveLength(0)
   })
 
+  it('turns the clock-out reminder off, or sets its delay (ATT-11)', async () => {
+    const api = fakePolicyApi()
+    const user = userEvent.setup()
+    renderRoute('/df/settings/attendance')
+
+    const reminder = await screen.findByRole('switch', { name: 'Pengingat absen pulang' })
+    expect(reminder).toBeChecked()
+    const minutes = screen.getByLabelText(/Kirim setelah/)
+    expect(minutes).toHaveValue(60)
+    await user.clear(minutes)
+    await user.type(minutes, '10')
+    await user.click(screen.getByRole('button', { name: 'Simpan' }))
+    expect(await screen.findByText('Isi 15 sampai 480 menit.')).toBeVisible()
+    await user.clear(minutes)
+    await user.type(minutes, '90')
+    await user.click(screen.getByRole('button', { name: 'Simpan' }))
+    await waitFor(() => expect(api.updates).toHaveLength(1))
+    expect(api.updates[0]).toEqual({ clockOutReminderMinutes: 90 })
+
+    await user.click(reminder)
+    expect(screen.queryByLabelText(/Kirim setelah/)).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Simpan' }))
+    await waitFor(() => expect(api.updates).toHaveLength(2))
+    expect(api.updates[1]).toEqual({ clockOutReminderMinutes: null })
+  })
+
   it('is read-only without the update permission', async () => {
     fakePolicyApi()
     const admin = meFixtures.companyAdmin

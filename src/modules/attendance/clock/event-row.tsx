@@ -12,6 +12,7 @@ export const flagStatus: Record<AttendanceEventFlag, Status> = {
   low_accuracy: 'warning',
   no_location: 'neutral',
   offline: 'info',
+  manual: 'info',
 }
 
 /** A clock event's flags as badges with words. */
@@ -45,8 +46,10 @@ export function ClockEventRow({ event, timeZone, badges }: ClockEventRowProps) {
   const { t, i18n } = useTranslation('attendance')
   const language = i18n.resolvedLanguage ?? 'id'
   const Icon = event.kind === 'in' ? LogInIcon : LogOutIcon
-  const place = eventPlace(t, event, language)
-  const address = eventAddress(event, language)
+  // A clock-out HR recorded (ATT-11) has no location: the badge and the reason say it all.
+  const byHr = event.source === 'hr'
+  const place = byHr ? undefined : eventPlace(t, event, language)
+  const address = byHr ? undefined : eventAddress(event, language)
   return (
     <li className="flex items-start gap-3 px-3 py-2.5">
       <Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -76,7 +79,9 @@ export function ClockEventRow({ event, timeZone, badges }: ClockEventRowProps) {
         )}
         {event.note && (
           <p className="mt-1.5 text-sm text-pretty break-words">
-            {t('today.eventNote', { note: event.note })}
+            {byHr
+              ? t('today.hrReason', { reason: event.note })
+              : t('today.eventNote', { note: event.note })}
           </p>
         )}
       </div>

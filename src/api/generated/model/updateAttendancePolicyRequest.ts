@@ -30,6 +30,13 @@ export interface UpdateAttendancePolicyRequest {
      */
   clockInEarlyMinutes?: number | null;
   /**
+     * 15 to 480, or null to send no clock-out reminders.
+     * @minimum 15
+     * @maximum 480
+     * @nullable
+     */
+  clockOutReminderMinutes?: number | null;
+  /**
      * Duplicates are dropped. Empty: nobody is flagged outside a location.
      * @maxItems 4
      */

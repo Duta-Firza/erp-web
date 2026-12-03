@@ -6,6 +6,7 @@
 import type { AttendanceConsentState } from './attendanceConsentState';
 import type { AttendanceEvent } from './attendanceEvent';
 import type { AttendanceTodayHoliday } from './attendanceTodayHoliday';
+import type { AttendanceTodayIncompleteDaysItem } from './attendanceTodayIncompleteDaysItem';
 import type { AttendanceTodayPolicy } from './attendanceTodayPolicy';
 import type { AttendanceTodaySchedule } from './attendanceTodaySchedule';
 import type { ClockState } from './clockState';
@@ -24,6 +25,8 @@ export interface AttendanceToday {
      * @nullable
      */
   holiday: AttendanceTodayHoliday;
+  /** ATT-11: incomplete days (a clock-in never closed) from 7 days before today up to today, oldest first, for the "no clock-out" notice. */
+  incompleteDays: AttendanceTodayIncompleteDaysItem[];
   /**
      * Today in the attendance timezone, or the open clock-in's day while it is open.
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$

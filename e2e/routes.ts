@@ -82,6 +82,17 @@ export const appRoutes: readonly AppRoute[] = [
     heading: 'Absensi',
     persona: 'andi@example.test',
   },
+  { name: 'attendance-reports', path: '/df/attendance/reports', heading: 'Absensi' },
+  {
+    name: 'attendance-reports-daily',
+    path: '/df/attendance/reports?view=daily',
+    heading: 'Absensi',
+  },
+  {
+    name: 'attendance-reports-events',
+    path: '/df/attendance/reports?view=events',
+    heading: 'Absensi',
+  },
   {
     name: 'attendance-last-month',
     path: `/df/attendance?month=${lastMonth()}`,

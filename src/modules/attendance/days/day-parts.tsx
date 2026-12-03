@@ -12,6 +12,7 @@ import {
   PartyPopperIcon,
   PlaneIcon,
   TimerIcon,
+  UserPenIcon,
   WifiOffIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -155,6 +156,7 @@ const flagIcons: Record<AttendanceEventFlag, LucideIcon> = {
   low_accuracy: CrosshairIcon,
   no_location: LocateOffIcon,
   offline: WifiOffIcon,
+  manual: UserPenIcon,
 }
 
 /** The day's flags as small icons with their names for screen readers and on hover. */

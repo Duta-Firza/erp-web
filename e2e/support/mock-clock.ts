@@ -140,6 +140,9 @@ export function registerClock(api: MockApi): void {
         required: !api.attendanceConsents.has(employee.id),
         version: CONSENT_VERSION,
       },
+      incompleteDays: api.incompleteDays
+        .filter((date) => !api.hrClockOuts.has(`${employee.id}:${date}`))
+        .map((date) => ({ date })),
     }
   }
 

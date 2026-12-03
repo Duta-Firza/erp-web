@@ -314,7 +314,10 @@
     "OFFLINE_EVENT_TOO_OLD": "Absen offline sudah terlalu lama untuk dikirim.",
     "DEVICE_TIME_INVALID": "Jam perangkat tidak sesuai. Periksa pengaturan jam ponsel.",
     "OFFLINE_EVENT_CONFLICT": "Urutan absen masuk dan pulang tidak sesuai dengan absen lain di sekitar waktu itu.",
-    "GEOCODING_UNAVAILABLE": "Alamat tidak dapat dicari otomatis saat ini. Ketik alamatnya."
+    "GEOCODING_UNAVAILABLE": "Alamat tidak dapat dicari otomatis saat ini. Ketik alamatnya.",
+    "EXPORT_TOO_LARGE": "Ekspor lebih dari 100.000 baris. Pilih periode yang lebih pendek.",
+    "CLOCK_OUT_TIME_INVALID": "Jam pulang harus setelah absen masuk, dalam batas lama shift, sebelum absen berikutnya, dan tidak di masa depan.",
+    "DAY_NOT_INCOMPLETE": "Hari itu tidak lagi berstatus tidak lengkap. Muat ulang untuk melihat data terbaru."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

@@ -18,6 +18,7 @@ export function policyFixture(): AttendancePolicy {
     offlineMaxAgeHours: 72,
     locationRetentionDays: 365,
     attendanceStartDate: '2026-11-02',
+    clockOutReminderMinutes: 60,
     updatedAt: null,
   }
 }
@@ -84,6 +85,7 @@ export function todayFixture(fields: Partial<AttendanceToday> = {}): AttendanceT
       offlineMaxAgeHours: policy.offlineMaxAgeHours,
     },
     consent: { required: false, version: 1 },
+    incompleteDays: [],
     ...fields,
   }
 }

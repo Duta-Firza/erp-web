@@ -26,11 +26,15 @@ import type {
   AcceptAttendanceConsentRequest,
   AssignScheduleRequest,
   AssignScheduleResult,
+  AttendanceDailyReport,
   AttendanceDayDetail,
   AttendanceEventList,
   AttendanceEventResult,
+  AttendanceEventsReport,
   AttendanceMonth,
   AttendancePolicy,
+  AttendanceRecapReport,
+  AttendanceReportView,
   AttendanceToday,
   CreateAttendanceEventRequest,
   CreateHolidaysRequest,
@@ -40,6 +44,7 @@ import type {
   EmployeeScheduleInForce,
   EmployeeScheduleList,
   EndEmployeeScheduleRequest,
+  ExportAttendanceReportParams,
   GetEmployeeAttendanceMonthParams,
   GetEmployeeScheduleParams,
   GetMyAttendanceMonthParams,
@@ -48,6 +53,11 @@ import type {
   Holiday,
   HolidayBatch,
   HolidayCalendar,
+  HrClockOutRequest,
+  HrClockOutResult,
+  ListAttendanceDailyReportParams,
+  ListAttendanceEventsReportParams,
+  ListAttendanceRecapParams,
   ListHolidaysParams,
   ListMyAttendanceEventsParams,
   ListScheduleAssignmentsParams,
@@ -697,7 +707,85 @@ export function useGetEmployeeAttendanceDay<TData = Awaited<ReturnType<typeof ge
 
 
 
-export const getCreateAttendanceEventUrl = () => {
+export const getRecordHrClockOutUrl = (id: string,
+    date: string,) => {
+
+
+
+
+  return `/api/v1/attendance/employees/${id}/days/${date}/clock-out`
+}
+
+/**
+ * Adds an `out` event with `source: hr`, the `manual` flag, the reason as its note and no location to an incomplete day, then recomputes the day. Audited as attendance_event · create with the source and the reason.
+ * @summary Record a missing clock-out
+ */
+export const recordHrClockOut = async (id: string,
+    date: string,
+    hrClockOutRequest: HrClockOutRequest, options?: Parameters<typeof apiFetch>[1]): Promise<HrClockOutResult> => {
+
+  return apiFetch<HrClockOutResult>(getRecordHrClockOutUrl(id,date),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(hrClockOutRequest)
+  }
+);}
+
+
+
+
+
+export const getRecordHrClockOutMutationKey = () => ['recordHrClockOut'] as const;
+
+export const getRecordHrClockOutMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordHrClockOut>>, TError,RecordHrClockOutMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof recordHrClockOut>>, TError,RecordHrClockOutMutationVariables, TContext> => {
+
+const mutationKey = getRecordHrClockOutMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordHrClockOut>>, RecordHrClockOutMutationVariables> = (props) => {
+          const {id,date,data} = props ?? {};
+
+          return  recordHrClockOut(id,date,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecordHrClockOutMutationResult = NonNullable<Awaited<ReturnType<typeof recordHrClockOut>>>
+    export type RecordHrClockOutMutationBody = HrClockOutRequest
+    export type RecordHrClockOutMutationError = ErrorType<Problem>
+    export type RecordHrClockOutMutationVariables = {id: string;date: string;data: HrClockOutRequest}
+
+    /**
+ * Adds an `out` event with `source: hr`, the `manual` flag, the reason as its note and no location to an incomplete day, then recomputes the day. Audited as attendance_event · create with the source and the reason.
+ * @summary Record a missing clock-out
+ */
+export const useRecordHrClockOut = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordHrClockOut>>, TError,RecordHrClockOutMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof recordHrClockOut>>,
+        TError,
+        RecordHrClockOutMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRecordHrClockOutMutationOptions(options), queryClient);
+    }
+    export const getCreateAttendanceEventUrl = () => {
 
 
 
@@ -772,7 +860,495 @@ export const useCreateAttendanceEvent = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getCreateAttendanceEventMutationOptions(options), queryClient);
     }
-    export const getGetTeamAttendanceUrl = (params?: GetTeamAttendanceParams,) => {
+    export const getListAttendanceDailyReportUrl = (params: ListAttendanceDailyReportParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/attendance/reports/daily?${stringifiedParams}` : `/api/v1/attendance/reports/daily`
+}
+
+/**
+ * One row per employee and computed day (ATT-07), by name and date, with the places of the first clock-in and the last clock-out (no coordinates).
+ * @summary The daily attendance report
+ */
+export const listAttendanceDailyReport = async (params: ListAttendanceDailyReportParams, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceDailyReport> => {
+
+  return apiFetch<AttendanceDailyReport>(getListAttendanceDailyReportUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAttendanceDailyReportQueryKey = (params?: ListAttendanceDailyReportParams,) => {
+    return [
+    `/api/v1/attendance/reports/daily`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAttendanceDailyReportQueryOptions = <TData = Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError = ErrorType<Problem>>(params: ListAttendanceDailyReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAttendanceDailyReportQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAttendanceDailyReport>>> = ({ signal }) => listAttendanceDailyReport(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAttendanceDailyReportQueryResult = NonNullable<Awaited<ReturnType<typeof listAttendanceDailyReport>>>
+export type ListAttendanceDailyReportQueryError = ErrorType<Problem>
+
+
+/**
+ * One row per employee and computed day (ATT-07), by name and date, with the places of the first clock-in and the last clock-out (no coordinates).
+ * @summary The daily attendance report
+ */
+export function useListAttendanceDailyReport<TData = Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceDailyReportParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAttendanceDailyReport>>,
+          TError,
+          Awaited<ReturnType<typeof listAttendanceDailyReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One row per employee and computed day (ATT-07), by name and date, with the places of the first clock-in and the last clock-out (no coordinates).
+ * @summary The daily attendance report
+ */
+export function useListAttendanceDailyReport<TData = Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceDailyReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAttendanceDailyReport>>,
+          TError,
+          Awaited<ReturnType<typeof listAttendanceDailyReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One row per employee and computed day (ATT-07), by name and date, with the places of the first clock-in and the last clock-out (no coordinates).
+ * @summary The daily attendance report
+ */
+export function useListAttendanceDailyReport<TData = Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceDailyReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One row per employee and computed day (ATT-07), by name and date, with the places of the first clock-in and the last clock-out (no coordinates).
+ * @summary The daily attendance report
+ */
+export function useListAttendanceDailyReport<TData = Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceDailyReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceDailyReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAttendanceDailyReportQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListAttendanceEventsReportUrl = (params: ListAttendanceEventsReportParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/attendance/reports/events?${stringifiedParams}` : `/api/v1/attendance/reports/events`
+}
+
+/**
+ * One row per clock event, by name and time, with coordinates until anonymized. Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
+ * @summary The clock events report
+ */
+export const listAttendanceEventsReport = async (params: ListAttendanceEventsReportParams, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceEventsReport> => {
+
+  return apiFetch<AttendanceEventsReport>(getListAttendanceEventsReportUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAttendanceEventsReportQueryKey = (params?: ListAttendanceEventsReportParams,) => {
+    return [
+    `/api/v1/attendance/reports/events`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAttendanceEventsReportQueryOptions = <TData = Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError = ErrorType<Problem>>(params: ListAttendanceEventsReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAttendanceEventsReportQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAttendanceEventsReport>>> = ({ signal }) => listAttendanceEventsReport(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAttendanceEventsReportQueryResult = NonNullable<Awaited<ReturnType<typeof listAttendanceEventsReport>>>
+export type ListAttendanceEventsReportQueryError = ErrorType<Problem>
+
+
+/**
+ * One row per clock event, by name and time, with coordinates until anonymized. Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
+ * @summary The clock events report
+ */
+export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceEventsReportParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAttendanceEventsReport>>,
+          TError,
+          Awaited<ReturnType<typeof listAttendanceEventsReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One row per clock event, by name and time, with coordinates until anonymized. Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
+ * @summary The clock events report
+ */
+export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceEventsReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAttendanceEventsReport>>,
+          TError,
+          Awaited<ReturnType<typeof listAttendanceEventsReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One row per clock event, by name and time, with coordinates until anonymized. Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
+ * @summary The clock events report
+ */
+export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceEventsReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One row per clock event, by name and time, with coordinates until anonymized. Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
+ * @summary The clock events report
+ */
+export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceEventsReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAttendanceEventsReportQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListAttendanceRecapUrl = (params: ListAttendanceRecapParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/attendance/reports/recap?${stringifiedParams}` : `/api/v1/attendance/reports/recap`
+}
+
+/**
+ * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes and flagged events.
+ * @summary The attendance recap
+ */
+export const listAttendanceRecap = async (params: ListAttendanceRecapParams, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceRecapReport> => {
+
+  return apiFetch<AttendanceRecapReport>(getListAttendanceRecapUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAttendanceRecapQueryKey = (params?: ListAttendanceRecapParams,) => {
+    return [
+    `/api/v1/attendance/reports/recap`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAttendanceRecapQueryOptions = <TData = Awaited<ReturnType<typeof listAttendanceRecap>>, TError = ErrorType<Problem>>(params: ListAttendanceRecapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceRecap>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAttendanceRecapQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAttendanceRecap>>> = ({ signal }) => listAttendanceRecap(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAttendanceRecap>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAttendanceRecapQueryResult = NonNullable<Awaited<ReturnType<typeof listAttendanceRecap>>>
+export type ListAttendanceRecapQueryError = ErrorType<Problem>
+
+
+/**
+ * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes and flagged events.
+ * @summary The attendance recap
+ */
+export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAttendanceRecap>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceRecapParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceRecap>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAttendanceRecap>>,
+          TError,
+          Awaited<ReturnType<typeof listAttendanceRecap>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes and flagged events.
+ * @summary The attendance recap
+ */
+export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAttendanceRecap>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceRecapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceRecap>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAttendanceRecap>>,
+          TError,
+          Awaited<ReturnType<typeof listAttendanceRecap>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes and flagged events.
+ * @summary The attendance recap
+ */
+export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAttendanceRecap>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceRecapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceRecap>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes and flagged events.
+ * @summary The attendance recap
+ */
+export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAttendanceRecap>>, TError = ErrorType<Problem>>(
+ params: ListAttendanceRecapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceRecap>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAttendanceRecapQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getExportAttendanceReportUrl = (view: AttendanceReportView,
+    params: ExportAttendanceReportParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/attendance/reports/${view}/export?${stringifiedParams}` : `/api/v1/attendance/reports/${view}/export`
+}
+
+/**
+ * The view with its filters as XLSX or CSV (UTF-8 with a BOM; formula-like text prefixed with an apostrophe), in the caller's language (`users.locale`), named for example `absensi-rekap-DF-2026-12.xlsx`. At most 100,000 rows. Audited as attendance_report · export with the view, filters, format and row count.
+ * @summary Export a report
+ */
+export const exportAttendanceReport = async (view: AttendanceReportView,
+    params: ExportAttendanceReportParams, options?: Parameters<typeof apiFetch>[1]): Promise<Blob> => {
+
+  return apiFetch<Blob>(getExportAttendanceReportUrl(view,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getExportAttendanceReportQueryKey = (view: AttendanceReportView,
+    params?: ExportAttendanceReportParams,) => {
+    return [
+    `/api/v1/attendance/reports/${view}/export`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getExportAttendanceReportQueryOptions = <TData = Awaited<ReturnType<typeof exportAttendanceReport>>, TError = ErrorType<Problem>>(view: AttendanceReportView,
+    params: ExportAttendanceReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportAttendanceReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getExportAttendanceReportQueryKey(view,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof exportAttendanceReport>>> = ({ signal }) => exportAttendanceReport(view,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: view !== null && view !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof exportAttendanceReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ExportAttendanceReportQueryResult = NonNullable<Awaited<ReturnType<typeof exportAttendanceReport>>>
+export type ExportAttendanceReportQueryError = ErrorType<Problem>
+
+
+/**
+ * The view with its filters as XLSX or CSV (UTF-8 with a BOM; formula-like text prefixed with an apostrophe), in the caller's language (`users.locale`), named for example `absensi-rekap-DF-2026-12.xlsx`. At most 100,000 rows. Audited as attendance_report · export with the view, filters, format and row count.
+ * @summary Export a report
+ */
+export function useExportAttendanceReport<TData = Awaited<ReturnType<typeof exportAttendanceReport>>, TError = ErrorType<Problem>>(
+ view: AttendanceReportView,
+    params: ExportAttendanceReportParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportAttendanceReport>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof exportAttendanceReport>>,
+          TError,
+          Awaited<ReturnType<typeof exportAttendanceReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The view with its filters as XLSX or CSV (UTF-8 with a BOM; formula-like text prefixed with an apostrophe), in the caller's language (`users.locale`), named for example `absensi-rekap-DF-2026-12.xlsx`. At most 100,000 rows. Audited as attendance_report · export with the view, filters, format and row count.
+ * @summary Export a report
+ */
+export function useExportAttendanceReport<TData = Awaited<ReturnType<typeof exportAttendanceReport>>, TError = ErrorType<Problem>>(
+ view: AttendanceReportView,
+    params: ExportAttendanceReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportAttendanceReport>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof exportAttendanceReport>>,
+          TError,
+          Awaited<ReturnType<typeof exportAttendanceReport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The view with its filters as XLSX or CSV (UTF-8 with a BOM; formula-like text prefixed with an apostrophe), in the caller's language (`users.locale`), named for example `absensi-rekap-DF-2026-12.xlsx`. At most 100,000 rows. Audited as attendance_report · export with the view, filters, format and row count.
+ * @summary Export a report
+ */
+export function useExportAttendanceReport<TData = Awaited<ReturnType<typeof exportAttendanceReport>>, TError = ErrorType<Problem>>(
+ view: AttendanceReportView,
+    params: ExportAttendanceReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportAttendanceReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The view with its filters as XLSX or CSV (UTF-8 with a BOM; formula-like text prefixed with an apostrophe), in the caller's language (`users.locale`), named for example `absensi-rekap-DF-2026-12.xlsx`. At most 100,000 rows. Audited as attendance_report · export with the view, filters, format and row count.
+ * @summary Export a report
+ */
+export function useExportAttendanceReport<TData = Awaited<ReturnType<typeof exportAttendanceReport>>, TError = ErrorType<Problem>>(
+ view: AttendanceReportView,
+    params: ExportAttendanceReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportAttendanceReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getExportAttendanceReportQueryOptions(view,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetTeamAttendanceUrl = (params?: GetTeamAttendanceParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {

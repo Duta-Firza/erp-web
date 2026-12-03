@@ -1,8 +1,10 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
+import { useActiveCompany } from '@/app/navigation'
 import { PageHeader } from '@/components/page-header'
 import { SubNav, type SubNavItem } from '@/components/sub-nav'
 import { useShowsTeam } from '@/modules/attendance/team/team-attendance-page'
+import { useCan } from '@/modules/iam/permissions'
 
 /** "Absensi": my attendance (ATT-08), with the team (ATT-09) and reports as sub-tabs. */
 export const Route = createFileRoute('/_app/$company/attendance')({
@@ -14,6 +16,9 @@ function AttendanceLayout() {
   const { t: ta } = useTranslation('attendance')
   const { company } = Route.useParams()
   const showsTeam = useShowsTeam()
+  const active = useActiveCompany()
+  const can = useCan()
+  const readsReports = Boolean(active && can('attendance.report.read', active.id))
   const items: SubNavItem[] = [
     {
       id: 'mine',
@@ -28,6 +33,16 @@ function AttendanceLayout() {
             id: 'team',
             label: ta('sections.team'),
             to: '/$company/attendance/team' as const,
+            params: { company },
+          },
+        ]
+      : []),
+    ...(readsReports
+      ? [
+          {
+            id: 'reports',
+            label: ta('sections.reports'),
+            to: '/$company/attendance/reports' as const,
             params: { company },
           },
         ]

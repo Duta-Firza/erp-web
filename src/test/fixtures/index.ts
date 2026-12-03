@@ -57,6 +57,9 @@ export const companyAdminPermissions: PermissionCode[] = [
   'attendance.policy.update',
   'attendance.day.recompute',
   'attendance.record.read',
+  'attendance.report.read',
+  'attendance.report.export',
+  'attendance.event.manage',
 ]
 
 /** Permissions of the hr_admin system role (IAM-05). */
@@ -81,6 +84,9 @@ export const hrAdminPermissions: PermissionCode[] = [
   'attendance.policy.update',
   'attendance.day.recompute',
   'attendance.record.read',
+  'attendance.report.read',
+  'attendance.report.export',
+  'attendance.event.manage',
 ]
 
 /**

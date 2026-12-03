@@ -7,10 +7,7 @@ import type {
   TeamFilter,
   TeamScope,
 } from '../../src/api/generated/model'
-import {
-  attendanceDayDetailFixture,
-  attendanceMonthFixture,
-} from '../../src/test/fixtures/attendance-days'
+import { employeeDayDetail, employeeMonth } from '../../src/test/fixtures/attendance-days'
 import { teamAttendanceFixture, teamMapFixture } from '../../src/test/fixtures/attendance-team'
 import type { MockApi, MockRequest, MockResponse } from './api'
 import { problemResponse } from './api'
@@ -107,15 +104,19 @@ export function registerTeam(api: MockApi): void {
     if (!('person' in found)) return found
     const today = jakartaToday()
     const month = request.url.searchParams.get('month') ?? today.slice(0, 7)
-    return { json: attendanceMonthFixture(month, today) satisfies AttendanceMonth }
+    return {
+      json: employeeMonth(found.id, month, today, api.hrClockOuts) satisfies AttendanceMonth,
+    }
   })
   api.on('GET', '/api/v1/attendance/employees/:id/days/:date', (request) => {
     const found = member(request)
     if (!('person' in found)) return found
     return {
-      json: attendanceDayDetailFixture(
+      json: employeeDayDetail(
+        found.id,
         request.params.date ?? '',
         jakartaToday(),
+        api.hrClockOuts,
       ) satisfies AttendanceDayDetail,
     }
   })

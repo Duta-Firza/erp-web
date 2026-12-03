@@ -1,6 +1,6 @@
 import { keepPreviousData } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { ArrowLeftIcon, CalendarXIcon, UserXIcon } from 'lucide-react'
+import { ArrowLeftIcon, CalendarXIcon, ClipboardPenIcon, UserXIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -19,8 +19,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { mediaQueries } from '@/lib/media'
 import { refetchOnImageError } from '@/lib/presigned-image'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { useCan } from '@/modules/iam/permissions'
 import { todayIn } from '@/modules/people/dates'
 import { DayDetailFrame } from '../days/day-detail'
+import { HrClockOutSheet, type IncompleteDay } from '../days/hr-clock-out-sheet'
 import { monthIn } from '../days/month'
 import { MonthView, storedMonthView } from '../days/month-view'
 import type { MyAttendanceSearch } from '../my/my-attendance-page'
@@ -55,6 +57,9 @@ export function TeamMemberPage({ employeeId, search, onSearchChange }: TeamMembe
   const timezone = data?.timezone ?? 'Asia/Jakarta'
   const code = company?.code.toLowerCase() ?? ''
   const notInScope = isApiProblem(month.error) && month.error.status === 404
+  const can = useCan()
+  const canRecordOut = Boolean(company && can('attendance.event.manage', company.id))
+  const [hrDay, setHrDay] = useState<IncompleteDay>()
 
   return (
     <div className="grid min-w-0 gap-5">
@@ -118,10 +123,35 @@ export function TeamMemberPage({ employeeId, search, onSearchChange }: TeamMembe
                   isDesktop={isDesktop}
                   detail={(variant) => (
                     <DayDetailFrame
-                      date={search.day}
+                      // The sheet steps aside while HR records a clock-out over it.
+                      date={variant === 'sheet' && hrDay ? undefined : search.day}
                       variant={variant}
                       onClose={() => onSearchChange({ ...search, day: undefined })}
                       query={day}
+                      actions={
+                        canRecordOut &&
+                        day.data?.day.status === 'incomplete' && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            className="sm:justify-self-start"
+                            onClick={() => {
+                              const detail = day.data
+                              if (!detail) return
+                              setHrDay({
+                                employeeId,
+                                employeeName: profile.data?.fullName ?? '',
+                                date: detail.day.date,
+                                firstInAt: detail.day.firstInAt,
+                                timezone: detail.day.timezone,
+                              })
+                            }}
+                          >
+                            <ClipboardPenIcon aria-hidden="true" />
+                            {t('hrClockOut.open')}
+                          </Button>
+                        )
+                      }
                     />
                   )}
                 />
@@ -129,6 +159,7 @@ export function TeamMemberPage({ employeeId, search, onSearchChange }: TeamMembe
           </QueryStates>
         </>
       )}
+      <HrClockOutSheet day={hrDay} onClose={() => setHrDay(undefined)} />
     </div>
   )
 }

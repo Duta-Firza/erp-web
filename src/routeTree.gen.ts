@@ -35,6 +35,7 @@ import { Route as AppGroupHolidaysRouteImport } from './routes/_app/group/holida
 import { Route as AppGroupMoreRouteImport } from './routes/_app/group/more'
 import { Route as AppGroupSettingsRouteImport } from './routes/_app/group/settings'
 import { Route as AppCompanyAttendanceIndexRouteImport } from './routes/_app/$company/attendance/index'
+import { Route as AppCompanyAttendanceReportsRouteImport } from './routes/_app/$company/attendance/reports'
 import { Route as AppCompanyDirectoryIndexRouteImport } from './routes/_app/$company/directory/index'
 import { Route as AppCompanyDirectoryEmployeeIdRouteImport } from './routes/_app/$company/directory/$employeeId'
 import { Route as AppCompanyMoreIndexRouteImport } from './routes/_app/$company/more/index'
@@ -191,6 +192,12 @@ const AppCompanyAttendanceIndexRoute =
   AppCompanyAttendanceIndexRouteImport.update({
     id: '/',
     path: '/',
+    getParentRoute: () => AppCompanyAttendanceRouteRoute,
+  } as any)
+const AppCompanyAttendanceReportsRoute =
+  AppCompanyAttendanceReportsRouteImport.update({
+    id: '/reports',
+    path: '/reports',
     getParentRoute: () => AppCompanyAttendanceRouteRoute,
   } as any)
 const AppCompanyDirectoryIndexRoute =
@@ -367,6 +374,7 @@ export interface FileRoutesByFullPath {
   '/$company/': typeof AppCompanyIndexRoute
   '/account/': typeof AppAccountIndexRoute
   '/group/': typeof AppGroupIndexRoute
+  '/$company/attendance/reports': typeof AppCompanyAttendanceReportsRoute
   '/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
   '/$company/people/import': typeof AppCompanyPeopleImportRoute
@@ -416,6 +424,7 @@ export interface FileRoutesByTo {
   '/$company': typeof AppCompanyIndexRoute
   '/account': typeof AppAccountIndexRoute
   '/group': typeof AppGroupIndexRoute
+  '/$company/attendance/reports': typeof AppCompanyAttendanceReportsRoute
   '/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
   '/$company/people/import': typeof AppCompanyPeopleImportRoute
@@ -471,6 +480,7 @@ export interface FileRoutesById {
   '/_app/$company/': typeof AppCompanyIndexRoute
   '/_app/account/': typeof AppAccountIndexRoute
   '/_app/group/': typeof AppGroupIndexRoute
+  '/_app/$company/attendance/reports': typeof AppCompanyAttendanceReportsRoute
   '/_app/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/_app/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
   '/_app/$company/people/import': typeof AppCompanyPeopleImportRoute
@@ -526,6 +536,7 @@ export interface FileRouteTypes {
     | '/$company/'
     | '/account/'
     | '/group/'
+    | '/$company/attendance/reports'
     | '/$company/directory/$employeeId'
     | '/$company/more/employment'
     | '/$company/people/import'
@@ -575,6 +586,7 @@ export interface FileRouteTypes {
     | '/$company'
     | '/account'
     | '/group'
+    | '/$company/attendance/reports'
     | '/$company/directory/$employeeId'
     | '/$company/more/employment'
     | '/$company/people/import'
@@ -629,6 +641,7 @@ export interface FileRouteTypes {
     | '/_app/$company/'
     | '/_app/account/'
     | '/_app/group/'
+    | '/_app/$company/attendance/reports'
     | '/_app/$company/directory/$employeeId'
     | '/_app/$company/more/employment'
     | '/_app/$company/people/import'
@@ -850,6 +863,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanyAttendanceIndexRouteImport
       parentRoute: typeof AppCompanyAttendanceRouteRoute
     }
+    '/_app/$company/attendance/reports': {
+      id: '/_app/$company/attendance/reports'
+      path: '/reports'
+      fullPath: '/$company/attendance/reports'
+      preLoaderRoute: typeof AppCompanyAttendanceReportsRouteImport
+      parentRoute: typeof AppCompanyAttendanceRouteRoute
+    }
     '/_app/$company/directory/': {
       id: '/_app/$company/directory/'
       path: '/directory'
@@ -1036,6 +1056,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppCompanyAttendanceRouteRouteChildren {
+  AppCompanyAttendanceReportsRoute: typeof AppCompanyAttendanceReportsRoute
   AppCompanyAttendanceIndexRoute: typeof AppCompanyAttendanceIndexRoute
   AppCompanyAttendanceTeamEmployeeIdRoute: typeof AppCompanyAttendanceTeamEmployeeIdRoute
   AppCompanyAttendanceTeamIndexRoute: typeof AppCompanyAttendanceTeamIndexRoute
@@ -1043,6 +1064,7 @@ interface AppCompanyAttendanceRouteRouteChildren {
 
 const AppCompanyAttendanceRouteRouteChildren: AppCompanyAttendanceRouteRouteChildren =
   {
+    AppCompanyAttendanceReportsRoute: AppCompanyAttendanceReportsRoute,
     AppCompanyAttendanceIndexRoute: AppCompanyAttendanceIndexRoute,
     AppCompanyAttendanceTeamEmployeeIdRoute:
       AppCompanyAttendanceTeamEmployeeIdRoute,

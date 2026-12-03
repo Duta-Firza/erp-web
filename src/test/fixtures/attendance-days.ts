@@ -182,3 +182,72 @@ export function attendanceDayDetailFixture(date: string, today: string): Attenda
   }
   return { day, events }
 }
+
+/** HR clock-outs (ATT-11) the mocks recorded, by `<employeeId>:<date>`. */
+export type HrClockOuts = ReadonlyMap<string, AttendanceEvent>
+
+/** An HR clock-out (ATT-11) as the API stores it: `source: hr`, `manual`, no location. */
+export function hrClockOutEventFixture(
+  employeeId: string,
+  date: string,
+  time: string,
+  reason: string,
+): AttendanceEvent {
+  const occurredAt = at(date, time)
+  return eventFixture({
+    id: `01938000-0000-7000-8000-${employeeId.slice(-4)}${date.replaceAll('-', '')}`,
+    kind: 'out',
+    occurredAt,
+    localDate: date,
+    flags: ['manual'],
+    source: 'hr',
+    note: reason,
+    device: null,
+  })
+}
+
+/** A day after HR recorded its missing clock-out: recomputed to present. */
+export function withHrClockOut(
+  detail: AttendanceDayDetail,
+  event: AttendanceEvent,
+): AttendanceDayDetail {
+  const { day } = detail
+  const presence = day.firstInAt
+    ? Math.round((Date.parse(event.occurredAt) - Date.parse(day.firstInAt)) / 60000)
+    : 0
+  return {
+    day: {
+      ...day,
+      status: 'present',
+      lastOutAt: event.occurredAt,
+      presenceMinutes: presence,
+      workedMinutes: presence > 240 ? presence - 60 : presence,
+      eventCount: day.eventCount + 1,
+      flags: [...new Set([...day.flags, 'manual' as const])],
+    },
+    events: [...detail.events, event],
+  }
+}
+
+/** One employee's day with any HR clock-out applied. */
+export function employeeDayDetail(
+  employeeId: string,
+  date: string,
+  today: string,
+  hrOuts: HrClockOuts = new Map(),
+): AttendanceDayDetail {
+  const detail = attendanceDayDetailFixture(date, today)
+  const event = hrOuts.get(`${employeeId}:${date}`)
+  return event ? withHrClockOut(detail, event) : detail
+}
+
+/** One employee's month with any HR clock-outs applied. */
+export function employeeMonth(
+  employeeId: string,
+  month: string,
+  today: string,
+  hrOuts: HrClockOuts = new Map(),
+): AttendanceMonth {
+  const days = daysOf(month).map((date) => employeeDayDetail(employeeId, date, today, hrOuts).day)
+  return { ...attendanceMonthFixture(month, today), summary: summaryOf(days, today), days }
+}

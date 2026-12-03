@@ -130,7 +130,10 @@
     "searchPlaceholder": "Nama, email, atau nomor pegawai",
     "results": "Hasil pencarian",
     "empty": "Tidak ada pegawai aktif yang cocok.",
-    "none": "Belum dipilih"
+    "none": "Belum dipilih",
+    "max_one": "Paling banyak {{count}} pegawai sekaligus.",
+    "max_other": "Paling banyak {{count}} pegawai sekaligus.",
+    "selectLabel": "Pilih {{name}}"
   },
   "detail": {
     "back": "Pegawai",
@@ -155,7 +158,8 @@
     "workArrangement": "Pola kerja",
     "endingNotice": "Kepegawaian ini berakhir pada {{date}}. Sampai hari itu pegawai tetap aktif.",
     "endedNotice": "Kepegawaian ini telah berakhir pada {{date}}.",
-    "notFound": "Pegawai tidak ditemukan"
+    "notFound": "Pegawai tidak ditemukan",
+    "schedule": "Jadwal kerja"
   },
   "positions": {
     "active": "Jabatan aktif",

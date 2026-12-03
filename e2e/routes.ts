@@ -85,6 +85,11 @@ export const appRoutes: readonly AppRoute[] = [
     heading: 'Dewi Lestari',
   },
   {
+    name: 'employee-schedule',
+    path: '/df/people/01938000-0000-7000-8000-0000000040a3?tab=schedule',
+    heading: 'Dewi Lestari',
+  },
+  {
     name: 'employee-edit',
     path: '/df/people/01938000-0000-7000-8000-0000000040a2/edit',
     heading: 'Ubah data Siti Rahma',
@@ -94,6 +99,18 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'work-locations', path: '/df/settings/locations', heading: 'Lokasi kerja' },
   { name: 'holidays', path: '/df/settings/holidays', heading: 'Hari libur' },
   { name: 'holidays-archived', path: '/df/settings/holidays?status=all', heading: 'Hari libur' },
+  { name: 'schedules', path: '/df/settings/schedules', heading: 'Jadwal kerja' },
+  {
+    name: 'schedules-panel',
+    path: '/df/settings/schedules?schedule=01938000-0000-7000-8000-0000000050a3',
+    heading: 'Jadwal kerja',
+  },
+  {
+    name: 'schedule',
+    path: '/df/settings/schedules/01938000-0000-7000-8000-0000000050a2',
+    heading: 'Fleksibel Kantor',
+  },
+  { name: 'attendance-policy', path: '/df/settings/attendance', heading: 'Kebijakan absensi' },
   { name: 'departments', path: '/df/settings/departments', heading: 'Departemen' },
   {
     name: 'departments-archived',

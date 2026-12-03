@@ -23,14 +23,30 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AssignScheduleRequest,
+  AssignScheduleResult,
+  AttendancePolicy,
   CreateHolidaysRequest,
+  CreateWorkScheduleRequest,
+  EmployeeSchedule,
+  EmployeeScheduleHistory,
+  EmployeeScheduleInForce,
+  EmployeeScheduleList,
+  EndEmployeeScheduleRequest,
+  GetEmployeeScheduleParams,
   Holiday,
   HolidayBatch,
   HolidayCalendar,
   ListHolidaysParams,
+  ListScheduleAssignmentsParams,
+  ListWorkSchedulesParams,
   Problem,
   SetHolidayObservanceRequest,
-  UpdateHolidayRequest
+  UpdateAttendancePolicyRequest,
+  UpdateHolidayRequest,
+  UpdateWorkScheduleRequest,
+  WorkSchedule,
+  WorkScheduleList
 } from '../../model';
 
 import { apiFetch } from '../../../client';
@@ -75,6 +91,498 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export const getGetAttendancePolicyUrl = () => {
+
+
+
+
+  return `/api/v1/attendance-policy`
+}
+
+/**
+ * The defaults when the company never had a policy row.
+ * @summary Read the company's attendance policy
+ */
+export const getAttendancePolicy = async ( options?: Parameters<typeof apiFetch>[1]): Promise<AttendancePolicy> => {
+
+  return apiFetch<AttendancePolicy>(getGetAttendancePolicyUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAttendancePolicyQueryKey = () => {
+    return [
+    `/api/v1/attendance-policy`
+    ] as const;
+    }
+
+
+export const getGetAttendancePolicyQueryOptions = <TData = Awaited<ReturnType<typeof getAttendancePolicy>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendancePolicy>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAttendancePolicyQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAttendancePolicy>>> = ({ signal }) => getAttendancePolicy({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAttendancePolicy>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAttendancePolicyQueryResult = NonNullable<Awaited<ReturnType<typeof getAttendancePolicy>>>
+export type GetAttendancePolicyQueryError = ErrorType<Problem>
+
+
+/**
+ * The defaults when the company never had a policy row.
+ * @summary Read the company's attendance policy
+ */
+export function useGetAttendancePolicy<TData = Awaited<ReturnType<typeof getAttendancePolicy>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendancePolicy>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAttendancePolicy>>,
+          TError,
+          Awaited<ReturnType<typeof getAttendancePolicy>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The defaults when the company never had a policy row.
+ * @summary Read the company's attendance policy
+ */
+export function useGetAttendancePolicy<TData = Awaited<ReturnType<typeof getAttendancePolicy>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendancePolicy>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAttendancePolicy>>,
+          TError,
+          Awaited<ReturnType<typeof getAttendancePolicy>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The defaults when the company never had a policy row.
+ * @summary Read the company's attendance policy
+ */
+export function useGetAttendancePolicy<TData = Awaited<ReturnType<typeof getAttendancePolicy>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendancePolicy>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The defaults when the company never had a policy row.
+ * @summary Read the company's attendance policy
+ */
+export function useGetAttendancePolicy<TData = Awaited<ReturnType<typeof getAttendancePolicy>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendancePolicy>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAttendancePolicyQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getUpdateAttendancePolicyUrl = () => {
+
+
+
+
+  return `/api/v1/attendance-policy`
+}
+
+/**
+ * Applies to clock events received afterwards; stored events are never re-flagged. Audited with a diff.
+ * @summary Update the company's attendance policy
+ */
+export const updateAttendancePolicy = async (updateAttendancePolicyRequest: UpdateAttendancePolicyRequest, options?: Parameters<typeof apiFetch>[1]): Promise<AttendancePolicy> => {
+
+  return apiFetch<AttendancePolicy>(getUpdateAttendancePolicyUrl(),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateAttendancePolicyRequest)
+  }
+);}
+
+
+
+
+
+export const getUpdateAttendancePolicyMutationKey = () => ['updateAttendancePolicy'] as const;
+
+export const getUpdateAttendancePolicyMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAttendancePolicy>>, TError,UpdateAttendancePolicyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAttendancePolicy>>, TError,UpdateAttendancePolicyMutationVariables, TContext> => {
+
+const mutationKey = getUpdateAttendancePolicyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAttendancePolicy>>, UpdateAttendancePolicyMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  updateAttendancePolicy(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAttendancePolicyMutationResult = NonNullable<Awaited<ReturnType<typeof updateAttendancePolicy>>>
+    export type UpdateAttendancePolicyMutationBody = UpdateAttendancePolicyRequest
+    export type UpdateAttendancePolicyMutationError = ErrorType<Problem>
+    export type UpdateAttendancePolicyMutationVariables = {data: UpdateAttendancePolicyRequest}
+
+    /**
+ * Applies to clock events received afterwards; stored events are never re-flagged. Audited with a diff.
+ * @summary Update the company's attendance policy
+ */
+export const useUpdateAttendancePolicy = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAttendancePolicy>>, TError,UpdateAttendancePolicyMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateAttendancePolicy>>,
+        TError,
+        UpdateAttendancePolicyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateAttendancePolicyMutationOptions(options), queryClient);
+    }
+    export const getEndEmployeeScheduleUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/employee-schedules/${id}/end`
+}
+
+/**
+ * The employee falls back to the default schedule from the next day.
+ * @summary End a schedule assignment
+ */
+export const endEmployeeSchedule = async (id: string,
+    endEmployeeScheduleRequest: EndEmployeeScheduleRequest, options?: Parameters<typeof apiFetch>[1]): Promise<EmployeeSchedule> => {
+
+  return apiFetch<EmployeeSchedule>(getEndEmployeeScheduleUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(endEmployeeScheduleRequest)
+  }
+);}
+
+
+
+
+
+export const getEndEmployeeScheduleMutationKey = () => ['endEmployeeSchedule'] as const;
+
+export const getEndEmployeeScheduleMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof endEmployeeSchedule>>, TError,EndEmployeeScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof endEmployeeSchedule>>, TError,EndEmployeeScheduleMutationVariables, TContext> => {
+
+const mutationKey = getEndEmployeeScheduleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof endEmployeeSchedule>>, EndEmployeeScheduleMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  endEmployeeSchedule(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type EndEmployeeScheduleMutationResult = NonNullable<Awaited<ReturnType<typeof endEmployeeSchedule>>>
+    export type EndEmployeeScheduleMutationBody = EndEmployeeScheduleRequest
+    export type EndEmployeeScheduleMutationError = ErrorType<Problem>
+    export type EndEmployeeScheduleMutationVariables = {id: string;data: EndEmployeeScheduleRequest}
+
+    /**
+ * The employee falls back to the default schedule from the next day.
+ * @summary End a schedule assignment
+ */
+export const useEndEmployeeSchedule = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof endEmployeeSchedule>>, TError,EndEmployeeScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof endEmployeeSchedule>>,
+        TError,
+        EndEmployeeScheduleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getEndEmployeeScheduleMutationOptions(options), queryClient);
+    }
+    export const getGetEmployeeScheduleUrl = (id: string,
+    params?: GetEmployeeScheduleParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/employees/${id}/schedule?${stringifiedParams}` : `/api/v1/employees/${id}/schedule`
+}
+
+/**
+ * From an assignment, else the company default.
+ * @summary The employee's schedule in force on a date
+ */
+export const getEmployeeSchedule = async (id: string,
+    params?: GetEmployeeScheduleParams, options?: Parameters<typeof apiFetch>[1]): Promise<EmployeeScheduleInForce> => {
+
+  return apiFetch<EmployeeScheduleInForce>(getGetEmployeeScheduleUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetEmployeeScheduleQueryKey = (id: string,
+    params?: GetEmployeeScheduleParams,) => {
+    return [
+    `/api/v1/employees/${id}/schedule`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetEmployeeScheduleQueryOptions = <TData = Awaited<ReturnType<typeof getEmployeeSchedule>>, TError = ErrorType<Problem>>(id: string,
+    params?: GetEmployeeScheduleParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeSchedule>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetEmployeeScheduleQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getEmployeeSchedule>>> = ({ signal }) => getEmployeeSchedule(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getEmployeeSchedule>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetEmployeeScheduleQueryResult = NonNullable<Awaited<ReturnType<typeof getEmployeeSchedule>>>
+export type GetEmployeeScheduleQueryError = ErrorType<Problem>
+
+
+/**
+ * From an assignment, else the company default.
+ * @summary The employee's schedule in force on a date
+ */
+export function useGetEmployeeSchedule<TData = Awaited<ReturnType<typeof getEmployeeSchedule>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: undefined |  GetEmployeeScheduleParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeSchedule>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEmployeeSchedule>>,
+          TError,
+          Awaited<ReturnType<typeof getEmployeeSchedule>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * From an assignment, else the company default.
+ * @summary The employee's schedule in force on a date
+ */
+export function useGetEmployeeSchedule<TData = Awaited<ReturnType<typeof getEmployeeSchedule>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: GetEmployeeScheduleParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeSchedule>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEmployeeSchedule>>,
+          TError,
+          Awaited<ReturnType<typeof getEmployeeSchedule>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * From an assignment, else the company default.
+ * @summary The employee's schedule in force on a date
+ */
+export function useGetEmployeeSchedule<TData = Awaited<ReturnType<typeof getEmployeeSchedule>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: GetEmployeeScheduleParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeSchedule>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * From an assignment, else the company default.
+ * @summary The employee's schedule in force on a date
+ */
+export function useGetEmployeeSchedule<TData = Awaited<ReturnType<typeof getEmployeeSchedule>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: GetEmployeeScheduleParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEmployeeSchedule>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetEmployeeScheduleQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListEmployeeSchedulesUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/employees/${id}/schedules`
+}
+
+/**
+ * @summary The employee's schedule assignments, newest first
+ */
+export const listEmployeeSchedules = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<EmployeeScheduleHistory> => {
+
+  return apiFetch<EmployeeScheduleHistory>(getListEmployeeSchedulesUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListEmployeeSchedulesQueryKey = (id: string,) => {
+    return [
+    `/api/v1/employees/${id}/schedules`
+    ] as const;
+    }
+
+
+export const getListEmployeeSchedulesQueryOptions = <TData = Awaited<ReturnType<typeof listEmployeeSchedules>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listEmployeeSchedules>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListEmployeeSchedulesQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listEmployeeSchedules>>> = ({ signal }) => listEmployeeSchedules(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listEmployeeSchedules>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListEmployeeSchedulesQueryResult = NonNullable<Awaited<ReturnType<typeof listEmployeeSchedules>>>
+export type ListEmployeeSchedulesQueryError = ErrorType<Problem>
+
+
+/** @summary The employee's schedule assignments, newest first */
+export function useListEmployeeSchedules<TData = Awaited<ReturnType<typeof listEmployeeSchedules>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listEmployeeSchedules>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listEmployeeSchedules>>,
+          TError,
+          Awaited<ReturnType<typeof listEmployeeSchedules>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary The employee's schedule assignments, newest first */
+export function useListEmployeeSchedules<TData = Awaited<ReturnType<typeof listEmployeeSchedules>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listEmployeeSchedules>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listEmployeeSchedules>>,
+          TError,
+          Awaited<ReturnType<typeof listEmployeeSchedules>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary The employee's schedule assignments, newest first */
+export function useListEmployeeSchedules<TData = Awaited<ReturnType<typeof listEmployeeSchedules>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listEmployeeSchedules>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary The employee's schedule assignments, newest first */
+export function useListEmployeeSchedules<TData = Awaited<ReturnType<typeof listEmployeeSchedules>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listEmployeeSchedules>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListEmployeeSchedulesQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
 
 export const getListHolidaysUrl = (params?: ListHolidaysParams,) => {
   const normalizedParams = new URLSearchParams();
@@ -560,4 +1068,792 @@ export const useRestoreHoliday = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getRestoreHolidayMutationOptions(options), queryClient);
+    }
+    export const getListWorkSchedulesUrl = (params?: ListWorkSchedulesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/work-schedules?${stringifiedParams}` : `/api/v1/work-schedules`
+}
+
+/**
+ * The default first, then by name, with the assigned-employee count.
+ * @summary List work schedules
+ */
+export const listWorkSchedules = async (params?: ListWorkSchedulesParams, options?: Parameters<typeof apiFetch>[1]): Promise<WorkScheduleList> => {
+
+  return apiFetch<WorkScheduleList>(getListWorkSchedulesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListWorkSchedulesQueryKey = (params?: ListWorkSchedulesParams,) => {
+    return [
+    `/api/v1/work-schedules`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListWorkSchedulesQueryOptions = <TData = Awaited<ReturnType<typeof listWorkSchedules>>, TError = ErrorType<Problem>>(params?: ListWorkSchedulesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWorkSchedules>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListWorkSchedulesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listWorkSchedules>>> = ({ signal }) => listWorkSchedules(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listWorkSchedules>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListWorkSchedulesQueryResult = NonNullable<Awaited<ReturnType<typeof listWorkSchedules>>>
+export type ListWorkSchedulesQueryError = ErrorType<Problem>
+
+
+/**
+ * The default first, then by name, with the assigned-employee count.
+ * @summary List work schedules
+ */
+export function useListWorkSchedules<TData = Awaited<ReturnType<typeof listWorkSchedules>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListWorkSchedulesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWorkSchedules>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listWorkSchedules>>,
+          TError,
+          Awaited<ReturnType<typeof listWorkSchedules>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The default first, then by name, with the assigned-employee count.
+ * @summary List work schedules
+ */
+export function useListWorkSchedules<TData = Awaited<ReturnType<typeof listWorkSchedules>>, TError = ErrorType<Problem>>(
+ params?: ListWorkSchedulesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWorkSchedules>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listWorkSchedules>>,
+          TError,
+          Awaited<ReturnType<typeof listWorkSchedules>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The default first, then by name, with the assigned-employee count.
+ * @summary List work schedules
+ */
+export function useListWorkSchedules<TData = Awaited<ReturnType<typeof listWorkSchedules>>, TError = ErrorType<Problem>>(
+ params?: ListWorkSchedulesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWorkSchedules>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The default first, then by name, with the assigned-employee count.
+ * @summary List work schedules
+ */
+export function useListWorkSchedules<TData = Awaited<ReturnType<typeof listWorkSchedules>>, TError = ErrorType<Problem>>(
+ params?: ListWorkSchedulesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWorkSchedules>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListWorkSchedulesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getCreateWorkScheduleUrl = () => {
+
+
+
+
+  return `/api/v1/work-schedules`
+}
+
+/**
+ * @summary Create a work schedule
+ */
+export const createWorkSchedule = async (createWorkScheduleRequest: CreateWorkScheduleRequest, options?: Parameters<typeof apiFetch>[1]): Promise<WorkSchedule> => {
+
+  return apiFetch<WorkSchedule>(getCreateWorkScheduleUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createWorkScheduleRequest)
+  }
+);}
+
+
+
+
+
+export const getCreateWorkScheduleMutationKey = () => ['createWorkSchedule'] as const;
+
+export const getCreateWorkScheduleMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createWorkSchedule>>, TError,CreateWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createWorkSchedule>>, TError,CreateWorkScheduleMutationVariables, TContext> => {
+
+const mutationKey = getCreateWorkScheduleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createWorkSchedule>>, CreateWorkScheduleMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createWorkSchedule(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateWorkScheduleMutationResult = NonNullable<Awaited<ReturnType<typeof createWorkSchedule>>>
+    export type CreateWorkScheduleMutationBody = CreateWorkScheduleRequest
+    export type CreateWorkScheduleMutationError = ErrorType<Problem>
+    export type CreateWorkScheduleMutationVariables = {data: CreateWorkScheduleRequest}
+
+    /** @summary Create a work schedule */
+export const useCreateWorkSchedule = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createWorkSchedule>>, TError,CreateWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createWorkSchedule>>,
+        TError,
+        CreateWorkScheduleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateWorkScheduleMutationOptions(options), queryClient);
+    }
+    export const getGetWorkScheduleUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/work-schedules/${id}`
+}
+
+/**
+ * @summary Get a work schedule
+ */
+export const getWorkSchedule = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<WorkSchedule> => {
+
+  return apiFetch<WorkSchedule>(getGetWorkScheduleUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetWorkScheduleQueryKey = (id: string,) => {
+    return [
+    `/api/v1/work-schedules/${id}`
+    ] as const;
+    }
+
+
+export const getGetWorkScheduleQueryOptions = <TData = Awaited<ReturnType<typeof getWorkSchedule>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkSchedule>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetWorkScheduleQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getWorkSchedule>>> = ({ signal }) => getWorkSchedule(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkSchedule>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetWorkScheduleQueryResult = NonNullable<Awaited<ReturnType<typeof getWorkSchedule>>>
+export type GetWorkScheduleQueryError = ErrorType<Problem>
+
+
+/** @summary Get a work schedule */
+export function useGetWorkSchedule<TData = Awaited<ReturnType<typeof getWorkSchedule>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkSchedule>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWorkSchedule>>,
+          TError,
+          Awaited<ReturnType<typeof getWorkSchedule>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a work schedule */
+export function useGetWorkSchedule<TData = Awaited<ReturnType<typeof getWorkSchedule>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkSchedule>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWorkSchedule>>,
+          TError,
+          Awaited<ReturnType<typeof getWorkSchedule>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a work schedule */
+export function useGetWorkSchedule<TData = Awaited<ReturnType<typeof getWorkSchedule>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkSchedule>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a work schedule */
+export function useGetWorkSchedule<TData = Awaited<ReturnType<typeof getWorkSchedule>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkSchedule>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetWorkScheduleQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getUpdateWorkScheduleUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/work-schedules/${id}`
+}
+
+/**
+ * Applies from today on. Changing the default schedule's working days also changes the company work week, in the same transaction.
+ * @summary Update a work schedule
+ */
+export const updateWorkSchedule = async (id: string,
+    updateWorkScheduleRequest: UpdateWorkScheduleRequest, options?: Parameters<typeof apiFetch>[1]): Promise<WorkSchedule> => {
+
+  return apiFetch<WorkSchedule>(getUpdateWorkScheduleUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateWorkScheduleRequest)
+  }
+);}
+
+
+
+
+
+export const getUpdateWorkScheduleMutationKey = () => ['updateWorkSchedule'] as const;
+
+export const getUpdateWorkScheduleMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateWorkSchedule>>, TError,UpdateWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateWorkSchedule>>, TError,UpdateWorkScheduleMutationVariables, TContext> => {
+
+const mutationKey = getUpdateWorkScheduleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateWorkSchedule>>, UpdateWorkScheduleMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateWorkSchedule(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateWorkScheduleMutationResult = NonNullable<Awaited<ReturnType<typeof updateWorkSchedule>>>
+    export type UpdateWorkScheduleMutationBody = UpdateWorkScheduleRequest
+    export type UpdateWorkScheduleMutationError = ErrorType<Problem>
+    export type UpdateWorkScheduleMutationVariables = {id: string;data: UpdateWorkScheduleRequest}
+
+    /**
+ * Applies from today on. Changing the default schedule's working days also changes the company work week, in the same transaction.
+ * @summary Update a work schedule
+ */
+export const useUpdateWorkSchedule = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateWorkSchedule>>, TError,UpdateWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateWorkSchedule>>,
+        TError,
+        UpdateWorkScheduleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateWorkScheduleMutationOptions(options), queryClient);
+    }
+    export const getArchiveWorkScheduleUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/work-schedules/${id}/archive`
+}
+
+/**
+ * @summary Archive a work schedule
+ */
+export const archiveWorkSchedule = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<WorkSchedule> => {
+
+  return apiFetch<WorkSchedule>(getArchiveWorkScheduleUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getArchiveWorkScheduleMutationKey = () => ['archiveWorkSchedule'] as const;
+
+export const getArchiveWorkScheduleMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof archiveWorkSchedule>>, TError,ArchiveWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof archiveWorkSchedule>>, TError,ArchiveWorkScheduleMutationVariables, TContext> => {
+
+const mutationKey = getArchiveWorkScheduleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof archiveWorkSchedule>>, ArchiveWorkScheduleMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  archiveWorkSchedule(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ArchiveWorkScheduleMutationResult = NonNullable<Awaited<ReturnType<typeof archiveWorkSchedule>>>
+
+    export type ArchiveWorkScheduleMutationError = ErrorType<Problem>
+    export type ArchiveWorkScheduleMutationVariables = {id: string}
+
+    /** @summary Archive a work schedule */
+export const useArchiveWorkSchedule = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof archiveWorkSchedule>>, TError,ArchiveWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof archiveWorkSchedule>>,
+        TError,
+        ArchiveWorkScheduleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getArchiveWorkScheduleMutationOptions(options), queryClient);
+    }
+    export const getListScheduleAssignmentsUrl = (id: string,
+    params?: ListScheduleAssignmentsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/work-schedules/${id}/assignments?${stringifiedParams}` : `/api/v1/work-schedules/${id}/assignments`
+}
+
+/**
+ * By employee name. Today is the company date.
+ * @summary List a schedule's assignments
+ */
+export const listScheduleAssignments = async (id: string,
+    params?: ListScheduleAssignmentsParams, options?: Parameters<typeof apiFetch>[1]): Promise<EmployeeScheduleList> => {
+
+  return apiFetch<EmployeeScheduleList>(getListScheduleAssignmentsUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListScheduleAssignmentsQueryKey = (id: string,
+    params?: ListScheduleAssignmentsParams,) => {
+    return [
+    `/api/v1/work-schedules/${id}/assignments`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListScheduleAssignmentsQueryOptions = <TData = Awaited<ReturnType<typeof listScheduleAssignments>>, TError = ErrorType<Problem>>(id: string,
+    params?: ListScheduleAssignmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listScheduleAssignments>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListScheduleAssignmentsQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listScheduleAssignments>>> = ({ signal }) => listScheduleAssignments(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listScheduleAssignments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListScheduleAssignmentsQueryResult = NonNullable<Awaited<ReturnType<typeof listScheduleAssignments>>>
+export type ListScheduleAssignmentsQueryError = ErrorType<Problem>
+
+
+/**
+ * By employee name. Today is the company date.
+ * @summary List a schedule's assignments
+ */
+export function useListScheduleAssignments<TData = Awaited<ReturnType<typeof listScheduleAssignments>>, TError = ErrorType<Problem>>(
+ id: string,
+    params: undefined |  ListScheduleAssignmentsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listScheduleAssignments>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listScheduleAssignments>>,
+          TError,
+          Awaited<ReturnType<typeof listScheduleAssignments>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * By employee name. Today is the company date.
+ * @summary List a schedule's assignments
+ */
+export function useListScheduleAssignments<TData = Awaited<ReturnType<typeof listScheduleAssignments>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListScheduleAssignmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listScheduleAssignments>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listScheduleAssignments>>,
+          TError,
+          Awaited<ReturnType<typeof listScheduleAssignments>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * By employee name. Today is the company date.
+ * @summary List a schedule's assignments
+ */
+export function useListScheduleAssignments<TData = Awaited<ReturnType<typeof listScheduleAssignments>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListScheduleAssignmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listScheduleAssignments>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * By employee name. Today is the company date.
+ * @summary List a schedule's assignments
+ */
+export function useListScheduleAssignments<TData = Awaited<ReturnType<typeof listScheduleAssignments>>, TError = ErrorType<Problem>>(
+ id: string,
+    params?: ListScheduleAssignmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listScheduleAssignments>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListScheduleAssignmentsQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getAssignWorkScheduleUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/work-schedules/${id}/assignments`
+}
+
+/**
+ * Each employee's assignment covering the date ends the day before; later ones are cancelled; the new one is open-ended. Failed employees (EMPLOYEE_NOT_FOUND, SCHEDULE_BEFORE_JOIN, EMPLOYMENT_ENDED) are skipped and listed.
+ * @summary Assign the schedule to employees from a date ("Tetapkan ke pegawai")
+ */
+export const assignWorkSchedule = async (id: string,
+    assignScheduleRequest: AssignScheduleRequest, options?: Parameters<typeof apiFetch>[1]): Promise<AssignScheduleResult> => {
+
+  return apiFetch<AssignScheduleResult>(getAssignWorkScheduleUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(assignScheduleRequest)
+  }
+);}
+
+
+
+
+
+export const getAssignWorkScheduleMutationKey = () => ['assignWorkSchedule'] as const;
+
+export const getAssignWorkScheduleMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof assignWorkSchedule>>, TError,AssignWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof assignWorkSchedule>>, TError,AssignWorkScheduleMutationVariables, TContext> => {
+
+const mutationKey = getAssignWorkScheduleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof assignWorkSchedule>>, AssignWorkScheduleMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  assignWorkSchedule(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AssignWorkScheduleMutationResult = NonNullable<Awaited<ReturnType<typeof assignWorkSchedule>>>
+    export type AssignWorkScheduleMutationBody = AssignScheduleRequest
+    export type AssignWorkScheduleMutationError = ErrorType<Problem>
+    export type AssignWorkScheduleMutationVariables = {id: string;data: AssignScheduleRequest}
+
+    /**
+ * Each employee's assignment covering the date ends the day before; later ones are cancelled; the new one is open-ended. Failed employees (EMPLOYEE_NOT_FOUND, SCHEDULE_BEFORE_JOIN, EMPLOYMENT_ENDED) are skipped and listed.
+ * @summary Assign the schedule to employees from a date ("Tetapkan ke pegawai")
+ */
+export const useAssignWorkSchedule = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof assignWorkSchedule>>, TError,AssignWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof assignWorkSchedule>>,
+        TError,
+        AssignWorkScheduleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAssignWorkScheduleMutationOptions(options), queryClient);
+    }
+    export const getMakeDefaultWorkScheduleUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/work-schedules/${id}/make-default`
+}
+
+/**
+ * The old default stops being one, and the company work week becomes the working days of the new default.
+ * @summary Make a work schedule the company default ("Jadikan default")
+ */
+export const makeDefaultWorkSchedule = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<WorkSchedule> => {
+
+  return apiFetch<WorkSchedule>(getMakeDefaultWorkScheduleUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getMakeDefaultWorkScheduleMutationKey = () => ['makeDefaultWorkSchedule'] as const;
+
+export const getMakeDefaultWorkScheduleMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof makeDefaultWorkSchedule>>, TError,MakeDefaultWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof makeDefaultWorkSchedule>>, TError,MakeDefaultWorkScheduleMutationVariables, TContext> => {
+
+const mutationKey = getMakeDefaultWorkScheduleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof makeDefaultWorkSchedule>>, MakeDefaultWorkScheduleMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  makeDefaultWorkSchedule(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MakeDefaultWorkScheduleMutationResult = NonNullable<Awaited<ReturnType<typeof makeDefaultWorkSchedule>>>
+
+    export type MakeDefaultWorkScheduleMutationError = ErrorType<Problem>
+    export type MakeDefaultWorkScheduleMutationVariables = {id: string}
+
+    /**
+ * The old default stops being one, and the company work week becomes the working days of the new default.
+ * @summary Make a work schedule the company default ("Jadikan default")
+ */
+export const useMakeDefaultWorkSchedule = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof makeDefaultWorkSchedule>>, TError,MakeDefaultWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof makeDefaultWorkSchedule>>,
+        TError,
+        MakeDefaultWorkScheduleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getMakeDefaultWorkScheduleMutationOptions(options), queryClient);
+    }
+    export const getRestoreWorkScheduleUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/work-schedules/${id}/restore`
+}
+
+/**
+ * @summary Restore an archived work schedule
+ */
+export const restoreWorkSchedule = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<WorkSchedule> => {
+
+  return apiFetch<WorkSchedule>(getRestoreWorkScheduleUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRestoreWorkScheduleMutationKey = () => ['restoreWorkSchedule'] as const;
+
+export const getRestoreWorkScheduleMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreWorkSchedule>>, TError,RestoreWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof restoreWorkSchedule>>, TError,RestoreWorkScheduleMutationVariables, TContext> => {
+
+const mutationKey = getRestoreWorkScheduleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof restoreWorkSchedule>>, RestoreWorkScheduleMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  restoreWorkSchedule(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RestoreWorkScheduleMutationResult = NonNullable<Awaited<ReturnType<typeof restoreWorkSchedule>>>
+
+    export type RestoreWorkScheduleMutationError = ErrorType<Problem>
+    export type RestoreWorkScheduleMutationVariables = {id: string}
+
+    /** @summary Restore an archived work schedule */
+export const useRestoreWorkSchedule = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreWorkSchedule>>, TError,RestoreWorkScheduleMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof restoreWorkSchedule>>,
+        TError,
+        RestoreWorkScheduleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRestoreWorkScheduleMutationOptions(options), queryClient);
     }

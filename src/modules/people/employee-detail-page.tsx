@@ -25,6 +25,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { refetchOnImageError } from '@/lib/presigned-image'
 import { useDocumentTitle } from '@/lib/use-document-title'
+import { EmployeeScheduleSection } from '@/modules/attendance/schedules/employee-schedule-section'
 import { EmployeeAccountCard } from '@/modules/iam/invitations/employee-account-card'
 import { useCan } from '@/modules/iam/permissions'
 import { AccountStatusBadge } from './account-status-badge'
@@ -33,7 +34,7 @@ import { EmployeePositions } from './employee-positions'
 import { EmploymentStatusBadge } from './employment-status-badge'
 import { EndEmploymentDialog } from './end-employment-dialog'
 
-export type EmployeeTab = 'employment' | 'positions'
+export type EmployeeTab = 'employment' | 'positions' | 'schedule'
 
 interface EmployeeDetailPageProps {
   employeeId: string
@@ -76,6 +77,8 @@ export function EmployeeDetailPage({ employeeId, tab, onTabChange }: EmployeeDet
           code={code}
           canManage={can('people.employee.manage', company.id)}
           canInvite={can('iam.invitation.manage', company.id)}
+          canReadSchedule={can('attendance.schedule.read', company.id)}
+          canManageSchedule={can('attendance.schedule.manage', company.id)}
           tab={tab}
           onTabChange={onTabChange}
           onImageError={refetchOnImageError(employee)}
@@ -114,6 +117,9 @@ interface EmployeeDetailProps {
   code: string
   canManage: boolean
   canInvite: boolean
+  /** The "Jadwal kerja" tab (ATT-02). */
+  canReadSchedule: boolean
+  canManageSchedule: boolean
   tab: EmployeeTab
   onTabChange: (tab: EmployeeTab) => void
   /** The photo failed to load (its presigned URL expired): refetch the employee. */
@@ -125,6 +131,8 @@ function EmployeeDetail({
   code,
   canManage,
   canInvite,
+  canReadSchedule,
+  canManageSchedule,
   tab,
   onTabChange,
   onImageError,
@@ -206,7 +214,11 @@ function EmployeeDetail({
         </p>
       )}
 
-      <Tabs value={tab} onValueChange={(value) => onTabChange(value as EmployeeTab)}>
+      {/* Without the schedule permission, ?tab=schedule shows the employment tab. */}
+      <Tabs
+        value={tab === 'schedule' && !canReadSchedule ? 'employment' : tab}
+        onValueChange={(value) => onTabChange(value as EmployeeTab)}
+      >
         <TabsList aria-label={t('detail.tabs')} className="w-full md:w-fit">
           <TabsTrigger value="employment" className="md:px-4">
             {t('detail.employment')}
@@ -214,6 +226,11 @@ function EmployeeDetail({
           <TabsTrigger value="positions" className="md:px-4">
             {t('detail.positions')}
           </TabsTrigger>
+          {canReadSchedule && (
+            <TabsTrigger value="schedule" className="md:px-4">
+              {t('detail.schedule')}
+            </TabsTrigger>
+          )}
         </TabsList>
         <TabsContent value="employment" className="grid max-w-3xl gap-4 pt-4">
           {active && <EmployeeAccountCard employee={employee} canManage={canInvite} />}
@@ -222,6 +239,11 @@ function EmployeeDetail({
         <TabsContent value="positions" className="pt-4">
           <EmployeePositions employee={employee} canManage={canManage && active} />
         </TabsContent>
+        {canReadSchedule && (
+          <TabsContent value="schedule" className="pt-4">
+            <EmployeeScheduleSection employee={employee} canManage={canManageSchedule && active} />
+          </TabsContent>
+        )}
       </Tabs>
 
       {(editButton || endButton) && (

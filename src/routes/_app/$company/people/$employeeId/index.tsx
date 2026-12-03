@@ -3,7 +3,7 @@ import { EmployeeDetailPage, type EmployeeTab } from '@/modules/people/employee-
 
 export const Route = createFileRoute('/_app/$company/people/$employeeId/')({
   validateSearch: (search: Record<string, unknown>): { tab?: EmployeeTab } =>
-    search.tab === 'positions' ? { tab: 'positions' } : {},
+    search.tab === 'positions' || search.tab === 'schedule' ? { tab: search.tab } : {},
   component: EmployeeDetailRoute,
 })
 
@@ -16,7 +16,7 @@ function EmployeeDetailRoute() {
       employeeId={employeeId}
       tab={tab ?? 'employment'}
       onTabChange={(next) =>
-        void navigate({ search: next === 'positions' ? { tab: next } : {}, replace: true })
+        void navigate({ search: next === 'employment' ? {} : { tab: next }, replace: true })
       }
     />
   )

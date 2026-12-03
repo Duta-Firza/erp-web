@@ -130,7 +130,10 @@
     "searchPlaceholder": "Name, email or employee number",
     "results": "Search results",
     "empty": "No active employees match.",
-    "none": "Not chosen"
+    "none": "Not chosen",
+    "max_one": "At most {{count}} employee at a time.",
+    "max_other": "At most {{count}} employees at a time.",
+    "selectLabel": "Select {{name}}"
   },
   "detail": {
     "back": "Employees",
@@ -155,7 +158,8 @@
     "workArrangement": "Work arrangement",
     "endingNotice": "This employment ends on {{date}}. Until then the employee stays active.",
     "endedNotice": "This employment ended on {{date}}.",
-    "notFound": "Employee not found"
+    "notFound": "Employee not found",
+    "schedule": "Work schedule"
   },
   "positions": {
     "active": "Active positions",

@@ -5,6 +5,7 @@ import {
   BriefcaseIcon,
   Building2Icon,
   BuildingIcon,
+  CalendarClockIcon,
   CalendarDaysIcon,
   ClipboardListIcon,
   ClockIcon,
@@ -14,6 +15,7 @@ import {
   HouseIcon,
   KeyRoundIcon,
   ListChecksIcon,
+  MapPinCheckIcon,
   MapPinIcon,
   MenuIcon,
   NetworkIcon,
@@ -40,6 +42,8 @@ export type NavItemId =
   | 'companySettings'
   | 'workLocations'
   | 'holidays'
+  | 'schedules'
+  | 'attendancePolicy'
   | 'departments'
   | 'positions'
   | 'companyAccess'
@@ -68,6 +72,8 @@ type CompanyPath =
   | '/$company/settings/general'
   | '/$company/settings/locations'
   | '/$company/settings/holidays'
+  | '/$company/settings/schedules'
+  | '/$company/settings/attendance'
   | '/$company/settings/departments'
   | '/$company/settings/positions'
   | '/$company/settings/access'
@@ -211,6 +217,24 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
     group: 'company',
     permission: 'attendance.holiday.read',
     admin: { manage: 'attendance.holiday.manage' },
+    desktopOnly: true,
+  },
+  {
+    id: 'schedules',
+    to: '/$company/settings/schedules',
+    icon: CalendarClockIcon,
+    group: 'company',
+    permission: 'attendance.schedule.read',
+    admin: { manage: 'attendance.schedule.manage' },
+    desktopOnly: true,
+  },
+  {
+    id: 'attendancePolicy',
+    to: '/$company/settings/attendance',
+    icon: MapPinCheckIcon,
+    group: 'company',
+    permission: 'attendance.policy.read',
+    admin: { manage: 'attendance.policy.update' },
     desktopOnly: true,
   },
   {

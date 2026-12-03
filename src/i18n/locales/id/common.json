@@ -40,7 +40,9 @@
       "people": "Pegawai",
       "groupUsers": "Pengguna",
       "holidays": "Hari libur",
-      "groupHolidays": "Hari libur nasional"
+      "groupHolidays": "Hari libur nasional",
+      "schedules": "Jadwal kerja",
+      "attendancePolicy": "Kebijakan absensi"
     }
   },
   "accountArea": {
@@ -103,7 +105,9 @@
       "myEmploymentDescription": "Nomor pegawai, jabatan, dan penempatan Anda",
       "directoryDescription": "Cari rekan kerja dan lihat profilnya",
       "teamDescription": "Orang yang melapor kepada Anda",
-      "holidaysDescription": "Libur nasional, cuti bersama, dan libur perusahaan"
+      "holidaysDescription": "Libur nasional, cuti bersama, dan libur perusahaan",
+      "schedulesDescription": "Jam kerja tetap dan fleksibel untuk pegawai",
+      "attendancePolicyDescription": "Lokasi, akurasi, waktu, dan privasi absensi"
     }
   },
   "states": {
@@ -265,7 +269,20 @@
     "HOLIDAY_RANGE_TOO_LONG": "Rentang tanggal paling lama 31 hari.",
     "HOLIDAY_RANGE_INVALID": "Tanggal selesai tidak boleh sebelum tanggal mulai.",
     "HOLIDAY_ALREADY_ARCHIVED": "Hari libur ini sudah diarsipkan.",
-    "HOLIDAY_NOT_ARCHIVED": "Hari libur ini tidak sedang diarsipkan."
+    "HOLIDAY_NOT_ARCHIVED": "Hari libur ini tidak sedang diarsipkan.",
+    "SCHEDULE_TIME_INVALID": "Jam pulang harus setelah jam masuk.",
+    "SCHEDULE_NO_WORKING_DAY": "Pilih minimal satu hari kerja.",
+    "SCHEDULE_CODE_TAKEN": "Kode ini sudah dipakai jadwal lain di perusahaan ini.",
+    "SCHEDULE_IS_DEFAULT": "Jadwal default tidak dapat diarsipkan. Jadikan jadwal lain sebagai default terlebih dahulu.",
+    "SCHEDULE_IN_USE": "Jadwal ini masih dipakai pegawai sekarang atau nanti. Pindahkan mereka ke jadwal lain terlebih dahulu.",
+    "SCHEDULE_ARCHIVED": "Jadwal ini diarsipkan. Pulihkan terlebih dahulu, atau pilih jadwal lain.",
+    "SCHEDULE_ALREADY_ARCHIVED": "Jadwal ini sudah diarsipkan.",
+    "SCHEDULE_NOT_ARCHIVED": "Jadwal ini tidak sedang diarsipkan.",
+    "SCHEDULE_END_INVALID": "Tanggal akhir tidak boleh sebelum tanggal mulai.",
+    "SCHEDULE_BEFORE_JOIN": "Tanggal mulai sebelum tanggal bergabung pegawai.",
+    "EMPLOYMENT_ENDED": "Kepegawaian ini berakhir sebelum tanggal tersebut.",
+    "EMPLOYEE_NOT_FOUND": "Pegawai tidak ditemukan di perusahaan ini.",
+    "LOCATION_MODE_NOT_AVAILABLE": "Mode wajib lokasi memerlukan aplikasi native dan belum tersedia."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

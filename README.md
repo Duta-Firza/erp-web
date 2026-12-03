@@ -131,13 +131,17 @@ Sessions are an `HttpOnly` cookie set by the API (IAM-01, ADR 0005); the web app
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: `pnpm install
---frozen-lockfile`, `biome ci`, typecheck, unit tests, build, a check that `src/routeTree.gen.ts` is
-committed, `pnpm gen:api:check`, the Playwright suite (Chromium, three widths) and
-`pnpm audit --prod --audit-level high`.
-On failure the Playwright report is uploaded as the `playwright-report` artifact; on success the
-screenshots are uploaded as `screenshots`, ready for the PR description. A PR merges only when CI is
-green. Dependabot proposes npm updates weekly (minor and patch grouped) and GitHub Actions updates
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`, in parallel jobs:
+- **Checks:** `pnpm install --frozen-lockfile`, `pnpm gen:api:check`, `biome ci`, typecheck, unit
+  tests, build, a check that `src/routeTree.gen.ts` is committed, and
+  `pnpm audit --prod --audit-level high`.
+- **E2E (1/4 … 4/4):** the Playwright suite (Chromium, three widths, axe in both themes), split with
+  `--shard` across four jobs. Each builds the app itself.
+- **CI:** one status that passes only when the checks and every shard passed.
+
+On failure a shard uploads its Playwright report as `playwright-report-<shard>`; on success the
+screenshots are uploaded as `screenshots-<shard>`, ready for the PR description. A PR merges only when
+CI is green. Run one shard locally with `pnpm exec playwright test --shard=2/4`. Dependabot proposes npm updates weekly (minor and patch grouped) and GitHub Actions updates
 monthly.
 
 ## Design system

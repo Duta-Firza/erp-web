@@ -8,6 +8,10 @@ export type PermissionCode = typeof PermissionCode[keyof typeof PermissionCode];
 
 
 export const PermissionCode = {
+  approvalsflowmanage: 'approvals.flow.manage',
+  approvalsflowread: 'approvals.flow.read',
+  approvalsrequestmanage: 'approvals.request.manage',
+  approvalsrequestread: 'approvals.request.read',
   attendancedayrecompute: 'attendance.day.recompute',
   attendanceeventcreate: 'attendance.event.create',
   attendanceeventmanage: 'attendance.event.manage',

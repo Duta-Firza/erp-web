@@ -44,10 +44,17 @@ export interface PickedEmployee {
   id: string
   fullName: string
   employeeNo: string
+  /** The person's user account, for choices that name a user (an approval step, APR-01). */
+  userId?: string
 }
 
 export function pickedFromSummary(employee: EmployeeSummary): PickedEmployee {
-  return { id: employee.id, fullName: employee.person.fullName, employeeNo: employee.employeeNo }
+  return {
+    id: employee.id,
+    fullName: employee.person.fullName,
+    employeeNo: employee.employeeNo,
+    userId: employee.person.id,
+  }
 }
 
 interface EmployeeSearchDialogProps {
@@ -236,7 +243,9 @@ export function EmployeePickerField({
               <Avatar name={value.fullName} size="sm" decorative />
               <span className="min-w-0 truncate">
                 {value.fullName}
-                <span className="text-muted-foreground"> · {value.employeeNo}</span>
+                {value.employeeNo && (
+                  <span className="text-muted-foreground"> · {value.employeeNo}</span>
+                )}
               </span>
             </>
           ) : (

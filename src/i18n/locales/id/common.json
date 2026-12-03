@@ -43,6 +43,7 @@
       "groupHolidays": "Hari libur nasional",
       "schedules": "Jadwal kerja",
       "attendancePolicy": "Kebijakan absensi",
+      "approvalFlows": "Alur persetujuan",
       "groupMore": "Lainnya"
     }
   },
@@ -111,7 +112,8 @@
       "teamDescription": "Orang yang melapor kepada Anda",
       "holidaysDescription": "Libur nasional, cuti bersama, dan libur perusahaan",
       "schedulesDescription": "Jam kerja tetap dan fleksibel untuk pegawai",
-      "attendancePolicyDescription": "Lokasi, akurasi, waktu, dan privasi absensi"
+      "attendancePolicyDescription": "Lokasi, akurasi, waktu, dan privasi absensi",
+      "approvalFlowsDescription": "Siapa yang menyetujui cuti dan koreksi absensi"
     },
     "groupMore": {
       "title": "Lainnya",
@@ -319,7 +321,15 @@
     "GEOCODING_UNAVAILABLE": "Alamat tidak dapat dicari otomatis saat ini. Ketik alamatnya.",
     "EXPORT_TOO_LARGE": "Ekspor terlalu besar. Pilih periode yang lebih pendek.",
     "CLOCK_OUT_TIME_INVALID": "Jam pulang harus setelah absen masuk, dalam batas lama shift, sebelum absen berikutnya, dan tidak di masa depan.",
-    "DAY_NOT_INCOMPLETE": "Hari itu tidak lagi berstatus tidak lengkap. Muat ulang untuk melihat data terbaru."
+    "DAY_NOT_INCOMPLETE": "Hari itu tidak lagi berstatus tidak lengkap. Muat ulang untuk melihat data terbaru.",
+    "APPROVAL_ALREADY_DECIDED": "Pengajuan ini sudah diputuskan.",
+    "APPROVAL_NOT_APPROVER": "Anda bukan penyetuju langkah ini.",
+    "APPROVAL_NOT_REQUESTER": "Hanya pengaju yang dapat membatalkan pengajuan ini.",
+    "APPROVAL_PENDING_EXISTS": "Pengajuan ini sudah menunggu persetujuan.",
+    "REASSIGN_TARGET_INVALID": "Penyetuju baru harus anggota perusahaan dan bukan pengaju.",
+    "PUSH_DISABLED": "Notifikasi push belum tersedia.",
+    "PUSH_ENDPOINT_NOT_ALLOWED": "Peramban ini tidak dapat menerima notifikasi push dari aplikasi.",
+    "NOTIFICATION_TYPE_UNKNOWN": "Jenis notifikasi ini tidak dikenal."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

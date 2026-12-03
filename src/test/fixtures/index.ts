@@ -60,6 +60,10 @@ export const companyAdminPermissions: PermissionCode[] = [
   'attendance.report.read',
   'attendance.report.export',
   'attendance.event.manage',
+  'approvals.flow.read',
+  'approvals.flow.manage',
+  'approvals.request.read',
+  'approvals.request.manage',
 ]
 
 /** Permissions of the hr_admin system role (IAM-05). */
@@ -87,6 +91,10 @@ export const hrAdminPermissions: PermissionCode[] = [
   'attendance.report.read',
   'attendance.report.export',
   'attendance.event.manage',
+  'approvals.flow.read',
+  'approvals.flow.manage',
+  'approvals.request.read',
+  'approvals.request.manage',
 ]
 
 /**

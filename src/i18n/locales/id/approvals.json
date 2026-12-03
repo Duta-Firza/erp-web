@@ -1,0 +1,194 @@
+{
+  "types": {
+    "leave_request": "Cuti",
+    "leave_cancellation": "Pembatalan cuti",
+    "attendance_correction": "Koreksi absensi"
+  },
+  "resolvers": {
+    "direct_manager": "Atasan langsung",
+    "manager_level_n": "Atasan tingkat ke-{{level}}",
+    "manager_level_n_choice": "Atasan tingkat ke-…",
+    "role": "Peran",
+    "position": "Jabatan",
+    "user": "Orang tertentu"
+  },
+  "roles": {
+    "hr_admin": "HR Admin",
+    "company_admin": "Admin Perusahaan"
+  },
+  "flows": {
+    "title": "Alur persetujuan",
+    "description": "Siapa yang menyetujui setiap jenis pengajuan di perusahaan ini.",
+    "listLabel": "Alur per jenis pengajuan",
+    "default": "Bawaan",
+    "warningCount_one": "{{count}} peringatan",
+    "warningCount_other": "{{count}} peringatan",
+    "steps": "Langkah",
+    "type": "Jenis pengajuan",
+    "lastChanged": "Terakhir diubah",
+    "warnings": "Peringatan",
+    "noWarnings": "Tidak ada",
+    "neverChanged": "Belum pernah diubah",
+    "changedBy": "{{date}} oleh {{name}}",
+    "chainLabel": "Urutan penyetuju",
+    "warning": {
+      "user_not_member": "Langkah {{step}} akan dialihkan ke HR Admin: orang ini tidak lagi menjadi anggota perusahaan.",
+      "position_archived": "Langkah {{step}} akan dialihkan ke HR Admin: jabatan ini sudah diarsipkan.",
+      "position_unfilled": "Langkah {{step}} akan dialihkan ke HR Admin: jabatan ini belum ada pemegangnya.",
+      "role_unassigned": "Langkah {{step}} akan dialihkan: belum ada yang memegang peran ini.",
+      "unknown": "Langkah {{step}} perlu diperiksa."
+    }
+  },
+  "editor": {
+    "back": "Alur persetujuan",
+    "titleFor": "Alur {{type}}",
+    "description": "Pengajuan disetujui setelah setiap langkah disetujui, berurutan. Satu penolakan mengakhiri pengajuan.",
+    "stepsLabel": "Langkah persetujuan",
+    "stepNumber": "Langkah {{number}}",
+    "moveUp": "Naikkan langkah {{number}}",
+    "moveDown": "Turunkan langkah {{number}}",
+    "remove": "Hapus langkah {{number}}",
+    "edit": "Ubah langkah {{number}}",
+    "add": "Tambah langkah",
+    "maxSteps": "Paling banyak 5 langkah.",
+    "skipRepeated": "Lewati penyetuju yang sudah menyetujui",
+    "skipRepeatedHint": "Langkah dilewati bila semua penyetujunya sudah menyetujui langkah sebelumnya di pengajuan yang sama.",
+    "reset": "Kembalikan ke bawaan",
+    "resetTitle": "Kembalikan ke alur bawaan?",
+    "resetDescription": "Alur kembali ke satu langkah: atasan langsung. Pengajuan yang sedang berjalan tetap memakai alur lama.",
+    "resetDone": "Alur dikembalikan ke bawaan.",
+    "saved": "Alur persetujuan disimpan. Pengajuan yang sedang berjalan tetap memakai alur lama.",
+    "unsaved": "Perubahan belum disimpan.",
+    "readOnly": "Anda hanya dapat melihat alur ini.",
+    "fallbackNote": "Bila langkah tidak menemukan penyetuju, pengajuan dialihkan ke HR Admin, lalu ke Admin Perusahaan. Pengaju tidak pernah menyetujui pengajuannya sendiri.",
+    "duplicate": "Penyetuju ini sudah ada di langkah lain."
+  },
+  "step": {
+    "addTitle": "Tambah langkah",
+    "editTitle": "Ubah langkah {{number}}",
+    "resolver": "Penyetuju",
+    "level": "Tingkat atasan",
+    "levelOption": "Tingkat ke-{{level}}",
+    "levelHint": "Tingkat 1 adalah atasan langsung.",
+    "role": "Peran",
+    "position": "Jabatan",
+    "positionPlaceholder": "Pilih jabatan",
+    "member": "Orang",
+    "memberChoose": "Pilih orang",
+    "apply": "Terapkan",
+    "required": "Lengkapi pilihan ini."
+  },
+  "preview": {
+    "title": "Coba alur",
+    "description": "Pilih pegawai untuk melihat siapa yang akan menyetujui pengajuannya hari ini, dengan langkah di layar (tersimpan atau belum).",
+    "employee": "Pegawai",
+    "choose": "Pilih pegawai",
+    "run": "Coba",
+    "empty": "Pilih pegawai untuk mencoba alur.",
+    "stepTitle": "Langkah {{number}}",
+    "skipped": "Dilewati",
+    "needsAssignment": "Tidak ada penyetuju: pengajuan menunggu penugasan oleh Admin Grup.",
+    "notes": {
+      "fallback_hr_admin": "Dialihkan ke HR Admin karena tidak ada penyetuju di langkah ini.",
+      "fallback_company_admin": "Dialihkan ke Admin Perusahaan karena tidak ada HR Admin.",
+      "self": "Dilewati: pengaju sendiri.",
+      "already_approved": "Dilewati: penyetuju sudah menyetujui langkah sebelumnya."
+    }
+  },
+  "status": {
+    "pending": "Menunggu",
+    "approved": "Disetujui",
+    "rejected": "Ditolak",
+    "cancelled": "Dibatalkan"
+  },
+  "stepStatus": {
+    "waiting": "Belum dimulai",
+    "pending": "Menunggu",
+    "approved": "Disetujui",
+    "rejected": "Ditolak",
+    "skipped": "Dilewati",
+    "cancelled": "Dibatalkan"
+  },
+  "assigneeSource": {
+    "resolver": "Sesuai alur",
+    "fallback_hr_admin": "dialihkan ke HR Admin",
+    "fallback_company_admin": "dialihkan ke Admin Perusahaan",
+    "reassigned": "ditugaskan ulang"
+  },
+  "reasonCodes": {
+    "self": "Dilewati: pengaju sendiri.",
+    "already_approved": "Dilewati: penyetuju sudah menyetujui langkah sebelumnya.",
+    "manager_changed": "Atasan pegawai berubah.",
+    "position_changed": "Pemegang jabatan berubah.",
+    "role_changed": "Pemegang peran berubah.",
+    "approver_left": "Penyetuju tidak lagi menjadi anggota perusahaan.",
+    "withdrawn": "Dibatalkan oleh pengaju.",
+    "admin": "Dibatalkan oleh HR.",
+    "requester_left": "Pegawai sudah tidak bekerja di perusahaan ini.",
+    "expired": "Tidak ada hari yang tersisa untuk pengajuan ini."
+  },
+  "history": {
+    "system": "Sistem",
+    "submit": "Diajukan oleh {{name}}",
+    "approve": "Disetujui oleh {{name}} (langkah {{step}})",
+    "reject": "Ditolak oleh {{name}} (langkah {{step}})",
+    "skip": "Langkah {{step}} dilewati",
+    "reassign": "Langkah {{step}} ditugaskan ulang oleh {{name}}",
+    "reassignSystem": "Penyetuju langkah {{step}} diperbarui otomatis",
+    "withdrawn": "Dibatalkan oleh {{name}}",
+    "cancelled": "Pengajuan dibatalkan"
+  },
+  "detail": {
+    "back": "Persetujuan",
+    "steps": "Langkah persetujuan",
+    "stepTitle": "Langkah {{number}}",
+    "history": "Riwayat",
+    "needsAssignment": "Tidak ada penyetuju untuk langkah ini. Admin Grup atau HR perlu menugaskan seseorang.",
+    "openRequest": "Lihat detail pengajuan",
+    "withdraw": "Batalkan pengajuan",
+    "withdrawTitle": "Batalkan pengajuan ini?",
+    "withdrawDescription": "Pengajuan \"{{title}}\" akan dibatalkan dan tidak dapat diaktifkan kembali.",
+    "withdrawn": "Pengajuan dibatalkan.",
+    "notFoundTitle": "Pengajuan tidak ditemukan",
+    "notFound": "Pengajuan ini tidak ada atau Anda tidak dapat melihatnya."
+  },
+  "decision": {
+    "approve": "Setujui",
+    "reject": "Tolak",
+    "approveTitle": "Setujui pengajuan?",
+    "rejectTitle": "Tolak pengajuan?",
+    "note": "Catatan (opsional)",
+    "reason": "Alasan penolakan",
+    "counter": "{{count}}/{{max}} karakter",
+    "reasonTooShort": "Alasan minimal 5 karakter.",
+    "offline": "Keputusan memerlukan koneksi internet.",
+    "approved": "Pengajuan disetujui.",
+    "rejected": "Pengajuan ditolak.",
+    "alreadyDecidedBy": {
+      "approved": "Pengajuan ini sudah disetujui oleh {{name}} pada {{at}}.",
+      "rejected": "Pengajuan ini sudah ditolak oleh {{name}} pada {{at}}.",
+      "cancelled": "Pengajuan ini sudah dibatalkan oleh {{name}} pada {{at}}.",
+      "decided": "Pengajuan ini sudah diputuskan oleh {{name}} pada {{at}}."
+    },
+    "alreadyDecided": {
+      "approved": "Pengajuan ini sudah disetujui.",
+      "rejected": "Pengajuan ini sudah ditolak.",
+      "cancelled": "Pengajuan ini sudah dibatalkan.",
+      "decided": "Pengajuan ini sudah diputuskan."
+    }
+  },
+  "reassign": {
+    "title": "Tugaskan ulang",
+    "description": "Ganti penyetuju langkah {{number}}. Penyetuju saat ini tidak lagi dapat memutuskan.",
+    "current": "Penyetuju saat ini",
+    "nobody": "Belum ada penyetuju",
+    "people": "Penyetuju baru",
+    "choose": "Pilih orang (maks. {{count}})",
+    "pick": "Pilih",
+    "pickDescription": "Pengaju tidak dapat dipilih.",
+    "removePerson": "Hapus {{name}}",
+    "reason": "Alasan",
+    "submit": "Tugaskan",
+    "done": "Pengajuan ditugaskan ulang."
+  }
+}

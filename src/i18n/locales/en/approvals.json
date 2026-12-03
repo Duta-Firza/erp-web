@@ -1,0 +1,194 @@
+{
+  "types": {
+    "leave_request": "Leave",
+    "leave_cancellation": "Leave cancellation",
+    "attendance_correction": "Attendance correction"
+  },
+  "resolvers": {
+    "direct_manager": "Direct manager",
+    "manager_level_n": "Manager at level {{level}}",
+    "manager_level_n_choice": "Manager at level …",
+    "role": "Role",
+    "position": "Position",
+    "user": "A named person"
+  },
+  "roles": {
+    "hr_admin": "HR Admin",
+    "company_admin": "Company Admin"
+  },
+  "flows": {
+    "title": "Approval flows",
+    "description": "Who approves each kind of request in this company.",
+    "listLabel": "Flows by request type",
+    "default": "Default",
+    "warningCount_one": "{{count}} warning",
+    "warningCount_other": "{{count}} warnings",
+    "steps": "Steps",
+    "type": "Request type",
+    "lastChanged": "Last changed",
+    "warnings": "Warnings",
+    "noWarnings": "None",
+    "neverChanged": "Never changed",
+    "changedBy": "{{date}} by {{name}}",
+    "chainLabel": "Approver order",
+    "warning": {
+      "user_not_member": "Step {{step}} will go to the HR Admins: this person is no longer a member of the company.",
+      "position_archived": "Step {{step}} will go to the HR Admins: this position is archived.",
+      "position_unfilled": "Step {{step}} will go to the HR Admins: nobody holds this position yet.",
+      "role_unassigned": "Step {{step}} will be redirected: nobody holds this role yet.",
+      "unknown": "Step {{step}} needs a check."
+    }
+  },
+  "editor": {
+    "back": "Approval flows",
+    "titleFor": "{{type}} flow",
+    "description": "A request is approved once every step is approved, in order. One rejection ends the request.",
+    "stepsLabel": "Approval steps",
+    "stepNumber": "Step {{number}}",
+    "moveUp": "Move step {{number}} up",
+    "moveDown": "Move step {{number}} down",
+    "remove": "Remove step {{number}}",
+    "edit": "Edit step {{number}}",
+    "add": "Add a step",
+    "maxSteps": "At most 5 steps.",
+    "skipRepeated": "Skip approvers who already approved",
+    "skipRepeatedHint": "A step is skipped when all its approvers already approved an earlier step of the same request.",
+    "reset": "Back to the default",
+    "resetTitle": "Go back to the default flow?",
+    "resetDescription": "The flow goes back to one step: the direct manager. Requests in progress keep the old flow.",
+    "resetDone": "The flow is back to the default.",
+    "saved": "Approval flow saved. Requests in progress keep the old flow.",
+    "unsaved": "Changes not saved yet.",
+    "readOnly": "You can only view this flow.",
+    "fallbackNote": "When a step finds no approver, the request goes to the HR Admins, then to the Company Admins. Requesters never approve their own requests.",
+    "duplicate": "This approver is already in another step."
+  },
+  "step": {
+    "addTitle": "Add a step",
+    "editTitle": "Edit step {{number}}",
+    "resolver": "Approver",
+    "level": "Manager level",
+    "levelOption": "Level {{level}}",
+    "levelHint": "Level 1 is the direct manager.",
+    "role": "Role",
+    "position": "Position",
+    "positionPlaceholder": "Choose a position",
+    "member": "Person",
+    "memberChoose": "Choose a person",
+    "apply": "Apply",
+    "required": "Complete this choice."
+  },
+  "preview": {
+    "title": "Try the flow",
+    "description": "Choose an employee to see who would approve their requests today, with the steps on screen (saved or not).",
+    "employee": "Employee",
+    "choose": "Choose an employee",
+    "run": "Try",
+    "empty": "Choose an employee to try the flow.",
+    "stepTitle": "Step {{number}}",
+    "skipped": "Skipped",
+    "needsAssignment": "No approver: the request waits for a Group Super Admin to assign one.",
+    "notes": {
+      "fallback_hr_admin": "Goes to the HR Admins because this step has no approver.",
+      "fallback_company_admin": "Goes to the Company Admins because there is no HR Admin.",
+      "self": "Skipped: the requester themselves.",
+      "already_approved": "Skipped: the approver already approved an earlier step."
+    }
+  },
+  "status": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "stepStatus": {
+    "waiting": "Not started",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "skipped": "Skipped",
+    "cancelled": "Cancelled"
+  },
+  "assigneeSource": {
+    "resolver": "From the flow",
+    "fallback_hr_admin": "redirected to the HR Admins",
+    "fallback_company_admin": "redirected to the Company Admins",
+    "reassigned": "reassigned"
+  },
+  "reasonCodes": {
+    "self": "Skipped: the requester themselves.",
+    "already_approved": "Skipped: the approver already approved an earlier step.",
+    "manager_changed": "The employee's manager changed.",
+    "position_changed": "The position holder changed.",
+    "role_changed": "The role holder changed.",
+    "approver_left": "The approver is no longer a member of the company.",
+    "withdrawn": "Withdrawn by the requester.",
+    "admin": "Cancelled by HR.",
+    "requester_left": "The employee no longer works for this company.",
+    "expired": "No days are left for this request."
+  },
+  "history": {
+    "system": "System",
+    "submit": "Submitted by {{name}}",
+    "approve": "Approved by {{name}} (step {{step}})",
+    "reject": "Rejected by {{name}} (step {{step}})",
+    "skip": "Step {{step}} skipped",
+    "reassign": "Step {{step}} reassigned by {{name}}",
+    "reassignSystem": "The approvers of step {{step}} were updated automatically",
+    "withdrawn": "Withdrawn by {{name}}",
+    "cancelled": "Request cancelled"
+  },
+  "detail": {
+    "back": "Approvals",
+    "steps": "Approval steps",
+    "stepTitle": "Step {{number}}",
+    "history": "History",
+    "needsAssignment": "This step has no approver. A Group Super Admin or HR needs to assign someone.",
+    "openRequest": "See the request",
+    "withdraw": "Cancel the request",
+    "withdrawTitle": "Cancel this request?",
+    "withdrawDescription": "The request \"{{title}}\" will be cancelled and cannot be reopened.",
+    "withdrawn": "Request cancelled.",
+    "notFoundTitle": "Request not found",
+    "notFound": "This request does not exist or you cannot see it."
+  },
+  "decision": {
+    "approve": "Approve",
+    "reject": "Reject",
+    "approveTitle": "Approve the request?",
+    "rejectTitle": "Reject the request?",
+    "note": "Note (optional)",
+    "reason": "Reason for rejecting",
+    "counter": "{{count}}/{{max}} characters",
+    "reasonTooShort": "The reason needs at least 5 characters.",
+    "offline": "Decisions need an internet connection.",
+    "approved": "Request approved.",
+    "rejected": "Request rejected.",
+    "alreadyDecidedBy": {
+      "approved": "This request was already approved by {{name}} on {{at}}.",
+      "rejected": "This request was already rejected by {{name}} on {{at}}.",
+      "cancelled": "This request was already cancelled by {{name}} on {{at}}.",
+      "decided": "This request was already decided by {{name}} on {{at}}."
+    },
+    "alreadyDecided": {
+      "approved": "This request was already approved.",
+      "rejected": "This request was already rejected.",
+      "cancelled": "This request was already cancelled.",
+      "decided": "This request was already decided."
+    }
+  },
+  "reassign": {
+    "title": "Reassign",
+    "description": "Replace the approvers of step {{number}}. The current approvers can no longer decide.",
+    "current": "Current approvers",
+    "nobody": "No approver yet",
+    "people": "New approvers",
+    "choose": "Choose people (up to {{count}})",
+    "pick": "Choose",
+    "pickDescription": "The requester cannot be chosen.",
+    "removePerson": "Remove {{name}}",
+    "reason": "Reason",
+    "submit": "Reassign",
+    "done": "Request reassigned."
+  }
+}

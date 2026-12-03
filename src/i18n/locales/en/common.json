@@ -43,6 +43,7 @@
       "groupHolidays": "National holidays",
       "schedules": "Work schedules",
       "attendancePolicy": "Attendance policy",
+      "approvalFlows": "Approval flows",
       "groupMore": "More"
     }
   },
@@ -111,7 +112,8 @@
       "teamDescription": "The people who report to you",
       "holidaysDescription": "National holidays, collective leave and company holidays",
       "schedulesDescription": "Fixed and flexible working hours for employees",
-      "attendancePolicyDescription": "Location, accuracy, timing and privacy of attendance"
+      "attendancePolicyDescription": "Location, accuracy, timing and privacy of attendance",
+      "approvalFlowsDescription": "Who approves leave and attendance corrections"
     },
     "groupMore": {
       "title": "More",
@@ -319,7 +321,15 @@
     "GEOCODING_UNAVAILABLE": "The address cannot be looked up right now. Type the address.",
     "EXPORT_TOO_LARGE": "The export is too large. Choose a shorter period.",
     "CLOCK_OUT_TIME_INVALID": "The clock-out must be after the clock-in, within the maximum shift length, before the next clock event and not in the future.",
-    "DAY_NOT_INCOMPLETE": "That day is no longer incomplete. Reload to see the latest data."
+    "DAY_NOT_INCOMPLETE": "That day is no longer incomplete. Reload to see the latest data.",
+    "APPROVAL_ALREADY_DECIDED": "This request was already decided.",
+    "APPROVAL_NOT_APPROVER": "You are not an approver of this step.",
+    "APPROVAL_NOT_REQUESTER": "Only the requester can cancel this request.",
+    "APPROVAL_PENDING_EXISTS": "This request already waits for approval.",
+    "REASSIGN_TARGET_INVALID": "New approvers must be members of the company and not the requester.",
+    "PUSH_DISABLED": "Push notifications are not available yet.",
+    "PUSH_ENDPOINT_NOT_ALLOWED": "This browser cannot receive push notifications from the app.",
+    "NOTIFICATION_TYPE_UNKNOWN": "This notification type is unknown."
   },
   "notFound": {
     "title": "Page not found",

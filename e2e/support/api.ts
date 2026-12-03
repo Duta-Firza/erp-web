@@ -1,5 +1,6 @@
 import type { BrowserContext, Request, Route } from '@playwright/test'
 import type {
+  ApprovalFlow,
   ArchiveCompanyRequest,
   AssignCompanyAdminRequest,
   AttendanceEvent,
@@ -56,12 +57,14 @@ import {
   superAdminAssignment,
   userFixtures,
 } from '../../src/test/fixtures'
+import { dewiLeaveApproval } from '../../src/test/fixtures/approvals'
 import { departmentFixtures } from '../../src/test/fixtures/departments'
 import { andiAccount, dewiAccount, employeeFixtures } from '../../src/test/fixtures/employees'
 import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/positions'
 import { employeeScheduleFixtures, scheduleFixtures } from '../../src/test/fixtures/schedules'
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { type MockEmail, registerAccount } from './mock-account'
+import { type MockApproval, registerApprovals } from './mock-approvals'
 import { registerAttendancePolicy } from './mock-attendance'
 import { type ClockRequest, registerClock } from './mock-clock'
 import { registerDays } from './mock-days'
@@ -260,6 +263,18 @@ export class MockApi {
   readonly recomputes: RecomputeAttendanceDaysRequest[] = []
   /** Answers clock events instead of the mock, for example with CLOCK_IN_TOO_EARLY. */
   clockResponder: ((body: CreateAttendanceEventRequest) => MockResponse | undefined) | undefined
+  /** Approval flows (APR-01) by company ID; unset companies get the fixtures. */
+  approvalFlows = new Map<string, ApprovalFlow[]>()
+  /** Approval instances (APR-01, APR-02) of every company. */
+  approvals: MockApproval[] = [{ companyId: ids.df, detail: dewiLeaveApproval() }]
+  /** Who the next step of an approved instance goes to (APR-01). */
+  nextApprovers: { userId: string; fullName: string }[] = [
+    { userId: ids.companyAdmin, fullName: 'Siti Rahma' },
+  ]
+  /** Answers a decision instead of the mock, for example with a module's refusal. */
+  approvalResponder:
+    | ((approval: MockApproval, outcome: 'approve' | 'reject') => MockResponse | undefined)
+    | undefined
   /** Notifications, settings and push devices (PLT-04) by user ID. */
   notificationStates = new Map<string, MockNotificationState>()
   /** Whether the server has VAPID keys (PLT-04): false answers `enabled: false`. */
@@ -353,6 +368,7 @@ export class MockApi {
     registerTeam(this)
     registerReports(this)
     registerNotifications(this)
+    registerApprovals(this)
   }
 
   /**

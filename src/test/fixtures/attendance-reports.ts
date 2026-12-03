@@ -17,7 +17,12 @@ import type {
   EmploymentType,
   WorkArrangement,
 } from '../../api/generated/model'
-import { employeeDayDetail, type HrClockOuts, type LeaveDays } from './attendance-days'
+import {
+  type DayCorrections,
+  employeeDayDetail,
+  type HrClockOuts,
+  type LeaveDays,
+} from './attendance-days'
 
 export interface ReportFilters {
   from: string
@@ -30,6 +35,8 @@ export interface ReportFilters {
   status?: AttendanceDayStatus
   /** Events with any of these flags. */
   flags?: readonly AttendanceEventFlag[]
+  /** Events voided by a correction too (ATT-12). */
+  includeVoided?: boolean
 }
 
 export function reportEmployeeOf(employee: Employee): AttendanceReportEmployee {
@@ -111,12 +118,15 @@ export function dailyRowsFixture(
   today: string,
   hrOuts?: HrClockOuts,
   leaveDays?: LeaveDays,
+  corrections?: DayCorrections,
 ): AttendanceDailyRow[] {
   const rows: AttendanceDailyRow[] = []
   for (const employee of sorted(employees, filters)) {
     for (const date of datesOf(filters.from, filters.to)) {
       if (date > today || !activeOn(employee, date)) continue
-      const { day, events } = employeeDayDetail(employee.id, date, today, hrOuts, leaveDays)
+      const detail = employeeDayDetail(employee.id, date, today, hrOuts, leaveDays, corrections)
+      const day = detail.day
+      const events = detail.events.filter((event) => !event.voided)
       if (day.status === null || (filters.status && day.status !== filters.status)) continue
       const firstIn = events.find((event) => event.kind === 'in')
       const lastOut = events.findLast((event) => event.kind === 'out')
@@ -151,10 +161,11 @@ export function recapRowsFixture(
   today: string,
   hrOuts?: HrClockOuts,
   leaveDays?: LeaveDays,
+  corrections?: DayCorrections,
 ): AttendanceRecapRow[] {
   const { status: _status, ...rest } = filters
-  const daily = dailyRowsFixture(employees, rest, today, hrOuts, leaveDays)
-  const events = eventRowsFixture(employees, rest, today, hrOuts)
+  const daily = dailyRowsFixture(employees, rest, today, hrOuts, leaveDays, corrections)
+  const events = eventRowsFixture(employees, rest, today, hrOuts, corrections)
   return sorted(employees, filters).flatMap((employee) => {
     const days = daily.filter((row) => row.employee.employeeId === employee.id)
     if (days.length === 0) return []
@@ -182,6 +193,7 @@ export function recapRowsFixture(
         incompleteDays: count(['incomplete']),
         holidayDays: count(['holiday']),
         onLeaveDays: sum((row) => (row.leave ? (row.leave.portion === 'full' ? 1 : 0.5) : 0)),
+        correctedDays: days.filter((row) => row.flags.includes('correction')).length,
         workedMinutes: sum((row) => row.workedMinutes),
         flaggedEvents: {
           outsideLocation: flagged('outside_location'),
@@ -199,12 +211,15 @@ export function eventRowsFixture(
   filters: ReportFilters,
   today: string,
   hrOuts?: HrClockOuts,
+  corrections?: DayCorrections,
 ): AttendanceEventRow[] {
   const rows: AttendanceEventRow[] = []
   for (const employee of sorted(employees, filters)) {
     for (const date of datesOf(filters.from, filters.to)) {
       if (date > today || !activeOn(employee, date)) continue
-      for (const event of employeeDayDetail(employee.id, date, today, hrOuts).events) {
+      const detail = employeeDayDetail(employee.id, date, today, hrOuts, undefined, corrections)
+      for (const event of detail.events) {
+        if (event.voided && !filters.includeVoided) continue
         if (filters.flags?.length && !event.flags.some((flag) => filters.flags?.includes(flag))) {
           continue
         }
@@ -227,6 +242,8 @@ export function eventRowsFixture(
           flags: event.flags,
           note: event.note,
           device: event.device,
+          voided: event.voided,
+          correctionId: event.correctionId,
         })
       }
     }

@@ -16,5 +16,6 @@ export const AttendanceDayFlag = {
   no_location: 'no_location',
   offline: 'offline',
   manual: 'manual',
+  correction: 'correction',
   clocked_on_leave: 'clocked_on_leave',
 } as const;

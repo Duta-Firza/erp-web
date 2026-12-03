@@ -5,7 +5,7 @@
  */
 
 /**
- * `outside_location` (flag mode, a flagged arrangement, outside every work location), `low_accuracy` (worse than the policy threshold), `no_location` (no coordinates), `offline` (sent later, ATT-06), `manual` (recorded by HR, ATT-11).
+ * `outside_location` (flag mode, a flagged arrangement, outside every work location), `low_accuracy` (worse than the policy threshold), `no_location` (no coordinates), `offline` (sent later, ATT-06), `manual` (recorded by HR, ATT-11), `correction` (added by a correction, ATT-12: the "Koreksi" badge).
  */
 export type AttendanceEventFlag = typeof AttendanceEventFlag[keyof typeof AttendanceEventFlag];
 
@@ -16,4 +16,5 @@ export const AttendanceEventFlag = {
   no_location: 'no_location',
   offline: 'offline',
   manual: 'manual',
+  correction: 'correction',
 } as const;

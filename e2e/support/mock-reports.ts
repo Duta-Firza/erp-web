@@ -35,6 +35,7 @@ function filtersOf(request: MockRequest): ReportFilters {
     q: text('q'),
     status: text('status') as AttendanceDayStatus | undefined,
     flags: text('flags')?.split(',') as AttendanceEventFlag[] | undefined,
+    includeVoided: text('includeVoided') === 'true',
   }
 }
 
@@ -67,6 +68,7 @@ export function registerReports(api: MockApi): void {
         jakartaToday(),
         api.hrClockOuts,
         api.attendanceLeave,
+        api.correctionDays(),
       ),
     ),
   )
@@ -78,12 +80,19 @@ export function registerReports(api: MockApi): void {
         jakartaToday(),
         api.hrClockOuts,
         api.attendanceLeave,
+        api.correctionDays(),
       ),
     ),
   )
   api.on('GET', '/api/v1/attendance/reports/events', (request) =>
     report('events', request, (filters, companyId) =>
-      eventRowsFixture(employeesOf(companyId), filters, jakartaToday(), api.hrClockOuts),
+      eventRowsFixture(
+        employeesOf(companyId),
+        filters,
+        jakartaToday(),
+        api.hrClockOuts,
+        api.correctionDays(),
+      ),
     ),
   )
   api.on('GET', '/api/v1/attendance/reports/:view/export', (request) =>

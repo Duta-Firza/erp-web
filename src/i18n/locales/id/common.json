@@ -340,7 +340,15 @@
     "LEAVE_TYPE_IN_USE": "Saldo tidak dapat dimatikan karena sudah ada catatan saldo.",
     "LEAVE_YEAR_BASIS_LOCKED": "Tahun cuti tidak dapat diubah karena saldo cuti sudah ada.",
     "LEAVE_START_DATE_LOCKED": "Tanggal mulai tidak dapat diubah karena pemberian saldo sudah tercatat.",
-    "LEAVE_START_DATE_INVALID": "Tanggal mulai harus dalam satu tahun dari hari ini."
+    "LEAVE_START_DATE_INVALID": "Tanggal mulai harus dalam satu tahun dari hari ini.",
+    "CORRECTION_DATE_OUT_OF_WINDOW": "Tanggal ini di luar batas koreksi.",
+    "CORRECTION_PENDING_EXISTS": "Sudah ada koreksi yang menunggu persetujuan untuk hari ini.",
+    "CORRECTION_LIMIT_REACHED": "Batas koreksi per bulan sudah tercapai.",
+    "CORRECTION_NO_CHANGES": "Belum ada perubahan.",
+    "CORRECTION_EVENT_INVALID": "Absen yang dipilih sudah berubah. Muat ulang halaman ini.",
+    "CORRECTION_SEQUENCE_INVALID": "Hasil koreksi tidak sesuai aturan absensi.",
+    "CORRECTION_NOT_PENDING": "Koreksi ini sudah tidak menunggu persetujuan.",
+    "CORRECTION_CONFLICT": "Absensi hari ini sudah berubah sejak koreksi diajukan. Tolak koreksi ini dan minta pegawai mengajukan ulang."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

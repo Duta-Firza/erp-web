@@ -36,8 +36,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useGeolocationPermission } from '@/lib/use-current-position'
 import { useOnlineStatus } from '@/lib/use-online-status'
 import { cn } from '@/lib/utils'
+import { useCan } from '@/modules/iam/permissions'
 import { useMe } from '@/modules/iam/session'
 import { formatDay } from '@/modules/people/dates'
+import { localParts } from '../corrections/correction-parts'
 import { deviceTimeZone, formatTime, formatToday, shortTime } from '../dates'
 import { nearestArea } from '../geo'
 import { dismissRejected, storeClockOffset, useOfflineQueue } from '../offline/offline-queue'
@@ -122,6 +124,9 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
   const [mapOpen, setMapOpen] = useState(false)
   const me = useMe()
   const company = useActiveCompany()
+  const can = useCan()
+  // ATT-12: incomplete days and refused offline events link to the correction form.
+  const corrects = Boolean(company && can('attendance.correction.create', company.id))
   const userId = me?.user.id ?? ''
   const companyId = company?.id ?? ''
   const clock = useClock({ today, userId, companyId, note, onNoteSent: () => setNote('') })
@@ -250,15 +255,27 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
           <ul aria-label={t('today.incompleteLabel')} className="grid gap-2">
             {today.incompleteDays.map(({ date }) => (
               <li key={date}>
-                <Link
-                  to="/$company/attendance"
-                  params={{ company: company.code.toLowerCase() }}
-                  search={{ month: date.slice(0, 7), day: date }}
-                  className="flex min-h-11 items-start gap-2 rounded-lg bg-warning/12 px-3 py-2.5 text-sm font-medium text-warning underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  <CalendarXIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  {t('today.incomplete', { date: formatDay(date, language) })}
-                </Link>
+                {corrects ? (
+                  <Link
+                    to="/$company/attendance/corrections/new"
+                    params={{ company: company.code.toLowerCase() }}
+                    search={{ date }}
+                    className="flex min-h-11 items-start gap-2 rounded-lg bg-warning/12 px-3 py-2.5 text-sm font-medium text-warning underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    <CalendarXIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                    {t('today.incompleteCorrect', { date: formatDay(date, language) })}
+                  </Link>
+                ) : (
+                  <Link
+                    to="/$company/attendance"
+                    params={{ company: company.code.toLowerCase() }}
+                    search={{ month: date.slice(0, 7), day: date }}
+                    className="flex min-h-11 items-start gap-2 rounded-lg bg-warning/12 px-3 py-2.5 text-sm font-medium text-warning underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    <CalendarXIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                    {t('today.incomplete', { date: formatDay(date, language) })}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -291,6 +308,7 @@ function TodayCardContent({ today, receivedAt, className }: ContentProps) {
           <RejectedNotice
             entries={queue.rejected}
             timeZone={today.timezone}
+            correctIn={corrects && company ? company.code.toLowerCase() : undefined}
             onDismiss={() => void dismissRejected(userId, companyId)}
           />
         )}
@@ -526,10 +544,36 @@ interface RejectedNoticeProps {
   entries: readonly QueuedClockEvent[]
   timeZone: string
   onDismiss: () => void
+  /** The company code when the employee may ask for a correction (ATT-12). */
+  correctIn?: string
+}
+
+/** "Ajukan koreksi" for a refused offline event: the form opens on its day with it prefilled. */
+function RejectedCorrectionLink({
+  entry,
+  timeZone,
+  code,
+}: {
+  entry: QueuedClockEvent
+  timeZone: string
+  code: string
+}) {
+  const { t } = useTranslation('attendance')
+  const { date, time } = localParts(new Date(correctedTime(entry)), timeZone)
+  return (
+    <Link
+      to="/$company/attendance/corrections/new"
+      params={{ company: code }}
+      search={{ date, add: entry.kind, time }}
+      className="flex min-h-11 items-center font-medium text-destructive underline underline-offset-4 lg:min-h-0"
+    >
+      {t('offline.correct')}
+    </Link>
+  )
 }
 
 /** "Tidak terkirim": offline events the server refused (or too old), until the employee closes it. */
-function RejectedNotice({ entries, timeZone, onDismiss }: RejectedNoticeProps) {
+function RejectedNotice({ entries, timeZone, onDismiss, correctIn }: RejectedNoticeProps) {
   const { t, i18n } = useTranslation('attendance')
   const { t: tc } = useTranslation()
   const language = i18n.resolvedLanguage ?? 'id'
@@ -550,6 +594,9 @@ function RejectedNotice({ entries, timeZone, onDismiss }: RejectedNoticeProps) {
               {formatTime(new Date(correctedTime(entry)), language, timeZone)}
             </span>{' '}
             · {t(`kinds.${entry.kind}`)}: {codeMessage(tc, entry.lastError)}
+            {correctIn && (
+              <RejectedCorrectionLink entry={entry} timeZone={timeZone} code={correctIn} />
+            )}
           </li>
         ))}
       </ul>

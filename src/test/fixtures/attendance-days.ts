@@ -4,6 +4,8 @@
  * on the 25th and an outside clock event with a note on the 2nd. Relative imports only.
  */
 import type {
+  AttendanceCorrectionChange,
+  AttendanceCorrectionStatus,
   AttendanceDay,
   AttendanceDayDetail,
   AttendanceDayLeave,
@@ -186,7 +188,18 @@ export function attendanceDayDetailFixture(date: string, today: string): Attenda
       }),
     )
   }
-  return { day, events }
+  return {
+    day,
+    events,
+    canRequestCorrection: inCorrectionWindow(date, today),
+    correction: null,
+  }
+}
+
+/** ATT-12: the default correction window, 7 days back up to today. */
+export function inCorrectionWindow(date: string, today: string, windowDays = 7): boolean {
+  const days = (Date.parse(today) - Date.parse(date)) / 86_400_000
+  return days >= 0 && days <= windowDays
 }
 
 /** HR clock-outs (ATT-11) the mocks recorded, by `<employeeId>:<date>`. */
@@ -222,6 +235,7 @@ export function withHrClockOut(
     ? Math.round((Date.parse(event.occurredAt) - Date.parse(day.firstInAt)) / 60000)
     : 0
   return {
+    ...detail,
     day: {
       ...day,
       status: 'present',
@@ -268,31 +282,146 @@ export function withLeave(day: AttendanceDay, leave: AttendanceDayLeave): Attend
   }
 }
 
-/** One employee's day with any HR clock-out and approved leave applied. */
+/** A correction (ATT-12) of one day as the mocks apply it. */
+export interface DayCorrection {
+  id: string
+  status: AttendanceCorrectionStatus
+  changes: readonly AttendanceCorrectionChange[]
+  /** The final approver, or the HR user who applied it. */
+  approvedBy: { userId: string; fullName: string } | null
+}
+
+/** Corrections (ATT-12) the mocks apply, by `<employeeId>:<date>`: the latest one of each day. */
+export type DayCorrections = ReadonlyMap<string, DayCorrection>
+
+/** Minutes after local midnight in Jakarta (UTC+7). */
+function jakartaMinutes(iso: string): number {
+  const date = new Date(Date.parse(iso) + 7 * 3600_000)
+  return date.getUTCHours() * 60 + date.getUTCMinutes()
+}
+
+/**
+ * A day after an approved correction (ATT-12): voided events stay listed and marked, added ones
+ * have `source: correction`, and the day is computed again from the active events (08:00–17:00).
+ * A pending correction only shows on the day as "Koreksi menunggu persetujuan".
+ */
+export function withCorrection(
+  detail: AttendanceDayDetail,
+  correction: DayCorrection,
+  today: string,
+): AttendanceDayDetail {
+  const summary = { id: correction.id, status: correction.status }
+  if (correction.status !== 'approved') {
+    return {
+      ...detail,
+      correction: summary,
+      canRequestCorrection: detail.canRequestCorrection && correction.status !== 'pending',
+    }
+  }
+  const { day } = detail
+  const voids = new Set(
+    correction.changes.flatMap((change) => (change.action === 'void' ? [change.eventId] : [])),
+  )
+  const added = correction.changes.flatMap((change, index) => {
+    if (change.action !== 'add') return []
+    const [hours = 0, minutes = 0] = change.time.split(':').map(Number)
+    const base = new Date(`${day.date}T00:00:00Z`)
+    base.setUTCHours(hours - 7 + (change.nextDay ? 24 : 0), minutes)
+    const occurredAt = base.toISOString()
+    return [
+      eventFixture({
+        id: `${correction.id.slice(0, 32)}${String(index).padStart(4, '0')}`,
+        kind: change.kind,
+        occurredAt,
+        localDate: day.date,
+        source: 'correction',
+        flags: ['correction'],
+        device: null,
+        correctionId: correction.id,
+        correctionApprovedBy: correction.approvedBy,
+      }),
+    ]
+  })
+  const events = [
+    ...detail.events.map((event) =>
+      voids.has(event.id) ? { ...event, voided: true, voidedByCorrectionId: correction.id } : event,
+    ),
+    ...added,
+  ].sort((a, b) => a.occurredAt.localeCompare(b.occurredAt))
+  const active = events.filter((event) => !event.voided)
+  const firstIn = active.find((event) => event.kind === 'in')
+  const lastOut = active.findLast((event) => event.kind === 'out')
+  const last = active[active.length - 1]
+  let presence = 0
+  for (let index = 0; index + 1 < active.length; index += 2) {
+    const start = active[index]
+    const end = active[index + 1]
+    if (start?.kind === 'in' && end?.kind === 'out') {
+      presence += Math.round((Date.parse(end.occurredAt) - Date.parse(start.occurredAt)) / 60000)
+    }
+  }
+  const computed =
+    day.status === null ||
+    ['present', 'open', 'incomplete', 'absent', 'pending'].includes(day.status)
+  const status: AttendanceDay['status'] = !computed
+    ? day.status
+    : !last
+      ? day.date === today
+        ? 'pending'
+        : 'absent'
+      : last.kind === 'out'
+        ? 'present'
+        : day.date === today
+          ? 'open'
+          : 'incomplete'
+  return {
+    ...detail,
+    correction: summary,
+    events,
+    day: {
+      ...day,
+      status,
+      firstInAt: firstIn?.occurredAt ?? null,
+      lastOutAt: lastOut?.occurredAt ?? null,
+      presenceMinutes: presence,
+      workedMinutes: presence > 240 ? presence - 60 : presence,
+      lateMinutes:
+        day.expected && firstIn ? Math.max(0, jakartaMinutes(firstIn.occurredAt) - 8 * 60) : 0,
+      eventCount: active.length,
+      flags: [...new Set([...active.flatMap((event) => event.flags), 'correction' as const])],
+    },
+  }
+}
+
+/** One employee's day with any HR clock-out, approved leave and correction applied. */
 export function employeeDayDetail(
   employeeId: string,
   date: string,
   today: string,
   hrOuts: HrClockOuts = new Map(),
   leaveDays: LeaveDays = new Map(),
+  corrections: DayCorrections = new Map(),
 ): AttendanceDayDetail {
   const detail = attendanceDayDetailFixture(date, today)
   const event = hrOuts.get(`${employeeId}:${date}`)
   const clocked = event ? withHrClockOut(detail, event) : detail
+  const correction = corrections.get(`${employeeId}:${date}`)
+  const corrected = correction ? withCorrection(clocked, correction, today) : clocked
   const leave = leaveDays.get(`${employeeId}:${date}`)
-  return leave ? { ...clocked, day: withLeave(clocked.day, leave) } : clocked
+  return leave ? { ...corrected, day: withLeave(corrected.day, leave) } : corrected
 }
 
-/** One employee's month with any HR clock-outs and approved leave applied. */
+/** One employee's month with any HR clock-outs, approved leave and corrections applied. */
 export function employeeMonth(
   employeeId: string,
   month: string,
   today: string,
   hrOuts: HrClockOuts = new Map(),
   leaveDays: LeaveDays = new Map(),
+  corrections: DayCorrections = new Map(),
 ): AttendanceMonth {
   const days = daysOf(month).map(
-    (date) => employeeDayDetail(employeeId, date, today, hrOuts, leaveDays).day,
+    (date) => employeeDayDetail(employeeId, date, today, hrOuts, leaveDays, corrections).day,
   )
   return { ...attendanceMonthFixture(month, today), summary: summaryOf(days, today), days }
 }

@@ -144,6 +144,7 @@ export function registerClock(api: MockApi): void {
       },
       incompleteDays: api.incompleteDays
         .filter((date) => !api.hrClockOuts.has(`${employee.id}:${date}`))
+        .filter((date) => api.correctionDays().get(`${employee.id}:${date}`)?.status !== 'approved')
         .map((date) => ({ date })),
     }
   }

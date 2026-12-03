@@ -10,6 +10,12 @@ export interface AttendanceRecapRow {
   /** In steps of 0.5: an absent day with a half day of leave counts 0.5 (ATT-13). */
   absentDays: number;
   /**
+     * ATT-12: days of the period with an approved correction (self or HR).
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  correctedDays: number;
+  /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */

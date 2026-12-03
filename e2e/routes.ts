@@ -1,3 +1,7 @@
+import { employeeIds } from '../src/test/fixtures/employees'
+import type { MockApi } from './support/api'
+import { DEWI_CORRECTION_ID, recentWorkday, seedDewiCorrection } from './support/mock-corrections'
+
 /**
  * Every route of the app, checked by the responsive and accessibility specs at all three widths.
  * Add each new route here when you create it.
@@ -14,6 +18,8 @@ export interface AppRoute {
   noShell?: boolean
   /** Signed in as this mock account (email) instead of the Group Super Admin. */
   persona?: string
+  /** Prepares the mock data the page needs (for example a correction to open). */
+  setup?: (api: MockApi) => void
 }
 
 /** Last month in Jakarta (`YYYY-MM`): its days are all in the past, so the e2e data is stable. */
@@ -105,6 +111,38 @@ export const appRoutes: readonly AppRoute[] = [
     path: '/df/requests',
     heading: 'Pengajuan',
     persona: 'dewi@example.test',
+  },
+  {
+    name: 'attendance-corrections',
+    path: '/df/attendance/corrections',
+    heading: 'Absensi',
+    persona: 'siti@example.test',
+    setup: (api) => void seedDewiCorrection(api),
+  },
+  {
+    name: 'attendance-correction-new',
+    path: '/df/attendance/corrections/new',
+    heading: 'Ajukan koreksi',
+    persona: 'dewi@example.test',
+  },
+  {
+    name: 'attendance-correction-new-day',
+    path: `/df/attendance/corrections/new?date=${recentWorkday()}`,
+    heading: 'Ajukan koreksi',
+    persona: 'dewi@example.test',
+  },
+  {
+    name: 'attendance-correction-hr',
+    path: `/df/attendance/corrections/new?employeeId=${employeeIds.dewi}&date=${recentWorkday()}`,
+    heading: 'Koreksi absensi',
+    persona: 'siti@example.test',
+  },
+  {
+    name: 'attendance-correction',
+    path: `/df/attendance/corrections/${DEWI_CORRECTION_ID}`,
+    heading: 'Koreksi absensi',
+    persona: 'dewi@example.test',
+    setup: (api) => void seedDewiCorrection(api),
   },
   {
     name: 'leave-request-new',

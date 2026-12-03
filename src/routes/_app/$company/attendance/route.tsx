@@ -6,7 +6,10 @@ import { SubNav, type SubNavItem } from '@/components/sub-nav'
 import { useShowsTeam } from '@/modules/attendance/team/team-attendance-page'
 import { useCan } from '@/modules/iam/permissions'
 
-/** "Absensi": my attendance (ATT-08), with the team (ATT-09) and reports as sub-tabs. */
+/**
+ * "Absensi": my attendance (ATT-08), with the team (ATT-09), reports and corrections (ATT-12) as
+ * sub-tabs.
+ */
 export const Route = createFileRoute('/_app/$company/attendance')({
   component: AttendanceLayout,
 })
@@ -19,6 +22,7 @@ function AttendanceLayout() {
   const active = useActiveCompany()
   const can = useCan()
   const readsReports = Boolean(active && can('attendance.report.read', active.id))
+  const readsRecords = Boolean(active && can('attendance.record.read', active.id))
   const items: SubNavItem[] = [
     {
       id: 'mine',
@@ -43,6 +47,17 @@ function AttendanceLayout() {
             id: 'reports',
             label: ta('sections.reports'),
             to: '/$company/attendance/reports' as const,
+            params: { company },
+          },
+        ]
+      : []),
+    // ATT-12: every correction of the company, for those who read every record.
+    ...(readsRecords
+      ? [
+          {
+            id: 'corrections',
+            label: ta('sections.corrections'),
+            to: '/$company/attendance/corrections' as const,
             params: { company },
           },
         ]

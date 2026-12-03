@@ -37,6 +37,19 @@ export interface UpdateAttendancePolicyRequest {
      */
   clockOutReminderMinutes?: number | null;
   /**
+     * 1 to 31, or null for no limit ("Tanpa batas").
+     * @minimum 1
+     * @maximum 31
+     * @nullable
+     */
+  correctionMonthlyLimit?: number | null;
+  /**
+     * 1 to 60. Checked when a correction is submitted.
+     * @minimum 1
+     * @maximum 60
+     */
+  correctionWindowDays?: number;
+  /**
      * Duplicates are dropped. Empty: nobody is flagged outside a location.
      * @maxItems 4
      */

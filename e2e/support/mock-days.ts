@@ -32,6 +32,7 @@ export function registerDays(api: MockApi): void {
         today,
         api.hrClockOuts,
         api.attendanceLeave,
+        api.correctionDays(),
       ) satisfies AttendanceMonth,
     }
   })
@@ -47,6 +48,7 @@ export function registerDays(api: MockApi): void {
         jakartaToday(),
         api.hrClockOuts,
         api.attendanceLeave,
+        api.correctionDays(),
       ) satisfies AttendanceDayDetail,
     }
   })

@@ -112,20 +112,26 @@ export function registerTeam(api: MockApi): void {
         today,
         api.hrClockOuts,
         api.attendanceLeave,
+        api.correctionDays(),
       ) satisfies AttendanceMonth,
     }
   })
   api.on('GET', '/api/v1/attendance/employees/:id/days/:date', (request) => {
     const found = member(request)
     if (!('person' in found)) return found
+    // Someone else's day: only the employee asks for a correction of it (ATT-12).
     return {
-      json: employeeDayDetail(
-        found.id,
-        request.params.date ?? '',
-        jakartaToday(),
-        api.hrClockOuts,
-        api.attendanceLeave,
-      ) satisfies AttendanceDayDetail,
+      json: {
+        ...employeeDayDetail(
+          found.id,
+          request.params.date ?? '',
+          jakartaToday(),
+          api.hrClockOuts,
+          api.attendanceLeave,
+          api.correctionDays(),
+        ),
+        canRequestCorrection: false,
+      } satisfies AttendanceDayDetail,
     }
   })
 }

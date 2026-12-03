@@ -38,6 +38,7 @@ import { Route as AppGroupSettingsRouteImport } from './routes/_app/group/settin
 import { Route as AppCompanyApprovalsInstanceIdRouteImport } from './routes/_app/$company/approvals/$instanceId'
 import { Route as AppCompanyApprovalsInboxRouteImport } from './routes/_app/$company/approvals/_inbox'
 import { Route as AppCompanyAttendanceIndexRouteImport } from './routes/_app/$company/attendance/index'
+import { Route as AppCompanyAttendanceCorrectionsRouteImport } from './routes/_app/$company/attendance/corrections'
 import { Route as AppCompanyAttendanceReportsRouteImport } from './routes/_app/$company/attendance/reports'
 import { Route as AppCompanyDirectoryIndexRouteImport } from './routes/_app/$company/directory/index'
 import { Route as AppCompanyDirectoryEmployeeIdRouteImport } from './routes/_app/$company/directory/$employeeId'
@@ -64,6 +65,8 @@ import { Route as AppCompanyApprovalsInboxAllRouteImport } from './routes/_app/$
 import { Route as AppCompanyApprovalsInboxHistoryRouteImport } from './routes/_app/$company/approvals/_inbox/history'
 import { Route as AppCompanyAttendanceTeamIndexRouteImport } from './routes/_app/$company/attendance/team/index'
 import { Route as AppCompanyAttendanceTeamEmployeeIdRouteImport } from './routes/_app/$company/attendance/team/$employeeId'
+import { Route as AppCompanyAttendanceCorrectionsCorrectionIdRouteImport } from './routes/_app/$company/attendance_/corrections/$correctionId'
+import { Route as AppCompanyAttendanceCorrectionsNewRouteImport } from './routes/_app/$company/attendance_/corrections/new'
 import { Route as AppCompanyLeaveManageReconciliationRouteImport } from './routes/_app/$company/leave/manage/reconciliation'
 import { Route as AppCompanyLeaveRequestsRequestIdRouteImport } from './routes/_app/$company/leave/requests/$requestId'
 import { Route as AppCompanyLeaveRequestsNewRouteImport } from './routes/_app/$company/leave/requests/new'
@@ -226,6 +229,12 @@ const AppCompanyAttendanceIndexRoute =
     path: '/',
     getParentRoute: () => AppCompanyAttendanceRouteRoute,
   } as any)
+const AppCompanyAttendanceCorrectionsRoute =
+  AppCompanyAttendanceCorrectionsRouteImport.update({
+    id: '/corrections',
+    path: '/corrections',
+    getParentRoute: () => AppCompanyAttendanceRouteRoute,
+  } as any)
 const AppCompanyAttendanceReportsRoute =
   AppCompanyAttendanceReportsRouteImport.update({
     id: '/reports',
@@ -374,6 +383,18 @@ const AppCompanyAttendanceTeamEmployeeIdRoute =
     path: '/team/$employeeId',
     getParentRoute: () => AppCompanyAttendanceRouteRoute,
   } as any)
+const AppCompanyAttendanceCorrectionsCorrectionIdRoute =
+  AppCompanyAttendanceCorrectionsCorrectionIdRouteImport.update({
+    id: '/attendance_/corrections/$correctionId',
+    path: '/attendance/corrections/$correctionId',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
+const AppCompanyAttendanceCorrectionsNewRoute =
+  AppCompanyAttendanceCorrectionsNewRouteImport.update({
+    id: '/attendance_/corrections/new',
+    path: '/attendance/corrections/new',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
 const AppCompanyLeaveManageReconciliationRoute =
   AppCompanyLeaveManageReconciliationRouteImport.update({
     id: '/leave/manage/reconciliation',
@@ -481,6 +502,7 @@ export interface FileRoutesByFullPath {
   '/group/': typeof AppGroupIndexRoute
   '/$company/approvals/$instanceId': typeof AppCompanyApprovalsInstanceIdRoute
   '/$company/approvals': typeof AppCompanyApprovalsInboxRouteWithChildren
+  '/$company/attendance/corrections': typeof AppCompanyAttendanceCorrectionsRoute
   '/$company/attendance/reports': typeof AppCompanyAttendanceReportsRoute
   '/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
@@ -506,6 +528,8 @@ export interface FileRoutesByFullPath {
   '/$company/approvals/all': typeof AppCompanyApprovalsInboxAllRoute
   '/$company/approvals/history': typeof AppCompanyApprovalsInboxHistoryRoute
   '/$company/attendance/team/$employeeId': typeof AppCompanyAttendanceTeamEmployeeIdRoute
+  '/$company/attendance/corrections/$correctionId': typeof AppCompanyAttendanceCorrectionsCorrectionIdRoute
+  '/$company/attendance/corrections/new': typeof AppCompanyAttendanceCorrectionsNewRoute
   '/$company/leave/manage/reconciliation': typeof AppCompanyLeaveManageReconciliationRoute
   '/$company/leave/requests/$requestId': typeof AppCompanyLeaveRequestsRequestIdRoute
   '/$company/leave/requests/new': typeof AppCompanyLeaveRequestsNewRoute
@@ -545,6 +569,7 @@ export interface FileRoutesByTo {
   '/account': typeof AppAccountIndexRoute
   '/group': typeof AppGroupIndexRoute
   '/$company/approvals/$instanceId': typeof AppCompanyApprovalsInstanceIdRoute
+  '/$company/attendance/corrections': typeof AppCompanyAttendanceCorrectionsRoute
   '/$company/attendance/reports': typeof AppCompanyAttendanceReportsRoute
   '/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
@@ -570,6 +595,8 @@ export interface FileRoutesByTo {
   '/$company/approvals/all': typeof AppCompanyApprovalsInboxAllRoute
   '/$company/approvals/history': typeof AppCompanyApprovalsInboxHistoryRoute
   '/$company/attendance/team/$employeeId': typeof AppCompanyAttendanceTeamEmployeeIdRoute
+  '/$company/attendance/corrections/$correctionId': typeof AppCompanyAttendanceCorrectionsCorrectionIdRoute
+  '/$company/attendance/corrections/new': typeof AppCompanyAttendanceCorrectionsNewRoute
   '/$company/leave/manage/reconciliation': typeof AppCompanyLeaveManageReconciliationRoute
   '/$company/leave/requests/$requestId': typeof AppCompanyLeaveRequestsRequestIdRoute
   '/$company/leave/requests/new': typeof AppCompanyLeaveRequestsNewRoute
@@ -616,6 +643,7 @@ export interface FileRoutesById {
   '/_app/group/': typeof AppGroupIndexRoute
   '/_app/$company/approvals/$instanceId': typeof AppCompanyApprovalsInstanceIdRoute
   '/_app/$company/approvals/_inbox': typeof AppCompanyApprovalsInboxRouteWithChildren
+  '/_app/$company/attendance/corrections': typeof AppCompanyAttendanceCorrectionsRoute
   '/_app/$company/attendance/reports': typeof AppCompanyAttendanceReportsRoute
   '/_app/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/_app/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
@@ -641,6 +669,8 @@ export interface FileRoutesById {
   '/_app/$company/approvals/_inbox/all': typeof AppCompanyApprovalsInboxAllRoute
   '/_app/$company/approvals/_inbox/history': typeof AppCompanyApprovalsInboxHistoryRoute
   '/_app/$company/attendance/team/$employeeId': typeof AppCompanyAttendanceTeamEmployeeIdRoute
+  '/_app/$company/attendance_/corrections/$correctionId': typeof AppCompanyAttendanceCorrectionsCorrectionIdRoute
+  '/_app/$company/attendance_/corrections/new': typeof AppCompanyAttendanceCorrectionsNewRoute
   '/_app/$company/leave/manage/reconciliation': typeof AppCompanyLeaveManageReconciliationRoute
   '/_app/$company/leave/requests/$requestId': typeof AppCompanyLeaveRequestsRequestIdRoute
   '/_app/$company/leave/requests/new': typeof AppCompanyLeaveRequestsNewRoute
@@ -687,6 +717,7 @@ export interface FileRouteTypes {
     | '/group/'
     | '/$company/approvals/$instanceId'
     | '/$company/approvals'
+    | '/$company/attendance/corrections'
     | '/$company/attendance/reports'
     | '/$company/directory/$employeeId'
     | '/$company/more/employment'
@@ -712,6 +743,8 @@ export interface FileRouteTypes {
     | '/$company/approvals/all'
     | '/$company/approvals/history'
     | '/$company/attendance/team/$employeeId'
+    | '/$company/attendance/corrections/$correctionId'
+    | '/$company/attendance/corrections/new'
     | '/$company/leave/manage/reconciliation'
     | '/$company/leave/requests/$requestId'
     | '/$company/leave/requests/new'
@@ -751,6 +784,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/group'
     | '/$company/approvals/$instanceId'
+    | '/$company/attendance/corrections'
     | '/$company/attendance/reports'
     | '/$company/directory/$employeeId'
     | '/$company/more/employment'
@@ -776,6 +810,8 @@ export interface FileRouteTypes {
     | '/$company/approvals/all'
     | '/$company/approvals/history'
     | '/$company/attendance/team/$employeeId'
+    | '/$company/attendance/corrections/$correctionId'
+    | '/$company/attendance/corrections/new'
     | '/$company/leave/manage/reconciliation'
     | '/$company/leave/requests/$requestId'
     | '/$company/leave/requests/new'
@@ -821,6 +857,7 @@ export interface FileRouteTypes {
     | '/_app/group/'
     | '/_app/$company/approvals/$instanceId'
     | '/_app/$company/approvals/_inbox'
+    | '/_app/$company/attendance/corrections'
     | '/_app/$company/attendance/reports'
     | '/_app/$company/directory/$employeeId'
     | '/_app/$company/more/employment'
@@ -846,6 +883,8 @@ export interface FileRouteTypes {
     | '/_app/$company/approvals/_inbox/all'
     | '/_app/$company/approvals/_inbox/history'
     | '/_app/$company/attendance/team/$employeeId'
+    | '/_app/$company/attendance_/corrections/$correctionId'
+    | '/_app/$company/attendance_/corrections/new'
     | '/_app/$company/leave/manage/reconciliation'
     | '/_app/$company/leave/requests/$requestId'
     | '/_app/$company/leave/requests/new'
@@ -1076,6 +1115,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanyAttendanceIndexRouteImport
       parentRoute: typeof AppCompanyAttendanceRouteRoute
     }
+    '/_app/$company/attendance/corrections': {
+      id: '/_app/$company/attendance/corrections'
+      path: '/corrections'
+      fullPath: '/$company/attendance/corrections'
+      preLoaderRoute: typeof AppCompanyAttendanceCorrectionsRouteImport
+      parentRoute: typeof AppCompanyAttendanceRouteRoute
+    }
     '/_app/$company/attendance/reports': {
       id: '/_app/$company/attendance/reports'
       path: '/reports'
@@ -1258,6 +1304,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanyAttendanceTeamEmployeeIdRouteImport
       parentRoute: typeof AppCompanyAttendanceRouteRoute
     }
+    '/_app/$company/attendance_/corrections/$correctionId': {
+      id: '/_app/$company/attendance_/corrections/$correctionId'
+      path: '/attendance/corrections/$correctionId'
+      fullPath: '/$company/attendance/corrections/$correctionId'
+      preLoaderRoute: typeof AppCompanyAttendanceCorrectionsCorrectionIdRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
+    '/_app/$company/attendance_/corrections/new': {
+      id: '/_app/$company/attendance_/corrections/new'
+      path: '/attendance/corrections/new'
+      fullPath: '/$company/attendance/corrections/new'
+      preLoaderRoute: typeof AppCompanyAttendanceCorrectionsNewRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
     '/_app/$company/leave/manage/reconciliation': {
       id: '/_app/$company/leave/manage/reconciliation'
       path: '/leave/manage/reconciliation'
@@ -1353,6 +1413,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppCompanyAttendanceRouteRouteChildren {
+  AppCompanyAttendanceCorrectionsRoute: typeof AppCompanyAttendanceCorrectionsRoute
   AppCompanyAttendanceReportsRoute: typeof AppCompanyAttendanceReportsRoute
   AppCompanyAttendanceIndexRoute: typeof AppCompanyAttendanceIndexRoute
   AppCompanyAttendanceTeamEmployeeIdRoute: typeof AppCompanyAttendanceTeamEmployeeIdRoute
@@ -1361,6 +1422,7 @@ interface AppCompanyAttendanceRouteRouteChildren {
 
 const AppCompanyAttendanceRouteRouteChildren: AppCompanyAttendanceRouteRouteChildren =
   {
+    AppCompanyAttendanceCorrectionsRoute: AppCompanyAttendanceCorrectionsRoute,
     AppCompanyAttendanceReportsRoute: AppCompanyAttendanceReportsRoute,
     AppCompanyAttendanceIndexRoute: AppCompanyAttendanceIndexRoute,
     AppCompanyAttendanceTeamEmployeeIdRoute:
@@ -1414,6 +1476,8 @@ interface AppCompanyRouteRouteChildren {
   AppCompanyDirectoryIndexRoute: typeof AppCompanyDirectoryIndexRoute
   AppCompanyMoreIndexRoute: typeof AppCompanyMoreIndexRoute
   AppCompanyPeopleIndexRoute: typeof AppCompanyPeopleIndexRoute
+  AppCompanyAttendanceCorrectionsCorrectionIdRoute: typeof AppCompanyAttendanceCorrectionsCorrectionIdRoute
+  AppCompanyAttendanceCorrectionsNewRoute: typeof AppCompanyAttendanceCorrectionsNewRoute
   AppCompanyLeaveManageReconciliationRoute: typeof AppCompanyLeaveManageReconciliationRoute
   AppCompanyLeaveRequestsRequestIdRoute: typeof AppCompanyLeaveRequestsRequestIdRoute
   AppCompanyLeaveRequestsNewRoute: typeof AppCompanyLeaveRequestsNewRoute
@@ -1452,6 +1516,10 @@ const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
   AppCompanyDirectoryIndexRoute: AppCompanyDirectoryIndexRoute,
   AppCompanyMoreIndexRoute: AppCompanyMoreIndexRoute,
   AppCompanyPeopleIndexRoute: AppCompanyPeopleIndexRoute,
+  AppCompanyAttendanceCorrectionsCorrectionIdRoute:
+    AppCompanyAttendanceCorrectionsCorrectionIdRoute,
+  AppCompanyAttendanceCorrectionsNewRoute:
+    AppCompanyAttendanceCorrectionsNewRoute,
   AppCompanyLeaveManageReconciliationRoute:
     AppCompanyLeaveManageReconciliationRoute,
   AppCompanyLeaveRequestsRequestIdRoute: AppCompanyLeaveRequestsRequestIdRoute,

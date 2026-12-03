@@ -58,6 +58,30 @@ describe('attendance policy', () => {
     expect(screen.getByText(/tidak dapat dikembalikan/)).toBeVisible()
   })
 
+  it('sets the correction window and a monthly correction limit (ATT-12)', async () => {
+    const api = fakePolicyApi()
+    const user = userEvent.setup()
+    renderRoute('/df/settings/attendance')
+
+    expect(await screen.findByRole('heading', { level: 2, name: 'Koreksi' })).toBeVisible()
+    const window = screen.getByLabelText(/Batas hari koreksi/)
+    expect(window).toHaveValue(7)
+    await user.clear(window)
+    await user.type(window, '14')
+    await user.click(screen.getByRole('switch', { name: 'Tanpa batas koreksi per bulan' }))
+    const limit = screen.getByLabelText(/Batas koreksi per bulan/)
+    await user.clear(limit)
+    await user.type(limit, '40')
+    await user.click(screen.getByRole('button', { name: 'Simpan' }))
+    expect(await screen.findByText('Isi 1 sampai 31 koreksi.')).toBeVisible()
+    await user.clear(limit)
+    await user.type(limit, '4')
+    await user.click(screen.getByRole('button', { name: 'Simpan' }))
+
+    await waitFor(() => expect(api.updates).toHaveLength(1))
+    expect(api.updates[0]).toEqual({ correctionWindowDays: 14, correctionMonthlyLimit: 4 })
+  })
+
   it('saves only what changed, with "Tanpa batas" as null', async () => {
     const api = fakePolicyApi()
     const user = userEvent.setup()

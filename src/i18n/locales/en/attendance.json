@@ -224,6 +224,7 @@
       "location": "Location",
       "time": "Timing",
       "offline": "Offline",
+      "corrections": "Corrections",
       "privacy": "Privacy",
       "calculation": "Calculation"
     },
@@ -273,7 +274,15 @@
     "clockOutReminderHint": "Email employees who have not clocked out after their expected end time.",
     "clockOutReminderMinutes": "Send after (minutes)",
     "clockOutReminderMinutesHint": "Minutes after the expected end time, 15–480.",
-    "clockOutReminderRange": "Enter 15 to 480 minutes."
+    "clockOutReminderRange": "Enter 15 to 480 minutes.",
+    "correctionWindow": "Correction window (days)",
+    "correctionWindowHint": "Employees can ask to correct today and up to this many days back (1–60).",
+    "correctionWindowRange": "Enter 1 to 60 days.",
+    "noCorrectionLimit": "No monthly correction limit",
+    "noCorrectionLimitHint": "Turn off to limit how many corrections each employee may ask for per month.",
+    "correctionLimit": "Corrections per month",
+    "correctionLimitHint": "Pending and approved corrections per employee per month (1–31). HR corrections do not count.",
+    "correctionLimitRange": "Enter 1 to 31 corrections."
   },
   "lowAccuracy": {
     "title": "Location accuracy ±{{meters}} m",
@@ -352,6 +361,7 @@
     "no_location": "No location",
     "offline": "Offline",
     "manual": "Recorded by HR",
+    "correction": "Correction",
     "clocked_on_leave": "Clocked on leave"
   },
   "today": {
@@ -398,6 +408,7 @@
     "offlineQueue": "You are offline. Clock events are sent when you are online.",
     "hrReason": "Reason: {{reason}}",
     "incomplete": "Attendance on {{date}} is incomplete: there is no clock-out. Contact HR.",
+    "incompleteCorrect": "Attendance on {{date}} is incomplete: no clock-out. Request a correction.",
     "incompleteLabel": "Incomplete days"
   },
   "clock": {
@@ -516,6 +527,13 @@
       "viewRequest": "View leave request",
       "clockedOnLeave": "You clocked in on a leave day. Ask to cancel the leave if you worked.",
       "clockedOnLeaveOther": "Clock events were recorded on this leave day."
+    },
+    "correction": {
+      "request": "Request a correction",
+      "pending": "Correction waiting for approval",
+      "approved": "This day was corrected.",
+      "view": "View correction",
+      "hrOpen": "Correct attendance"
     }
   },
   "offline": {
@@ -528,13 +546,15 @@
     "sent_other": "{{count}} offline clock events sent.",
     "rejectedTitle_one": "{{count}} clock event not sent",
     "rejectedTitle_other": "{{count}} clock events not sent",
-    "dismiss": "Close"
+    "dismiss": "Close",
+    "correct": "Request a correction"
   },
   "sections": {
     "label": "Attendance sections",
     "mine": "Mine",
     "team": "Team",
-    "reports": "Reports"
+    "reports": "Reports",
+    "corrections": "Corrections"
   },
   "team": {
     "noTeam": "You have no reports and cannot see the company's attendance.",
@@ -591,7 +611,8 @@
     "reason": "Reason",
     "reasonHint": "At least {{min}} characters. The employee can read this reason. {{count}}/{{max}}",
     "reasonTooShort": "The reason needs at least {{min}} characters.",
-    "saved": "Clock-out recorded for {{name}}."
+    "saved": "Clock-out recorded for {{name}}.",
+    "pendingCorrection": "A correction for this day is waiting for approval."
   },
   "reports": {
     "views": {
@@ -622,13 +643,16 @@
     "allStatuses": "All statuses",
     "flags": "Flags",
     "flagsHint": "Events with any of the chosen flags.",
+    "includeVoided": "Include voided events",
+    "includeVoidedHint": "Also show events voided by a correction.",
     "chips": {
       "department": "Department: {{value}}",
       "workLocation": "Location: {{value}}",
       "employmentType": "Employment type: {{value}}",
       "workArrangement": "Work arrangement: {{value}}",
       "status": "Status: {{value}}",
-      "flag": "Flag: {{value}}"
+      "flag": "Flag: {{value}}",
+      "voided": "Including voided"
     },
     "empty": "No data for this period and these filters.",
     "lists": {
@@ -647,6 +671,7 @@
       "incomplete": "Incomplete",
       "holiday": "Holiday",
       "onLeave": "On leave",
+      "corrected": "Corrected",
       "worked": "Hours worked",
       "flagged": "Flagged",
       "days": "{{count, number}} d",
@@ -679,13 +704,15 @@
       "accuracy": "Accuracy ±{{meters}} m",
       "anonymized": "Location anonymized",
       "device": "Device: {{label}}",
-      "note": "Note: {{note}}"
+      "note": "Note: {{note}}",
+      "voided": "Voided"
     },
     "sources": {
       "online": "Online",
       "offline": "Sent offline",
       "native": "App",
-      "hr": "Recorded by HR"
+      "hr": "Recorded by HR",
+      "correction": "Correction"
     },
     "export": {
       "button": "Export",
@@ -696,6 +723,152 @@
       "preparing": "Preparing the file…",
       "done": "Report downloaded.",
       "tooLarge": "This export has {{rows}} rows, more than the limit of {{max}}. Choose a shorter period."
+    }
+  },
+  "event": {
+    "voided": "Voided by a correction",
+    "approvedBy": "Approved by {{name}}",
+    "place": "Correction"
+  },
+  "corrections": {
+    "title": "Attendance correction",
+    "newTitle": "Request a correction",
+    "newDescription": "Fix a missed or wrong clock event. The original events are kept.",
+    "hrDescription": "The correction for {{name}} applies at once, without approval.",
+    "back": "Back to attendance",
+    "backToTeam": "Back to {{name}}'s attendance",
+    "backToList": "Back to corrections",
+    "backToRequests": "Back to requests",
+    "date": "Date",
+    "dateHint": "The day you want to correct.",
+    "chooseDate": "Choose the day to correct.",
+    "events": "Clock events of the day",
+    "noEvents": "No clock events on this day yet.",
+    "eventLine": "{{time}} · {{kind}}",
+    "changeTime": "Change time",
+    "changeTimeOf": "Change the time of {{event}}",
+    "remove": "Remove",
+    "removeOf": "Remove {{event}}",
+    "undo": "Undo",
+    "undoOf": "Undo the change to {{event}}",
+    "changedTo": "Changed to {{time}}",
+    "removed": "Removed",
+    "additions": "New clock events",
+    "addition": "{{kind}} {{time}}",
+    "nextDayShort": "next day",
+    "removeAddition": "Remove {{event}}",
+    "addIn": "Add a clock-in",
+    "addOut": "Add a clock-out",
+    "tooMany": "A correction holds at most {{max}} changes. A changed time counts as two.",
+    "sheet": {
+      "changeIn": "Change the clock-in time",
+      "changeOut": "Change the clock-out time",
+      "addIn": "Add a clock-in",
+      "addOut": "Add a clock-out",
+      "time": "Time",
+      "timeHint": "Local time on the corrected day.",
+      "timeRequired": "Enter the time.",
+      "nextDay": "Next day",
+      "nextDayHint": "For a clock-out after midnight.",
+      "save": "Save"
+    },
+    "preview": {
+      "title": "Result",
+      "empty": "Choose a change to see the result.",
+      "before": "Now",
+      "after": "After the correction",
+      "line": "{{status}} · {{worked}}",
+      "noStatus": "Not computed yet",
+      "late": "{{minutes}} min late",
+      "computing": "Computing the result…",
+      "hrNoPreview": "The day is computed again once the correction applies."
+    },
+    "changes": {
+      "void": "Voided",
+      "add": "New"
+    },
+    "reason": "Reason",
+    "reasonHint": "{{count}}/{{max}} characters, at least {{min}}.",
+    "reasonTooShort": "Enter at least {{min}} characters.",
+    "hrNote": "HR note",
+    "hrNoteTooShort": "Enter at least {{min}} characters.",
+    "submit": "Send correction",
+    "apply": "Apply correction",
+    "submitted": "Correction sent. Waiting for {{names}}.",
+    "submittedNoApprover": "Correction sent.",
+    "submittedApproved": "Correction approved and applied.",
+    "applied": "{{name}}'s attendance was corrected.",
+    "offline": "Attendance corrections need an internet connection.",
+    "notAllowed": "This day can no longer be corrected. Contact HR if needed.",
+    "pendingExists": "A correction for this day is already waiting for approval.",
+    "errors": {
+      "CORRECTION_DATE_OUT_OF_WINDOW": "This date is outside the correction window. The earliest date is {{date}}.",
+      "CORRECTION_DATE_OUT_OF_WINDOW_plain": "This date is outside the correction window.",
+      "CORRECTION_PENDING_EXISTS": "A correction for this day is already waiting for approval.",
+      "CORRECTION_LIMIT_REACHED": "The limit of {{limit}} corrections per month has been reached.",
+      "CORRECTION_NO_CHANGES": "There are no changes yet.",
+      "CORRECTION_EVENT_INVALID": "The chosen clock event has changed. Reload this page.",
+      "sequence": {
+        "alternation": "Clock events must alternate in, out, in, out, starting with in.",
+        "shift_too_long": "A clock-in and its clock-out are further apart than the maximum shift.",
+        "in_future": "A clock event cannot be in the future.",
+        "overlaps_adjacent_day": "A clock event overlaps the day before or after.",
+        "daily_limit": "A day holds at most 20 clock events.",
+        "other": "The corrected day breaks an attendance rule."
+      }
+    },
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "byHr": "By HR",
+    "detail": {
+      "title": "Attendance correction",
+      "employeeDate": "{{name}} · {{date}}",
+      "changes": "Changes",
+      "days": "Before and after",
+      "reason": "Reason",
+      "attachment": "Attachment",
+      "openAttachment": "Open attachment",
+      "rejectionReason": "Rejection reason",
+      "hrNote": "HR note",
+      "decidedBy": "By {{name}} · {{date}}",
+      "approvedBy": "Approved by {{name}} · {{date}}",
+      "appliedBy": "Applied by {{name}} · {{date}}",
+      "rejectedBy": "Rejected by {{name}} · {{date}}",
+      "withdraw": "Withdraw request",
+      "withdrawTitle": "Withdraw this correction request?",
+      "withdrawDescription": "The correction for {{date}} will not be processed. You can send a new one.",
+      "withdrawn": "Correction request withdrawn.",
+      "approval": "Approval",
+      "notFound": "This correction does not exist or you may not see it."
+    },
+    "list": {
+      "label": "Corrections",
+      "description": "Every attendance correction in this company.",
+      "empty": "No corrections in this period.",
+      "search": "Search",
+      "searchPlaceholder": "Name or employee number",
+      "status": "Status",
+      "allStatuses": "All",
+      "period": "Period of corrected days",
+      "from": "From",
+      "to": "To",
+      "periodTooLong": "The period can be at most 3 months.",
+      "department": "Department",
+      "allDepartments": "All departments",
+      "waitingFor": "Waiting for {{names}}",
+      "submittedAt": "Sent {{date}}",
+      "columns": {
+        "person": "Employee",
+        "date": "Date",
+        "changes": "Changes",
+        "status": "Status",
+        "waitingFor": "Waiting for",
+        "submitted": "Sent"
+      }
     }
   }
 }

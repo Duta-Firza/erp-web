@@ -37,7 +37,7 @@ export interface TeamAttendancePerson {
   /** ATT-13: "Cuti" with the type on a full day, "½ cuti" on a half day. */
   leave: AttendanceDayLeave | null;
   /**
-     * The day's latest clock event, for the place label. No coordinates.
+     * The day's latest active clock event, for the place label. No coordinates. Voided events never count (ATT-12).
      * @nullable
      */
   place: TeamAttendancePersonPlace;

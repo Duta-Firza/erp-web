@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { Switch } from '@/components/ui/switch'
 import { formatLocale } from '@/lib/format'
 import { mediaQueries } from '@/lib/media'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
@@ -61,6 +62,7 @@ interface Draft {
   arrangement: WorkArrangement | ''
   status: AttendanceDayStatus | ''
   flags: AttendanceEventFlag[]
+  voided: boolean
 }
 
 /** "1–31 Des 2026": a period in the UI language. */
@@ -99,6 +101,7 @@ function Reports({ company, search, onSearchChange }: ReportsPageProps & { compa
     arrangement: search.arrangement ?? '',
     status: search.status ?? '',
     flags: flagsOf(search),
+    voided: search.voided === true,
   }
   const [draft, setDraft] = useState<Draft>(current)
   const [draftError, setDraftError] = useState<string>()
@@ -126,6 +129,7 @@ function Reports({ company, search, onSearchChange }: ReportsPageProps & { compa
       arrangement: next.arrangement || undefined,
       status: next.status || undefined,
       flags: next.flags.length > 0 ? next.flags.join(',') : undefined,
+      voided: next.voided ? true : undefined,
     })
 
   const problemText = (value: 'invalid' | 'tooLong' | null, forView = view) => {
@@ -238,6 +242,13 @@ function Reports({ company, search, onSearchChange }: ReportsPageProps & { compa
           className={inline ? 'col-span-full' : undefined}
         />
       )}
+      {view === 'events' && (
+        <VoidedSwitch
+          checked={value.voided}
+          onCheckedChange={(voided) => onChange({ ...value, voided })}
+          className={inline ? 'col-span-full' : undefined}
+        />
+      )}
     </>
   )
 
@@ -301,6 +312,15 @@ function Reports({ company, search, onSearchChange }: ReportsPageProps & { compa
             apply({ ...current, flags: current.flags.filter((item) => item !== flag) }),
         }))
       : []),
+    ...(view === 'events' && current.voided
+      ? [
+          {
+            id: 'voided',
+            label: t('reports.chips.voided'),
+            onRemove: () => apply({ ...current, voided: false }),
+          },
+        ]
+      : []),
   ]
 
   const openFilters = (open: boolean) => {
@@ -315,6 +335,7 @@ function Reports({ company, search, onSearchChange }: ReportsPageProps & { compa
     ...shared,
     ...(view === 'daily' && search.status && { status: search.status }),
     ...(view === 'events' && search.flags && { flags: search.flags }),
+    ...(view === 'events' && search.voided && { includeVoided: 'true' as const }),
   }
   const period = formatPeriod(from, to, language)
   const context = {
@@ -381,6 +402,7 @@ function Reports({ company, search, onSearchChange }: ReportsPageProps & { compa
                   arrangement: '',
                   status: '',
                   flags: [],
+                  voided: false,
                 })
                 setDraftError(undefined)
               }}
@@ -434,7 +456,14 @@ function Reports({ company, search, onSearchChange }: ReportsPageProps & { compa
           {...context}
         />
       ) : (
-        <EventsView params={{ ...shared, flags: search.flags }} {...context} />
+        <EventsView
+          params={{
+            ...shared,
+            flags: search.flags,
+            ...(search.voided && { includeVoided: 'true' as const }),
+          }}
+          {...context}
+        />
       )}
     </div>
   )
@@ -471,6 +500,31 @@ function SearchField({
 }
 
 const FLAGS = Object.values(AttendanceEventFlag)
+
+/** "Termasuk yang dibatalkan" (ATT-12): the events view also lists voided events. */
+function VoidedSwitch({
+  checked,
+  onCheckedChange,
+  className,
+}: {
+  checked: boolean
+  onCheckedChange: (checked: boolean) => void
+  className?: string
+}) {
+  const { t } = useTranslation('attendance')
+  const id = useId()
+  return (
+    <div className={cn('flex items-start justify-between gap-4 sm:justify-start', className)}>
+      <div className="grid gap-1">
+        <label htmlFor={id} className="text-sm font-medium">
+          {t('reports.includeVoided')}
+        </label>
+        <p className="text-sm text-muted-foreground">{t('reports.includeVoidedHint')}</p>
+      </div>
+      <Switch id={id} checked={checked} onCheckedChange={onCheckedChange} />
+    </div>
+  )
+}
 
 /** The events view's flags as toggle chips: events with any of the chosen flags. */
 function FlagChips({

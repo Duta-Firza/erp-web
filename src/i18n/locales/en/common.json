@@ -340,7 +340,15 @@
     "LEAVE_TYPE_IN_USE": "The balance cannot be turned off: balance entries already exist.",
     "LEAVE_YEAR_BASIS_LOCKED": "The leave year cannot change once leave balances exist.",
     "LEAVE_START_DATE_LOCKED": "The start date cannot change once grants are recorded.",
-    "LEAVE_START_DATE_INVALID": "The start date must be within a year of today."
+    "LEAVE_START_DATE_INVALID": "The start date must be within a year of today.",
+    "CORRECTION_DATE_OUT_OF_WINDOW": "This date is outside the correction window.",
+    "CORRECTION_PENDING_EXISTS": "A correction for this day is already waiting for approval.",
+    "CORRECTION_LIMIT_REACHED": "The monthly correction limit has been reached.",
+    "CORRECTION_NO_CHANGES": "There are no changes yet.",
+    "CORRECTION_EVENT_INVALID": "The chosen clock event has changed. Reload this page.",
+    "CORRECTION_SEQUENCE_INVALID": "The corrected day breaks an attendance rule.",
+    "CORRECTION_NOT_PENDING": "This correction is no longer waiting for approval.",
+    "CORRECTION_CONFLICT": "The attendance of this day changed since the correction was sent. Reject it and ask the employee to send a new one."
   },
   "notFound": {
     "title": "Page not found",

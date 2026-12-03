@@ -12,6 +12,7 @@ export const PermissionCode = {
   approvalsflowread: 'approvals.flow.read',
   approvalsrequestmanage: 'approvals.request.manage',
   approvalsrequestread: 'approvals.request.read',
+  attendancecorrectioncreate: 'attendance.correction.create',
   attendancedayrecompute: 'attendance.day.recompute',
   attendanceeventcreate: 'attendance.event.create',
   attendanceeventmanage: 'attendance.event.manage',

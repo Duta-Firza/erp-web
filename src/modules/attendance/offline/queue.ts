@@ -129,6 +129,10 @@ export function pendingEvent(entry: QueuedClockEvent, today: AttendanceToday): A
     address: null,
     anonymizedAt: null,
     createdAt: occurredAt,
+    voided: false,
+    voidedByCorrectionId: null,
+    correctionId: null,
+    correctionApprovedBy: null,
   }
 }
 

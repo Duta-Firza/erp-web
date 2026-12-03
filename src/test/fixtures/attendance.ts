@@ -19,6 +19,8 @@ export function policyFixture(): AttendancePolicy {
     locationRetentionDays: 365,
     attendanceStartDate: '2026-11-02',
     clockOutReminderMinutes: 60,
+    correctionWindowDays: 7,
+    correctionMonthlyLimit: null,
     updatedAt: null,
   }
 }
@@ -42,6 +44,10 @@ export function eventFixture(
     address: null,
     anonymizedAt: null,
     createdAt: fields.occurredAt,
+    voided: false,
+    voidedByCorrectionId: null,
+    correctionId: null,
+    correctionApprovedBy: null,
     ...fields,
   }
 }

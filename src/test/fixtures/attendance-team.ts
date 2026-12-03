@@ -100,6 +100,7 @@ function clockedPersonFixture(employee: Employee, date: string): TeamAttendanceP
         withinLocation: true,
         distanceM: 20,
         address: null,
+        source: 'online',
       },
     }
   }
@@ -118,6 +119,7 @@ function clockedPersonFixture(employee: Employee, date: string): TeamAttendanceP
         withinLocation: false,
         distanceM: 3084,
         address: 'Jl. HR Rasuna Said, Kuningan Timur, Setiabudi, Jakarta Selatan',
+        source: 'online',
       },
     }
   }

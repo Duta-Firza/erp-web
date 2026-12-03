@@ -4,6 +4,7 @@
  * Duta Firza ERP API 1.0.0
  */
 import type { EmploymentType } from './employmentType';
+import type { ListAttendanceEventsReportIncludeVoided } from './listAttendanceEventsReportIncludeVoided';
 import type { WorkArrangement } from './workArrangement';
 
 export type ListAttendanceEventsReportParams = {
@@ -33,6 +34,8 @@ export type ListAttendanceEventsReportParams = {
    * @maxLength 200
    */
   flags?: string;
+  /** Events view only (ATT-12, "Termasuk yang dibatalkan"): `true` also lists the events voided by corrections, marked `voided`. Default `false`. */
+  includeVoided?: ListAttendanceEventsReportIncludeVoided;
   /**
    * Page size, 1 to 100 (default 50).
    * @minimum 1

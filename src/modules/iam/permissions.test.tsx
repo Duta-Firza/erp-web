@@ -1,7 +1,8 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { companyNavItems, groupNavItems } from '@/app/navigation'
-import { ids, meFixtures } from '@/test/fixtures'
+import type { MeResponse } from '@/api/generated/model'
+import { adminEntryVisible, companyNavItems, groupNavItems, isCompanyAdmin } from '@/app/navigation'
+import { hrAdminPermissions, ids, meFixtures } from '@/test/fixtures'
 import { setViewportWidth } from '@/test/media'
 import { signedInAs } from '@/test/msw/handlers'
 import { server } from '@/test/msw/server'
@@ -72,13 +73,15 @@ describe('role-aware navigation', () => {
 
   it('hides Approvals and the company settings from a member without roles', () => {
     const member = meFixtures.member
-    // The directory and "Tim saya" (PPL-03) are in the sidebar; on phones, in More.
+    // The directory, "Tim saya" (PPL-03) and the read-only work locations (ORG-04) are in the
+    // sidebar; on phones, in More.
     expect(idsOf(companyNavItems(member, member.companies[0]))).toEqual([
       'home',
       'attendance',
       'requests',
       'directory',
       'team',
+      'workLocations',
       'more',
     ])
   })
@@ -142,5 +145,94 @@ describe('role-aware navigation', () => {
     await screen.findByRole('heading', { level: 1, name: 'Lainnya' })
 
     expect(screen.queryByRole('link', { name: /Kelola grup/ })).toBeNull()
+  })
+})
+
+const [meCompany] = meFixtures.member.companies
+if (!meCompany) throw new Error('The member fixture has no company')
+
+describe('administration entries', () => {
+  const idsOf = (items: { id: string; group: string }[]) =>
+    items.map((item) => `${item.group}:${item.id}`)
+  /** An employee as the API sends it: the implicit role with its read permissions. */
+  const employee: MeResponse = {
+    ...meFixtures.member,
+    companies: [
+      {
+        ...meCompany,
+        roles: ['employee'],
+        permissions: [
+          'org.company_settings.read',
+          'org.work_location.read',
+          'org.department.read',
+          'people.directory.read',
+        ],
+      },
+    ],
+  }
+
+  it('lists none for the implicit employee role; work locations go with the company information', () => {
+    const [company] = employee.companies
+    expect(idsOf(companyNavItems(employee, company))).toEqual([
+      'main:home',
+      'main:attendance',
+      'main:requests',
+      'main:directory',
+      'main:team',
+      'main:workLocations',
+      'account:more',
+    ])
+  })
+
+  it('lists them for an admin role, with work locations among them', () => {
+    const hr: MeResponse = {
+      ...employee,
+      companies: [
+        { ...meCompany, roles: ['hr_admin', 'employee'], permissions: hrAdminPermissions },
+      ],
+    }
+    const items = idsOf(companyNavItems(hr, hr.companies[0]))
+    expect(items).toContain('main:people')
+    expect(items).toContain('company:companySettings')
+    expect(items).toContain('company:workLocations')
+    expect(items).toContain('company:departments')
+    expect(items).not.toContain('main:workLocations')
+  })
+
+  it('lists one page for a holder of its manage permission without an admin role', () => {
+    const [company] = employee.companies
+    if (!company) throw new Error('no company')
+    const manager: MeResponse = {
+      ...employee,
+      companies: [
+        { ...company, permissions: [...company.permissions, 'org.work_location.manage'] },
+      ],
+    }
+    const items = idsOf(companyNavItems(manager, manager.companies[0]))
+    expect(items).toContain('company:workLocations')
+    expect(items).not.toContain('main:workLocations')
+    expect(items).not.toContain('company:departments')
+  })
+
+  it('treats any group role as an admin', () => {
+    const [company] = employee.companies
+    if (!company) throw new Error('no company')
+    expect(isCompanyAdmin({ ...employee, groupRoles: ['group_super_admin'] }, company)).toBe(true)
+    expect(isCompanyAdmin(employee, company)).toBe(false)
+    expect(adminEntryVisible(employee, company, null)).toBe(false)
+  })
+
+  it('shows only the read-only entries on the More page of an employee', async () => {
+    server.use(signedInAs(employee))
+    renderRoute('/df18/more')
+    await screen.findByRole('heading', { level: 1, name: 'Lainnya' })
+    const main = screen.getByRole('main')
+    expect(within(main).getByRole('link', { name: /^Lokasi kerja/ })).toHaveAttribute(
+      'href',
+      '/df18/settings/locations',
+    )
+    expect(within(main).queryByRole('heading', { name: 'Administrasi' })).toBeNull()
+    expect(within(main).queryByRole('link', { name: /^Departemen/ })).toBeNull()
+    expect(within(main).queryByRole('link', { name: /^Pengaturan/ })).toBeNull()
   })
 })

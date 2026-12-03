@@ -27,13 +27,16 @@ export function findCompany(me: MeResponse | undefined, code: string): MeCompany
   return me?.companies.find((company) => company.code === wanted)
 }
 
-/** The signed-in user's endpoints that answer for the active company (`X-Company-Id`). */
-const TENANT_ME = /^\/api\/v1\/me\/(employment|team)(\/|$)/
+/**
+ * The signed-in user's endpoints that answer for the active company (`X-Company-Id`): my
+ * employment (PPL-01), my team (PPL-03), my attendance (ATT-04 to ATT-08) and my leave (LEV).
+ */
+const TENANT_ME = /^\/api\/v1\/me\/(employment|team|attendance|leave)(\/|$)/
 
 /**
  * Responses of tenant-scoped endpoints: everything under `/api/v1/` except the group area, the
- * signed-in user, branding and auth, which do not depend on `X-Company-Id`. Two `/me` endpoints are
- * per company: my employment (PPL-01) and my team (PPL-03).
+ * signed-in user, branding and auth, which do not depend on `X-Company-Id`. Some `/me` endpoints
+ * are per company (see TENANT_ME).
  */
 export function isTenantScopedQuery(query: Query): boolean {
   const [first] = query.queryKey

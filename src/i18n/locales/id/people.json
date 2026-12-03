@@ -268,5 +268,67 @@
     "history_one": "Riwayat ({{count}})",
     "history_other": "Riwayat ({{count}})",
     "endedOn": "Berakhir {{date}}"
+  },
+  "directory": {
+    "title": "Direktori",
+    "description": "Rekan kerja di perusahaan ini. Cari berdasarkan nama, jabatan, atau departemen.",
+    "list": "Pegawai",
+    "profile": "Profil",
+    "closeProfile": "Tutup profil",
+    "search": "Cari rekan kerja",
+    "searchPlaceholder": "Nama, jabatan, atau departemen",
+    "filterDepartment": "Departemen",
+    "filterLocation": "Lokasi kerja",
+    "allLocations": "Semua lokasi",
+    "chipLocation": "Lokasi: {{value}}",
+    "empty": "Belum ada pegawai aktif di perusahaan ini.",
+    "noResults": "Tidak ada rekan kerja yang cocok.",
+    "notFound": "Profil tidak ditemukan",
+    "noPosition": "Belum ada jabatan",
+    "columns": {
+      "name": "Nama",
+      "position": "Jabatan",
+      "department": "Departemen"
+    },
+    "email": "Kirim email",
+    "call": "Telepon",
+    "sections": {
+      "job": "Jabatan",
+      "team": "Atasan & tim",
+      "employment": "Kepegawaian"
+    },
+    "positions": "Jabatan",
+    "primary": "Utama",
+    "department": "Departemen",
+    "workLocation": "Lokasi kerja",
+    "workEmail": "Email kerja",
+    "phone": "Telepon",
+    "manager": "Atasan",
+    "noManager": "Tidak ada atasan.",
+    "reports_one": "Bawahan langsung ({{count}})",
+    "reports_other": "Bawahan langsung ({{count}})",
+    "noReports": "Tidak ada bawahan langsung.",
+    "employeeNo": "Nomor pegawai",
+    "employmentType": "Status kepegawaian",
+    "workArrangement": "Pola kerja",
+    "joinDate": "Tanggal bergabung",
+    "contractEndDate": "Akhir kontrak"
+  },
+  "team": {
+    "title": "Tim saya",
+    "description": "Orang yang melapor kepada Anda di perusahaan ini.",
+    "list": "Anggota tim",
+    "includeIndirect": "Termasuk tidak langsung",
+    "direct": "Langsung",
+    "indirect": "Tidak langsung",
+    "contractUntil": "Kontrak sampai {{date}}",
+    "empty": "Belum ada anggota tim",
+    "emptyDescription": "Tidak ada orang yang melapor kepada Anda di perusahaan ini.",
+    "columns": {
+      "name": "Nama",
+      "position": "Jabatan",
+      "type": "Status kepegawaian",
+      "relation": "Hubungan"
+    }
   }
 }

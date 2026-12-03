@@ -43,6 +43,7 @@ import {
   companyAdminPermissions,
   companyFixtures,
   companySummary,
+  employeePermissions,
   groupSettingsFixture,
   hrAdminPermissions,
   ids,
@@ -57,6 +58,7 @@ import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/posi
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { type MockEmail, registerAccount } from './mock-account'
 import { registerDepartments } from './mock-departments'
+import { registerDirectory } from './mock-directory'
 import { registerEmployees } from './mock-employees'
 import { type MockFile, type MockUpload, registerFiles, registerStorage } from './mock-files'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
@@ -217,8 +219,9 @@ export class MockApi {
     const rina = this.accounts[userFixtures.member.email]
     const rinaDf18 = rina?.companies.find((company) => company.id === ids.df18)
     if (rinaDf18) {
-      rinaDf18.roles = ['hr_admin']
-      rinaDf18.permissions = [...hrAdminPermissions]
+      // She also works there: the implicit employee role stays.
+      rinaDf18.roles = ['hr_admin', 'employee']
+      rinaDf18.permissions = [...new Set([...hrAdminPermissions, ...employeePermissions])]
     }
     this.on('GET', '/api/health', () => ({ json: { status: 'ok' } }))
     this.on('GET', '/api/v1/me', () =>
@@ -284,6 +287,7 @@ export class MockApi {
     registerInvitations(this)
     registerFiles(this)
     registerSessions(this)
+    registerDirectory(this)
   }
 
   /**
@@ -430,8 +434,12 @@ export class MockApi {
         .find((member) => member.user.id === userId)
         ?.roles.map((role) => role.roleCode)
       if (entry && held) {
-        entry.roles = held
-        entry.permissions = permissionsOf(held)
+        // The implicit employee role (an active employment) is not a role assignment: it stays.
+        const employed = entry.roles.includes('employee')
+        entry.roles = employed ? [...held, 'employee'] : held
+        entry.permissions = [
+          ...new Set([...permissionsOf(held), ...(employed ? employeePermissions : [])]),
+        ]
       }
     }
     const tenant = this.requireTenant.bind(this)

@@ -30,6 +30,7 @@ export const PermissionCode = {
   orgpositionread: 'org.position.read',
   orgwork_locationmanage: 'org.work_location.manage',
   orgwork_locationread: 'org.work_location.read',
+  peopledirectoryread: 'people.directory.read',
   peopleemployeemanage: 'people.employee.manage',
   peopleemployeeread: 'people.employee.read',
   platformaudit_logread: 'platform.audit_log.read',

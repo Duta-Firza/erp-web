@@ -48,6 +48,7 @@ export const companyAdminPermissions: PermissionCode[] = [
   'iam.role_assignment.manage',
   'iam.invitation.manage',
   'platform.audit_log.read',
+  'people.directory.read',
 ]
 
 /** Permissions of the hr_admin system role (IAM-05). */
@@ -63,7 +64,15 @@ export const hrAdminPermissions: PermissionCode[] = [
   'iam.role.read',
   'iam.role_assignment.read',
   'iam.invitation.manage',
+  'people.directory.read',
 ]
+
+/**
+ * The directory permission of the implicit employee role (PPL-03), which every fixture member with
+ * an active employment holds. (The real role also reads the company settings and work locations;
+ * the fixtures leave them out, so "a member without roles" stays one.)
+ */
+export const employeePermissions: PermissionCode[] = ['people.directory.read']
 
 /** Every permission in the catalog (IAM-05), as the API lists it for a Group Super Admin. */
 export const allPermissions: PermissionCode[] = Object.values(PermissionCode)
@@ -115,7 +124,18 @@ export const meFixtures = {
     groupRoles: [],
     groupPermissions: [],
     companies: [
-      company(ids.df, 'DF', 'Duta Firza', '#155dfc', ['hr_admin'], hrAdminPermissions),
+      // Siti also has an active employment in DF: the implicit employee role.
+      company(
+        ids.df,
+        'DF',
+        'Duta Firza',
+        '#155dfc',
+        ['hr_admin', 'employee'],
+        [
+          ...hrAdminPermissions,
+          ...employeePermissions.filter((code) => !hrAdminPermissions.includes(code)),
+        ],
+      ),
       company(
         ids.df18,
         'DF18',
@@ -140,7 +160,9 @@ export const meFixtures = {
     defaultCompanyId: null,
     groupRoles: [],
     groupPermissions: [],
-    companies: [company(ids.df18, 'DF18', 'Duta Firza 18', '#16a34a', [], [])],
+    companies: [
+      company(ids.df18, 'DF18', 'Duta Firza 18', '#16a34a', ['employee'], employeePermissions),
+    ],
   },
   /** A user with no roles and no company yet. */
   employee: {

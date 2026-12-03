@@ -268,5 +268,67 @@
     "history_one": "History ({{count}})",
     "history_other": "History ({{count}})",
     "endedOn": "Ended {{date}}"
+  },
+  "directory": {
+    "title": "Directory",
+    "description": "Colleagues in this company. Search by name, position or department.",
+    "list": "Employees",
+    "profile": "Profile",
+    "closeProfile": "Close profile",
+    "search": "Search colleagues",
+    "searchPlaceholder": "Name, position or department",
+    "filterDepartment": "Department",
+    "filterLocation": "Work location",
+    "allLocations": "All locations",
+    "chipLocation": "Location: {{value}}",
+    "empty": "There are no active employees in this company yet.",
+    "noResults": "No colleagues match.",
+    "notFound": "Profile not found",
+    "noPosition": "No position yet",
+    "columns": {
+      "name": "Name",
+      "position": "Position",
+      "department": "Department"
+    },
+    "email": "Send email",
+    "call": "Call",
+    "sections": {
+      "job": "Position",
+      "team": "Manager & team",
+      "employment": "Employment"
+    },
+    "positions": "Positions",
+    "primary": "Primary",
+    "department": "Department",
+    "workLocation": "Work location",
+    "workEmail": "Work email",
+    "phone": "Phone",
+    "manager": "Manager",
+    "noManager": "No manager.",
+    "reports_one": "Direct reports ({{count}})",
+    "reports_other": "Direct reports ({{count}})",
+    "noReports": "No direct reports.",
+    "employeeNo": "Employee number",
+    "employmentType": "Employment type",
+    "workArrangement": "Work arrangement",
+    "joinDate": "Join date",
+    "contractEndDate": "Contract end"
+  },
+  "team": {
+    "title": "My team",
+    "description": "The people who report to you in this company.",
+    "list": "Team members",
+    "includeIndirect": "Include indirect reports",
+    "direct": "Direct",
+    "indirect": "Indirect",
+    "contractUntil": "Contract until {{date}}",
+    "empty": "No team members yet",
+    "emptyDescription": "Nobody reports to you in this company.",
+    "columns": {
+      "name": "Name",
+      "position": "Position",
+      "type": "Employment type",
+      "relation": "Relation"
+    }
   }
 }

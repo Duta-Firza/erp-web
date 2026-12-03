@@ -377,7 +377,8 @@ export function registerEmployees(api: MockApi): void {
           (candidate) => candidate.user.id === employee.person.id,
         )
         const membership = account?.companies.find((company) => company.id === companyId)
-        if (account && membership && membership.roles.length === 0) {
+        // The implicit employee role ends with the employment.
+        if (account && membership?.roles.every((role) => role === 'employee')) {
           account.companies = account.companies.filter((company) => company.id !== companyId)
         }
       }

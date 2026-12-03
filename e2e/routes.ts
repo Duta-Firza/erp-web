@@ -57,6 +57,18 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'my-companies', path: '/account/companies', heading: 'Perusahaan saya' },
   { name: 'my-employment', path: '/df18/more/employment', heading: 'Data kepegawaian saya' },
   { name: 'my-employment-none', path: '/df/more/employment', heading: 'Data kepegawaian saya' },
+  { name: 'directory', path: '/df/directory', heading: 'Direktori' },
+  {
+    name: 'directory-panel',
+    path: '/df/directory?employee=01938000-0000-7000-8000-0000000040a2',
+    heading: 'Direktori',
+  },
+  {
+    name: 'directory-profile',
+    path: '/df/directory/01938000-0000-7000-8000-0000000040a2',
+    heading: 'Siti Rahma',
+  },
+  { name: 'team', path: '/df/team', heading: 'Tim saya' },
   { name: 'people', path: '/df/people', heading: 'Pegawai' },
   { name: 'people-ended', path: '/df/people?status=ended', heading: 'Pegawai' },
   { name: 'people-not-invited', path: '/df/people?account=not_invited', heading: 'Pegawai' },

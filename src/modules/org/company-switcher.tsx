@@ -4,10 +4,12 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MeCompany } from '@/api/generated/model'
 import { Avatar } from '@/components/avatar'
+import { CountBadge } from '@/components/count-badge'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { refetchOnImageError } from '@/lib/presigned-image'
 import { cn } from '@/lib/utils'
+import { useApprovalCountsByCompany } from '@/modules/approvals/use-approvals-summary'
 import { useMeQuery } from '@/modules/iam/session'
 
 /** A company's brand colour as a small dot: an identity cue only (design-principles.md). */
@@ -61,16 +63,20 @@ interface CompanyOptionsProps {
   companies: readonly MeCompany[]
   activeId: string
   onPick: (company: MeCompany) => void
+  /** Steps waiting for the user in each company (APR-02), shown for the other companies. */
+  pending?: ReadonlyMap<string, number>
 }
 
-function CompanyOptions({ companies, activeId, onPick }: CompanyOptionsProps) {
+function CompanyOptions({ companies, activeId, onPick, pending }: CompanyOptionsProps) {
   const { t } = useTranslation('org')
+  const { t: ta } = useTranslation('approvals')
   const roleLabels = useRoleLabels()
   return (
     <ul aria-label={t('switcher.list')} className="grid gap-1">
       {companies.map((company) => {
         const active = company.id === activeId
         const roles = roleLabels(company)
+        const waiting = active ? 0 : (pending?.get(company.id) ?? 0)
         return (
           <li key={company.id}>
             <button
@@ -89,7 +95,11 @@ function CompanyOptions({ companies, activeId, onPick }: CompanyOptionsProps) {
                   {company.code}
                   {roles && ` · ${roles}`}
                 </span>
+                {waiting > 0 && (
+                  <span className="sr-only">, {ta('switcher.pending', { count: waiting })}</span>
+                )}
               </span>
+              <CountBadge count={waiting} className="shrink-0" />
               {active && <CheckIcon className="size-5 shrink-0 text-primary" aria-hidden="true" />}
             </button>
           </li>
@@ -137,6 +147,8 @@ export function CompanySwitcher({ company, variant, expanded = false }: CompanyS
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const [open, setOpen] = useState(false)
   const companies = me?.companies ?? [company]
+  // Counts of the other companies, only for people in more than one (APR-02).
+  const pending = useApprovalCountsByCompany(companies.length > 1)
 
   const pick = (next: MeCompany) => {
     setOpen(false)
@@ -169,7 +181,12 @@ export function CompanySwitcher({ company, variant, expanded = false }: CompanyS
           </button>
         }
       >
-        <CompanyOptions companies={companies} activeId={company.id} onPick={pick} />
+        <CompanyOptions
+          companies={companies}
+          activeId={company.id}
+          onPick={pick}
+          pending={pending}
+        />
         <MyCompaniesLink onNavigate={() => setOpen(false)} />
       </ResponsiveDialog>
     )
@@ -211,7 +228,12 @@ export function CompanySwitcher({ company, variant, expanded = false }: CompanyS
         <p className="px-3 pt-1 pb-2 text-xs font-medium text-muted-foreground">
           {t('switcher.title')}
         </p>
-        <CompanyOptions companies={companies} activeId={company.id} onPick={pick} />
+        <CompanyOptions
+          companies={companies}
+          activeId={company.id}
+          onPick={pick}
+          pending={pending}
+        />
         <MyCompaniesLink onNavigate={() => setOpen(false)} />
       </PopoverContent>
     </Popover>

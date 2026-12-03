@@ -27,9 +27,17 @@ import type {
   ApprovalFlow,
   ApprovalFlowList,
   ApprovalFlowPreview,
+  ApprovalList,
   ApprovalRequestTypeList,
   ApprovalSummary,
+  ApprovalsSummary,
   ApproveApproval,
+  BulkApprove,
+  BulkApproveResult,
+  ListApprovalInboxParams,
+  ListApprovalsParams,
+  ListMyApprovalRequestsParams,
+  MyApprovalsSummary,
   PreviewApprovalFlow,
   Problem,
   ReassignApproval,
@@ -646,6 +654,554 @@ export function useListApprovalRequestTypes<TData = Awaited<ReturnType<typeof li
 
 
 
+export const getListApprovalsUrl = (params?: ListApprovalsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/approvals?${stringifiedParams}` : `/api/v1/approvals`
+}
+
+/**
+ * Every instance in the company, newest first, with the admin filters.
+ * @summary Every approval ("Semua")
+ */
+export const listApprovals = async (params?: ListApprovalsParams, options?: Parameters<typeof apiFetch>[1]): Promise<ApprovalList> => {
+
+  return apiFetch<ApprovalList>(getListApprovalsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListApprovalsQueryKey = (params?: ListApprovalsParams,) => {
+    return [
+    `/api/v1/approvals`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListApprovalsQueryOptions = <TData = Awaited<ReturnType<typeof listApprovals>>, TError = ErrorType<Problem>>(params?: ListApprovalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listApprovals>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListApprovalsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listApprovals>>> = ({ signal }) => listApprovals(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listApprovals>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListApprovalsQueryResult = NonNullable<Awaited<ReturnType<typeof listApprovals>>>
+export type ListApprovalsQueryError = ErrorType<Problem>
+
+
+/**
+ * Every instance in the company, newest first, with the admin filters.
+ * @summary Every approval ("Semua")
+ */
+export function useListApprovals<TData = Awaited<ReturnType<typeof listApprovals>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListApprovalsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listApprovals>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listApprovals>>,
+          TError,
+          Awaited<ReturnType<typeof listApprovals>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Every instance in the company, newest first, with the admin filters.
+ * @summary Every approval ("Semua")
+ */
+export function useListApprovals<TData = Awaited<ReturnType<typeof listApprovals>>, TError = ErrorType<Problem>>(
+ params?: ListApprovalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listApprovals>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listApprovals>>,
+          TError,
+          Awaited<ReturnType<typeof listApprovals>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Every instance in the company, newest first, with the admin filters.
+ * @summary Every approval ("Semua")
+ */
+export function useListApprovals<TData = Awaited<ReturnType<typeof listApprovals>>, TError = ErrorType<Problem>>(
+ params?: ListApprovalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listApprovals>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Every instance in the company, newest first, with the admin filters.
+ * @summary Every approval ("Semua")
+ */
+export function useListApprovals<TData = Awaited<ReturnType<typeof listApprovals>>, TError = ErrorType<Problem>>(
+ params?: ListApprovalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listApprovals>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListApprovalsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getBulkApproveApprovalsUrl = () => {
+
+
+
+
+  return `/api/v1/approvals/bulk-approve`
+}
+
+/**
+ * Up to 50 items, each with the step it acts on and approved in its own transaction, with an optional shared note. Each item’s result: `approved` (the request is approved), `advanced` (it moved to the next step) or `failed` with the code and the reason in my language. There is no bulk reject.
+ * @summary Approve several steps
+ */
+export const bulkApproveApprovals = async (bulkApprove: BulkApprove, options?: Parameters<typeof apiFetch>[1]): Promise<BulkApproveResult> => {
+
+  return apiFetch<BulkApproveResult>(getBulkApproveApprovalsUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(bulkApprove)
+  }
+);}
+
+
+
+
+
+export const getBulkApproveApprovalsMutationKey = () => ['bulkApproveApprovals'] as const;
+
+export const getBulkApproveApprovalsMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bulkApproveApprovals>>, TError,BulkApproveApprovalsMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof bulkApproveApprovals>>, TError,BulkApproveApprovalsMutationVariables, TContext> => {
+
+const mutationKey = getBulkApproveApprovalsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bulkApproveApprovals>>, BulkApproveApprovalsMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  bulkApproveApprovals(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type BulkApproveApprovalsMutationResult = NonNullable<Awaited<ReturnType<typeof bulkApproveApprovals>>>
+    export type BulkApproveApprovalsMutationBody = BulkApprove
+    export type BulkApproveApprovalsMutationError = ErrorType<Problem>
+    export type BulkApproveApprovalsMutationVariables = {data: BulkApprove}
+
+    /**
+ * Up to 50 items, each with the step it acts on and approved in its own transaction, with an optional shared note. Each item’s result: `approved` (the request is approved), `advanced` (it moved to the next step) or `failed` with the code and the reason in my language. There is no bulk reject.
+ * @summary Approve several steps
+ */
+export const useBulkApproveApprovals = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bulkApproveApprovals>>, TError,BulkApproveApprovalsMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof bulkApproveApprovals>>,
+        TError,
+        BulkApproveApprovalsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getBulkApproveApprovalsMutationOptions(options), queryClient);
+    }
+    export const getListApprovalInboxUrl = (params?: ListApprovalInboxParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/approvals/inbox?${stringifiedParams}` : `/api/v1/approvals/inbox`
+}
+
+/**
+ * `pending` ("Menunggu"): the steps waiting for me, oldest first. `decided` ("Riwayat"): the steps I approved or rejected, newest first. Cards come from the request modules.
+ * @summary My approvals inbox
+ */
+export const listApprovalInbox = async (params?: ListApprovalInboxParams, options?: Parameters<typeof apiFetch>[1]): Promise<ApprovalList> => {
+
+  return apiFetch<ApprovalList>(getListApprovalInboxUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListApprovalInboxQueryKey = (params?: ListApprovalInboxParams,) => {
+    return [
+    `/api/v1/approvals/inbox`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListApprovalInboxQueryOptions = <TData = Awaited<ReturnType<typeof listApprovalInbox>>, TError = ErrorType<Problem>>(params?: ListApprovalInboxParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listApprovalInbox>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListApprovalInboxQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listApprovalInbox>>> = ({ signal }) => listApprovalInbox(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listApprovalInbox>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListApprovalInboxQueryResult = NonNullable<Awaited<ReturnType<typeof listApprovalInbox>>>
+export type ListApprovalInboxQueryError = ErrorType<Problem>
+
+
+/**
+ * `pending` ("Menunggu"): the steps waiting for me, oldest first. `decided` ("Riwayat"): the steps I approved or rejected, newest first. Cards come from the request modules.
+ * @summary My approvals inbox
+ */
+export function useListApprovalInbox<TData = Awaited<ReturnType<typeof listApprovalInbox>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListApprovalInboxParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listApprovalInbox>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listApprovalInbox>>,
+          TError,
+          Awaited<ReturnType<typeof listApprovalInbox>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * `pending` ("Menunggu"): the steps waiting for me, oldest first. `decided` ("Riwayat"): the steps I approved or rejected, newest first. Cards come from the request modules.
+ * @summary My approvals inbox
+ */
+export function useListApprovalInbox<TData = Awaited<ReturnType<typeof listApprovalInbox>>, TError = ErrorType<Problem>>(
+ params?: ListApprovalInboxParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listApprovalInbox>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listApprovalInbox>>,
+          TError,
+          Awaited<ReturnType<typeof listApprovalInbox>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * `pending` ("Menunggu"): the steps waiting for me, oldest first. `decided` ("Riwayat"): the steps I approved or rejected, newest first. Cards come from the request modules.
+ * @summary My approvals inbox
+ */
+export function useListApprovalInbox<TData = Awaited<ReturnType<typeof listApprovalInbox>>, TError = ErrorType<Problem>>(
+ params?: ListApprovalInboxParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listApprovalInbox>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * `pending` ("Menunggu"): the steps waiting for me, oldest first. `decided` ("Riwayat"): the steps I approved or rejected, newest first. Cards come from the request modules.
+ * @summary My approvals inbox
+ */
+export function useListApprovalInbox<TData = Awaited<ReturnType<typeof listApprovalInbox>>, TError = ErrorType<Problem>>(
+ params?: ListApprovalInboxParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listApprovalInbox>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListApprovalInboxQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListMyApprovalRequestsUrl = (params?: ListMyApprovalRequestsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/approvals/mine?${stringifiedParams}` : `/api/v1/approvals/mine`
+}
+
+/**
+ * My own requests in this company across all types, newest first.
+ * @summary My requests ("Pengajuan")
+ */
+export const listMyApprovalRequests = async (params?: ListMyApprovalRequestsParams, options?: Parameters<typeof apiFetch>[1]): Promise<ApprovalList> => {
+
+  return apiFetch<ApprovalList>(getListMyApprovalRequestsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListMyApprovalRequestsQueryKey = (params?: ListMyApprovalRequestsParams,) => {
+    return [
+    `/api/v1/approvals/mine`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListMyApprovalRequestsQueryOptions = <TData = Awaited<ReturnType<typeof listMyApprovalRequests>>, TError = ErrorType<Problem>>(params?: ListMyApprovalRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyApprovalRequests>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMyApprovalRequestsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMyApprovalRequests>>> = ({ signal }) => listMyApprovalRequests(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMyApprovalRequests>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMyApprovalRequestsQueryResult = NonNullable<Awaited<ReturnType<typeof listMyApprovalRequests>>>
+export type ListMyApprovalRequestsQueryError = ErrorType<Problem>
+
+
+/**
+ * My own requests in this company across all types, newest first.
+ * @summary My requests ("Pengajuan")
+ */
+export function useListMyApprovalRequests<TData = Awaited<ReturnType<typeof listMyApprovalRequests>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListMyApprovalRequestsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyApprovalRequests>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyApprovalRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listMyApprovalRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My own requests in this company across all types, newest first.
+ * @summary My requests ("Pengajuan")
+ */
+export function useListMyApprovalRequests<TData = Awaited<ReturnType<typeof listMyApprovalRequests>>, TError = ErrorType<Problem>>(
+ params?: ListMyApprovalRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyApprovalRequests>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyApprovalRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listMyApprovalRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My own requests in this company across all types, newest first.
+ * @summary My requests ("Pengajuan")
+ */
+export function useListMyApprovalRequests<TData = Awaited<ReturnType<typeof listMyApprovalRequests>>, TError = ErrorType<Problem>>(
+ params?: ListMyApprovalRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyApprovalRequests>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My own requests in this company across all types, newest first.
+ * @summary My requests ("Pengajuan")
+ */
+export function useListMyApprovalRequests<TData = Awaited<ReturnType<typeof listMyApprovalRequests>>, TError = ErrorType<Problem>>(
+ params?: ListMyApprovalRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyApprovalRequests>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListMyApprovalRequestsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetApprovalsSummaryUrl = () => {
+
+
+
+
+  return `/api/v1/approvals/summary`
+}
+
+/**
+ * My pending steps in this company, by type, and `canApprove` for the tab.
+ * @summary My approvals summary
+ */
+export const getApprovalsSummary = async ( options?: Parameters<typeof apiFetch>[1]): Promise<ApprovalsSummary> => {
+
+  return apiFetch<ApprovalsSummary>(getGetApprovalsSummaryUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetApprovalsSummaryQueryKey = () => {
+    return [
+    `/api/v1/approvals/summary`
+    ] as const;
+    }
+
+
+export const getGetApprovalsSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getApprovalsSummary>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovalsSummary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApprovalsSummaryQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApprovalsSummary>>> = ({ signal }) => getApprovalsSummary({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApprovalsSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApprovalsSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getApprovalsSummary>>>
+export type GetApprovalsSummaryQueryError = ErrorType<Problem>
+
+
+/**
+ * My pending steps in this company, by type, and `canApprove` for the tab.
+ * @summary My approvals summary
+ */
+export function useGetApprovalsSummary<TData = Awaited<ReturnType<typeof getApprovalsSummary>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovalsSummary>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApprovalsSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getApprovalsSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My pending steps in this company, by type, and `canApprove` for the tab.
+ * @summary My approvals summary
+ */
+export function useGetApprovalsSummary<TData = Awaited<ReturnType<typeof getApprovalsSummary>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovalsSummary>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApprovalsSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getApprovalsSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My pending steps in this company, by type, and `canApprove` for the tab.
+ * @summary My approvals summary
+ */
+export function useGetApprovalsSummary<TData = Awaited<ReturnType<typeof getApprovalsSummary>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovalsSummary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * My pending steps in this company, by type, and `canApprove` for the tab.
+ * @summary My approvals summary
+ */
+export function useGetApprovalsSummary<TData = Awaited<ReturnType<typeof getApprovalsSummary>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApprovalsSummary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApprovalsSummaryQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 export const getGetApprovalUrl = (id: string,) => {
 
 
@@ -1062,3 +1618,116 @@ export const useWithdrawApproval = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getWithdrawApprovalMutationOptions(options), queryClient);
     }
+    export const getGetMyApprovalsSummaryUrl = () => {
+
+
+
+
+  return `/api/v1/me/approvals/summary`
+}
+
+/**
+ * Counts only, read in the self context, for the companies I can open. No `X-Company-Id`.
+ * @summary My pending approvals per company
+ */
+export const getMyApprovalsSummary = async ( options?: Parameters<typeof apiFetch>[1]): Promise<MyApprovalsSummary> => {
+
+  return apiFetch<MyApprovalsSummary>(getGetMyApprovalsSummaryUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyApprovalsSummaryQueryKey = () => {
+    return [
+    `/api/v1/me/approvals/summary`
+    ] as const;
+    }
+
+
+export const getGetMyApprovalsSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyApprovalsSummaryQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyApprovalsSummary>>> = ({ signal }) => getMyApprovalsSummary({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyApprovalsSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getMyApprovalsSummary>>>
+export type GetMyApprovalsSummaryQueryError = ErrorType<Problem>
+
+
+/**
+ * Counts only, read in the self context, for the companies I can open. No `X-Company-Id`.
+ * @summary My pending approvals per company
+ */
+export function useGetMyApprovalsSummary<TData = Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyApprovalsSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getMyApprovalsSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Counts only, read in the self context, for the companies I can open. No `X-Company-Id`.
+ * @summary My pending approvals per company
+ */
+export function useGetMyApprovalsSummary<TData = Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyApprovalsSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getMyApprovalsSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Counts only, read in the self context, for the companies I can open. No `X-Company-Id`.
+ * @summary My pending approvals per company
+ */
+export function useGetMyApprovalsSummary<TData = Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Counts only, read in the self context, for the companies I can open. No `X-Company-Id`.
+ * @summary My pending approvals per company
+ */
+export function useGetMyApprovalsSummary<TData = Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyApprovalsSummary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyApprovalsSummaryQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

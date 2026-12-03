@@ -35,8 +35,8 @@ import { Route as AppGroupAuditRouteImport } from './routes/_app/group/audit'
 import { Route as AppGroupHolidaysRouteImport } from './routes/_app/group/holidays'
 import { Route as AppGroupMoreRouteImport } from './routes/_app/group/more'
 import { Route as AppGroupSettingsRouteImport } from './routes/_app/group/settings'
-import { Route as AppCompanyApprovalsIndexRouteImport } from './routes/_app/$company/approvals/index'
 import { Route as AppCompanyApprovalsInstanceIdRouteImport } from './routes/_app/$company/approvals/$instanceId'
+import { Route as AppCompanyApprovalsInboxRouteImport } from './routes/_app/$company/approvals/_inbox'
 import { Route as AppCompanyAttendanceIndexRouteImport } from './routes/_app/$company/attendance/index'
 import { Route as AppCompanyAttendanceReportsRouteImport } from './routes/_app/$company/attendance/reports'
 import { Route as AppCompanyDirectoryIndexRouteImport } from './routes/_app/$company/directory/index'
@@ -59,6 +59,9 @@ import { Route as AppGroupCompaniesIndexRouteImport } from './routes/_app/group/
 import { Route as AppGroupCompaniesCompanyIdRouteImport } from './routes/_app/group/companies/$companyId'
 import { Route as AppGroupUsersIndexRouteImport } from './routes/_app/group/users/index'
 import { Route as AppGroupUsersUserIdRouteImport } from './routes/_app/group/users/$userId'
+import { Route as AppCompanyApprovalsInboxIndexRouteImport } from './routes/_app/$company/approvals/_inbox/index'
+import { Route as AppCompanyApprovalsInboxAllRouteImport } from './routes/_app/$company/approvals/_inbox/all'
+import { Route as AppCompanyApprovalsInboxHistoryRouteImport } from './routes/_app/$company/approvals/_inbox/history'
 import { Route as AppCompanyAttendanceTeamIndexRouteImport } from './routes/_app/$company/attendance/team/index'
 import { Route as AppCompanyAttendanceTeamEmployeeIdRouteImport } from './routes/_app/$company/attendance/team/$employeeId'
 import { Route as AppCompanyPeopleEmployeeIdIndexRouteImport } from './routes/_app/$company/people/$employeeId/index'
@@ -198,16 +201,16 @@ const AppGroupSettingsRoute = AppGroupSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AppGroupRouteRoute,
 } as any)
-const AppCompanyApprovalsIndexRoute =
-  AppCompanyApprovalsIndexRouteImport.update({
-    id: '/approvals/',
-    path: '/approvals/',
-    getParentRoute: () => AppCompanyRouteRoute,
-  } as any)
 const AppCompanyApprovalsInstanceIdRoute =
   AppCompanyApprovalsInstanceIdRouteImport.update({
     id: '/approvals/$instanceId',
     path: '/approvals/$instanceId',
+    getParentRoute: () => AppCompanyRouteRoute,
+  } as any)
+const AppCompanyApprovalsInboxRoute =
+  AppCompanyApprovalsInboxRouteImport.update({
+    id: '/approvals/_inbox',
+    path: '/approvals',
     getParentRoute: () => AppCompanyRouteRoute,
   } as any)
 const AppCompanyAttendanceIndexRoute =
@@ -334,6 +337,24 @@ const AppGroupUsersUserIdRoute = AppGroupUsersUserIdRouteImport.update({
   path: '/users/$userId',
   getParentRoute: () => AppGroupRouteRoute,
 } as any)
+const AppCompanyApprovalsInboxIndexRoute =
+  AppCompanyApprovalsInboxIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppCompanyApprovalsInboxRoute,
+  } as any)
+const AppCompanyApprovalsInboxAllRoute =
+  AppCompanyApprovalsInboxAllRouteImport.update({
+    id: '/all',
+    path: '/all',
+    getParentRoute: () => AppCompanyApprovalsInboxRoute,
+  } as any)
+const AppCompanyApprovalsInboxHistoryRoute =
+  AppCompanyApprovalsInboxHistoryRouteImport.update({
+    id: '/history',
+    path: '/history',
+    getParentRoute: () => AppCompanyApprovalsInboxRoute,
+  } as any)
 const AppCompanyAttendanceTeamIndexRoute =
   AppCompanyAttendanceTeamIndexRouteImport.update({
     id: '/team/',
@@ -410,6 +431,7 @@ export interface FileRoutesByFullPath {
   '/account/': typeof AppAccountIndexRoute
   '/group/': typeof AppGroupIndexRoute
   '/$company/approvals/$instanceId': typeof AppCompanyApprovalsInstanceIdRoute
+  '/$company/approvals': typeof AppCompanyApprovalsInboxRouteWithChildren
   '/$company/attendance/reports': typeof AppCompanyAttendanceReportsRoute
   '/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
@@ -426,17 +448,19 @@ export interface FileRoutesByFullPath {
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/group/users/$userId': typeof AppGroupUsersUserIdRoute
-  '/$company/approvals/': typeof AppCompanyApprovalsIndexRoute
   '/$company/attendance/': typeof AppCompanyAttendanceIndexRoute
   '/$company/directory/': typeof AppCompanyDirectoryIndexRoute
   '/$company/more/': typeof AppCompanyMoreIndexRoute
   '/$company/people/': typeof AppCompanyPeopleIndexRoute
   '/group/companies/': typeof AppGroupCompaniesIndexRoute
   '/group/users/': typeof AppGroupUsersIndexRoute
+  '/$company/approvals/all': typeof AppCompanyApprovalsInboxAllRoute
+  '/$company/approvals/history': typeof AppCompanyApprovalsInboxHistoryRoute
   '/$company/attendance/team/$employeeId': typeof AppCompanyAttendanceTeamEmployeeIdRoute
   '/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
   '/$company/settings/approvals/$requestType': typeof AppCompanySettingsApprovalsRequestTypeRoute
   '/$company/settings/schedules/$scheduleId': typeof AppCompanySettingsSchedulesScheduleIdRoute
+  '/$company/approvals/': typeof AppCompanyApprovalsInboxIndexRoute
   '/$company/attendance/team/': typeof AppCompanyAttendanceTeamIndexRoute
   '/$company/people/$employeeId/': typeof AppCompanyPeopleEmployeeIdIndexRoute
   '/$company/settings/approvals/': typeof AppCompanySettingsApprovalsIndexRoute
@@ -481,17 +505,19 @@ export interface FileRoutesByTo {
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/group/users/$userId': typeof AppGroupUsersUserIdRoute
-  '/$company/approvals': typeof AppCompanyApprovalsIndexRoute
   '/$company/attendance': typeof AppCompanyAttendanceIndexRoute
   '/$company/directory': typeof AppCompanyDirectoryIndexRoute
   '/$company/more': typeof AppCompanyMoreIndexRoute
   '/$company/people': typeof AppCompanyPeopleIndexRoute
   '/group/companies': typeof AppGroupCompaniesIndexRoute
   '/group/users': typeof AppGroupUsersIndexRoute
+  '/$company/approvals/all': typeof AppCompanyApprovalsInboxAllRoute
+  '/$company/approvals/history': typeof AppCompanyApprovalsInboxHistoryRoute
   '/$company/attendance/team/$employeeId': typeof AppCompanyAttendanceTeamEmployeeIdRoute
   '/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
   '/$company/settings/approvals/$requestType': typeof AppCompanySettingsApprovalsRequestTypeRoute
   '/$company/settings/schedules/$scheduleId': typeof AppCompanySettingsSchedulesScheduleIdRoute
+  '/$company/approvals': typeof AppCompanyApprovalsInboxIndexRoute
   '/$company/attendance/team': typeof AppCompanyAttendanceTeamIndexRoute
   '/$company/people/$employeeId': typeof AppCompanyPeopleEmployeeIdIndexRoute
   '/$company/settings/approvals': typeof AppCompanySettingsApprovalsIndexRoute
@@ -526,6 +552,7 @@ export interface FileRoutesById {
   '/_app/account/': typeof AppAccountIndexRoute
   '/_app/group/': typeof AppGroupIndexRoute
   '/_app/$company/approvals/$instanceId': typeof AppCompanyApprovalsInstanceIdRoute
+  '/_app/$company/approvals/_inbox': typeof AppCompanyApprovalsInboxRouteWithChildren
   '/_app/$company/attendance/reports': typeof AppCompanyAttendanceReportsRoute
   '/_app/$company/directory/$employeeId': typeof AppCompanyDirectoryEmployeeIdRoute
   '/_app/$company/more/employment': typeof AppCompanyMoreEmploymentRoute
@@ -542,17 +569,19 @@ export interface FileRoutesById {
   '/_app/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/_app/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/_app/group/users/$userId': typeof AppGroupUsersUserIdRoute
-  '/_app/$company/approvals/': typeof AppCompanyApprovalsIndexRoute
   '/_app/$company/attendance/': typeof AppCompanyAttendanceIndexRoute
   '/_app/$company/directory/': typeof AppCompanyDirectoryIndexRoute
   '/_app/$company/more/': typeof AppCompanyMoreIndexRoute
   '/_app/$company/people/': typeof AppCompanyPeopleIndexRoute
   '/_app/group/companies/': typeof AppGroupCompaniesIndexRoute
   '/_app/group/users/': typeof AppGroupUsersIndexRoute
+  '/_app/$company/approvals/_inbox/all': typeof AppCompanyApprovalsInboxAllRoute
+  '/_app/$company/approvals/_inbox/history': typeof AppCompanyApprovalsInboxHistoryRoute
   '/_app/$company/attendance/team/$employeeId': typeof AppCompanyAttendanceTeamEmployeeIdRoute
   '/_app/$company/people/$employeeId/edit': typeof AppCompanyPeopleEmployeeIdEditRoute
   '/_app/$company/settings/approvals/$requestType': typeof AppCompanySettingsApprovalsRequestTypeRoute
   '/_app/$company/settings/schedules/$scheduleId': typeof AppCompanySettingsSchedulesScheduleIdRoute
+  '/_app/$company/approvals/_inbox/': typeof AppCompanyApprovalsInboxIndexRoute
   '/_app/$company/attendance/team/': typeof AppCompanyAttendanceTeamIndexRoute
   '/_app/$company/people/$employeeId/': typeof AppCompanyPeopleEmployeeIdIndexRoute
   '/_app/$company/settings/approvals/': typeof AppCompanySettingsApprovalsIndexRoute
@@ -587,6 +616,7 @@ export interface FileRouteTypes {
     | '/account/'
     | '/group/'
     | '/$company/approvals/$instanceId'
+    | '/$company/approvals'
     | '/$company/attendance/reports'
     | '/$company/directory/$employeeId'
     | '/$company/more/employment'
@@ -603,17 +633,19 @@ export interface FileRouteTypes {
     | '/$company/settings/positions'
     | '/group/companies/$companyId'
     | '/group/users/$userId'
-    | '/$company/approvals/'
     | '/$company/attendance/'
     | '/$company/directory/'
     | '/$company/more/'
     | '/$company/people/'
     | '/group/companies/'
     | '/group/users/'
+    | '/$company/approvals/all'
+    | '/$company/approvals/history'
     | '/$company/attendance/team/$employeeId'
     | '/$company/people/$employeeId/edit'
     | '/$company/settings/approvals/$requestType'
     | '/$company/settings/schedules/$scheduleId'
+    | '/$company/approvals/'
     | '/$company/attendance/team/'
     | '/$company/people/$employeeId/'
     | '/$company/settings/approvals/'
@@ -658,17 +690,19 @@ export interface FileRouteTypes {
     | '/$company/settings/positions'
     | '/group/companies/$companyId'
     | '/group/users/$userId'
-    | '/$company/approvals'
     | '/$company/attendance'
     | '/$company/directory'
     | '/$company/more'
     | '/$company/people'
     | '/group/companies'
     | '/group/users'
+    | '/$company/approvals/all'
+    | '/$company/approvals/history'
     | '/$company/attendance/team/$employeeId'
     | '/$company/people/$employeeId/edit'
     | '/$company/settings/approvals/$requestType'
     | '/$company/settings/schedules/$scheduleId'
+    | '/$company/approvals'
     | '/$company/attendance/team'
     | '/$company/people/$employeeId'
     | '/$company/settings/approvals'
@@ -702,6 +736,7 @@ export interface FileRouteTypes {
     | '/_app/account/'
     | '/_app/group/'
     | '/_app/$company/approvals/$instanceId'
+    | '/_app/$company/approvals/_inbox'
     | '/_app/$company/attendance/reports'
     | '/_app/$company/directory/$employeeId'
     | '/_app/$company/more/employment'
@@ -718,17 +753,19 @@ export interface FileRouteTypes {
     | '/_app/$company/settings/positions'
     | '/_app/group/companies/$companyId'
     | '/_app/group/users/$userId'
-    | '/_app/$company/approvals/'
     | '/_app/$company/attendance/'
     | '/_app/$company/directory/'
     | '/_app/$company/more/'
     | '/_app/$company/people/'
     | '/_app/group/companies/'
     | '/_app/group/users/'
+    | '/_app/$company/approvals/_inbox/all'
+    | '/_app/$company/approvals/_inbox/history'
     | '/_app/$company/attendance/team/$employeeId'
     | '/_app/$company/people/$employeeId/edit'
     | '/_app/$company/settings/approvals/$requestType'
     | '/_app/$company/settings/schedules/$scheduleId'
+    | '/_app/$company/approvals/_inbox/'
     | '/_app/$company/attendance/team/'
     | '/_app/$company/people/$employeeId/'
     | '/_app/$company/settings/approvals/'
@@ -927,18 +964,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGroupSettingsRouteImport
       parentRoute: typeof AppGroupRouteRoute
     }
-    '/_app/$company/approvals/': {
-      id: '/_app/$company/approvals/'
-      path: '/approvals'
-      fullPath: '/$company/approvals/'
-      preLoaderRoute: typeof AppCompanyApprovalsIndexRouteImport
-      parentRoute: typeof AppCompanyRouteRoute
-    }
     '/_app/$company/approvals/$instanceId': {
       id: '/_app/$company/approvals/$instanceId'
       path: '/approvals/$instanceId'
       fullPath: '/$company/approvals/$instanceId'
       preLoaderRoute: typeof AppCompanyApprovalsInstanceIdRouteImport
+      parentRoute: typeof AppCompanyRouteRoute
+    }
+    '/_app/$company/approvals/_inbox': {
+      id: '/_app/$company/approvals/_inbox'
+      path: '/approvals'
+      fullPath: '/$company/approvals'
+      preLoaderRoute: typeof AppCompanyApprovalsInboxRouteImport
       parentRoute: typeof AppCompanyRouteRoute
     }
     '/_app/$company/attendance/': {
@@ -1095,6 +1132,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGroupUsersUserIdRouteImport
       parentRoute: typeof AppGroupRouteRoute
     }
+    '/_app/$company/approvals/_inbox/': {
+      id: '/_app/$company/approvals/_inbox/'
+      path: '/'
+      fullPath: '/$company/approvals/'
+      preLoaderRoute: typeof AppCompanyApprovalsInboxIndexRouteImport
+      parentRoute: typeof AppCompanyApprovalsInboxRoute
+    }
+    '/_app/$company/approvals/_inbox/all': {
+      id: '/_app/$company/approvals/_inbox/all'
+      path: '/all'
+      fullPath: '/$company/approvals/all'
+      preLoaderRoute: typeof AppCompanyApprovalsInboxAllRouteImport
+      parentRoute: typeof AppCompanyApprovalsInboxRoute
+    }
+    '/_app/$company/approvals/_inbox/history': {
+      id: '/_app/$company/approvals/_inbox/history'
+      path: '/history'
+      fullPath: '/$company/approvals/history'
+      preLoaderRoute: typeof AppCompanyApprovalsInboxHistoryRouteImport
+      parentRoute: typeof AppCompanyApprovalsInboxRoute
+    }
     '/_app/$company/attendance/team/': {
       id: '/_app/$company/attendance/team/'
       path: '/team'
@@ -1175,12 +1233,31 @@ const AppCompanyAttendanceRouteRouteWithChildren =
     AppCompanyAttendanceRouteRouteChildren,
   )
 
+interface AppCompanyApprovalsInboxRouteChildren {
+  AppCompanyApprovalsInboxAllRoute: typeof AppCompanyApprovalsInboxAllRoute
+  AppCompanyApprovalsInboxHistoryRoute: typeof AppCompanyApprovalsInboxHistoryRoute
+  AppCompanyApprovalsInboxIndexRoute: typeof AppCompanyApprovalsInboxIndexRoute
+}
+
+const AppCompanyApprovalsInboxRouteChildren: AppCompanyApprovalsInboxRouteChildren =
+  {
+    AppCompanyApprovalsInboxAllRoute: AppCompanyApprovalsInboxAllRoute,
+    AppCompanyApprovalsInboxHistoryRoute: AppCompanyApprovalsInboxHistoryRoute,
+    AppCompanyApprovalsInboxIndexRoute: AppCompanyApprovalsInboxIndexRoute,
+  }
+
+const AppCompanyApprovalsInboxRouteWithChildren =
+  AppCompanyApprovalsInboxRoute._addFileChildren(
+    AppCompanyApprovalsInboxRouteChildren,
+  )
+
 interface AppCompanyRouteRouteChildren {
   AppCompanyAttendanceRouteRoute: typeof AppCompanyAttendanceRouteRouteWithChildren
   AppCompanyRequestsRoute: typeof AppCompanyRequestsRoute
   AppCompanyTeamRoute: typeof AppCompanyTeamRoute
   AppCompanyIndexRoute: typeof AppCompanyIndexRoute
   AppCompanyApprovalsInstanceIdRoute: typeof AppCompanyApprovalsInstanceIdRoute
+  AppCompanyApprovalsInboxRoute: typeof AppCompanyApprovalsInboxRouteWithChildren
   AppCompanyDirectoryEmployeeIdRoute: typeof AppCompanyDirectoryEmployeeIdRoute
   AppCompanyMoreEmploymentRoute: typeof AppCompanyMoreEmploymentRoute
   AppCompanyPeopleImportRoute: typeof AppCompanyPeopleImportRoute
@@ -1194,7 +1271,6 @@ interface AppCompanyRouteRouteChildren {
   AppCompanySettingsHolidaysRoute: typeof AppCompanySettingsHolidaysRoute
   AppCompanySettingsLocationsRoute: typeof AppCompanySettingsLocationsRoute
   AppCompanySettingsPositionsRoute: typeof AppCompanySettingsPositionsRoute
-  AppCompanyApprovalsIndexRoute: typeof AppCompanyApprovalsIndexRoute
   AppCompanyDirectoryIndexRoute: typeof AppCompanyDirectoryIndexRoute
   AppCompanyMoreIndexRoute: typeof AppCompanyMoreIndexRoute
   AppCompanyPeopleIndexRoute: typeof AppCompanyPeopleIndexRoute
@@ -1212,6 +1288,7 @@ const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
   AppCompanyTeamRoute: AppCompanyTeamRoute,
   AppCompanyIndexRoute: AppCompanyIndexRoute,
   AppCompanyApprovalsInstanceIdRoute: AppCompanyApprovalsInstanceIdRoute,
+  AppCompanyApprovalsInboxRoute: AppCompanyApprovalsInboxRouteWithChildren,
   AppCompanyDirectoryEmployeeIdRoute: AppCompanyDirectoryEmployeeIdRoute,
   AppCompanyMoreEmploymentRoute: AppCompanyMoreEmploymentRoute,
   AppCompanyPeopleImportRoute: AppCompanyPeopleImportRoute,
@@ -1225,7 +1302,6 @@ const AppCompanyRouteRouteChildren: AppCompanyRouteRouteChildren = {
   AppCompanySettingsHolidaysRoute: AppCompanySettingsHolidaysRoute,
   AppCompanySettingsLocationsRoute: AppCompanySettingsLocationsRoute,
   AppCompanySettingsPositionsRoute: AppCompanySettingsPositionsRoute,
-  AppCompanyApprovalsIndexRoute: AppCompanyApprovalsIndexRoute,
   AppCompanyDirectoryIndexRoute: AppCompanyDirectoryIndexRoute,
   AppCompanyMoreIndexRoute: AppCompanyMoreIndexRoute,
   AppCompanyPeopleIndexRoute: AppCompanyPeopleIndexRoute,

@@ -190,5 +190,105 @@
     "reason": "Reason",
     "submit": "Reassign",
     "done": "Request reassigned."
+  },
+  "inbox": {
+    "title": "Approvals",
+    "description": "Requests waiting for your decision.",
+    "views": {
+      "label": "Approval sections",
+      "pending": "Pending",
+      "decided": "History",
+      "all": "All"
+    },
+    "listLabel": "Requests",
+    "typeFilter": "Request type",
+    "allTypes": "All",
+    "allTypesCount": "All ({{count}})",
+    "typeCount": "{{type}} ({{count}})",
+    "search": "Search requesters",
+    "searchPlaceholder": "Employee name",
+    "stepOf": "Step {{step}} of {{total}}",
+    "waiting": "Waiting {{time}}",
+    "waitingJustNow": "less than an hour",
+    "waitingHours_one": "{{count}} hour",
+    "waitingHours_other": "{{count}} hours",
+    "waitingDays_one": "{{count}} day",
+    "waitingDays_other": "{{count}} days",
+    "waitingFor": "Waiting for {{names}}",
+    "waitingForStep": "Waiting for {{names}} (step {{step}} of {{total}})",
+    "waitingAssignment": "Waiting for an approver to be assigned",
+    "myApproved": "You approved",
+    "myRejected": "You rejected",
+    "emptyPending": "No requests are waiting for you.",
+    "emptyDecided": "You have not decided any request yet.",
+    "emptyAll": "No requests match.",
+    "selectAll": "Select all shown",
+    "select": "Select the request of {{name}}",
+    "detailPanel": "Request details",
+    "columns": {
+      "requester": "Requester",
+      "request": "Request",
+      "period": "Dates",
+      "waiting": "Waiting",
+      "myDecision": "Your decision",
+      "status": "Status"
+    },
+    "filters": {
+      "status": "Status",
+      "anyStatus": "Any status",
+      "requester": "Requester",
+      "overdue": "Waiting more than 3 days",
+      "unassigned": "Needs assignment"
+    }
+  },
+  "bulk": {
+    "action": "Approve ({{count}})",
+    "title": "Approve {{count}} requests?",
+    "description": "Each request is approved on its own. One that fails does not stop the others.",
+    "noteHint": "The same note for every request.",
+    "submit": "Approve all",
+    "resultTitle": "Approval results",
+    "summary": "{{approved}} approved, {{failed}} failed"
+  },
+  "requests": {
+    "title": "Requests",
+    "description": "The leave and attendance corrections you requested in this company.",
+    "listLabel": "My requests",
+    "new": "New request",
+    "newTitle": "New request",
+    "newDescription": "Choose the kind of request.",
+    "comingSoon": "Coming soon",
+    "typeFilter": "Type",
+    "statusFilter": "Status",
+    "anyType": "Any type",
+    "anyStatus": "Any status",
+    "empty": "No requests yet.",
+    "emptyFiltered": "No requests match.",
+    "withdraw": "Cancel the request",
+    "submitted": "Submitted {{date}}",
+    "requestStatus": {
+      "cancellation_pending": "Cancellation waiting for approval",
+      "cancelled": "Cancelled after approval"
+    },
+    "kinds": {
+      "leave_request": {
+        "label": "Leave",
+        "description": "Request annual, sick or other leave."
+      },
+      "attendance_correction": {
+        "label": "Attendance correction",
+        "description": "Fix a wrong or missing clock-in or clock-out."
+      }
+    },
+    "columns": {
+      "request": "Request",
+      "period": "Dates",
+      "status": "Status",
+      "waitingFor": "Waiting for",
+      "submitted": "Submitted"
+    }
+  },
+  "switcher": {
+    "pending": "{{count}} waiting for approval"
   }
 }

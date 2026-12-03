@@ -1,5 +1,7 @@
 import { type AnyHandler, HttpResponse, http } from 'msw'
 import type {
+  ApprovalRequestTypeList,
+  ApprovalsSummary,
   Branding,
   Company,
   GroupRoleAssignmentList,
@@ -7,6 +9,7 @@ import type {
   HealthResponse,
   LoginResponse,
   MeResponse,
+  MyApprovalsSummary,
   NotificationUnreadCount,
   TeamList,
   UserList,
@@ -73,6 +76,19 @@ export const handlers: AnyHandler[] = [
   http.get('/api/v1/me/attendance/today', () => problemResponse(403, 'NOT_AN_EMPLOYEE')),
   // …and no reports, so the attendance tab has no "Tim" from the team (ATT-09).
   http.get('/api/v1/me/team', () => HttpResponse.json<TeamList>({ data: [] })),
+  // The registered request types (APR-01): leave, its cancellation and attendance corrections.
+  http.get('/api/v1/approval-request-types', () =>
+    HttpResponse.json<ApprovalRequestTypeList>([
+      { type: 'leave_request', module: 'leave' },
+      { type: 'leave_cancellation', module: 'leave' },
+      { type: 'attendance_correction', module: 'attendance' },
+    ]),
+  ),
+  // The approvals badge (APR-02): nothing waiting, here or in other companies.
+  http.get('/api/v1/approvals/summary', () =>
+    HttpResponse.json<ApprovalsSummary>({ pending: 0, byType: [], canApprove: true }),
+  ),
+  http.get('/api/v1/me/approvals/summary', () => HttpResponse.json<MyApprovalsSummary>([])),
   // The bell in the shell (PLT-04): nothing unread.
   http.get('/api/v1/notifications/unread-count', () =>
     HttpResponse.json<NotificationUnreadCount>({ count: 0 }),

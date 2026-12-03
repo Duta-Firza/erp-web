@@ -19,7 +19,10 @@ test.describe('mobile shell (< 768px)', () => {
 
   test('has a top app bar and a bottom tab bar with 44px targets, and no sidebar', async ({
     page,
+    api,
   }) => {
+    // Siti works in DF ("Pengajuan") and approves there ("Persetujuan"): all five tabs.
+    api.me = api.accounts['siti@example.test'] ?? null
     await page.goto('/df')
     const tabBar = page.getByRole('navigation', { name: 'Navigasi utama' })
 
@@ -133,7 +136,8 @@ test.describe('tablet shell (768-1023px)', () => {
     await expect(rail).toHaveAttribute('data-expanded', 'false')
   })
 
-  test('navigates from the rail', async ({ page }) => {
+  test('navigates from the rail', async ({ page, api }) => {
+    api.me = api.accounts['siti@example.test'] ?? null
     await page.goto('/df')
     await page.locator('aside').getByRole('link', { name: 'Pengajuan' }).click()
 
@@ -193,7 +197,9 @@ test.describe('desktop shell (>= 1024px)', () => {
 
 test('the keyboard reaches the skip link first and every nav item, with a visible focus ring', async ({
   page,
+  api,
 }) => {
+  api.me = api.accounts['siti@example.test'] ?? null
   await page.goto('/df')
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
 
@@ -212,7 +218,9 @@ test('the keyboard reaches the skip link first and every nav item, with a visibl
       const outlined = style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) >= 2
       return { label: element.textContent?.trim() ?? '', outlined }
     })
-    if (focused && navLabels.includes(focused.label)) reached.set(focused.label, focused.outlined)
+    // A link may carry a count after its label ("Persetujuan, 1 menunggu").
+    const label = focused && navLabels.find((candidate) => focused.label.includes(candidate))
+    if (focused && label) reached.set(label, focused.outlined)
   }
 
   expect([...reached.keys()].sort()).toEqual([...navLabels].sort())

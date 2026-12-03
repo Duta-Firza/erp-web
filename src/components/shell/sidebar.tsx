@@ -4,6 +4,7 @@ import { type ReactNode, useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { NavGroupId, NavItem } from '@/app/navigation'
 import { BrandMark } from '@/components/brand-mark'
+import { CountBadge } from '@/components/count-badge'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
@@ -126,8 +127,17 @@ function SidebarLink({ item, expanded }: { item: NavItem; expanded: boolean }) {
         !expanded && 'justify-center px-0',
       )}
     >
-      <item.icon className="size-5 shrink-0" aria-hidden="true" />
-      <span className={cn('truncate', !expanded && 'sr-only')}>{label}</span>
+      <span className="relative flex shrink-0">
+        <item.icon className="size-5 shrink-0" aria-hidden="true" />
+        {!expanded && <CountBadge count={item.badge ?? 0} className="absolute -top-2 -right-3" />}
+      </span>
+      <span className={cn('truncate', !expanded && 'sr-only')}>
+        {label}
+        {(item.badge ?? 0) > 0 && (
+          <span className="sr-only">, {t('nav.badge', { count: item.badge })}</span>
+        )}
+      </span>
+      {expanded && <CountBadge count={item.badge ?? 0} className="ml-auto" />}
     </Link>
   )
 

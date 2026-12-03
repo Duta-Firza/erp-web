@@ -249,6 +249,7 @@ export function registerInvitations(api: MockApi): void {
         status: company.status,
         roles: [],
         permissions: [],
+        canApprove: false,
       })
     }
     api.accounts[invitation.email] = account

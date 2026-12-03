@@ -9,6 +9,7 @@
     "skipToContent": "Lewati ke konten utama",
     "collapse": "Ciutkan menu",
     "expand": "Perluas menu",
+    "badge": "{{count}} menunggu",
     "groups": {
       "main": "Menu utama",
       "account": "Akun",

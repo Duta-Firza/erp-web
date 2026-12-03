@@ -190,5 +190,105 @@
     "reason": "Alasan",
     "submit": "Tugaskan",
     "done": "Pengajuan ditugaskan ulang."
+  },
+  "inbox": {
+    "title": "Persetujuan",
+    "description": "Pengajuan yang menunggu keputusan Anda.",
+    "views": {
+      "label": "Bagian persetujuan",
+      "pending": "Menunggu",
+      "decided": "Riwayat",
+      "all": "Semua"
+    },
+    "listLabel": "Daftar pengajuan",
+    "typeFilter": "Jenis pengajuan",
+    "allTypes": "Semua",
+    "allTypesCount": "Semua ({{count}})",
+    "typeCount": "{{type}} ({{count}})",
+    "search": "Cari pengaju",
+    "searchPlaceholder": "Nama pegawai",
+    "stepOf": "Langkah {{step}} dari {{total}}",
+    "waiting": "Menunggu {{time}}",
+    "waitingJustNow": "kurang dari 1 jam",
+    "waitingHours_one": "{{count}} jam",
+    "waitingHours_other": "{{count}} jam",
+    "waitingDays_one": "{{count}} hari",
+    "waitingDays_other": "{{count}} hari",
+    "waitingFor": "Menunggu persetujuan {{names}}",
+    "waitingForStep": "Menunggu persetujuan {{names}} (langkah {{step}} dari {{total}})",
+    "waitingAssignment": "Menunggu penugasan penyetuju",
+    "myApproved": "Anda setujui",
+    "myRejected": "Anda tolak",
+    "emptyPending": "Tidak ada pengajuan yang menunggu Anda.",
+    "emptyDecided": "Anda belum memutuskan pengajuan apa pun.",
+    "emptyAll": "Tidak ada pengajuan yang cocok.",
+    "selectAll": "Pilih semua yang tampil",
+    "select": "Pilih pengajuan {{name}}",
+    "detailPanel": "Detail pengajuan",
+    "columns": {
+      "requester": "Pengaju",
+      "request": "Pengajuan",
+      "period": "Tanggal",
+      "waiting": "Menunggu",
+      "myDecision": "Keputusan Anda",
+      "status": "Status"
+    },
+    "filters": {
+      "status": "Status",
+      "anyStatus": "Semua status",
+      "requester": "Pengaju",
+      "overdue": "Menunggu lebih dari 3 hari",
+      "unassigned": "Perlu penugasan"
+    }
+  },
+  "bulk": {
+    "action": "Setujui ({{count}})",
+    "title": "Setujui {{count}} pengajuan?",
+    "description": "Setiap pengajuan disetujui sendiri-sendiri. Yang gagal tidak menghentikan yang lain.",
+    "noteHint": "Catatan yang sama untuk semua pengajuan.",
+    "submit": "Setujui semua",
+    "resultTitle": "Hasil persetujuan",
+    "summary": "{{approved}} disetujui, {{failed}} gagal"
+  },
+  "requests": {
+    "title": "Pengajuan",
+    "description": "Cuti dan koreksi absensi yang Anda ajukan di perusahaan ini.",
+    "listLabel": "Pengajuan saya",
+    "new": "Ajukan",
+    "newTitle": "Ajukan",
+    "newDescription": "Pilih jenis pengajuan.",
+    "comingSoon": "Segera hadir",
+    "typeFilter": "Jenis",
+    "statusFilter": "Status",
+    "anyType": "Semua jenis",
+    "anyStatus": "Semua status",
+    "empty": "Belum ada pengajuan.",
+    "emptyFiltered": "Tidak ada pengajuan yang cocok.",
+    "withdraw": "Batalkan pengajuan",
+    "submitted": "Diajukan {{date}}",
+    "requestStatus": {
+      "cancellation_pending": "Pembatalan menunggu persetujuan",
+      "cancelled": "Dibatalkan setelah disetujui"
+    },
+    "kinds": {
+      "leave_request": {
+        "label": "Cuti",
+        "description": "Ajukan cuti tahunan, sakit, atau cuti lainnya."
+      },
+      "attendance_correction": {
+        "label": "Koreksi absensi",
+        "description": "Perbaiki absen masuk atau pulang yang salah atau terlewat."
+      }
+    },
+    "columns": {
+      "request": "Pengajuan",
+      "period": "Tanggal",
+      "status": "Status",
+      "waitingFor": "Menunggu",
+      "submitted": "Diajukan"
+    }
+  },
+  "switcher": {
+    "pending": "{{count}} menunggu persetujuan"
   }
 }

@@ -1,7 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+import { meFixtures } from '@/test/fixtures'
 import { setViewportWidth } from '@/test/media'
+import { signedInAs } from '@/test/msw/handlers'
+import { server } from '@/test/msw/server'
 import { renderRoute } from '@/test/render'
 
 /** jsdom applies no CSS, so both navs are in the DOM: pick each by its container. */
@@ -21,6 +24,8 @@ function sidebar() {
 
 describe('AppShell', () => {
   it('shows the five primary destinations in the bottom tab bar, with the active one marked', async () => {
+    // Siti works in DF ("Pengajuan") and approves there ("Persetujuan").
+    server.use(signedInAs(meFixtures.companyAdmin))
     renderRoute('/df')
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 

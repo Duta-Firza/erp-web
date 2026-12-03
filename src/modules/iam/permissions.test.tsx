@@ -37,13 +37,12 @@ describe('can', () => {
 describe('role-aware navigation', () => {
   const idsOf = (items: { id: string }[]) => items.map((item) => item.id)
 
-  it('gives the super admin every app item and the group area', () => {
+  it('gives the super admin every app item but "Pengajuan" (no employment) and the group area', () => {
     expect(
       idsOf(companyNavItems(meFixtures.superAdmin, meFixtures.superAdmin.companies[0])),
     ).toEqual([
       'home',
       'attendance',
-      'requests',
       'approvals',
       'directory',
       'people',
@@ -98,7 +97,6 @@ describe('role-aware navigation', () => {
     ).toEqual([
       'home',
       'attendance',
-      'requests',
       'approvals',
       'directory',
       'people',

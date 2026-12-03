@@ -13,6 +13,8 @@ import type { RoleCode } from './roleCode';
 export interface MeCompany {
   /** @nullable */
   brandColor: string | null;
+  /** APR-02: show the "Persetujuan" tab there (any approval step of the user, active direct reports, a role, position or named-user slot in a flow, or approvals.request.read). Display only. */
+  canApprove: boolean;
   /** Upper case. Use it lower case in URLs. */
   code: string;
   displayName: string;

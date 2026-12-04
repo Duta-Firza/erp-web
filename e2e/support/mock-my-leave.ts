@@ -145,6 +145,10 @@ export function registerMyLeave(api: MockApi): void {
           employeeIds: people.map((item) => item.id),
           includePending: params.get('includePending') !== 'false',
           leaveTypeId: params.get('leaveTypeId') ?? undefined,
+          // HR, and the person's direct manager (who approves it), may open the request.
+          canOpen: (leave) =>
+            readsCompany ||
+            employees.find((item) => item.id === leave.employeeId)?.managerEmployeeId === self?.id,
         },
       ) satisfies LeaveCalendar,
     }

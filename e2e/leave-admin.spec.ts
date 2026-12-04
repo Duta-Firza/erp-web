@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { employeeIds } from '../src/test/fixtures/employees'
+import { expectAccessible } from './support/axe'
 import { expectNoHorizontalOverflow } from './support/overflow'
 import { expect, test } from './support/test'
 
@@ -8,13 +8,6 @@ import { expect, test } from './support/test'
 
 function width(page: Page): number {
   return page.viewportSize()?.width ?? 0
-}
-
-async function expectAccessible(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(results.violations.map((violation) => violation.id)).toEqual([])
 }
 
 test.beforeEach(({ api }) => {
@@ -133,6 +126,13 @@ test('Siti records sick leave for Dewi, approved at once', async ({ page }) => {
     .click()
   await page.getByLabel('Mulai').fill('2026-12-01')
   await page.getByLabel('Selesai').fill('2026-12-01')
+  // The HR preview counts the day (LEV-08 follow-up).
+  await expect(
+    page
+      .getByText(/1 hari kerja/)
+      .filter({ visible: true })
+      .first(),
+  ).toBeVisible()
   await page.getByLabel('Alasan').fill('Demam tinggi.')
   await page.getByLabel(/Catatan HR/).fill('Dilaporkan atasan lewat telepon.')
   await expectNoHorizontalOverflow(page)

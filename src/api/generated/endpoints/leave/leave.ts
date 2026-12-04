@@ -3472,6 +3472,82 @@ export const useRecordEmployeeLeave = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRecordEmployeeLeaveMutationOptions(options), queryClient);
     }
+    export const getPreviewEmployeeLeaveRequestUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/leave/employees/${id}/leave-requests/preview`
+}
+
+/**
+ * The LEV-04 preview of "Catat cuti pegawai" for the employee, with the rules of `POST /leave/employees/{id}/leave-requests`: no notice, backdating or attachment requirement (`attachment.required` is false), and a type without self-service is allowed. Reads only.
+ * @summary Preview leave recorded for an employee
+ */
+export const previewEmployeeLeaveRequest = async (id: string,
+    leavePreviewInput: LeavePreviewInput, options?: Parameters<typeof apiFetch>[1]): Promise<LeavePreview> => {
+
+  return apiFetch<LeavePreview>(getPreviewEmployeeLeaveRequestUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(leavePreviewInput)
+  }
+);}
+
+
+
+
+
+export const getPreviewEmployeeLeaveRequestMutationKey = () => ['previewEmployeeLeaveRequest'] as const;
+
+export const getPreviewEmployeeLeaveRequestMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewEmployeeLeaveRequest>>, TError,PreviewEmployeeLeaveRequestMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof previewEmployeeLeaveRequest>>, TError,PreviewEmployeeLeaveRequestMutationVariables, TContext> => {
+
+const mutationKey = getPreviewEmployeeLeaveRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof previewEmployeeLeaveRequest>>, PreviewEmployeeLeaveRequestMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  previewEmployeeLeaveRequest(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PreviewEmployeeLeaveRequestMutationResult = NonNullable<Awaited<ReturnType<typeof previewEmployeeLeaveRequest>>>
+    export type PreviewEmployeeLeaveRequestMutationBody = LeavePreviewInput
+    export type PreviewEmployeeLeaveRequestMutationError = ErrorType<Problem>
+    export type PreviewEmployeeLeaveRequestMutationVariables = {id: string;data: LeavePreviewInput}
+
+    /**
+ * The LEV-04 preview of "Catat cuti pegawai" for the employee, with the rules of `POST /leave/employees/{id}/leave-requests`: no notice, backdating or attachment requirement (`attachment.required` is false), and a type without self-service is allowed. Reads only.
+ * @summary Preview leave recorded for an employee
+ */
+export const usePreviewEmployeeLeaveRequest = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewEmployeeLeaveRequest>>, TError,PreviewEmployeeLeaveRequestMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof previewEmployeeLeaveRequest>>,
+        TError,
+        PreviewEmployeeLeaveRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPreviewEmployeeLeaveRequestMutationOptions(options), queryClient);
+    }
     export const getGetEmployeeLeaveLedgerUrl = (id: string,
     params: GetEmployeeLeaveLedgerParams,) => {
   const normalizedParams = new URLSearchParams();

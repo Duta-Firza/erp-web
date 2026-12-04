@@ -1,7 +1,7 @@
-import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { leaveTypeIds } from '../src/test/fixtures/leave'
 import { dewiOnLeave, sitiHalfDay } from '../src/test/fixtures/leave-mine'
+import { expectAccessible } from './support/axe'
 import { jakartaToday } from './support/mock-days'
 import { expectNoHorizontalOverflow } from './support/overflow'
 import { expect, test } from './support/test'
@@ -11,13 +11,6 @@ import { expect, test } from './support/test'
 
 function width(page: Page): number {
   return page.viewportSize()?.width ?? 0
-}
-
-async function expectAccessible(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(results.violations.map((violation) => violation.id)).toEqual([])
 }
 
 test('Dewi sees 7 days available with 2 pending and opens the ledger', async ({ page, api }) => {

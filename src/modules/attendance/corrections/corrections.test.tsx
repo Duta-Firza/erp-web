@@ -334,6 +334,17 @@ describe('attendance corrections (ATT-12)', () => {
           employment: null,
         }),
       ),
+      http.post(
+        '/api/v1/attendance/employees/:id/days/:date/corrections/preview',
+        async ({ request, params }) => {
+          const body = (await request.json()) as {
+            changes: SubmitAttendanceCorrection['changes']
+          }
+          return HttpResponse.json<AttendanceCorrectionPreview>(
+            correctionPreviewOf(day(String(params.date)), body.changes, TODAY),
+          )
+        },
+      ),
       http.post('/api/v1/attendance/employees/:id/days/:date/corrections', async ({ request }) => {
         const body = (await request.json()) as ApplyAttendanceCorrection
         applied.push({ body, key: request.headers.get('Idempotency-Key') })
@@ -360,6 +371,10 @@ describe('attendance corrections (ATT-12)', () => {
     const sheet = await screen.findByRole('dialog', { name: 'Tambah absen pulang' })
     await user.type(within(sheet).getByLabelText(/Jam/), '17:30')
     await user.click(within(sheet).getByRole('button', { name: 'Simpan' }))
+    // The HR preview shows the day before and after.
+    const result = await screen.findByRole('region', { name: 'Hasil koreksi' })
+    const after = await within(result).findByRole('region', { name: 'Setelah koreksi' })
+    expect(within(after).getByText('Hadir')).toBeVisible()
     await user.type(screen.getByLabelText(/Catatan HR/), 'Dikonfirmasi atasan lewat telepon.')
     await user.click(screen.getByRole('button', { name: 'Terapkan koreksi' }))
 

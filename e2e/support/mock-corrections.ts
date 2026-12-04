@@ -10,6 +10,7 @@ import type {
   AttendanceCorrectionStatus,
   AttendanceDayDetail,
   Employee,
+  HrAttendanceCorrectionPreviewInput,
   RequestAttachmentUrl,
   SubmitAttendanceCorrection,
 } from '../../src/api/generated/model'
@@ -380,6 +381,23 @@ export function registerCorrections(api: MockApi): void {
         request.url.searchParams,
       ),
     ),
+  )
+
+  api.on('POST', '/api/v1/attendance/employees/:id/days/:date/corrections/preview', (request) =>
+    api.requireTenant(request, 'attendance.event.manage', (companyId) => {
+      const employee = (api.employees.get(companyId) ?? []).find(
+        (candidate) => candidate.id === request.params.id,
+      )
+      if (!employee) return problemResponse(404, 'NOT_FOUND')
+      const body = request.body as HrAttendanceCorrectionPreviewInput
+      return {
+        json: correctionPreviewOf(
+          dayOf(employee.id, request.params.date ?? ''),
+          body.changes,
+          jakartaToday(),
+        ) satisfies AttendanceCorrectionPreview,
+      }
+    }),
   )
 
   api.on('POST', '/api/v1/attendance/employees/:id/days/:date/corrections', (request) =>

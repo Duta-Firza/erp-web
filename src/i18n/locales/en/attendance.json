@@ -780,8 +780,7 @@
       "line": "{{status}} · {{worked}}",
       "noStatus": "Not computed yet",
       "late": "{{minutes}} min late",
-      "computing": "Computing the result…",
-      "hrNoPreview": "The day is computed again once the correction applies."
+      "computing": "Computing the result…"
     },
     "changes": {
       "void": "Voided",

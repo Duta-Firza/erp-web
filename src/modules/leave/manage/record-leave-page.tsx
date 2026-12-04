@@ -134,7 +134,7 @@ export function RecordLeavePage({ employeeId }: { employeeId?: string }) {
           }
           ready={employee !== null && note.trim().length >= NOTE_MIN}
           submitLabel={t('manage.record.submit')}
-          previewFor={employee?.id ?? 'hr'}
+          previewFor={employee?.id ?? null}
           skipAttachment
           submit={async (values, idempotencyKey) => {
             return recordEmployeeLeave(

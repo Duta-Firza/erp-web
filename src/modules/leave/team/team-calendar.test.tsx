@@ -65,6 +65,8 @@ function fakeCalendarApi() {
             scope === 'direct' ? [employeeIds.siti] : [employeeIds.siti, employeeIds.dewi],
           includePending: params.get('includePending') !== 'false',
           holidays: [{ date: '2026-12-25', name: 'Hari Raya Natal' }],
+          // Andi approves Siti's requests; Dewi's go to Siti.
+          canOpen: (leave) => leave.employeeId === employeeIds.siti,
         }),
       )
     }),
@@ -161,8 +163,20 @@ describe('team leave calendar (LEV-07)', () => {
     const sheet = await screen.findByRole('dialog', { name: 'Siti Rahma' })
     expect(within(sheet).getByText('Cuti tahunan')).toBeVisible()
     expect(within(sheet).getByText('Menunggu')).toBeVisible()
-    // Only HR opens the request itself.
-    expect(within(sheet).queryByRole('link', { name: 'Lihat pengajuan' })).toBeNull()
+    // Andi approves Siti's request, so he may open it (`canOpen`)…
+    expect(within(sheet).getByRole('link', { name: 'Lihat pengajuan' })).toHaveAttribute(
+      'href',
+      '/df/leave/requests/01938000-0000-7000-8000-00000000b301',
+    )
+    await user.keyboard('{Escape}')
+    // …but not Dewi's, which goes to Siti: the summary only.
+    await user.click(
+      within(grid).getByRole('button', {
+        name: 'Dewi Lestari, Kamis, 10 Des 2026, Cuti tahunan',
+      }),
+    )
+    const dewi = await screen.findByRole('dialog', { name: 'Dewi Lestari' })
+    expect(within(dewi).queryByRole('link', { name: 'Lihat pengajuan' })).toBeNull()
   })
 
   it('switches to the month with counts and lists a tapped day', async () => {

@@ -13,6 +13,7 @@ import { toast } from 'sonner'
 import {
   applyAttendanceCorrection,
   previewAttendanceCorrection,
+  previewEmployeeAttendanceCorrection,
   submitAttendanceCorrection,
   useGetEmployeeAttendanceDay,
   useGetMyAttendanceDay,
@@ -20,6 +21,7 @@ import {
 import { useGetDirectoryProfile } from '@/api/generated/endpoints/directory/directory'
 import type {
   AttendanceCorrectionChange,
+  AttendanceCorrectionPreview,
   AttendanceDayDetail,
   ClockEventKind,
 } from '@/api/generated/model'
@@ -234,6 +236,35 @@ function PendingCorrectionNotice({ correctionId }: { correctionId: string }) {
 
 const dayLoading = <Skeleton className="h-40 w-full rounded-xl" aria-busy="true" />
 
+/** The day before and after the changes (ATT-12), or why there is none yet. */
+function PreviewResult({
+  changes,
+  preview,
+}: {
+  changes: readonly AttendanceCorrectionChange[]
+  preview: { data?: AttendanceCorrectionPreview; isFetching: boolean }
+}) {
+  const { t } = useTranslation('attendance')
+  if (changes.length === 0) {
+    return (
+      <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
+        {t('corrections.preview.empty')}
+      </p>
+    )
+  }
+  if (!preview.data) return <Skeleton className="h-32 w-full rounded-xl" aria-busy="true" />
+  return (
+    <div className="grid gap-2" aria-busy={preview.isFetching}>
+      <BeforeAfter
+        before={preview.data.before}
+        after={preview.data.after}
+        timeZone={preview.data.timezone}
+        stacked
+      />
+    </div>
+  )
+}
+
 /**
  * "Ajukan koreksi" (`/$company/attendance/corrections/new?date=`, ATT-12): the day (a picker when
  * missing), the day's events with "Ubah jam" and "Hapus", new events, the day before and after from
@@ -330,23 +361,7 @@ function SelfCorrectionForm({ search, onSearchChange }: CorrectionFormPageProps)
     )
   }
 
-  const result =
-    changes.length === 0 ? (
-      <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
-        {t('corrections.preview.empty')}
-      </p>
-    ) : preview.data ? (
-      <div className="grid gap-2" aria-busy={preview.isFetching}>
-        <BeforeAfter
-          before={preview.data.before}
-          after={preview.data.after}
-          timeZone={preview.data.timezone}
-          stacked
-        />
-      </div>
-    ) : (
-      <Skeleton className="h-32 w-full rounded-xl" aria-busy="true" />
-    )
+  const result = <PreviewResult changes={changes} preview={preview} />
 
   return (
     <>
@@ -465,10 +480,26 @@ function HrCorrectionForm({ employeeId, search, onSearchChange }: HrCorrectionFo
   const [refusal, setRefusal] = useState<CorrectionRuleError[]>([])
   const [key] = useState(uuidv7)
   const [submitting, setSubmitting] = useState(false)
-  const changes: AttendanceCorrectionChange[] = changesOf(
-    draft,
-    (id) => detail?.events.find((event) => event.id === id)?.kind,
+  const changes = useMemo(
+    () => changesOf(draft, (id) => detail?.events.find((event) => event.id === id)?.kind),
+    [draft, detail],
   )
+  const debounced = useDebouncedValue(changes, 300)
+  // The HR rules: any day of the employment up to today, while a correction may be pending.
+  const preview = useQuery({
+    queryKey: ['/api/v1/attendance/employees/corrections/preview', employeeId, date, debounced],
+    queryFn: ({ signal }) =>
+      previewEmployeeAttendanceCorrection(
+        employeeId,
+        date ?? '',
+        { changes: debounced },
+        { signal },
+      ),
+    enabled: Boolean(date) && Boolean(detail) && online && debounced.length > 0,
+    placeholderData: keepPreviousData,
+  })
+  const previewErrors = changes.length > 0 ? (preview.data?.errors ?? []) : []
+  const result = <PreviewResult changes={changes} preview={preview} />
 
   const send = async () => {
     if (!date || changes.length === 0) return
@@ -514,66 +545,83 @@ function HrCorrectionForm({ employeeId, search, onSearchChange }: HrCorrectionFo
           .join(' · ')}
       />
       {!online && <OfflineNotice />}
-      <form
-        id={FORM_ID}
-        noValidate
-        className="grid max-w-2xl min-w-0 gap-6"
-        onSubmit={(event) => {
-          event.preventDefault()
-          void send()
-        }}
-      >
-        <DateField
-          value={date}
-          max={today}
-          onChange={(next) => onSearchChange({ employeeId, date: next })}
-        />
-        {!date ? (
-          <p className="text-sm text-muted-foreground">{t('corrections.chooseDate')}</p>
-        ) : (
-          <QueryStates query={day} loading={dayLoading}>
-            {detail && (
-              <>
-                {detail.correction?.status === 'pending' && (
-                  <PendingCorrectionNotice correctionId={detail.correction.id} />
-                )}
-                <CorrectionEditor
-                  events={detail.events}
-                  timeZone={detail.day.timezone}
-                  draft={draft}
-                  onDraftChange={(next) => {
-                    setRefusal([])
-                    setDraft(next)
-                  }}
-                  disabled={submitting}
-                />
-                <p className="text-sm text-muted-foreground">
-                  {t('corrections.preview.hrNoPreview')}
-                </p>
-                <RuleErrors errors={refusal} />
-                <LongTextField
-                  label={t('corrections.hrNote')}
-                  value={note}
-                  onChange={(value) => {
-                    setNote(value)
-                    setNoteError(undefined)
-                  }}
-                  error={noteError}
-                />
-                <StickyActionBar>
-                  <Button
-                    type="submit"
-                    form={FORM_ID}
-                    disabled={!online || submitting || changes.length === 0}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+        <form
+          id={FORM_ID}
+          noValidate
+          className="grid min-w-0 gap-6"
+          onSubmit={(event) => {
+            event.preventDefault()
+            void send()
+          }}
+        >
+          <DateField
+            value={date}
+            max={today}
+            onChange={(next) => onSearchChange({ employeeId, date: next })}
+          />
+          {!date ? (
+            <p className="text-sm text-muted-foreground">{t('corrections.chooseDate')}</p>
+          ) : (
+            <QueryStates query={day} loading={dayLoading}>
+              {detail && (
+                <>
+                  {detail.correction?.status === 'pending' && (
+                    <PendingCorrectionNotice correctionId={detail.correction.id} />
+                  )}
+                  <CorrectionEditor
+                    events={detail.events}
+                    timeZone={detail.day.timezone}
+                    draft={draft}
+                    onDraftChange={(next) => {
+                      setRefusal([])
+                      setDraft(next)
+                    }}
+                    disabled={submitting}
+                  />
+                  <section
+                    aria-label={t('corrections.preview.title')}
+                    className="grid gap-2 lg:hidden"
                   >
-                    {submitting ? tc('actions.saving') : t('corrections.apply')}
-                  </Button>
-                </StickyActionBar>
-              </>
-            )}
-          </QueryStates>
+                    <h2 className="text-sm font-semibold">{t('corrections.preview.title')}</h2>
+                    {result}
+                  </section>
+                  <RuleErrors errors={refusal.length > 0 ? refusal : previewErrors} />
+                  <LongTextField
+                    label={t('corrections.hrNote')}
+                    value={note}
+                    onChange={(value) => {
+                      setNote(value)
+                      setNoteError(undefined)
+                    }}
+                    error={noteError}
+                  />
+                  <StickyActionBar>
+                    <Button
+                      type="submit"
+                      form={FORM_ID}
+                      disabled={
+                        !online || submitting || changes.length === 0 || previewErrors.length > 0
+                      }
+                    >
+                      {submitting ? tc('actions.saving') : t('corrections.apply')}
+                    </Button>
+                  </StickyActionBar>
+                </>
+              )}
+            </QueryStates>
+          )}
+        </form>
+        {date && detail && (
+          <aside
+            aria-label={t('corrections.preview.title')}
+            className="hidden min-w-0 gap-2 lg:sticky lg:top-8 lg:grid"
+          >
+            <h2 className="text-sm font-semibold">{t('corrections.preview.title')}</h2>
+            {result}
+          </aside>
         )}
-      </form>
+      </div>
     </>
   )
 }

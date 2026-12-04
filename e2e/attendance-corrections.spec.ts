@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { employeeIds } from '../src/test/fixtures/employees'
+import { expectAccessible } from './support/axe'
 import { latestIncompleteDay } from './support/incomplete-day'
 import { DEWI_CORRECTION_ID, recentWorkday, seedDewiCorrection } from './support/mock-corrections'
 import { expectNoHorizontalOverflow } from './support/overflow'
@@ -11,13 +11,6 @@ import { expect, test } from './support/test'
 
 function width(page: Page): number {
   return page.viewportSize()?.width ?? 0
-}
-
-async function expectAccessible(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(results.violations.map((violation) => violation.id)).toEqual([])
 }
 
 /** The day's detail: a bottom sheet on phones, a side panel from 768 px. */

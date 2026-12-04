@@ -390,7 +390,7 @@ export function TeamCalendarPage({ search, onSearchChange }: TeamCalendarPagePro
         )}
       </QueryStates>
 
-      <EntrySheet open={open} onClose={() => setOpen(undefined)} canOpenRequest={readsCompany} />
+      <EntrySheet open={open} onClose={() => setOpen(undefined)} />
     </div>
   )
 }
@@ -660,17 +660,16 @@ function MonthGrid({
 }
 
 /**
- * One person's leave on a day: the name, the type, the portion and the status. HR opens the
- * request (LEV-05); others see the summary only, without the reason or the attachment.
+ * One person's leave on a day: the name, the type, the portion and the status. Whoever may read
+ * the request (its approvers, HR: `canOpen`) opens it (LEV-05); others see the summary only,
+ * without the reason or the attachment.
  */
 function EntrySheet({
   open,
   onClose,
-  canOpenRequest,
 }: {
   open: { entry: CalendarEntry; date: string } | undefined
   onClose: () => void
-  canOpenRequest: boolean
 }) {
   const { t, i18n } = useTranslation('leave')
   const language = i18n.resolvedLanguage ?? 'id'
@@ -689,7 +688,7 @@ function EntrySheet({
           <Button type="button" variant="outline" onClick={onClose}>
             {t('team.close')}
           </Button>
-          {entry && canOpenRequest && (
+          {entry?.canOpen && (
             <Button asChild>
               <Link
                 to="/$company/leave/requests/$requestId"

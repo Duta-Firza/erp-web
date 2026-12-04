@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import {
   ClipboardPenIcon,
   CrosshairIcon,
+  FilePenLineIcon,
   MapPinOffIcon,
   SearchXIcon,
   WifiOffIcon,
@@ -310,6 +311,14 @@ function RecapCards({ rows, context, month }: RecapRowsProps) {
                 },
               ]
             : []),
+          ...(row.correctedDays > 0
+            ? [
+                {
+                  id: 'corrected' as const,
+                  value: t('reports.recap.days', { count: row.correctedDays }),
+                },
+              ]
+            : []),
         ] as const
         return (
           <li
@@ -365,6 +374,7 @@ function RecapTable({ rows, context, month }: RecapRowsProps) {
           <TableHead className={headClass}>{t('reports.recap.incomplete')}</TableHead>
           <TableHead className={headClass}>{t('reports.recap.holiday')}</TableHead>
           <TableHead className={headClass}>{t('reports.recap.onLeave')}</TableHead>
+          <TableHead className={headClass}>{t('reports.recap.corrected')}</TableHead>
           <TableHead className={cn(headClass, 'w-24')}>{t('reports.recap.worked')}</TableHead>
           <TableHead className={cn(headClass, 'w-24 pr-4')}>{t('reports.recap.flagged')}</TableHead>
         </TableRow>
@@ -404,6 +414,7 @@ function RecapTable({ rows, context, month }: RecapRowsProps) {
             <TableCell className="tabular-nums">{count(row.incompleteDays)}</TableCell>
             <TableCell className="tabular-nums">{count(row.holidayDays)}</TableCell>
             <TableCell className="tabular-nums">{count(row.onLeaveDays)}</TableCell>
+            <TableCell className="tabular-nums">{count(row.correctedDays)}</TableCell>
             <TableCell className="tabular-nums">{hours(row.workedMinutes)}</TableCell>
             <TableCell className="pr-4 whitespace-normal">
               <FlaggedCounts row={row} />
@@ -485,26 +496,40 @@ interface DailyTableProps extends DailyRowsProps {
   leaveColumn: boolean
 }
 
+/**
+ * HR's actions on a day (`attendance.event.manage`): "Catat absen pulang" for an incomplete day
+ * (ATT-11) and "Koreksi absensi" (ATT-12).
+ */
 function RecordOutButton({
   row,
   onRecordOut,
+  code,
 }: {
   row: AttendanceDailyRow
   onRecordOut: ((row: AttendanceDailyRow) => void) | undefined
+  code: string
 }) {
   const { t } = useTranslation('attendance')
-  if (!onRecordOut || row.status !== 'incomplete') return null
+  if (!onRecordOut) return null
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      className="justify-self-start"
-      onClick={() => onRecordOut(row)}
-    >
-      <ClipboardPenIcon aria-hidden="true" />
-      {t('hrClockOut.open')}
-    </Button>
+    <div className="flex flex-wrap gap-2">
+      {row.status === 'incomplete' && (
+        <Button type="button" variant="outline" size="sm" onClick={() => onRecordOut(row)}>
+          <ClipboardPenIcon aria-hidden="true" />
+          {t('hrClockOut.open')}
+        </Button>
+      )}
+      <Button variant="outline" size="sm" asChild>
+        <Link
+          to="/$company/attendance/corrections/new"
+          params={{ company: code }}
+          search={{ employeeId: row.employee.employeeId, date: row.date }}
+        >
+          <FilePenLineIcon aria-hidden="true" />
+          {t('days.correction.hrOpen')}
+        </Link>
+      </Button>
+    </div>
   )
 }
 
@@ -570,7 +595,7 @@ function DailyCards({ rows, context, onRecordOut }: DailyRowsProps) {
               <DayTimingBadges day={row} />
               <DayFlagIcons flags={row.flags} />
             </div>
-            <RecordOutButton row={row} onRecordOut={onRecordOut} />
+            <RecordOutButton row={row} onRecordOut={onRecordOut} code={context.code} />
           </li>
         )
       })}
@@ -661,7 +686,7 @@ function DailyTable({ rows, context, onRecordOut, leaveColumn }: DailyTableProps
               <TableCell className="pr-4 whitespace-normal">
                 <div className="grid gap-2">
                   <DayFlagIcons flags={row.flags} />
-                  <RecordOutButton row={row} onRecordOut={onRecordOut} />
+                  <RecordOutButton row={row} onRecordOut={onRecordOut} code={context.code} />
                 </div>
               </TableCell>
             </TableRow>
@@ -704,6 +729,8 @@ function useEventPlace() {
   const language = i18n.resolvedLanguage ?? 'id'
   return (row: AttendanceEventRow) => {
     if (row.source === 'hr') return { place: undefined, detail: undefined }
+    // ATT-12: a corrected event has no place.
+    if (row.source === 'correction') return { place: t('event.place'), detail: undefined }
     const place =
       row.nearestLocation || row.latitude !== null
         ? placeWords(t, row, language)
@@ -725,6 +752,9 @@ function useEventPlace() {
 function EventBadges({ row }: { row: AttendanceEventRow }) {
   const { t } = useTranslation('attendance')
   const badges = [
+    ...(row.voided
+      ? [{ id: 'voided', status: 'neutral' as const, label: t('reports.events.voided') }]
+      : []),
     ...(row.source === 'offline'
       ? [{ id: 'source', status: 'info' as const, label: t('reports.sources.offline') }]
       : []),
@@ -760,7 +790,12 @@ function EventsCards({ rows, context }: EventRowsProps) {
             key={row.id}
             className="grid min-w-0 content-start gap-1.5 rounded-xl border bg-card p-4"
           >
-            <p className="text-sm font-medium">
+            <p
+              className={cn(
+                'text-sm font-medium',
+                row.voided && 'text-muted-foreground line-through',
+              )}
+            >
               <span className="tabular-nums">
                 {formatTime(row.occurredAt, language, row.timezone)}
               </span>{' '}
@@ -823,7 +858,12 @@ function EventsTable({ rows, context }: EventRowsProps) {
           return (
             <TableRow key={row.id} className="align-top">
               <TableCell className="px-4 whitespace-normal">
-                <span className="block font-medium tabular-nums">
+                <span
+                  className={cn(
+                    'block font-medium tabular-nums',
+                    row.voided && 'text-muted-foreground line-through',
+                  )}
+                >
                   {formatTime(row.occurredAt, language, row.timezone)}
                 </span>
                 <span className="block text-xs text-muted-foreground tabular-nums">

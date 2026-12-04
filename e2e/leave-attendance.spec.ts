@@ -29,7 +29,7 @@ async function expectAccessible(page: Page, ready: Locator) {
   for (const colorScheme of ['light', 'dark'] as const) {
     if (colorScheme === 'dark') {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
-      await page.reload()
+      await page.goto(page.url())
       await expect(ready).toBeVisible()
     }
     const results = await new AxeBuilder({ page })

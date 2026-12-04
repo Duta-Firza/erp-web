@@ -107,8 +107,8 @@ export const hrAdminPermissions: PermissionCode[] = [
 
 /**
  * Permissions of the implicit employee role (an active employment): the company settings and work
- * locations (ORG-04, ORG-07), the department tree and the directory (PPL-03), and the holiday
- * calendar (ATT-01).
+ * locations (ORG-04, ORG-07), the department tree and the directory (PPL-03), the holiday
+ * calendar (ATT-01), clocking in (ATT-04) and asking for corrections (ATT-12).
  */
 export const employeePermissions: PermissionCode[] = [
   'org.company_settings.read',
@@ -117,6 +117,7 @@ export const employeePermissions: PermissionCode[] = [
   'people.directory.read',
   'attendance.holiday.read',
   'attendance.event.create',
+  'attendance.correction.create',
 ]
 
 /** Every permission in the catalog (IAM-05), as the API lists it for a Group Super Admin. */

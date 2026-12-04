@@ -18,7 +18,7 @@ import type { Timezone } from './timezone';
  */
 export interface AttendanceToday {
   consent: AttendanceConsentState;
-  /** The day's events, oldest first. */
+  /** The day's events, oldest first; voided ones are marked (ATT-12). */
   events: AttendanceEvent[];
   /** False on days off, holidays and full days of leave. */
   expectedToWork: boolean;

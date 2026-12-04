@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { useActiveCompany } from '@/app/navigation'
 import { List, ListItem } from '@/components/list'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
-import { StatusBadge } from '@/components/status-badge'
 
 interface NewRequestSheetProps {
   open: boolean
@@ -11,14 +10,14 @@ interface NewRequestSheetProps {
 }
 
 /**
- * "Ajukan" (APR-02): the request types with a create form. "Cuti" opens the leave form (LEV-04);
- * "Koreksi absensi" (ATT-12) follows. A leave cancellation starts from the approved leave.
+ * "Ajukan" (APR-02): the request types with a create form. "Cuti" opens the leave form (LEV-04),
+ * "Koreksi absensi" the correction form (ATT-12), which asks for the date first. A leave
+ * cancellation starts from the approved leave.
  */
 export function NewRequestSheet({ open, onOpenChange }: NewRequestSheetProps) {
   const { t } = useTranslation('approvals')
   const company = useActiveCompany()
   const code = company?.code.toLowerCase() ?? ''
-  const soon = <StatusBadge status="neutral">{t('requests.comingSoon')}</StatusBadge>
   return (
     <ResponsiveDialog
       open={open}
@@ -40,7 +39,8 @@ export function NewRequestSheet({ open, onOpenChange }: NewRequestSheetProps) {
           title={t('requests.kinds.attendance_correction.label')}
           description={t('requests.kinds.attendance_correction.description')}
           wrapDescription
-          meta={soon}
+          to="/$company/attendance/corrections/new"
+          params={{ company: code }}
         />
       </List>
     </ResponsiveDialog>

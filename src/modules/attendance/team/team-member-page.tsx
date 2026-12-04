@@ -1,6 +1,12 @@
 import { keepPreviousData } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { ArrowLeftIcon, CalendarXIcon, ClipboardPenIcon, UserXIcon } from 'lucide-react'
+import {
+  ArrowLeftIcon,
+  CalendarXIcon,
+  ClipboardPenIcon,
+  FilePenLineIcon,
+  UserXIcon,
+} from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -131,26 +137,41 @@ export function TeamMemberPage({ employeeId, search, onSearchChange }: TeamMembe
                       perspective="other"
                       actions={
                         canRecordOut &&
-                        day.data?.day.status === 'incomplete' && (
-                          <Button
-                            type="button"
-                            variant="outline"
-                            className="sm:justify-self-start"
-                            onClick={() => {
-                              const detail = day.data
-                              if (!detail) return
-                              setHrDay({
-                                employeeId,
-                                employeeName: profile.data?.fullName ?? '',
-                                date: detail.day.date,
-                                firstInAt: detail.day.firstInAt,
-                                timezone: detail.day.timezone,
-                              })
-                            }}
-                          >
-                            <ClipboardPenIcon aria-hidden="true" />
-                            {t('hrClockOut.open')}
-                          </Button>
+                        day.data &&
+                        day.data.day.date <= todayIn(day.data.day.timezone) && (
+                          <div className="grid gap-2 sm:flex sm:flex-wrap">
+                            {day.data.day.status === 'incomplete' && (
+                              <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => {
+                                  const detail = day.data
+                                  if (!detail) return
+                                  setHrDay({
+                                    employeeId,
+                                    employeeName: profile.data?.fullName ?? '',
+                                    date: detail.day.date,
+                                    firstInAt: detail.day.firstInAt,
+                                    timezone: detail.day.timezone,
+                                    pendingCorrection: detail.correction?.status === 'pending',
+                                  })
+                                }}
+                              >
+                                <ClipboardPenIcon aria-hidden="true" />
+                                {t('hrClockOut.open')}
+                              </Button>
+                            )}
+                            <Button variant="outline" asChild>
+                              <Link
+                                to="/$company/attendance/corrections/new"
+                                params={{ company: code }}
+                                search={{ employeeId, date: day.data.day.date }}
+                              >
+                                <FilePenLineIcon aria-hidden="true" />
+                                {t('days.correction.hrOpen')}
+                              </Link>
+                            </Button>
+                          </div>
                         )
                       }
                     />

@@ -6,6 +6,7 @@
 import type { AttendanceDayStatus } from './attendanceDayStatus';
 import type { AttendanceExportFormat } from './attendanceExportFormat';
 import type { EmploymentType } from './employmentType';
+import type { ExportAttendanceReportIncludeVoided } from './exportAttendanceReportIncludeVoided';
 import type { WorkArrangement } from './workArrangement';
 
 export type ExportAttendanceReportParams = {
@@ -37,5 +38,7 @@ export type ExportAttendanceReportParams = {
    * @maxLength 200
    */
   flags?: string;
+  /** Events view only (ATT-12, "Termasuk yang dibatalkan"): `true` also lists the events voided by corrections, marked `voided`. Default `false`. */
+  includeVoided?: ExportAttendanceReportIncludeVoided;
   format: AttendanceExportFormat;
 };

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { PlaneLandingIcon, XIcon } from 'lucide-react'
+import { ClipboardPenIcon, ClockAlertIcon, PlaneLandingIcon, XIcon } from 'lucide-react'
 import { type ReactNode, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useListWorkLocations } from '@/api/generated/endpoints/work-locations/work-locations'
@@ -60,6 +60,58 @@ function DayLeaveBlock({ day, perspective }: { day: AttendanceDay; perspective: 
         </Link>
       )}
     </section>
+  )
+}
+
+/**
+ * ATT-12: the day's correction ("Koreksi menunggu persetujuan", or that the day was corrected)
+ * with a link to it, and on one's own day inside the window "Ajukan koreksi" (the API decides).
+ */
+function DayCorrectionBlock({ detail }: { detail: AttendanceDayDetail }) {
+  const { t } = useTranslation('attendance')
+  const company = useActiveCompany()
+  if (!company) return null
+  const code = company.code.toLowerCase()
+  const { correction } = detail
+  const link = correction && (
+    <Link
+      to="/$company/attendance/corrections/$correctionId"
+      params={{ company: code, correctionId: correction.id }}
+      className="flex min-h-11 items-center font-medium underline underline-offset-4 md:min-h-0"
+    >
+      {t('days.correction.view')}
+    </Link>
+  )
+  return (
+    <div className="grid gap-3">
+      {correction?.status === 'pending' && (
+        <div className="grid gap-1 rounded-lg bg-warning/12 px-3 py-2.5 text-sm text-warning">
+          <p className="flex items-start gap-2 font-medium">
+            <ClockAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            {t('days.correction.pending')}
+          </p>
+          {link}
+        </div>
+      )}
+      {correction?.status === 'approved' && (
+        <div className="grid gap-1 rounded-lg bg-muted px-3 py-2.5 text-sm">
+          <p className="font-medium">{t('days.correction.approved')}</p>
+          {link}
+        </div>
+      )}
+      {detail.canRequestCorrection && (
+        <Button variant="outline" className="sm:justify-self-start" asChild>
+          <Link
+            to="/$company/attendance/corrections/new"
+            params={{ company: code }}
+            search={{ date: detail.day.date }}
+          >
+            <ClipboardPenIcon aria-hidden="true" />
+            {t('days.correction.request')}
+          </Link>
+        </Button>
+      )}
+    </div>
   )
 }
 
@@ -160,6 +212,7 @@ export function DayDetailView({ detail, actions, perspective = 'self' }: DayDeta
           className="h-48 md:h-56"
         />
       )}
+      <DayCorrectionBlock detail={detail} />
       {actions}
     </div>
   )

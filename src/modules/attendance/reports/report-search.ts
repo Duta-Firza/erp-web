@@ -22,6 +22,8 @@ export interface ReportsSearch {
   status?: AttendanceDayStatus
   /** The events view's flags, comma-separated: events with any of them. */
   flags?: string
+  /** The events view also lists events voided by a correction (ATT-12). */
+  voided?: true
   q?: string
 }
 
@@ -54,6 +56,7 @@ export function parseReportsSearch(search: Record<string, unknown>): ReportsSear
     ...(oneOf(WorkArrangement, search.arrangement) && { arrangement: search.arrangement }),
     ...(oneOf(AttendanceDayStatus, search.status) && { status: search.status }),
     ...(flags.length > 0 && { flags: flags.join(',') }),
+    ...((search.voided === true || search.voided === 'true') && { voided: true as const }),
     ...(text(search.q) && { q: search.q }),
   }
 }

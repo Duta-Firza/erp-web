@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AttendanceDayFlag, AttendanceEvent } from '@/api/generated/model'
 import { type Status, StatusBadge } from '@/components/status-badge'
+import { cn } from '@/lib/utils'
 import { formatTime } from '../dates'
 import { eventAddress, eventPlace } from './place'
 
@@ -13,6 +14,7 @@ export const flagStatus: Record<AttendanceDayFlag, Status> = {
   no_location: 'neutral',
   offline: 'info',
   manual: 'info',
+  correction: 'info',
   clocked_on_leave: 'info',
 }
 
@@ -41,24 +43,40 @@ interface ClockEventRowProps {
 
 /**
  * One clock event (Today card, day details): the time and kind, the place in words, the
- * accuracy, flag badges and the note.
+ * accuracy, flag badges and the note. ATT-12: an event voided by a correction is struck through
+ * with "Dibatalkan lewat koreksi"; an event a correction added has no place and names who approved
+ * it.
  */
 export function ClockEventRow({ event, timeZone, badges }: ClockEventRowProps) {
   const { t, i18n } = useTranslation('attendance')
   const language = i18n.resolvedLanguage ?? 'id'
   const Icon = event.kind === 'in' ? LogInIcon : LogOutIcon
-  // A clock-out HR recorded (ATT-11) has no location: the badge and the reason say it all.
+  // A clock-out HR recorded (ATT-11) and a corrected event (ATT-12) have no location.
   const byHr = event.source === 'hr'
-  const place = byHr ? undefined : eventPlace(t, event, language)
-  const address = byHr ? undefined : eventAddress(event, language)
+  const byCorrection = event.source === 'correction'
+  const place = byHr ? undefined : byCorrection ? t('event.place') : eventPlace(t, event, language)
+  const address = byHr || byCorrection ? undefined : eventAddress(event, language)
   return (
-    <li className="flex items-start gap-3 px-3 py-2.5">
+    <li className={cn('flex items-start gap-3 px-3 py-2.5', event.voided && 'bg-muted/50')}>
       <Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium">
+        <p
+          className={cn(
+            'text-sm font-medium',
+            event.voided && 'text-muted-foreground line-through',
+          )}
+        >
           <span className="tabular-nums">{formatTime(event.occurredAt, language, timeZone)}</span> ·{' '}
           {t(`kinds.${event.kind}`)}
         </p>
+        {event.voided && (
+          <p className="text-sm font-medium text-muted-foreground">{t('event.voided')}</p>
+        )}
+        {byCorrection && event.correctionApprovedBy && (
+          <p className="text-sm text-muted-foreground">
+            {t('event.approvedBy', { name: event.correctionApprovedBy.fullName })}
+          </p>
+        )}
         {place && <p className="text-sm text-pretty text-muted-foreground">{place}</p>}
         {address && (
           <p className="text-sm text-pretty break-words text-muted-foreground">{address}</p>

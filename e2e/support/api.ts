@@ -36,6 +36,7 @@ import type {
   PermissionCode,
   Position,
   RecomputeAttendanceDaysRequest,
+  SubmitAttendanceCorrection,
   SubmitLeaveRequest,
   UpdateCompanyRequest,
   UpdateCompanySettingsRequest,
@@ -60,6 +61,7 @@ import {
   userFixtures,
 } from '../../src/test/fixtures'
 import { dewiLeaveApproval } from '../../src/test/fixtures/approvals'
+import type { DayCorrections } from '../../src/test/fixtures/attendance-days'
 import { departmentFixtures } from '../../src/test/fixtures/departments'
 import { andiAccount, dewiAccount, employeeFixtures } from '../../src/test/fixtures/employees'
 import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/positions'
@@ -69,6 +71,7 @@ import { type MockEmail, registerAccount } from './mock-account'
 import { type MockApproval, registerApprovals } from './mock-approvals'
 import { registerAttendancePolicy } from './mock-attendance'
 import { type ClockRequest, registerClock } from './mock-clock'
+import { type MockCorrection, registerCorrections } from './mock-corrections'
 import { registerDays } from './mock-days'
 import { registerDepartments } from './mock-departments'
 import { registerDirectory } from './mock-directory'
@@ -265,6 +268,20 @@ export class MockApi {
   hrClockOuts = new Map<string, AttendanceEvent>()
   /** Approved leave days (ATT-13) attendance shows, by `<employeeId>:<date>`. */
   attendanceLeave = new Map<string, AttendanceDayLeave>()
+  /** Attendance corrections (ATT-12) of every company, oldest first. */
+  corrections: MockCorrection[] = []
+  /** The latest correction of each day, as the day mocks apply it (set by the corrections mock). */
+  correctionDays: () => DayCorrections = () => new Map()
+  /** Seeds a correction as if the employee sent it (set by the corrections mock). */
+  seedCorrection: (
+    companyId: string,
+    employee: Employee,
+    userId: string,
+    body: SubmitAttendanceCorrection,
+    id?: string,
+  ) => MockCorrection = () => {
+    throw new Error('The corrections mock is not registered')
+  }
   /** Whether report exports (ATT-10) answer 422 EXPORT_TOO_LARGE. */
   exportTooLarge = false
   /** Every clock event request the page sent, with its Idempotency-Key. */
@@ -390,6 +407,7 @@ export class MockApi {
     registerApprovals(this)
     registerLeave(this)
     registerLeaveRequests(this)
+    registerCorrections(this)
   }
 
   /**

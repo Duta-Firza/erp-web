@@ -5,7 +5,7 @@
  */
 
 /**
- * `online`, `offline` (ATT-06), `hr` (a missing clock-out recorded by HR, with the reason as its note: "Dicatat oleh HR", ATT-11); `native` later.
+ * `online`, `offline` (ATT-06), `hr` (a missing clock-out recorded by HR, with the reason as its note: "Dicatat oleh HR", ATT-11), `correction` (added by an approved or HR-applied correction, without a location: place "Koreksi", ATT-12); `native` later.
  */
 export type AttendanceEventSource = typeof AttendanceEventSource[keyof typeof AttendanceEventSource];
 
@@ -15,4 +15,5 @@ export const AttendanceEventSource = {
   offline: 'offline',
   native: 'native',
   hr: 'hr',
+  correction: 'correction',
 } as const;

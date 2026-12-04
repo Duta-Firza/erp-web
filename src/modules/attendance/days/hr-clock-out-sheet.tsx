@@ -1,4 +1,5 @@
 import { type QueryClient, useQueryClient } from '@tanstack/react-query'
+import { ClockAlertIcon } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -26,6 +27,8 @@ export interface IncompleteDay {
   firstInAt: string | null
   /** The day's attendance timezone. */
   timezone: string
+  /** ATT-12: a correction of the day waits for approval (it may conflict when approved). */
+  pendingCorrection?: boolean
 }
 
 interface HrClockOutSheetProps {
@@ -150,6 +153,12 @@ export function HrClockOutSheet({ day, onClose }: HrClockOutSheetProps) {
           void submit()
         }}
       >
+        {day?.pendingCorrection && (
+          <p className="flex items-start gap-2 rounded-lg bg-warning/12 px-3 py-2.5 text-sm font-medium text-warning">
+            <ClockAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            {t('hrClockOut.pendingCorrection')}
+          </p>
+        )}
         <FormField
           label={t('hrClockOut.time')}
           description={t('hrClockOut.timeHint')}

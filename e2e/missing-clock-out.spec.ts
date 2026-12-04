@@ -11,14 +11,34 @@ function wide(page: Page, from: number): boolean {
   return (page.viewportSize()?.width ?? 0) >= from
 }
 
-test('the Today card lists an incomplete day and links to it', async ({ page, api }) => {
+test('the Today card lists an incomplete day and links to its correction', async ({
+  page,
+  api,
+}) => {
   const { date, month } = latestIncompleteDay()
-  api.me = api.accounts['dewi@example.test'] ?? null
+  const dewi = api.accounts['dewi@example.test'] ?? null
+  api.me = dewi
   api.incompleteDays = [date]
   await page.goto('/df')
   const notice = page.getByRole('list', { name: 'Hari yang tidak lengkap' }).getByRole('link')
-  await expect(notice).toContainText('tidak lengkap: tidak ada absen pulang. Hubungi HR.')
+  // ATT-12: an employee who may ask for corrections goes to the form.
+  await expect(notice).toContainText('tidak lengkap: tidak ada absen pulang. Ajukan koreksi.')
   await expectNoHorizontalOverflow(page)
+  await notice.click()
+  await expect(page).toHaveURL(new RegExp(`/df/attendance/corrections/new\\?date=${date}$`))
+
+  // Without that permission the notice opens the day and says to contact HR.
+  api.me = dewi && {
+    ...dewi,
+    companies: dewi.companies.map((company) => ({
+      ...company,
+      permissions: company.permissions.filter(
+        (permission) => permission !== 'attendance.correction.create',
+      ),
+    })),
+  }
+  await page.goto('/df')
+  await expect(notice).toContainText('tidak lengkap: tidak ada absen pulang. Hubungi HR.')
   await notice.click()
   await expect(page).toHaveURL(new RegExp(`/df/attendance\\?month=${month}&day=${date}`))
 })

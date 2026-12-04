@@ -103,8 +103,14 @@ function valuesOf(policy: AttendancePolicy) {
     attendanceStartDate: policy.attendanceStartDate,
     clockOutReminder: policy.clockOutReminderMinutes !== null,
     clockOutReminderMinutes: String(policy.clockOutReminderMinutes ?? DEFAULT_REMINDER_MINUTES),
+    correctionWindowDays: String(policy.correctionWindowDays),
+    noCorrectionLimit: policy.correctionMonthlyLimit === null,
+    correctionMonthlyLimit: String(policy.correctionMonthlyLimit ?? DEFAULT_CORRECTION_LIMIT),
   }
 }
+
+/** The monthly limit offered when "Tanpa batas" is switched off (ATT-12). */
+const DEFAULT_CORRECTION_LIMIT = 3
 
 function sameSet(a: readonly string[], b: readonly string[]): boolean {
   return a.length === b.length && a.every((item) => b.includes(item))
@@ -125,6 +131,7 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
     location: useId(),
     time: useId(),
     offline: useId(),
+    corrections: useId(),
     privacy: useId(),
     calculation: useId(),
   }
@@ -153,6 +160,9 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
         attendanceStartDate: z.string().refine(isDay, { error: t('policy.startDateRequired') }),
         clockOutReminder: z.boolean(),
         clockOutReminderMinutes: z.string(),
+        correctionWindowDays: whole(1, 60, t('policy.correctionWindowRange')),
+        noCorrectionLimit: z.boolean(),
+        correctionMonthlyLimit: z.string(),
       })
       .superRefine((values, context) => {
         if (isDay(values.attendanceStartDate) && values.attendanceStartDate > today) {
@@ -174,6 +184,21 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
               code: 'custom',
               path: ['clockOutReminderMinutes'],
               message: t('policy.clockOutReminderRange'),
+            })
+          }
+        }
+        if (!values.noCorrectionLimit) {
+          const limit = Number(values.correctionMonthlyLimit)
+          if (
+            values.correctionMonthlyLimit.trim() === '' ||
+            !Number.isInteger(limit) ||
+            limit < 1 ||
+            limit > 31
+          ) {
+            context.addIssue({
+              code: 'custom',
+              path: ['correctionMonthlyLimit'],
+              message: t('policy.correctionLimitRange'),
             })
           }
         }
@@ -211,16 +236,18 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
     if (!isDirty) reset(valuesOf(policy))
   }, [policy, isDirty, reset])
 
-  const [locationMode, noEarlyLimit, allowOffline, retention, clockOutReminder] = useWatch({
-    control,
-    name: [
-      'locationMode',
-      'noEarlyLimit',
-      'allowOffline',
-      'locationRetentionDays',
-      'clockOutReminder',
-    ],
-  })
+  const [locationMode, noEarlyLimit, allowOffline, retention, clockOutReminder, noCorrectionLimit] =
+    useWatch({
+      control,
+      name: [
+        'locationMode',
+        'noEarlyLimit',
+        'allowOffline',
+        'locationRetentionDays',
+        'clockOutReminder',
+        'noCorrectionLimit',
+      ],
+    })
   const shortensRetention = Number(retention) < policy.locationRetentionDays
 
   const onSubmit = handleSubmit(async (values) => {
@@ -242,6 +269,11 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
     if (dirtyFields.maxShiftHours) changes.maxShiftHours = values.maxShiftHours
     const reminder = values.clockOutReminder ? Number(values.clockOutReminderMinutes) : null
     if (reminder !== policy.clockOutReminderMinutes) changes.clockOutReminderMinutes = reminder
+    if (dirtyFields.correctionWindowDays) {
+      changes.correctionWindowDays = values.correctionWindowDays
+    }
+    const limit = values.noCorrectionLimit ? null : Number(values.correctionMonthlyLimit)
+    if (limit !== policy.correctionMonthlyLimit) changes.correctionMonthlyLimit = limit
     if (dirtyFields.allowOffline) changes.allowOffline = values.allowOffline
     if (dirtyFields.offlineMaxAgeHours) changes.offlineMaxAgeHours = values.offlineMaxAgeHours
     if (dirtyFields.locationRetentionDays) {
@@ -269,6 +301,8 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
         'locationRetentionDays',
         'attendanceStartDate',
         'clockOutReminderMinutes',
+        'correctionWindowDays',
+        'correctionMonthlyLimit',
       ] as const
       if (!applyFieldErrors(tc, error, fields, setError)) toast.error(problemMessage(tc, error))
     }
@@ -283,6 +317,7 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
     { id: ids.location, label: t('policy.sections.location') },
     { id: ids.time, label: t('policy.sections.time') },
     { id: ids.offline, label: t('policy.sections.offline') },
+    { id: ids.corrections, label: t('policy.sections.corrections') },
     { id: ids.privacy, label: t('policy.sections.privacy') },
     { id: ids.calculation, label: t('policy.sections.calculation') },
   ]
@@ -292,7 +327,8 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
       | 'noteRequiredWhenFlagged'
       | 'noEarlyLimit'
       | 'allowOffline'
-      | 'clockOutReminder',
+      | 'clockOutReminder'
+      | 'noCorrectionLimit',
     label: string,
     hint: string,
     disabled = false,
@@ -318,7 +354,9 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
       | 'maxShiftHours'
       | 'offlineMaxAgeHours'
       | 'clockOutReminderMinutes'
-      | 'locationRetentionDays',
+      | 'locationRetentionDays'
+      | 'correctionWindowDays'
+      | 'correctionMonthlyLimit',
     label: string,
     hint: string,
     range: { min: number; max: number; step?: number },
@@ -453,6 +491,27 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
                   t('policy.offlineMaxAge'),
                   t('policy.offlineMaxAgeHint'),
                   { min: 1, max: 168 },
+                )}
+            </PolicySection>
+
+            <PolicySection id={ids.corrections} title={t('policy.sections.corrections')}>
+              {numberField(
+                'correctionWindowDays',
+                t('policy.correctionWindow'),
+                t('policy.correctionWindowHint'),
+                { min: 1, max: 60 },
+              )}
+              {switchField(
+                'noCorrectionLimit',
+                t('policy.noCorrectionLimit'),
+                t('policy.noCorrectionLimitHint'),
+              )}
+              {!noCorrectionLimit &&
+                numberField(
+                  'correctionMonthlyLimit',
+                  t('policy.correctionLimit'),
+                  t('policy.correctionLimitHint'),
+                  { min: 1, max: 31 },
                 )}
             </PolicySection>
 

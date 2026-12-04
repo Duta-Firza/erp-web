@@ -6,6 +6,7 @@ import {
   CircleXIcon,
   ClockIcon,
   CrosshairIcon,
+  FilePenLineIcon,
   LocateOffIcon,
   type LucideIcon,
   MapPinOffIcon,
@@ -227,6 +228,7 @@ const flagIcons: Record<AttendanceDayFlag, LucideIcon> = {
   no_location: LocateOffIcon,
   offline: WifiOffIcon,
   manual: UserPenIcon,
+  correction: FilePenLineIcon,
   clocked_on_leave: PlaneLandingIcon,
 }
 

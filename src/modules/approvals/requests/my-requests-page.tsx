@@ -62,7 +62,11 @@ const TYPES: readonly ApprovalRequestType[] = [
 const STATUSES: readonly ApprovalStatus[] = ['pending', 'approved', 'rejected', 'cancelled']
 
 /** Request types whose module has its own detail page in the web app: the rows open it. */
-const MODULE_PAGES: readonly ApprovalRequestType[] = ['leave_request', 'leave_cancellation']
+const MODULE_PAGES: readonly ApprovalRequestType[] = [
+  'leave_request',
+  'leave_cancellation',
+  'attendance_correction',
+]
 
 /** Where a row opens: the module's page (`card.link`), else the approval detail. */
 function requestHref(code: string, item: ApprovalListItem): string {

@@ -114,6 +114,8 @@ export function teamPlace(
   flags: readonly AttendanceDayFlag[],
   language: string,
 ): string {
+  // ATT-12: a corrected event has no place.
+  if (place.source === 'correction') return t('event.place')
   if (flags.includes('no_location') && !place.nearestLocation) return t('clock.place.none')
   return placeWords(t, place, language)
 }

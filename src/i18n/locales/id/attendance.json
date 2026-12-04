@@ -224,6 +224,7 @@
       "location": "Lokasi",
       "time": "Waktu",
       "offline": "Offline",
+      "corrections": "Koreksi",
       "privacy": "Privasi",
       "calculation": "Perhitungan"
     },
@@ -273,7 +274,15 @@
     "clockOutReminderHint": "Kirim email kepada pegawai yang belum absen pulang setelah jam pulang yang diharapkan.",
     "clockOutReminderMinutes": "Kirim setelah (menit)",
     "clockOutReminderMinutesHint": "Menit setelah jam pulang yang diharapkan, 15–480.",
-    "clockOutReminderRange": "Isi 15 sampai 480 menit."
+    "clockOutReminderRange": "Isi 15 sampai 480 menit.",
+    "correctionWindow": "Batas hari koreksi",
+    "correctionWindowHint": "Pegawai bisa mengajukan koreksi untuk hari ini sampai sekian hari ke belakang (1–60).",
+    "correctionWindowRange": "Isi 1 sampai 60 hari.",
+    "noCorrectionLimit": "Tanpa batas koreksi per bulan",
+    "noCorrectionLimitHint": "Matikan untuk membatasi jumlah koreksi tiap pegawai per bulan.",
+    "correctionLimit": "Batas koreksi per bulan",
+    "correctionLimitHint": "Koreksi yang menunggu dan disetujui per pegawai per bulan (1–31). Koreksi oleh HR tidak dihitung.",
+    "correctionLimitRange": "Isi 1 sampai 31 koreksi."
   },
   "lowAccuracy": {
     "title": "Akurasi lokasi ±{{meters}} m",
@@ -352,6 +361,7 @@
     "no_location": "Tanpa lokasi",
     "offline": "Offline",
     "manual": "Dicatat oleh HR",
+    "correction": "Koreksi",
     "clocked_on_leave": "Absen saat cuti"
   },
   "today": {
@@ -398,6 +408,7 @@
     "offlineQueue": "Anda sedang offline. Absen akan dikirim saat online.",
     "hrReason": "Alasan: {{reason}}",
     "incomplete": "Absensi {{date}} tidak lengkap: tidak ada absen pulang. Hubungi HR.",
+    "incompleteCorrect": "Absensi {{date}} tidak lengkap: tidak ada absen pulang. Ajukan koreksi.",
     "incompleteLabel": "Hari yang tidak lengkap"
   },
   "clock": {
@@ -516,6 +527,13 @@
       "viewRequest": "Lihat pengajuan cuti",
       "clockedOnLeave": "Anda absen pada hari cuti. Ajukan pembatalan cuti jika Anda bekerja.",
       "clockedOnLeaveOther": "Ada absen pada hari cuti ini."
+    },
+    "correction": {
+      "request": "Ajukan koreksi",
+      "pending": "Koreksi menunggu persetujuan",
+      "approved": "Hari ini sudah dikoreksi.",
+      "view": "Lihat koreksi",
+      "hrOpen": "Koreksi absensi"
     }
   },
   "offline": {
@@ -528,13 +546,15 @@
     "sent_other": "{{count}} absen offline terkirim.",
     "rejectedTitle_one": "{{count}} absen tidak terkirim",
     "rejectedTitle_other": "{{count}} absen tidak terkirim",
-    "dismiss": "Tutup"
+    "dismiss": "Tutup",
+    "correct": "Ajukan koreksi"
   },
   "sections": {
     "label": "Bagian absensi",
     "mine": "Saya",
     "team": "Tim",
-    "reports": "Laporan"
+    "reports": "Laporan",
+    "corrections": "Koreksi"
   },
   "team": {
     "noTeam": "Anda tidak memiliki bawahan dan tidak dapat melihat absensi perusahaan.",
@@ -591,7 +611,8 @@
     "reason": "Alasan",
     "reasonHint": "Paling sedikit {{min}} karakter. Pegawai dapat membaca alasan ini. {{count}}/{{max}}",
     "reasonTooShort": "Alasan paling sedikit {{min}} karakter.",
-    "saved": "Absen pulang {{name}} dicatat."
+    "saved": "Absen pulang {{name}} dicatat.",
+    "pendingCorrection": "Ada koreksi yang menunggu persetujuan untuk hari ini."
   },
   "reports": {
     "views": {
@@ -622,13 +643,16 @@
     "allStatuses": "Semua status",
     "flags": "Penanda",
     "flagsHint": "Kejadian dengan salah satu penanda yang dipilih.",
+    "includeVoided": "Termasuk yang dibatalkan",
+    "includeVoidedHint": "Tampilkan juga absen yang dibatalkan lewat koreksi.",
     "chips": {
       "department": "Departemen: {{value}}",
       "workLocation": "Lokasi: {{value}}",
       "employmentType": "Status kepegawaian: {{value}}",
       "workArrangement": "Pola kerja: {{value}}",
       "status": "Status: {{value}}",
-      "flag": "Penanda: {{value}}"
+      "flag": "Penanda: {{value}}",
+      "voided": "Termasuk yang dibatalkan"
     },
     "empty": "Tidak ada data untuk periode dan filter ini.",
     "lists": {
@@ -647,6 +671,7 @@
       "incomplete": "Tidak lengkap",
       "holiday": "Libur",
       "onLeave": "Cuti",
+      "corrected": "Dikoreksi",
       "worked": "Jam kerja",
       "flagged": "Ditandai",
       "days": "{{count, number}} hari",
@@ -679,13 +704,15 @@
       "accuracy": "Akurasi ±{{meters}} m",
       "anonymized": "Lokasi sudah dianonimkan",
       "device": "Perangkat: {{label}}",
-      "note": "Catatan: {{note}}"
+      "note": "Catatan: {{note}}",
+      "voided": "Dibatalkan"
     },
     "sources": {
       "online": "Online",
       "offline": "Dikirim offline",
       "native": "Aplikasi",
-      "hr": "Dicatat oleh HR"
+      "hr": "Dicatat oleh HR",
+      "correction": "Koreksi"
     },
     "export": {
       "button": "Ekspor",
@@ -696,6 +723,152 @@
       "preparing": "Menyiapkan file…",
       "done": "Laporan diunduh.",
       "tooLarge": "Ekspor ini berisi {{rows}} baris, lebih dari batas {{max}} baris. Pilih periode yang lebih pendek."
+    }
+  },
+  "event": {
+    "voided": "Dibatalkan lewat koreksi",
+    "approvedBy": "Disetujui oleh {{name}}",
+    "place": "Koreksi"
+  },
+  "corrections": {
+    "title": "Koreksi absensi",
+    "newTitle": "Ajukan koreksi",
+    "newDescription": "Perbaiki absen yang terlewat atau salah. Absen asli tetap tersimpan.",
+    "hrDescription": "Koreksi untuk {{name}} langsung diterapkan, tanpa persetujuan.",
+    "back": "Kembali ke absensi",
+    "backToTeam": "Kembali ke absensi {{name}}",
+    "backToList": "Kembali ke daftar koreksi",
+    "backToRequests": "Kembali ke pengajuan",
+    "date": "Tanggal",
+    "dateHint": "Hari yang ingin Anda koreksi.",
+    "chooseDate": "Pilih tanggal yang ingin dikoreksi.",
+    "events": "Absen pada hari ini",
+    "noEvents": "Belum ada absen pada hari ini.",
+    "eventLine": "{{time}} · {{kind}}",
+    "changeTime": "Ubah jam",
+    "changeTimeOf": "Ubah jam {{event}}",
+    "remove": "Hapus",
+    "removeOf": "Hapus {{event}}",
+    "undo": "Urungkan",
+    "undoOf": "Urungkan perubahan {{event}}",
+    "changedTo": "Diubah ke {{time}}",
+    "removed": "Dihapus",
+    "additions": "Absen baru",
+    "addition": "{{kind}} {{time}}",
+    "nextDayShort": "hari berikutnya",
+    "removeAddition": "Hapus {{event}}",
+    "addIn": "Tambah absen masuk",
+    "addOut": "Tambah absen pulang",
+    "tooMany": "Satu koreksi paling banyak {{max}} perubahan. Ubah jam dihitung dua.",
+    "sheet": {
+      "changeIn": "Ubah jam masuk",
+      "changeOut": "Ubah jam pulang",
+      "addIn": "Tambah absen masuk",
+      "addOut": "Tambah absen pulang",
+      "time": "Jam",
+      "timeHint": "Jam setempat pada hari yang dikoreksi.",
+      "timeRequired": "Isi jamnya.",
+      "nextDay": "Hari berikutnya",
+      "nextDayHint": "Untuk absen pulang lewat tengah malam.",
+      "save": "Simpan"
+    },
+    "preview": {
+      "title": "Hasil koreksi",
+      "empty": "Pilih perubahan untuk melihat hasilnya.",
+      "before": "Saat ini",
+      "after": "Setelah koreksi",
+      "line": "{{status}} · {{worked}}",
+      "noStatus": "Belum dihitung",
+      "late": "Terlambat {{minutes}} mnt",
+      "computing": "Menghitung hasil…",
+      "hrNoPreview": "Hasil dihitung ulang setelah koreksi diterapkan."
+    },
+    "changes": {
+      "void": "Dibatalkan",
+      "add": "Baru"
+    },
+    "reason": "Alasan",
+    "reasonHint": "{{count}}/{{max}} karakter, minimal {{min}}.",
+    "reasonTooShort": "Alasan minimal {{min}} karakter.",
+    "hrNote": "Catatan HR",
+    "hrNoteTooShort": "Catatan HR minimal {{min}} karakter.",
+    "submit": "Kirim koreksi",
+    "apply": "Terapkan koreksi",
+    "submitted": "Koreksi dikirim. Menunggu persetujuan {{names}}.",
+    "submittedNoApprover": "Koreksi dikirim.",
+    "submittedApproved": "Koreksi disetujui dan sudah diterapkan.",
+    "applied": "Koreksi absensi {{name}} sudah diterapkan.",
+    "offline": "Koreksi absensi memerlukan koneksi internet.",
+    "notAllowed": "Tanggal ini tidak bisa dikoreksi lagi. Hubungi HR bila perlu.",
+    "pendingExists": "Sudah ada koreksi yang menunggu persetujuan untuk hari ini.",
+    "errors": {
+      "CORRECTION_DATE_OUT_OF_WINDOW": "Tanggal ini di luar batas koreksi. Tanggal paling awal: {{date}}.",
+      "CORRECTION_DATE_OUT_OF_WINDOW_plain": "Tanggal ini di luar batas koreksi.",
+      "CORRECTION_PENDING_EXISTS": "Sudah ada koreksi yang menunggu persetujuan untuk hari ini.",
+      "CORRECTION_LIMIT_REACHED": "Batas {{limit}} koreksi per bulan sudah tercapai.",
+      "CORRECTION_NO_CHANGES": "Belum ada perubahan.",
+      "CORRECTION_EVENT_INVALID": "Absen yang dipilih sudah berubah. Muat ulang halaman ini.",
+      "sequence": {
+        "alternation": "Urutan absen harus masuk, pulang, masuk, pulang, dimulai dengan masuk.",
+        "shift_too_long": "Jarak absen masuk dan pulang melebihi batas jam kerja.",
+        "in_future": "Jam absen tidak boleh di masa depan.",
+        "overlaps_adjacent_day": "Jam absen bertabrakan dengan absen hari sebelum atau sesudahnya.",
+        "daily_limit": "Satu hari paling banyak 20 absen.",
+        "other": "Hasil koreksi tidak sesuai aturan absensi."
+      }
+    },
+    "status": {
+      "pending": "Menunggu",
+      "approved": "Disetujui",
+      "rejected": "Ditolak",
+      "cancelled": "Dibatalkan"
+    },
+    "byHr": "Oleh HR",
+    "detail": {
+      "title": "Koreksi absensi",
+      "employeeDate": "{{name}} · {{date}}",
+      "changes": "Perubahan",
+      "days": "Sebelum dan sesudah",
+      "reason": "Alasan",
+      "attachment": "Lampiran",
+      "openAttachment": "Buka lampiran",
+      "rejectionReason": "Alasan penolakan",
+      "hrNote": "Catatan HR",
+      "decidedBy": "Oleh {{name}} · {{date}}",
+      "approvedBy": "Disetujui oleh {{name}} · {{date}}",
+      "appliedBy": "Diterapkan oleh {{name}} · {{date}}",
+      "rejectedBy": "Ditolak oleh {{name}} · {{date}}",
+      "withdraw": "Batalkan pengajuan",
+      "withdrawTitle": "Batalkan pengajuan koreksi?",
+      "withdrawDescription": "Koreksi untuk {{date}} tidak akan diproses. Anda bisa mengajukan yang baru.",
+      "withdrawn": "Pengajuan koreksi dibatalkan.",
+      "approval": "Persetujuan",
+      "notFound": "Koreksi ini tidak ditemukan atau Anda tidak berhak melihatnya."
+    },
+    "list": {
+      "label": "Daftar koreksi",
+      "description": "Semua koreksi absensi di perusahaan ini.",
+      "empty": "Belum ada koreksi pada periode ini.",
+      "search": "Cari",
+      "searchPlaceholder": "Nama atau nomor pegawai",
+      "status": "Status",
+      "allStatuses": "Semua",
+      "period": "Periode hari yang dikoreksi",
+      "from": "Dari",
+      "to": "Sampai",
+      "periodTooLong": "Periode paling lama 3 bulan.",
+      "department": "Departemen",
+      "allDepartments": "Semua departemen",
+      "waitingFor": "Menunggu {{names}}",
+      "submittedAt": "Diajukan {{date}}",
+      "columns": {
+        "person": "Pegawai",
+        "date": "Tanggal",
+        "changes": "Perubahan",
+        "status": "Status",
+        "waitingFor": "Menunggu",
+        "submitted": "Diajukan"
+      }
     }
   }
 }

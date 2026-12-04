@@ -259,15 +259,15 @@ describe('Today card', () => {
     ).toBeVisible()
   })
 
-  it('lists incomplete days of the last week, linking to each day (ATT-11)', async () => {
+  it('lists incomplete days of the last week, linking to the correction form (ATT-11, ATT-12)', async () => {
     fakeClockApi({ today: { incompleteDays: [{ date: '2026-11-27' }, { date: '2026-12-01' }] } })
     renderRoute('/df')
     const card = await todayCard()
     const days = within(card).getByRole('list', { name: 'Hari yang tidak lengkap' })
     const link = within(days).getByRole('link', {
-      name: 'Absensi 1 Des 2026 tidak lengkap: tidak ada absen pulang. Hubungi HR.',
+      name: 'Absensi 1 Des 2026 tidak lengkap: tidak ada absen pulang. Ajukan koreksi.',
     })
-    expect(link).toHaveAttribute('href', '/df/attendance?month=2026-12&day=2026-12-01')
+    expect(link).toHaveAttribute('href', '/df/attendance/corrections/new?date=2026-12-01')
     expect(within(days).getAllByRole('link')).toHaveLength(2)
   })
 

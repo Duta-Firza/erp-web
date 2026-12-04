@@ -24,8 +24,13 @@ import type {
 
 import type {
   AcceptAttendanceConsentRequest,
+  ApplyAttendanceCorrection,
   AssignScheduleRequest,
   AssignScheduleResult,
+  AttendanceCorrectionDetail,
+  AttendanceCorrectionList,
+  AttendanceCorrectionPreview,
+  AttendanceCorrectionPreviewInput,
   AttendanceDailyReport,
   AttendanceDayDetail,
   AttendanceEventList,
@@ -55,19 +60,23 @@ import type {
   HolidayCalendar,
   HrClockOutRequest,
   HrClockOutResult,
+  ListAttendanceCorrectionsParams,
   ListAttendanceDailyReportParams,
   ListAttendanceEventsReportParams,
   ListAttendanceRecapParams,
   ListHolidaysParams,
+  ListMyAttendanceCorrectionsParams,
   ListMyAttendanceEventsParams,
   ListScheduleAssignmentsParams,
   ListWorkSchedulesParams,
   Problem,
   RecomputeAttendanceDaysAccepted,
   RecomputeAttendanceDaysRequest,
+  RequestAttachmentUrl,
   ReverseGeocodeRequest,
   ReverseGeocodeResult,
   SetHolidayObservanceRequest,
+  SubmitAttendanceCorrection,
   TeamAttendance,
   TeamAttendanceMap,
   UpdateAttendancePolicyRequest,
@@ -382,6 +391,577 @@ export const useAcceptAttendanceConsent = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getAcceptAttendanceConsentMutationOptions(options), queryClient);
+    }
+    export const getListAttendanceCorrectionsUrl = (params?: ListAttendanceCorrectionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/attendance/corrections?${stringifiedParams}` : `/api/v1/attendance/corrections`
+}
+
+/**
+ * Absensi · Koreksi (HR): the corrections of the company, newest first, by status, a period of corrected days (at most 3 months; default the 3 months up to today), department and name or employee number.
+ * @summary Every attendance correction
+ */
+export const listAttendanceCorrections = async (params?: ListAttendanceCorrectionsParams, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceCorrectionList> => {
+
+  return apiFetch<AttendanceCorrectionList>(getListAttendanceCorrectionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAttendanceCorrectionsQueryKey = (params?: ListAttendanceCorrectionsParams,) => {
+    return [
+    `/api/v1/attendance/corrections`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAttendanceCorrectionsQueryOptions = <TData = Awaited<ReturnType<typeof listAttendanceCorrections>>, TError = ErrorType<Problem>>(params?: ListAttendanceCorrectionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceCorrections>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAttendanceCorrectionsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAttendanceCorrections>>> = ({ signal }) => listAttendanceCorrections(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAttendanceCorrections>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAttendanceCorrectionsQueryResult = NonNullable<Awaited<ReturnType<typeof listAttendanceCorrections>>>
+export type ListAttendanceCorrectionsQueryError = ErrorType<Problem>
+
+
+/**
+ * Absensi · Koreksi (HR): the corrections of the company, newest first, by status, a period of corrected days (at most 3 months; default the 3 months up to today), department and name or employee number.
+ * @summary Every attendance correction
+ */
+export function useListAttendanceCorrections<TData = Awaited<ReturnType<typeof listAttendanceCorrections>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListAttendanceCorrectionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceCorrections>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAttendanceCorrections>>,
+          TError,
+          Awaited<ReturnType<typeof listAttendanceCorrections>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Absensi · Koreksi (HR): the corrections of the company, newest first, by status, a period of corrected days (at most 3 months; default the 3 months up to today), department and name or employee number.
+ * @summary Every attendance correction
+ */
+export function useListAttendanceCorrections<TData = Awaited<ReturnType<typeof listAttendanceCorrections>>, TError = ErrorType<Problem>>(
+ params?: ListAttendanceCorrectionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceCorrections>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAttendanceCorrections>>,
+          TError,
+          Awaited<ReturnType<typeof listAttendanceCorrections>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Absensi · Koreksi (HR): the corrections of the company, newest first, by status, a period of corrected days (at most 3 months; default the 3 months up to today), department and name or employee number.
+ * @summary Every attendance correction
+ */
+export function useListAttendanceCorrections<TData = Awaited<ReturnType<typeof listAttendanceCorrections>>, TError = ErrorType<Problem>>(
+ params?: ListAttendanceCorrectionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceCorrections>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Absensi · Koreksi (HR): the corrections of the company, newest first, by status, a period of corrected days (at most 3 months; default the 3 months up to today), department and name or employee number.
+ * @summary Every attendance correction
+ */
+export function useListAttendanceCorrections<TData = Awaited<ReturnType<typeof listAttendanceCorrections>>, TError = ErrorType<Problem>>(
+ params?: ListAttendanceCorrectionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttendanceCorrections>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAttendanceCorrectionsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getSubmitAttendanceCorrectionUrl = () => {
+
+
+
+
+  return `/api/v1/attendance/corrections`
+}
+
+/**
+ * "Kirim koreksi". Under the employee lock: every rule, the pending correction, then the approval engine. If every approval step is skipped it comes back approved and applied. The same key and payload again answers 200 with the original.
+ * @summary Ask for a correction of my attendance
+ */
+export const submitAttendanceCorrection = async (submitAttendanceCorrectionBody: SubmitAttendanceCorrection, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceCorrectionDetail> => {
+
+  return apiFetch<AttendanceCorrectionDetail>(getSubmitAttendanceCorrectionUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(submitAttendanceCorrectionBody)
+  }
+);}
+
+
+
+
+
+export const getSubmitAttendanceCorrectionMutationKey = () => ['submitAttendanceCorrection'] as const;
+
+export const getSubmitAttendanceCorrectionMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitAttendanceCorrection>>, TError,SubmitAttendanceCorrectionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitAttendanceCorrection>>, TError,SubmitAttendanceCorrectionMutationVariables, TContext> => {
+
+const mutationKey = getSubmitAttendanceCorrectionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitAttendanceCorrection>>, SubmitAttendanceCorrectionMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  submitAttendanceCorrection(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitAttendanceCorrectionMutationResult = NonNullable<Awaited<ReturnType<typeof submitAttendanceCorrection>>>
+    export type SubmitAttendanceCorrectionMutationBody = SubmitAttendanceCorrection
+    export type SubmitAttendanceCorrectionMutationError = ErrorType<Problem>
+    export type SubmitAttendanceCorrectionMutationVariables = {data: SubmitAttendanceCorrection}
+
+    /**
+ * "Kirim koreksi". Under the employee lock: every rule, the pending correction, then the approval engine. If every approval step is skipped it comes back approved and applied. The same key and payload again answers 200 with the original.
+ * @summary Ask for a correction of my attendance
+ */
+export const useSubmitAttendanceCorrection = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitAttendanceCorrection>>, TError,SubmitAttendanceCorrectionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof submitAttendanceCorrection>>,
+        TError,
+        SubmitAttendanceCorrectionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSubmitAttendanceCorrectionMutationOptions(options), queryClient);
+    }
+    export const getPreviewAttendanceCorrectionUrl = () => {
+
+
+
+
+  return `/api/v1/attendance/corrections/preview`
+}
+
+/**
+ * The day before and after by the ATT-07 rules ("Tidak lengkap → Hadir · 8 j 0 m"), and every rule the correction breaks.
+ * @summary Preview a correction of my attendance
+ */
+export const previewAttendanceCorrection = async (attendanceCorrectionPreviewInput: AttendanceCorrectionPreviewInput, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceCorrectionPreview> => {
+
+  return apiFetch<AttendanceCorrectionPreview>(getPreviewAttendanceCorrectionUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(attendanceCorrectionPreviewInput)
+  }
+);}
+
+
+
+
+
+export const getPreviewAttendanceCorrectionMutationKey = () => ['previewAttendanceCorrection'] as const;
+
+export const getPreviewAttendanceCorrectionMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewAttendanceCorrection>>, TError,PreviewAttendanceCorrectionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof previewAttendanceCorrection>>, TError,PreviewAttendanceCorrectionMutationVariables, TContext> => {
+
+const mutationKey = getPreviewAttendanceCorrectionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof previewAttendanceCorrection>>, PreviewAttendanceCorrectionMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  previewAttendanceCorrection(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PreviewAttendanceCorrectionMutationResult = NonNullable<Awaited<ReturnType<typeof previewAttendanceCorrection>>>
+    export type PreviewAttendanceCorrectionMutationBody = AttendanceCorrectionPreviewInput
+    export type PreviewAttendanceCorrectionMutationError = ErrorType<Problem>
+    export type PreviewAttendanceCorrectionMutationVariables = {data: AttendanceCorrectionPreviewInput}
+
+    /**
+ * The day before and after by the ATT-07 rules ("Tidak lengkap → Hadir · 8 j 0 m"), and every rule the correction breaks.
+ * @summary Preview a correction of my attendance
+ */
+export const usePreviewAttendanceCorrection = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewAttendanceCorrection>>, TError,PreviewAttendanceCorrectionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof previewAttendanceCorrection>>,
+        TError,
+        PreviewAttendanceCorrectionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPreviewAttendanceCorrectionMutationOptions(options), queryClient);
+    }
+    export const getGetAttendanceCorrectionUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/attendance/corrections/${id}`
+}
+
+/**
+ * The employee and date, the changes, the day before and after, the reason, the attachment name, the approval summary and `can`. For the requester, its approvers and attendance.record.read.
+ * @summary An attendance correction
+ */
+export const getAttendanceCorrection = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceCorrectionDetail> => {
+
+  return apiFetch<AttendanceCorrectionDetail>(getGetAttendanceCorrectionUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAttendanceCorrectionQueryKey = (id: string,) => {
+    return [
+    `/api/v1/attendance/corrections/${id}`
+    ] as const;
+    }
+
+
+export const getGetAttendanceCorrectionQueryOptions = <TData = Awaited<ReturnType<typeof getAttendanceCorrection>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrection>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAttendanceCorrectionQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAttendanceCorrection>>> = ({ signal }) => getAttendanceCorrection(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrection>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAttendanceCorrectionQueryResult = NonNullable<Awaited<ReturnType<typeof getAttendanceCorrection>>>
+export type GetAttendanceCorrectionQueryError = ErrorType<Problem>
+
+
+/**
+ * The employee and date, the changes, the day before and after, the reason, the attachment name, the approval summary and `can`. For the requester, its approvers and attendance.record.read.
+ * @summary An attendance correction
+ */
+export function useGetAttendanceCorrection<TData = Awaited<ReturnType<typeof getAttendanceCorrection>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrection>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAttendanceCorrection>>,
+          TError,
+          Awaited<ReturnType<typeof getAttendanceCorrection>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The employee and date, the changes, the day before and after, the reason, the attachment name, the approval summary and `can`. For the requester, its approvers and attendance.record.read.
+ * @summary An attendance correction
+ */
+export function useGetAttendanceCorrection<TData = Awaited<ReturnType<typeof getAttendanceCorrection>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrection>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAttendanceCorrection>>,
+          TError,
+          Awaited<ReturnType<typeof getAttendanceCorrection>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The employee and date, the changes, the day before and after, the reason, the attachment name, the approval summary and `can`. For the requester, its approvers and attendance.record.read.
+ * @summary An attendance correction
+ */
+export function useGetAttendanceCorrection<TData = Awaited<ReturnType<typeof getAttendanceCorrection>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrection>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The employee and date, the changes, the day before and after, the reason, the attachment name, the approval summary and `can`. For the requester, its approvers and attendance.record.read.
+ * @summary An attendance correction
+ */
+export function useGetAttendanceCorrection<TData = Awaited<ReturnType<typeof getAttendanceCorrection>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrection>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAttendanceCorrectionQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetAttendanceCorrectionAttachmentUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/attendance/corrections/${id}/attachment`
+}
+
+/**
+ * A presigned URL valid for 5 minutes, for whoever may read the correction.
+ * @summary Download a correction's attachment
+ */
+export const getAttendanceCorrectionAttachment = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<RequestAttachmentUrl> => {
+
+  return apiFetch<RequestAttachmentUrl>(getGetAttendanceCorrectionAttachmentUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAttendanceCorrectionAttachmentQueryKey = (id: string,) => {
+    return [
+    `/api/v1/attendance/corrections/${id}/attachment`
+    ] as const;
+    }
+
+
+export const getGetAttendanceCorrectionAttachmentQueryOptions = <TData = Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAttendanceCorrectionAttachmentQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>> = ({ signal }) => getAttendanceCorrectionAttachment(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAttendanceCorrectionAttachmentQueryResult = NonNullable<Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>>
+export type GetAttendanceCorrectionAttachmentQueryError = ErrorType<Problem>
+
+
+/**
+ * A presigned URL valid for 5 minutes, for whoever may read the correction.
+ * @summary Download a correction's attachment
+ */
+export function useGetAttendanceCorrectionAttachment<TData = Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>,
+          TError,
+          Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * A presigned URL valid for 5 minutes, for whoever may read the correction.
+ * @summary Download a correction's attachment
+ */
+export function useGetAttendanceCorrectionAttachment<TData = Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>,
+          TError,
+          Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * A presigned URL valid for 5 minutes, for whoever may read the correction.
+ * @summary Download a correction's attachment
+ */
+export function useGetAttendanceCorrectionAttachment<TData = Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * A presigned URL valid for 5 minutes, for whoever may read the correction.
+ * @summary Download a correction's attachment
+ */
+export function useGetAttendanceCorrectionAttachment<TData = Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAttendanceCorrectionAttachment>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAttendanceCorrectionAttachmentQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getWithdrawAttendanceCorrectionUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/attendance/corrections/${id}/withdraw`
+}
+
+/**
+ * "Batalkan pengajuan".
+ * @summary Withdraw my pending correction
+ */
+export const withdrawAttendanceCorrection = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceCorrectionDetail> => {
+
+  return apiFetch<AttendanceCorrectionDetail>(getWithdrawAttendanceCorrectionUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getWithdrawAttendanceCorrectionMutationKey = () => ['withdrawAttendanceCorrection'] as const;
+
+export const getWithdrawAttendanceCorrectionMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof withdrawAttendanceCorrection>>, TError,WithdrawAttendanceCorrectionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof withdrawAttendanceCorrection>>, TError,WithdrawAttendanceCorrectionMutationVariables, TContext> => {
+
+const mutationKey = getWithdrawAttendanceCorrectionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof withdrawAttendanceCorrection>>, WithdrawAttendanceCorrectionMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  withdrawAttendanceCorrection(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type WithdrawAttendanceCorrectionMutationResult = NonNullable<Awaited<ReturnType<typeof withdrawAttendanceCorrection>>>
+
+    export type WithdrawAttendanceCorrectionMutationError = ErrorType<Problem>
+    export type WithdrawAttendanceCorrectionMutationVariables = {id: string}
+
+    /**
+ * "Batalkan pengajuan".
+ * @summary Withdraw my pending correction
+ */
+export const useWithdrawAttendanceCorrection = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof withdrawAttendanceCorrection>>, TError,WithdrawAttendanceCorrectionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof withdrawAttendanceCorrection>>,
+        TError,
+        WithdrawAttendanceCorrectionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getWithdrawAttendanceCorrectionMutationOptions(options), queryClient);
     }
     export const getRecomputeAttendanceDaysUrl = () => {
 
@@ -785,6 +1365,84 @@ export const useRecordHrClockOut = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRecordHrClockOutMutationOptions(options), queryClient);
     }
+    export const getApplyAttendanceCorrectionUrl = (id: string,
+    date: string,) => {
+
+
+
+
+  return `/api/v1/attendance/employees/${id}/days/${date}/corrections`
+}
+
+/**
+ * "Koreksi absensi" with a required "Catatan HR": applied at once (origin `hr`, approved, no approval), the day recomputed, audited, and the employee told (attendance.correction.applied). Any date of the employment up to today; the window and the monthly limit do not apply. The same key and payload again answers 200.
+ * @summary Correct an employee's attendance
+ */
+export const applyAttendanceCorrection = async (id: string,
+    date: string,
+    applyAttendanceCorrectionBody: ApplyAttendanceCorrection, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceCorrectionDetail> => {
+
+  return apiFetch<AttendanceCorrectionDetail>(getApplyAttendanceCorrectionUrl(id,date),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(applyAttendanceCorrectionBody)
+  }
+);}
+
+
+
+
+
+export const getApplyAttendanceCorrectionMutationKey = () => ['applyAttendanceCorrection'] as const;
+
+export const getApplyAttendanceCorrectionMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof applyAttendanceCorrection>>, TError,ApplyAttendanceCorrectionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof applyAttendanceCorrection>>, TError,ApplyAttendanceCorrectionMutationVariables, TContext> => {
+
+const mutationKey = getApplyAttendanceCorrectionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof applyAttendanceCorrection>>, ApplyAttendanceCorrectionMutationVariables> = (props) => {
+          const {id,date,data} = props ?? {};
+
+          return  applyAttendanceCorrection(id,date,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ApplyAttendanceCorrectionMutationResult = NonNullable<Awaited<ReturnType<typeof applyAttendanceCorrection>>>
+    export type ApplyAttendanceCorrectionMutationBody = ApplyAttendanceCorrection
+    export type ApplyAttendanceCorrectionMutationError = ErrorType<Problem>
+    export type ApplyAttendanceCorrectionMutationVariables = {id: string;date: string;data: ApplyAttendanceCorrection}
+
+    /**
+ * "Koreksi absensi" with a required "Catatan HR": applied at once (origin `hr`, approved, no approval), the day recomputed, audited, and the employee told (attendance.correction.applied). Any date of the employment up to today; the window and the monthly limit do not apply. The same key and payload again answers 200.
+ * @summary Correct an employee's attendance
+ */
+export const useApplyAttendanceCorrection = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof applyAttendanceCorrection>>, TError,ApplyAttendanceCorrectionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof applyAttendanceCorrection>>,
+        TError,
+        ApplyAttendanceCorrectionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getApplyAttendanceCorrectionMutationOptions(options), queryClient);
+    }
     export const getCreateAttendanceEventUrl = () => {
 
 
@@ -996,7 +1654,7 @@ export const getListAttendanceEventsReportUrl = (params: ListAttendanceEventsRep
 }
 
 /**
- * One row per clock event, by name and time, with coordinates until anonymized. Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
+ * One row per clock event, by name and time, with coordinates until anonymized. Events voided by corrections only with includeVoided (ATT-12). Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
  * @summary The clock events report
  */
 export const listAttendanceEventsReport = async (params: ListAttendanceEventsReportParams, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceEventsReport> => {
@@ -1044,7 +1702,7 @@ export type ListAttendanceEventsReportQueryError = ErrorType<Problem>
 
 
 /**
- * One row per clock event, by name and time, with coordinates until anonymized. Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
+ * One row per clock event, by name and time, with coordinates until anonymized. Events voided by corrections only with includeVoided (ATT-12). Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
  * @summary The clock events report
  */
 export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError = ErrorType<Problem>>(
@@ -1058,7 +1716,7 @@ export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof 
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * One row per clock event, by name and time, with coordinates until anonymized. Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
+ * One row per clock event, by name and time, with coordinates until anonymized. Events voided by corrections only with includeVoided (ATT-12). Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
  * @summary The clock events report
  */
 export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError = ErrorType<Problem>>(
@@ -1072,7 +1730,7 @@ export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof 
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * One row per clock event, by name and time, with coordinates until anonymized. Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
+ * One row per clock event, by name and time, with coordinates until anonymized. Events voided by corrections only with includeVoided (ATT-12). Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
  * @summary The clock events report
  */
 export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError = ErrorType<Problem>>(
@@ -1080,7 +1738,7 @@ export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof 
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * One row per clock event, by name and time, with coordinates until anonymized. Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
+ * One row per clock event, by name and time, with coordinates until anonymized. Events voided by corrections only with includeVoided (ATT-12). Showing other people's coordinates is audited (attendance_location · view, once per viewer and day).
  * @summary The clock events report
  */
 export function useListAttendanceEventsReport<TData = Awaited<ReturnType<typeof listAttendanceEventsReport>>, TError = ErrorType<Problem>>(
@@ -1116,7 +1774,7 @@ export const getListAttendanceRecapUrl = (params: ListAttendanceRecapParams,) =>
 }
 
 /**
- * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes and flagged events.
+ * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes, flagged events and corrected days.
  * @summary The attendance recap
  */
 export const listAttendanceRecap = async (params: ListAttendanceRecapParams, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceRecapReport> => {
@@ -1164,7 +1822,7 @@ export type ListAttendanceRecapQueryError = ErrorType<Problem>
 
 
 /**
- * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes and flagged events.
+ * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes, flagged events and corrected days.
  * @summary The attendance recap
  */
 export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAttendanceRecap>>, TError = ErrorType<Problem>>(
@@ -1178,7 +1836,7 @@ export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAtt
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes and flagged events.
+ * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes, flagged events and corrected days.
  * @summary The attendance recap
  */
 export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAttendanceRecap>>, TError = ErrorType<Problem>>(
@@ -1192,7 +1850,7 @@ export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAtt
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes and flagged events.
+ * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes, flagged events and corrected days.
  * @summary The attendance recap
  */
 export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAttendanceRecap>>, TError = ErrorType<Problem>>(
@@ -1200,7 +1858,7 @@ export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAtt
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes and flagged events.
+ * One row per employee employed in the period, by name: day counts (expected days up to today), late, early-out and short minutes, worked minutes, flagged events and corrected days.
  * @summary The attendance recap
  */
 export function useListAttendanceRecap<TData = Awaited<ReturnType<typeof listAttendanceRecap>>, TError = ErrorType<Problem>>(
@@ -2452,7 +3110,127 @@ export const useRestoreHoliday = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getRestoreHolidayMutationOptions(options), queryClient);
     }
-    export const getGetMyAttendanceMonthUrl = (params?: GetMyAttendanceMonthParams,) => {
+    export const getListMyAttendanceCorrectionsUrl = (params?: ListMyAttendanceCorrectionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/me/attendance/corrections?${stringifiedParams}` : `/api/v1/me/attendance/corrections`
+}
+
+/**
+ * Newest first, by status and the month of the corrected day.
+ * @summary My attendance corrections
+ */
+export const listMyAttendanceCorrections = async (params?: ListMyAttendanceCorrectionsParams, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceCorrectionList> => {
+
+  return apiFetch<AttendanceCorrectionList>(getListMyAttendanceCorrectionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListMyAttendanceCorrectionsQueryKey = (params?: ListMyAttendanceCorrectionsParams,) => {
+    return [
+    `/api/v1/me/attendance/corrections`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListMyAttendanceCorrectionsQueryOptions = <TData = Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError = ErrorType<Problem>>(params?: ListMyAttendanceCorrectionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMyAttendanceCorrectionsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMyAttendanceCorrections>>> = ({ signal }) => listMyAttendanceCorrections(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMyAttendanceCorrectionsQueryResult = NonNullable<Awaited<ReturnType<typeof listMyAttendanceCorrections>>>
+export type ListMyAttendanceCorrectionsQueryError = ErrorType<Problem>
+
+
+/**
+ * Newest first, by status and the month of the corrected day.
+ * @summary My attendance corrections
+ */
+export function useListMyAttendanceCorrections<TData = Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListMyAttendanceCorrectionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyAttendanceCorrections>>,
+          TError,
+          Awaited<ReturnType<typeof listMyAttendanceCorrections>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first, by status and the month of the corrected day.
+ * @summary My attendance corrections
+ */
+export function useListMyAttendanceCorrections<TData = Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError = ErrorType<Problem>>(
+ params?: ListMyAttendanceCorrectionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyAttendanceCorrections>>,
+          TError,
+          Awaited<ReturnType<typeof listMyAttendanceCorrections>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first, by status and the month of the corrected day.
+ * @summary My attendance corrections
+ */
+export function useListMyAttendanceCorrections<TData = Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError = ErrorType<Problem>>(
+ params?: ListMyAttendanceCorrectionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first, by status and the month of the corrected day.
+ * @summary My attendance corrections
+ */
+export function useListMyAttendanceCorrections<TData = Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError = ErrorType<Problem>>(
+ params?: ListMyAttendanceCorrectionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyAttendanceCorrections>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListMyAttendanceCorrectionsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetMyAttendanceMonthUrl = (params?: GetMyAttendanceMonthParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -2581,7 +3359,7 @@ export const getGetMyAttendanceDayUrl = (date: string,) => {
 }
 
 /**
- * The day and its clock events, with my own coordinates.
+ * The day and its clock events (voided ones marked), with my own coordinates, the day's correction and whether I may ask for one (ATT-12).
  * @summary One day of my attendance
  */
 export const getMyAttendanceDay = async (date: string, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceDayDetail> => {
@@ -2629,7 +3407,7 @@ export type GetMyAttendanceDayQueryError = ErrorType<Problem>
 
 
 /**
- * The day and its clock events, with my own coordinates.
+ * The day and its clock events (voided ones marked), with my own coordinates, the day's correction and whether I may ask for one (ATT-12).
  * @summary One day of my attendance
  */
 export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAttendanceDay>>, TError = ErrorType<Problem>>(
@@ -2643,7 +3421,7 @@ export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAtt
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * The day and its clock events, with my own coordinates.
+ * The day and its clock events (voided ones marked), with my own coordinates, the day's correction and whether I may ask for one (ATT-12).
  * @summary One day of my attendance
  */
 export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAttendanceDay>>, TError = ErrorType<Problem>>(
@@ -2657,7 +3435,7 @@ export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAtt
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * The day and its clock events, with my own coordinates.
+ * The day and its clock events (voided ones marked), with my own coordinates, the day's correction and whether I may ask for one (ATT-12).
  * @summary One day of my attendance
  */
 export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAttendanceDay>>, TError = ErrorType<Problem>>(
@@ -2665,7 +3443,7 @@ export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAtt
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * The day and its clock events, with my own coordinates.
+ * The day and its clock events (voided ones marked), with my own coordinates, the day's correction and whether I may ask for one (ATT-12).
  * @summary One day of my attendance
  */
 export function useGetMyAttendanceDay<TData = Awaited<ReturnType<typeof getMyAttendanceDay>>, TError = ErrorType<Problem>>(

@@ -35,6 +35,19 @@ export interface AttendancePolicy {
      * @nullable
      */
   clockOutReminderMinutes: number | null;
+  /**
+     * ATT-12: pending and approved corrections per employee and month ("Batas koreksi per bulan"). Null: no limit ("Tanpa batas").
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  correctionMonthlyLimit: number | null;
+  /**
+     * ATT-12: how many days back an employee may ask for a correction ("Batas hari koreksi").
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  correctionWindowDays: number;
   flaggedArrangements: WorkArrangement[];
   locationMode: LocationMode;
   /**

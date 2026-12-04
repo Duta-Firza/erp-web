@@ -4,12 +4,21 @@
  * Duta Firza ERP API 1.0.0
  */
 import type { AttendanceDay } from './attendanceDay';
+import type { AttendanceDayDetailCorrection } from './attendanceDayDetailCorrection';
 import type { AttendanceEvent } from './attendanceEvent';
 
 /**
  * A day with its clock events, oldest first.
  */
 export interface AttendanceDayDetail {
+  /** ATT-12: "Ajukan koreksi" shows: my own day, an active employment, inside the correction window, nothing pending, and attendance.correction.create. */
+  canRequestCorrection: boolean;
+  /**
+     * ATT-12: the pending correction of the day ("Koreksi menunggu persetujuan"), else the latest one.
+     * @nullable
+     */
+  correction: AttendanceDayDetailCorrection;
   day: AttendanceDay;
+  /** Oldest first, voided ones included and marked (ATT-12). */
   events: AttendanceEvent[];
 }

@@ -502,5 +502,299 @@
     "openRequest": "Lihat pengajuan",
     "close": "Tutup",
     "noAccess": "Kalender cuti tim hanya untuk atasan dan HR."
+  },
+  "manage": {
+    "description": "Saldo, pengajuan, dan mutasi cuti semua pegawai.",
+    "views": {
+      "label": "Tampilan",
+      "balances": "Saldo",
+      "requests": "Pengajuan",
+      "ledger": "Mutasi"
+    },
+    "actions": {
+      "label": "Tindakan",
+      "more": "Tindakan lain",
+      "bulkGrant": "Beri hak cuti massal",
+      "import": "Impor saldo awal",
+      "record": "Catat cuti pegawai",
+      "reconciliation": "Rekonsiliasi"
+    },
+    "openingMissing": "Saldo awal belum diisi. Impor sisa cuti tiap pegawai per tanggal mulai, atau sesuaikan saldonya satu per satu.",
+    "filters": {
+      "type": "Jenis cuti",
+      "year": "Tahun cuti",
+      "department": "Departemen",
+      "allDepartments": "Semua departemen",
+      "workLocation": "Lokasi kerja",
+      "allWorkLocations": "Semua lokasi",
+      "employmentType": "Jenis kepegawaian",
+      "allEmploymentTypes": "Semua jenis",
+      "employmentStatus": "Status kepegawaian",
+      "search": "Cari",
+      "searchPlaceholder": "Nama atau nomor pegawai",
+      "from": "Dari",
+      "to": "Sampai",
+      "status": "Status",
+      "allStatuses": "Semua status",
+      "origin": "Asal",
+      "allOrigins": "Semua asal",
+      "origins": {
+        "self": "Diajukan pegawai",
+        "hr": "Dicatat oleh HR"
+      },
+      "entryType": "Jenis mutasi",
+      "allEntryTypes": "Semua mutasi",
+      "allTypes": "Semua jenis cuti",
+      "periodTooLong": "Periode paling lama 12 bulan."
+    },
+    "entryTypes": {
+      "grant": "Pemberian",
+      "accrual": "Akrual",
+      "usage": "Pemakaian",
+      "adjustment": "Penyesuaian",
+      "carry_over": "Saldo terbawa",
+      "expiry": "Hangus",
+      "reversal": "Pengembalian"
+    },
+    "balances": {
+      "label": "Saldo cuti pegawai",
+      "empty": "Tidak ada pegawai dengan saldo untuk filter ini.",
+      "final": "Saldo akhir",
+      "available": "{{days}} tersedia",
+      "columns": {
+        "employee": "Pegawai",
+        "entitled": "Hak",
+        "carriedIn": "Terbawa",
+        "used": "Terpakai",
+        "scheduled": "Terjadwal",
+        "pending": "Menunggu",
+        "adjusted": "Penyesuaian",
+        "expired": "Hangus",
+        "balance": "Saldo",
+        "available": "Tersedia"
+      },
+      "line": "Saldo {{balance}} · Menunggu {{pending}} · Terpakai {{used}}"
+    },
+    "requests": {
+      "label": "Pengajuan cuti pegawai",
+      "empty": "Tidak ada pengajuan cuti pada periode ini.",
+      "columns": {
+        "employee": "Pegawai",
+        "type": "Jenis",
+        "dates": "Tanggal",
+        "days": "Hari",
+        "status": "Status",
+        "origin": "Asal"
+      }
+    },
+    "ledger": {
+      "label": "Mutasi saldo pegawai",
+      "empty": "Tidak ada mutasi pada periode ini.",
+      "columns": {
+        "date": "Tanggal",
+        "employee": "Pegawai",
+        "type": "Jenis cuti",
+        "entry": "Keterangan",
+        "days": "Hari"
+      },
+      "by": "Oleh {{name}}"
+    },
+    "export": {
+      "button": "Ekspor",
+      "title": "Ekspor {{view}}",
+      "description": "Tampilan dan filter saat ini, dalam bahasa Anda.",
+      "xlsx": "Excel (XLSX)",
+      "csv": "CSV",
+      "preparing": "Menyiapkan…",
+      "done": "File ekspor diunduh.",
+      "tooLarge": "Terlalu banyak baris ({{rows}}). Paling banyak {{max}} baris: persempit filternya."
+    },
+    "employee": {
+      "back": "Kelola cuti",
+      "description": "{{number}} · {{department}}",
+      "balances": "Saldo",
+      "ledger": "Mutasi {{type}}",
+      "ledgerType": "Jenis cuti untuk mutasi",
+      "requests": "Pengajuan cuti",
+      "noRequests": "Belum ada pengajuan cuti.",
+      "noBalances": "Belum ada saldo cuti.",
+      "adjust": "Sesuaikan saldo",
+      "record": "Catat cuti",
+      "notFound": "Pegawai ini tidak ditemukan."
+    },
+    "adjust": {
+      "title": "Sesuaikan saldo",
+      "description": "Penyesuaian saldo cuti {{name}}. Pegawai diberi tahu.",
+      "type": "Jenis cuti",
+      "year": "Tahun cuti",
+      "years": {
+        "current": "Tahun cuti ini ({{year}})",
+        "next": "Tahun cuti berikutnya ({{year}})"
+      },
+      "direction": "Arah",
+      "add": "Tambah",
+      "subtract": "Kurangi",
+      "days": "Jumlah hari",
+      "daysHint": "Kelipatan 0,5, paling banyak 365.",
+      "daysInvalid": "Isi jumlah hari lebih dari 0, kelipatan 0,5, paling banyak 365.",
+      "reason": "Alasan",
+      "reasons": {
+        "correction": "Koreksi",
+        "extra_grant": "Tambahan hak",
+        "payout": "Penggantian uang (payout)",
+        "other": "Lainnya",
+        "opening_balance": "Saldo awal"
+      },
+      "note": "Catatan",
+      "noteHint": "{{count}}/{{max}} karakter, minimal {{min}}.",
+      "noteTooShort": "Catatan minimal {{min}} karakter.",
+      "after": "Saldo setelahnya: {{days}} hari",
+      "belowLimit": "Saldo akan menjadi {{days}} hari, melewati batas minus. Tetap simpan?",
+      "confirmBelow": "Ya, tetap simpan",
+      "save": "Simpan",
+      "saved": "Saldo cuti {{name}} diperbarui.",
+      "endedOnly": "Masa kerja sudah berakhir: hanya tahun cuti terakhir dengan alasan koreksi atau penggantian uang."
+    },
+    "bulk": {
+      "title": "Beri hak cuti massal",
+      "description": "Berikan hak cuti ke banyak pegawai sekaligus.",
+      "back": "Kelola cuti",
+      "steps": {
+        "label": "Langkah",
+        "setup": "Jenis dan jumlah",
+        "employees": "Pegawai",
+        "preview": "Pratinjau",
+        "result": "Hasil"
+      },
+      "type": "Jenis cuti",
+      "year": "Tahun cuti",
+      "mode": "Cara pemberian",
+      "modes": {
+        "policy": "Sesuai kebijakan",
+        "fixed": "Jumlah tetap"
+      },
+      "modeHints": {
+        "policy": "Hak tahunan sesuai kebijakan jenis cuti, prorata seperti pemberian otomatis. Pemberian otomatis tidak memberi lagi tahun itu.",
+        "fixed": "Jumlah hari yang sama untuk tiap pegawai, dicatat sebagai tambahan hak."
+      },
+      "days": "Jumlah hari",
+      "who": "Pegawai",
+      "whoOptions": {
+        "all": "Semua pegawai yang berhak",
+        "department": "Satu departemen",
+        "pick": "Pilih pegawai"
+      },
+      "department": "Departemen",
+      "pick": "Pilih pegawai",
+      "picked_one": "{{count}} pegawai dipilih",
+      "picked_other": "{{count}} pegawai dipilih",
+      "note": "Catatan",
+      "next": "Lanjut",
+      "previous": "Kembali",
+      "previewing": "Menyiapkan pratinjau…",
+      "counts": "{{granted}} akan diberi · {{skipped}} dilewati",
+      "previewLabel": "Pratinjau pemberian",
+      "skipReasons": {
+        "not_eligible": "Belum berhak",
+        "already_granted": "Sudah diberi tahun ini",
+        "employment_ended": "Masa kerja berakhir",
+        "before_start_date": "Sebelum tanggal mulai"
+      },
+      "grantDays": "+{{days}} hari",
+      "confirm": "Berikan hak cuti",
+      "confirmTitle": "Berikan hak cuti ke {{count}} pegawai?",
+      "confirmDescription": "Pemberian ini tercatat di mutasi saldo dan tidak dapat dibatalkan, hanya dikoreksi.",
+      "done": "{{granted}} pegawai diberi hak cuti, {{skipped}} dilewati.",
+      "again": "Beri hak lagi",
+      "toManage": "Kembali ke Kelola",
+      "tooMany": "Paling banyak 1.000 pegawai sekali beri.",
+      "none": "Tidak ada pegawai yang akan diberi hak."
+    },
+    "import": {
+      "title": "Impor saldo awal",
+      "description": "Catat sisa cuti tiap pegawai per tanggal mulai dari file Excel atau CSV.",
+      "back": "Kelola cuti",
+      "steps": {
+        "label": "Langkah",
+        "template": "Templat",
+        "upload": "Unggah",
+        "check": "Periksa",
+        "result": "Hasil"
+      },
+      "template": "Unduh templat",
+      "templateHint": "Kolom: nomor_pegawai, kode_cuti, saldo, saldo_terbawa, terbawa_berlaku_sampai, catatan. Paling banyak 5.000 baris dan 5 MB.",
+      "file": "File saldo awal",
+      "choose": "Pilih file",
+      "uploading": "Mengunggah…",
+      "start": "Periksa file",
+      "validating": "Memeriksa {{done}} dari {{total}} baris…",
+      "importing": "Mengimpor {{done}} dari {{total}} baris…",
+      "summary": "{{valid}} baris siap · {{invalid}} baris bermasalah",
+      "rows": "Baris",
+      "rowsInvalid": "Baris bermasalah",
+      "row": "Baris {{row}}",
+      "confirm": "Impor {{count}} baris",
+      "cancel": "Batalkan impor",
+      "cancelled": "Impor dibatalkan.",
+      "done": "{{imported}} saldo awal tercatat. {{skipped}} baris dilewati.",
+      "errorReport": "Unduh laporan kesalahan",
+      "again": "Impor file lain",
+      "failed": "Impor gagal.",
+      "inProgress": "Masih ada impor yang berjalan.",
+      "errors": {
+        "IMPORT_FILE_INVALID": "File tidak bisa dibaca. Simpan sebagai XLSX atau CSV dari templat.",
+        "IMPORT_MISSING_COLUMNS": "Kolom wajib tidak ada. Gunakan templat.",
+        "IMPORT_EMPTY": "File tidak berisi baris data.",
+        "IMPORT_TOO_MANY_ROWS": "File melebihi 5.000 baris.",
+        "IMPORT_FAILED": "Impor gagal. Coba lagi.",
+        "IMPORT_STALLED": "Impor terhenti. Coba lagi."
+      },
+      "rowErrors": {
+        "required": "Wajib diisi",
+        "invalid_length": "Terlalu panjang",
+        "invalid_number": "Bukan angka",
+        "invalid_step": "Harus kelipatan 0,5",
+        "out_of_range": "Di luar batas",
+        "invalid_date": "Tanggal tidak valid",
+        "before_start_date": "Sebelum tanggal mulai",
+        "duplicate_in_file": "Ganda di file",
+        "employee_not_found": "Pegawai tidak ditemukan",
+        "leave_type_not_found": "Jenis cuti tidak ditemukan",
+        "leave_type_not_tracked": "Jenis cuti tanpa saldo",
+        "opening_balance_exists": "Saldo awal sudah ada",
+        "not_imported": "Tidak terimpor"
+      },
+      "columns": {
+        "nomor_pegawai": "Nomor pegawai",
+        "kode_cuti": "Kode cuti",
+        "saldo": "Saldo",
+        "saldo_terbawa": "Saldo terbawa",
+        "terbawa_berlaku_sampai": "Terbawa berlaku sampai",
+        "catatan": "Catatan"
+      }
+    },
+    "record": {
+      "title": "Catat cuti pegawai",
+      "description": "Cuti yang dicatat HR langsung disetujui, tanpa alur persetujuan. Pegawai diberi tahu.",
+      "back": "Kelola cuti",
+      "employee": "Pegawai",
+      "chooseEmployee": "Pilih pegawai",
+      "changeEmployee": "Ganti pegawai",
+      "hrNote": "Catatan HR",
+      "hrNoteTooShort": "Catatan HR minimal {{min}} karakter.",
+      "submit": "Catat cuti",
+      "recorded": "Cuti {{name}} tercatat.",
+      "noPreview": "Rincian hari dan saldo dihitung saat cuti dicatat."
+    },
+    "hrCancel": {
+      "button": "Batalkan cuti",
+      "title": "Batalkan cuti ini?",
+      "description": "Cuti {{name}} dibatalkan oleh HR dan harinya dikembalikan ke saldo. Pegawai diberi tahu.",
+      "reason": "Alasan pembatalan",
+      "reasonTooShort": "Alasan minimal {{min}} karakter.",
+      "confirm": "Batalkan cuti",
+      "done": "Cuti dibatalkan."
+    },
+    "reconciliationBack": "Kelola cuti"
   }
 }

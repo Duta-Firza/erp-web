@@ -1,14 +1,17 @@
 import { createFileRoute, Outlet, useMatchRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
+import { useActiveCompany } from '@/app/navigation'
 import { PageHeader } from '@/components/page-header'
 import { SubNav, type SubNavItem } from '@/components/sub-nav'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { useCan } from '@/modules/iam/permissions'
 import { NewLeaveButton } from '@/modules/leave/my/my-leave-page'
 import { useShowsLeaveTeam } from '@/modules/leave/team/team-calendar-page'
 
 /**
- * "Cuti" (LEV-06): "Saya", with "Tim" (LEV-07) for managers and HR. The request form, the request
+ * "Cuti" (LEV-06): "Saya", with "Tim" (LEV-07) for managers and HR and "Kelola" (LEV-08) for HR.
+ * The request form, the request
  * detail and the balance detail are full pages outside it. "Ajukan cuti" sits in the page header
  * on "Saya" from 1024 px.
  */
@@ -21,7 +24,15 @@ function LeaveLayout() {
   const { company } = Route.useParams()
   const showsTeam = useShowsLeaveTeam()
   const isDesktop = useMediaQuery(mediaQueries.lg)
-  const onMine = Boolean(useMatchRoute()({ to: '/$company/leave', params: { company } }))
+  const matchRoute = useMatchRoute()
+  const onMine = Boolean(matchRoute({ to: '/$company/leave', params: { company } }))
+  const onManage = Boolean(matchRoute({ to: '/$company/leave/manage', params: { company } }))
+  const active = useActiveCompany()
+  const can = useCan()
+  // "Kelola" (LEV-08): HR's balances, requests and ledger.
+  const manages = Boolean(
+    active && (can('leave.balance.read', active.id) || can('leave.record.read', active.id)),
+  )
   const items: SubNavItem[] = [
     {
       id: 'mine',
@@ -40,12 +51,28 @@ function LeaveLayout() {
           },
         ]
       : []),
+    ...(manages
+      ? [
+          {
+            id: 'manage',
+            label: t('area.sections.manage'),
+            to: '/$company/leave/manage' as const,
+            params: { company },
+          },
+        ]
+      : []),
   ]
   return (
     <>
       <PageHeader
         title={t('area.title')}
-        description={onMine ? t('area.description') : t('team.description')}
+        description={
+          onMine
+            ? t('area.description')
+            : onManage
+              ? t('manage.description')
+              : t('team.description')
+        }
         actions={onMine && isDesktop ? <NewLeaveButton /> : undefined}
       />
       <SubNav label={t('area.sections.label')} items={items} />

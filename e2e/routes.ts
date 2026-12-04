@@ -178,6 +178,37 @@ export const appRoutes: readonly AppRoute[] = [
       api.calendarLeaves = [sitiHalfDay(jakartaToday()), dewiOnLeave(jakartaToday())]
     },
   },
+  { name: 'leave-manage', path: '/df/leave/manage', heading: 'Cuti', persona: 'siti@example.test' },
+  {
+    name: 'leave-manage-ledger',
+    path: '/df/leave/manage?view=ledger',
+    heading: 'Cuti',
+    persona: 'siti@example.test',
+  },
+  {
+    name: 'leave-manage-employee',
+    path: `/df/leave/manage/employees/${employeeIds.dewi}`,
+    heading: 'Dewi Lestari',
+    persona: 'siti@example.test',
+  },
+  {
+    name: 'leave-bulk-grant',
+    path: '/df/leave/manage/bulk-grant',
+    heading: 'Beri hak cuti massal',
+    persona: 'siti@example.test',
+  },
+  {
+    name: 'leave-opening-import',
+    path: '/df/leave/manage/opening-import',
+    heading: 'Impor saldo awal',
+    persona: 'siti@example.test',
+  },
+  {
+    name: 'leave-record',
+    path: '/df/leave/manage/record',
+    heading: 'Catat cuti pegawai',
+    persona: 'siti@example.test',
+  },
   {
     name: 'leave-request-new',
     path: '/df/leave/requests/new',

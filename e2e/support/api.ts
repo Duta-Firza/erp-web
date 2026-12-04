@@ -30,6 +30,8 @@ import type {
   Invitation,
   JobLevel,
   LeaveBalance,
+  LeaveBalanceImport,
+  LeaveRequestDetail,
   LoginRequest,
   LoginResponse,
   MeResponse,
@@ -83,6 +85,7 @@ import { defaultHolidays, registerHolidays } from './mock-holidays'
 import { type MockImport, registerImports } from './mock-imports'
 import { type ActivationToken, registerInvitations } from './mock-invitations'
 import { type MockLeaveState, registerLeave } from './mock-leave'
+import { type MockLeaveAdjustment, registerLeaveAdmin } from './mock-leave-admin'
 import {
   dewiApprovedLeave,
   type MockLeaveRequest,
@@ -311,6 +314,12 @@ export class MockApi {
   leaveRequests: MockLeaveRequest[] = [
     { companyId: ids.df, userId: dewiAccount.user.id, detail: dewiApprovedLeave() },
   ]
+  /** Balance adjustments HR made (LEV-08), oldest first. */
+  leaveAdjustments: MockLeaveAdjustment[] = []
+  /** The opening-balance import in progress (LEV-08). */
+  leaveBalanceImport: LeaveBalanceImport | undefined
+  /** A leave request as its detail shows it to the signed-in user (set by the leave mock). */
+  leaveRequestView: (leave: MockLeaveRequest) => LeaveRequestDetail = (leave) => leave.detail
   /** Leave balances (LEV-06) by employee ID; others get Dewi's annual leave. */
   myLeaveBalances = new Map<string, LeaveBalance[]>()
   /** Extra leave days the team calendar (LEV-07) lists, besides the leave requests. */
@@ -416,6 +425,7 @@ export class MockApi {
     registerLeaveRequests(this)
     registerCorrections(this)
     registerMyLeave(this)
+    registerLeaveAdmin(this)
   }
 
   /**

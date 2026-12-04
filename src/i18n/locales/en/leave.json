@@ -502,5 +502,299 @@
     "openRequest": "View request",
     "close": "Close",
     "noAccess": "The team leave calendar is for managers and HR."
+  },
+  "manage": {
+    "description": "Leave balances, requests and changes of every employee.",
+    "views": {
+      "label": "View",
+      "balances": "Balances",
+      "requests": "Requests",
+      "ledger": "Changes"
+    },
+    "actions": {
+      "label": "Actions",
+      "more": "More actions",
+      "bulkGrant": "Grant leave in bulk",
+      "import": "Import opening balances",
+      "record": "Record leave for an employee",
+      "reconciliation": "Reconciliation"
+    },
+    "openingMissing": "Opening balances are missing. Import each employee's remaining leave as of the start date, or adjust balances one by one.",
+    "filters": {
+      "type": "Leave type",
+      "year": "Leave year",
+      "department": "Department",
+      "allDepartments": "All departments",
+      "workLocation": "Work location",
+      "allWorkLocations": "All locations",
+      "employmentType": "Employment type",
+      "allEmploymentTypes": "All types",
+      "employmentStatus": "Employment status",
+      "search": "Search",
+      "searchPlaceholder": "Name or employee number",
+      "from": "From",
+      "to": "To",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "origin": "Origin",
+      "allOrigins": "All origins",
+      "origins": {
+        "self": "Requested by the employee",
+        "hr": "Recorded by HR"
+      },
+      "entryType": "Change type",
+      "allEntryTypes": "All changes",
+      "allTypes": "All leave types",
+      "periodTooLong": "The period can be at most 12 months."
+    },
+    "entryTypes": {
+      "grant": "Grant",
+      "accrual": "Accrual",
+      "usage": "Usage",
+      "adjustment": "Adjustment",
+      "carry_over": "Carry-over",
+      "expiry": "Expiry",
+      "reversal": "Reversal"
+    },
+    "balances": {
+      "label": "Employee leave balances",
+      "empty": "No employees with a balance for these filters.",
+      "final": "Final balance",
+      "available": "{{days}} available",
+      "columns": {
+        "employee": "Employee",
+        "entitled": "Entitled",
+        "carriedIn": "Carried over",
+        "used": "Used",
+        "scheduled": "Scheduled",
+        "pending": "Pending",
+        "adjusted": "Adjusted",
+        "expired": "Expired",
+        "balance": "Balance",
+        "available": "Available"
+      },
+      "line": "Balance {{balance}} · Pending {{pending}} · Used {{used}}"
+    },
+    "requests": {
+      "label": "Employee leave requests",
+      "empty": "No leave requests in this period.",
+      "columns": {
+        "employee": "Employee",
+        "type": "Type",
+        "dates": "Dates",
+        "days": "Days",
+        "status": "Status",
+        "origin": "Origin"
+      }
+    },
+    "ledger": {
+      "label": "Employee balance changes",
+      "empty": "No changes in this period.",
+      "columns": {
+        "date": "Date",
+        "employee": "Employee",
+        "type": "Leave type",
+        "entry": "Description",
+        "days": "Days"
+      },
+      "by": "By {{name}}"
+    },
+    "export": {
+      "button": "Export",
+      "title": "Export {{view}}",
+      "description": "The current view and filters, in your language.",
+      "xlsx": "Excel (XLSX)",
+      "csv": "CSV",
+      "preparing": "Preparing…",
+      "done": "The export file was downloaded.",
+      "tooLarge": "Too many rows ({{rows}}). At most {{max}} rows: narrow the filters."
+    },
+    "employee": {
+      "back": "Manage leave",
+      "description": "{{number}} · {{department}}",
+      "balances": "Balances",
+      "ledger": "{{type}} changes",
+      "ledgerType": "Leave type for the changes",
+      "requests": "Leave requests",
+      "noRequests": "No leave requests yet.",
+      "noBalances": "No leave balances yet.",
+      "adjust": "Adjust balance",
+      "record": "Record leave",
+      "notFound": "This employee was not found."
+    },
+    "adjust": {
+      "title": "Adjust balance",
+      "description": "An adjustment of {{name}}'s leave balance. The employee is told.",
+      "type": "Leave type",
+      "year": "Leave year",
+      "years": {
+        "current": "This leave year ({{year}})",
+        "next": "Next leave year ({{year}})"
+      },
+      "direction": "Direction",
+      "add": "Add",
+      "subtract": "Subtract",
+      "days": "Days",
+      "daysHint": "In steps of 0.5, at most 365.",
+      "daysInvalid": "Enter more than 0 days, in steps of 0.5, at most 365.",
+      "reason": "Reason",
+      "reasons": {
+        "correction": "Correction",
+        "extra_grant": "Extra entitlement",
+        "payout": "Payout",
+        "other": "Other",
+        "opening_balance": "Opening balance"
+      },
+      "note": "Note",
+      "noteHint": "{{count}}/{{max}} characters, at least {{min}}.",
+      "noteTooShort": "Enter at least {{min}} characters.",
+      "after": "Balance afterwards: {{days}} days",
+      "belowLimit": "The balance will be {{days}} days, beyond the negative limit. Save anyway?",
+      "confirmBelow": "Yes, save anyway",
+      "save": "Save",
+      "saved": "{{name}}'s leave balance was updated.",
+      "endedOnly": "The employment ended: only its last leave year, with a correction or a payout."
+    },
+    "bulk": {
+      "title": "Grant leave in bulk",
+      "description": "Grant leave to many employees at once.",
+      "back": "Manage leave",
+      "steps": {
+        "label": "Steps",
+        "setup": "Type and amount",
+        "employees": "Employees",
+        "preview": "Preview",
+        "result": "Result"
+      },
+      "type": "Leave type",
+      "year": "Leave year",
+      "mode": "How to grant",
+      "modes": {
+        "policy": "By the policy",
+        "fixed": "A fixed amount"
+      },
+      "modeHints": {
+        "policy": "The yearly entitlement of the type's policy, prorated like the automatic grant. The automatic grant gives nothing more that year.",
+        "fixed": "The same number of days for every employee, recorded as an extra entitlement."
+      },
+      "days": "Days",
+      "who": "Employees",
+      "whoOptions": {
+        "all": "Every eligible employee",
+        "department": "One department",
+        "pick": "Choose employees"
+      },
+      "department": "Department",
+      "pick": "Choose employees",
+      "picked_one": "{{count}} employee chosen",
+      "picked_other": "{{count}} employees chosen",
+      "note": "Note",
+      "next": "Next",
+      "previous": "Back",
+      "previewing": "Preparing the preview…",
+      "counts": "{{granted}} to grant · {{skipped}} skipped",
+      "previewLabel": "Grant preview",
+      "skipReasons": {
+        "not_eligible": "Not eligible yet",
+        "already_granted": "Already granted this year",
+        "employment_ended": "Employment ended",
+        "before_start_date": "Before the start date"
+      },
+      "grantDays": "+{{days}} days",
+      "confirm": "Grant leave",
+      "confirmTitle": "Grant leave to {{count}} employees?",
+      "confirmDescription": "The grant is recorded in the balance changes and cannot be undone, only corrected.",
+      "done": "{{granted}} employees were granted leave, {{skipped}} skipped.",
+      "again": "Grant again",
+      "toManage": "Back to Manage",
+      "tooMany": "At most 1,000 employees at a time.",
+      "none": "No employee would be granted leave."
+    },
+    "import": {
+      "title": "Import opening balances",
+      "description": "Record each employee's remaining leave as of the start date from an Excel or CSV file.",
+      "back": "Manage leave",
+      "steps": {
+        "label": "Steps",
+        "template": "Template",
+        "upload": "Upload",
+        "check": "Check",
+        "result": "Result"
+      },
+      "template": "Download the template",
+      "templateHint": "Columns: nomor_pegawai, kode_cuti, saldo, saldo_terbawa, terbawa_berlaku_sampai, catatan. At most 5,000 rows and 5 MB.",
+      "file": "Opening balance file",
+      "choose": "Choose a file",
+      "uploading": "Uploading…",
+      "start": "Check the file",
+      "validating": "Checking {{done}} of {{total}} rows…",
+      "importing": "Importing {{done}} of {{total}} rows…",
+      "summary": "{{valid}} rows ready · {{invalid}} rows with problems",
+      "rows": "Rows",
+      "rowsInvalid": "Rows with problems",
+      "row": "Row {{row}}",
+      "confirm": "Import {{count}} rows",
+      "cancel": "Cancel the import",
+      "cancelled": "The import was cancelled.",
+      "done": "{{imported}} opening balances recorded. {{skipped}} rows skipped.",
+      "errorReport": "Download the error report",
+      "again": "Import another file",
+      "failed": "The import failed.",
+      "inProgress": "Another import is still running.",
+      "errors": {
+        "IMPORT_FILE_INVALID": "The file cannot be read. Save it as XLSX or CSV from the template.",
+        "IMPORT_MISSING_COLUMNS": "Required columns are missing. Use the template.",
+        "IMPORT_EMPTY": "The file has no data rows.",
+        "IMPORT_TOO_MANY_ROWS": "The file has more than 5,000 rows.",
+        "IMPORT_FAILED": "The import failed. Try again.",
+        "IMPORT_STALLED": "The import stalled. Try again."
+      },
+      "rowErrors": {
+        "required": "Required",
+        "invalid_length": "Too long",
+        "invalid_number": "Not a number",
+        "invalid_step": "Must be in steps of 0.5",
+        "out_of_range": "Out of range",
+        "invalid_date": "Invalid date",
+        "before_start_date": "Before the start date",
+        "duplicate_in_file": "Duplicate in the file",
+        "employee_not_found": "Employee not found",
+        "leave_type_not_found": "Leave type not found",
+        "leave_type_not_tracked": "Leave type without a balance",
+        "opening_balance_exists": "Opening balance already recorded",
+        "not_imported": "Not imported"
+      },
+      "columns": {
+        "nomor_pegawai": "Employee number",
+        "kode_cuti": "Leave code",
+        "saldo": "Balance",
+        "saldo_terbawa": "Carried over",
+        "terbawa_berlaku_sampai": "Carried over until",
+        "catatan": "Note"
+      }
+    },
+    "record": {
+      "title": "Record leave for an employee",
+      "description": "Leave HR records is approved at once, without the approval flow. The employee is told.",
+      "back": "Manage leave",
+      "employee": "Employee",
+      "chooseEmployee": "Choose an employee",
+      "changeEmployee": "Change employee",
+      "hrNote": "HR note",
+      "hrNoteTooShort": "Enter at least {{min}} characters.",
+      "submit": "Record leave",
+      "recorded": "{{name}}'s leave was recorded.",
+      "noPreview": "The days and the balance are computed when the leave is recorded."
+    },
+    "hrCancel": {
+      "button": "Cancel leave",
+      "title": "Cancel this leave?",
+      "description": "{{name}}'s leave is cancelled by HR and its days go back to the balance. The employee is told.",
+      "reason": "Reason for the cancellation",
+      "reasonTooShort": "Enter at least {{min}} characters.",
+      "confirm": "Cancel leave",
+      "done": "The leave was cancelled."
+    },
+    "reconciliationBack": "Manage leave"
   }
 }

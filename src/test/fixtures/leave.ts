@@ -151,6 +151,7 @@ export function leaveSettingsFixture(): LeaveSettings {
     cancellationWindowDays: 30,
     basisLocked: false,
     startDateLocked: false,
+    openingBalanceRecorded: false,
     updatedAt: '2026-12-01T03:00:00Z',
   }
 }

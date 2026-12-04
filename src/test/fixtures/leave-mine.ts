@@ -92,6 +92,8 @@ export interface CalendarLeave {
   portion: LeaveCalendarDaysItemEntriesItem['portion']
   status: LeaveCalendarDaysItemEntriesItem['status']
   requestId: string
+  /** The viewer may open the request (an approver of it, or HR). */
+  canOpen?: boolean
 }
 
 /** `GET /leave/calendar` from a list of leave days, for the people in scope. */
@@ -105,6 +107,8 @@ export function leaveCalendarFixture(
     includePending?: boolean
     leaveTypeId?: string
     holidays?: LeaveCalendar['holidays']
+    /** Whether the viewer may open each entry's request; else the entry's own `canOpen`. */
+    canOpen?: (leave: CalendarLeave) => boolean
   },
 ): LeaveCalendar {
   const days = new Map<string, LeaveCalendarDaysItemEntriesItem[]>()
@@ -129,6 +133,7 @@ export function leaveCalendarFixture(
       portion: leave.portion,
       status: leave.status,
       requestId: leave.requestId,
+      canOpen: options.canOpen?.(leave) ?? leave.canOpen ?? false,
     })
     days.set(leave.date, entries)
   }

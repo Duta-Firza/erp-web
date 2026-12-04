@@ -58,6 +58,7 @@ import type {
   Holiday,
   HolidayBatch,
   HolidayCalendar,
+  HrAttendanceCorrectionPreviewInput,
   HrClockOutRequest,
   HrClockOutResult,
   ListAttendanceCorrectionsParams,
@@ -1442,6 +1443,84 @@ export const useApplyAttendanceCorrection = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getApplyAttendanceCorrectionMutationOptions(options), queryClient);
+    }
+    export const getPreviewEmployeeAttendanceCorrectionUrl = (id: string,
+    date: string,) => {
+
+
+
+
+  return `/api/v1/attendance/employees/${id}/days/${date}/corrections/preview`
+}
+
+/**
+ * The day before and after, and every rule the correction breaks, by the rules of the HR correction (`POST /attendance/employees/{id}/days/{date}/corrections`): any date of the employment up to today, no window, no monthly limit, allowed while a correction of the employee is pending. Reads only.
+ * @summary Preview a correction of an employee's attendance
+ */
+export const previewEmployeeAttendanceCorrection = async (id: string,
+    date: string,
+    hrAttendanceCorrectionPreviewInput: HrAttendanceCorrectionPreviewInput, options?: Parameters<typeof apiFetch>[1]): Promise<AttendanceCorrectionPreview> => {
+
+  return apiFetch<AttendanceCorrectionPreview>(getPreviewEmployeeAttendanceCorrectionUrl(id,date),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(hrAttendanceCorrectionPreviewInput)
+  }
+);}
+
+
+
+
+
+export const getPreviewEmployeeAttendanceCorrectionMutationKey = () => ['previewEmployeeAttendanceCorrection'] as const;
+
+export const getPreviewEmployeeAttendanceCorrectionMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewEmployeeAttendanceCorrection>>, TError,PreviewEmployeeAttendanceCorrectionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof previewEmployeeAttendanceCorrection>>, TError,PreviewEmployeeAttendanceCorrectionMutationVariables, TContext> => {
+
+const mutationKey = getPreviewEmployeeAttendanceCorrectionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof previewEmployeeAttendanceCorrection>>, PreviewEmployeeAttendanceCorrectionMutationVariables> = (props) => {
+          const {id,date,data} = props ?? {};
+
+          return  previewEmployeeAttendanceCorrection(id,date,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PreviewEmployeeAttendanceCorrectionMutationResult = NonNullable<Awaited<ReturnType<typeof previewEmployeeAttendanceCorrection>>>
+    export type PreviewEmployeeAttendanceCorrectionMutationBody = HrAttendanceCorrectionPreviewInput
+    export type PreviewEmployeeAttendanceCorrectionMutationError = ErrorType<Problem>
+    export type PreviewEmployeeAttendanceCorrectionMutationVariables = {id: string;date: string;data: HrAttendanceCorrectionPreviewInput}
+
+    /**
+ * The day before and after, and every rule the correction breaks, by the rules of the HR correction (`POST /attendance/employees/{id}/days/{date}/corrections`): any date of the employment up to today, no window, no monthly limit, allowed while a correction of the employee is pending. Reads only.
+ * @summary Preview a correction of an employee's attendance
+ */
+export const usePreviewEmployeeAttendanceCorrection = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewEmployeeAttendanceCorrection>>, TError,PreviewEmployeeAttendanceCorrectionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof previewEmployeeAttendanceCorrection>>,
+        TError,
+        PreviewEmployeeAttendanceCorrectionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPreviewEmployeeAttendanceCorrectionMutationOptions(options), queryClient);
     }
     export const getCreateAttendanceEventUrl = () => {
 

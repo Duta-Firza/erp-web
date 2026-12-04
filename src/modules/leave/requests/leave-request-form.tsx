@@ -13,6 +13,7 @@ import { type ReactNode, useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import {
+  previewEmployeeLeaveRequest,
   previewLeaveRequest,
   submitLeaveRequest,
   useListMyLeaveTypes,
@@ -209,8 +210,11 @@ interface LeaveRequestFormProps {
   /** Sends the request with its Idempotency-Key; resolves with the saved request. */
   submit: (values: LeaveFormValues, idempotencyKey: string) => Promise<LeaveRequestDetail>
   onSubmitted: (request: LeaveRequestDetail) => void
-  /** Ask for the preview of another employee (HR); undefined for one's own. */
-  previewFor?: string
+  /**
+   * Whose leave it previews: undefined for one's own, an employee ID for HR (LEV-08), or null while
+   * HR has not chosen the employee yet (no preview).
+   */
+  previewFor?: string | null
   /** HR recording skips the notice, backdating and attachment rules (LEV-08). */
   skipAttachment?: boolean
 }
@@ -280,8 +284,13 @@ export function LeaveRequestForm({
   )
   const preview = useQuery({
     queryKey: ['leave-request-preview', previewFor ?? 'me', body],
-    queryFn: ({ signal }) => (body ? previewLeaveRequest(body, { signal }) : undefined),
-    enabled: body !== undefined && online && previewFor === undefined,
+    queryFn: ({ signal }) =>
+      body
+        ? previewFor
+          ? previewEmployeeLeaveRequest(previewFor, body, { signal })
+          : previewLeaveRequest(body, { signal })
+        : undefined,
+    enabled: body !== undefined && online && previewFor !== null,
     placeholderData: keepPreviousData,
     retry: false,
   })

@@ -780,8 +780,7 @@
       "line": "{{status}} · {{worked}}",
       "noStatus": "Belum dihitung",
       "late": "Terlambat {{minutes}} mnt",
-      "computing": "Menghitung hasil…",
-      "hrNoPreview": "Hasil dihitung ulang setelah koreksi diterapkan."
+      "computing": "Menghitung hasil…"
     },
     "changes": {
       "void": "Dibatalkan",

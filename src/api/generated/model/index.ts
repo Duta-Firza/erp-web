@@ -276,6 +276,7 @@ export * from './holidayCalendarEntry';
 export * from './holidayList';
 export * from './holidayScope';
 export * from './holidayType';
+export * from './hrAttendanceCorrectionPreviewInput';
 export * from './hrCancelLeaveRequest';
 export * from './hrClockOutRequest';
 export * from './hrClockOutResult';

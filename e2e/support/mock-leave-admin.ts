@@ -12,6 +12,8 @@ import type {
   LeaveBulkGrantPreviewInput,
   LeaveBulkGrantResult,
   LeaveLedgerListPage,
+  LeavePreview,
+  LeavePreviewInput,
   LeaveRequestDetail,
   LeaveRequestPage,
   MyLeaveBalanceList,
@@ -29,7 +31,7 @@ import { annualBalanceFixture, annualRef, leaveRequestOf } from '../../src/test/
 import type { MockApi, MockResponse } from './api'
 import { problemResponse } from './api'
 import { jakartaToday } from './mock-days'
-import { dewiApprovedLeave } from './mock-leave-requests'
+import { dewiApprovedLeave, previewOf } from './mock-leave-requests'
 
 /** An adjustment HR made in the mock (LEV-08). */
 export interface MockLeaveAdjustment {
@@ -278,6 +280,26 @@ export function registerLeaveAdmin(api: MockApi): void {
       const recorded = { companyId, userId: employee.person.id, detail }
       api.leaveRequests.push(recorded)
       return { status: 201, json: api.leaveRequestView(recorded) }
+    }),
+  )
+
+  api.on('POST', '/api/v1/leave/employees/:id/leave-requests/preview', (request) =>
+    api.requireTenant(request, 'leave.request.manage', (companyId) => {
+      const employee = employeesOf(companyId).find((item) => item.id === request.params.id)
+      if (!employee) return problemResponse(404, 'NOT_FOUND')
+      const input = request.body as LeavePreviewInput
+      const type = (api.leave.get(companyId)?.types ?? []).find(
+        (candidate) => candidate.id === input.leaveTypeId,
+      )
+      if (!type) return problemResponse(422, 'LEAVE_TYPE_UNAVAILABLE')
+      // HR records without the notice, backdating and attachment rules (LEV-08).
+      const preview = previewOf(type, input)
+      return {
+        json: {
+          ...preview,
+          attachment: { ...preview.attachment, required: false },
+        } satisfies LeavePreview,
+      }
     }),
   )
 

@@ -783,8 +783,7 @@
       "hrNote": "HR note",
       "hrNoteTooShort": "Enter at least {{min}} characters.",
       "submit": "Record leave",
-      "recorded": "{{name}}'s leave was recorded.",
-      "noPreview": "The days and the balance are computed when the leave is recorded."
+      "recorded": "{{name}}'s leave was recorded."
     },
     "hrCancel": {
       "button": "Cancel leave",

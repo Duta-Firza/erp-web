@@ -783,8 +783,7 @@
       "hrNote": "Catatan HR",
       "hrNoteTooShort": "Catatan HR minimal {{min}} karakter.",
       "submit": "Catat cuti",
-      "recorded": "Cuti {{name}} tercatat.",
-      "noPreview": "Rincian hari dan saldo dihitung saat cuti dicatat."
+      "recorded": "Cuti {{name}} tercatat."
     },
     "hrCancel": {
       "button": "Batalkan cuti",

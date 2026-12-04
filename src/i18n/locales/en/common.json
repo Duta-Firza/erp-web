@@ -20,6 +20,7 @@
     "items": {
       "home": "Home",
       "attendance": "Attendance",
+      "leave": "Leave",
       "requests": "Requests",
       "approvals": "Approvals",
       "directory": "Directory",
@@ -112,6 +113,7 @@
       "myEmploymentDescription": "Your employee number, positions and placement",
       "directoryDescription": "Find colleagues and see their profiles",
       "teamDescription": "The people who report to you",
+      "leaveDescription": "Your leave balances, requests and history.",
       "holidaysDescription": "National holidays, collective leave and company holidays",
       "schedulesDescription": "Fixed and flexible working hours for employees",
       "attendancePolicyDescription": "Location, accuracy, timing and privacy of attendance",

@@ -1,6 +1,9 @@
 import { employeeIds } from '../src/test/fixtures/employees'
+import { leaveTypeIds } from '../src/test/fixtures/leave'
+import { dewiOnLeave, sitiHalfDay } from '../src/test/fixtures/leave-mine'
 import type { MockApi } from './support/api'
 import { DEWI_CORRECTION_ID, recentWorkday, seedDewiCorrection } from './support/mock-corrections'
+import { jakartaToday } from './support/mock-days'
 
 /**
  * Every route of the app, checked by the responsive and accessibility specs at all three widths.
@@ -143,6 +146,37 @@ export const appRoutes: readonly AppRoute[] = [
     heading: 'Koreksi absensi',
     persona: 'dewi@example.test',
     setup: (api) => void seedDewiCorrection(api),
+  },
+  { name: 'leave', path: '/df/leave', heading: 'Cuti', persona: 'dewi@example.test' },
+  {
+    name: 'leave-balance',
+    path: `/df/leave/balances/${leaveTypeIds.annual}`,
+    heading: 'Cuti tahunan',
+    persona: 'dewi@example.test',
+  },
+  {
+    name: 'leave-no-employment',
+    path: '/df18/leave',
+    heading: 'Cuti',
+    persona: 'siti@example.test',
+  },
+  {
+    name: 'leave-team',
+    path: '/df/leave/team',
+    heading: 'Cuti',
+    persona: 'andi@example.test',
+    setup: (api) => {
+      api.calendarLeaves = [sitiHalfDay(jakartaToday())]
+    },
+  },
+  {
+    name: 'leave-team-month',
+    path: '/df/leave/team?view=month&scope=all',
+    heading: 'Cuti',
+    persona: 'andi@example.test',
+    setup: (api) => {
+      api.calendarLeaves = [sitiHalfDay(jakartaToday()), dewiOnLeave(jakartaToday())]
+    },
   },
   {
     name: 'leave-request-new',

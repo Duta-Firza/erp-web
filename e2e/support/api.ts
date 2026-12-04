@@ -29,6 +29,7 @@ import type {
   GroupUser,
   Invitation,
   JobLevel,
+  LeaveBalance,
   LoginRequest,
   LoginResponse,
   MeResponse,
@@ -64,6 +65,7 @@ import { dewiLeaveApproval } from '../../src/test/fixtures/approvals'
 import type { DayCorrections } from '../../src/test/fixtures/attendance-days'
 import { departmentFixtures } from '../../src/test/fixtures/departments'
 import { andiAccount, dewiAccount, employeeFixtures } from '../../src/test/fixtures/employees'
+import type { CalendarLeave } from '../../src/test/fixtures/leave-mine'
 import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/positions'
 import { employeeScheduleFixtures, scheduleFixtures } from '../../src/test/fixtures/schedules'
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
@@ -86,6 +88,7 @@ import {
   type MockLeaveRequest,
   registerLeaveRequests,
 } from './mock-leave-requests'
+import { registerMyLeave } from './mock-my-leave'
 import { type MockNotificationState, registerNotifications } from './mock-notifications'
 import { registerPositions } from './mock-positions'
 import { registerReports } from './mock-reports'
@@ -308,6 +311,10 @@ export class MockApi {
   leaveRequests: MockLeaveRequest[] = [
     { companyId: ids.df, userId: dewiAccount.user.id, detail: dewiApprovedLeave() },
   ]
+  /** Leave balances (LEV-06) by employee ID; others get Dewi's annual leave. */
+  myLeaveBalances = new Map<string, LeaveBalance[]>()
+  /** Extra leave days the team calendar (LEV-07) lists, besides the leave requests. */
+  calendarLeaves: CalendarLeave[] = []
   /** Answers a leave submission instead of the mock, for example with LEAVE_OVERLAP. */
   leaveSubmitResponder: ((body: SubmitLeaveRequest) => MockResponse | undefined) | undefined
   /** Notifications, settings and push devices (PLT-04) by user ID. */
@@ -408,6 +415,7 @@ export class MockApi {
     registerLeave(this)
     registerLeaveRequests(this)
     registerCorrections(this)
+    registerMyLeave(this)
   }
 
   /**

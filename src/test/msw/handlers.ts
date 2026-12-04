@@ -74,6 +74,8 @@ export const handlers: AnyHandler[] = [
   }),
   // The default user (a Group Super Admin) has no employment: Home hides the Today card (ATT-04).
   http.get('/api/v1/me/attendance/today', () => problemResponse(403, 'NOT_AN_EMPLOYEE')),
+  // …so no leave balances on Home either (LEV-06).
+  http.get('/api/v1/me/leave/balances', () => problemResponse(403, 'NOT_AN_EMPLOYEE')),
   // …and no reports, so the attendance tab has no "Tim" from the team (ATT-09).
   http.get('/api/v1/me/team', () => HttpResponse.json<TeamList>({ data: [] })),
   // The registered request types (APR-01): leave, its cancellation and attendance corrections.

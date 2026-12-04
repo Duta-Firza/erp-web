@@ -20,6 +20,7 @@
     "items": {
       "home": "Beranda",
       "attendance": "Absensi",
+      "leave": "Cuti",
       "requests": "Pengajuan",
       "approvals": "Persetujuan",
       "directory": "Direktori",
@@ -112,6 +113,7 @@
       "myEmploymentDescription": "Nomor pegawai, jabatan, dan penempatan Anda",
       "directoryDescription": "Cari rekan kerja dan lihat profilnya",
       "teamDescription": "Orang yang melapor kepada Anda",
+      "leaveDescription": "Saldo, pengajuan, dan riwayat cuti Anda.",
       "holidaysDescription": "Libur nasional, cuti bersama, dan libur perusahaan",
       "schedulesDescription": "Jam kerja tetap dan fleksibel untuk pegawai",
       "attendancePolicyDescription": "Lokasi, akurasi, waktu, dan privasi absensi",

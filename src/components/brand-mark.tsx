@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { BiloDefs, BiloIdProvider } from '@/components/bilo/defs'
+import { BiloDefs, BiloProvider } from '@/components/bilo/defs'
 import { BILO_COLORS } from '@/components/bilo/palette'
 import { Head } from '@/components/bilo/parts'
 import { cn } from '@/lib/utils'
@@ -12,13 +12,14 @@ import { cn } from '@/lib/utils'
 export function BrandMarkArtwork({ prefix }: { prefix: string }) {
   return (
     <>
-      <BiloDefs prefix={prefix} />
+      {/* Low detail: no blur filters, so the mark stays crisp at 16–32 px and in static icons. */}
+      <BiloDefs prefix={prefix} detail="low" />
       <rect width="512" height="512" rx="112" fill={BILO_COLORS.navy} />
-      <BiloIdProvider value={prefix}>
+      <BiloProvider value={{ prefix, detail: 'low' }}>
         <g transform="translate(-44 88) scale(2.5)">
-          <Head expression="happy" />
+          <Head expression="happy" neck={false} />
         </g>
-      </BiloIdProvider>
+      </BiloProvider>
     </>
   )
 }

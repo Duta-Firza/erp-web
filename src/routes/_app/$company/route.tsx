@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, Outlet, redirect } from '@tanstack/react-router'
 import { ArchiveIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { getGetApprovalsSummaryQueryOptions } from '@/api/generated/endpoints/approvals/approvals'
 import { isEmployed } from '@/app/navigation'
 import { OfflineQueueSync } from '@/modules/attendance/offline/offline-queue'
 import { can } from '@/modules/iam/permissions'
@@ -32,8 +33,14 @@ export const Route = createFileRoute('/_app/$company')({
       })
     }
     const company = findCompany(context.me, code)
-    if (company) activateCompany(company, context.queryClient)
-    else deactivateCompany()
+    if (company) {
+      activateCompany(company, context.queryClient)
+      // The approvals count (the tab badge and Home's greeting) starts with the page's chunks
+      // rather than after the first render, so the greeting rarely grows under the user (OPS-07).
+      if (company.canApprove) {
+        void context.queryClient.prefetchQuery(getGetApprovalsSummaryQueryOptions())
+      }
+    } else deactivateCompany()
   },
   component: CompanyLayout,
 })

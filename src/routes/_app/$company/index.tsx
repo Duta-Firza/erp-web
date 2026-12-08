@@ -1,7 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { HouseIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useGetMyAttendanceToday } from '@/api/generated/endpoints/attendance/attendance'
+import {
+  getGetMyAttendanceTodayQueryOptions,
+  useGetMyAttendanceToday,
+} from '@/api/generated/endpoints/attendance/attendance'
+import { getListMyLeaveBalancesQueryOptions } from '@/api/generated/endpoints/leave/leave'
+import { getListWorkLocationsQueryOptions } from '@/api/generated/endpoints/work-locations/work-locations'
 import { HomeGreeting } from '@/app/home-greeting'
 import { isEmployed, useActiveCompany } from '@/app/navigation'
 import { EmptyState } from '@/components/empty-state'
@@ -9,9 +14,21 @@ import { PageHeader } from '@/components/page-header'
 import { isNotAnEmployee, TodayCard } from '@/modules/attendance/clock/today-card'
 import { useMe } from '@/modules/iam/session'
 import { HomeLeaveCard } from '@/modules/leave/my/home-leave-card'
+import { findCompany } from '@/modules/org/active-company'
 import { PushPromptCard } from '@/modules/platform/notifications/push-cards'
 
 export const Route = createFileRoute('/_app/$company/')({
+  // Home's requests start with the route chunk rather than after the first render, so the cards
+  // usually render with their data and do not shift the page (OPS-07). Not awaited.
+  loader: ({ context, params }) => {
+    const { queryClient, me } = context
+    void queryClient.prefetchQuery(getGetMyAttendanceTodayQueryOptions())
+    const company = findCompany(me, params.company)
+    if (company && isEmployed(me, company)) {
+      void queryClient.prefetchQuery(getListMyLeaveBalancesQueryOptions())
+      void queryClient.prefetchQuery(getListWorkLocationsQueryOptions({ limit: 100 }))
+    }
+  },
   component: HomePage,
 })
 
@@ -41,8 +58,6 @@ function HomePage() {
     <>
       <PageHeader title={t('pages.home.title')} className="mb-4 md:mb-6" />
       <HomeGreeting />
-      {/* Push notifications (PLT-04): only while supported and still undecided on this device. */}
-      <PushPromptCard className="mb-4" />
       {employee ? (
         <div className="grid items-start gap-4 md:grid-cols-2">
           <TodayCard />
@@ -52,6 +67,12 @@ function HomePage() {
       ) : (
         comingSoon
       )}
+      {/*
+       * Push notifications (PLT-04): only while supported and still undecided on this device. Below
+       * the cards, so the clock button stays in view and the card's late arrival (it waits for the
+       * push config) moves nothing (OPS-07: layout shift).
+       */}
+      <PushPromptCard className="mt-4" />
     </>
   )
 }

@@ -1,0 +1,312 @@
+{
+  "title": "Panduan merek",
+  "description": "Identitas BILO by Duta Firza: karakter, warna, gaya bahasa, dan cara memakainya.",
+  "sections": {
+    "identity": "Identitas",
+    "meaning": "Makna nama",
+    "personality": "Kepribadian",
+    "character": "Karakter BILO",
+    "poses": "Pose BILO",
+    "palette": "Warna",
+    "voice": "Gaya bahasa",
+    "usage": "Contoh pemakaian",
+    "name": "Nama dan ikon"
+  },
+  "identity": {
+    "intro": "BILO adalah maskot dan teman kerja digital di platform ini. BILO membuat platform terasa ramah, modern, dan mudah dipakai, tanpa kehilangan kesan profesional. BILO rekan yang membantu, bukan chatbot yang terus bicara, dan bukan hiasan di setiap halaman.",
+    "taglineLabel": "Tagline",
+    "messageLabel": "Pesan merek",
+    "message": "Satu platform untuk menghubungkan seluruh aktivitas perusahaan."
+  },
+  "meaning": {
+    "idLabel": "Bahasa Indonesia",
+    "enLabel": "Bahasa Inggris",
+    "idValue": "Bisnis · Integrasi · Layanan · Operasional",
+    "enValue": "Business Integration & Lifecycle Operations",
+    "lettersLabel": "Empat huruf",
+    "letters": {
+      "b": {
+        "area": "Bisnis",
+        "description": "Klien, penjualan, proyek, dan aktivitas bisnis."
+      },
+      "i": {
+        "area": "Integrasi",
+        "description": "Menghubungkan data, departemen, dan proses."
+      },
+      "l": {
+        "area": "Layanan",
+        "description": "HR, karyawan, pengadaan, dan kebutuhan internal."
+      },
+      "o": {
+        "area": "Operasional",
+        "description": "Alur kerja, persetujuan, keuangan, dan administrasi."
+      }
+    }
+  },
+  "personality": {
+    "intro": "Lima sifat yang terasa di setiap sapaan, keadaan, dan umpan balik BILO.",
+    "traits": {
+      "friendly": {
+        "name": "Ramah",
+        "description": "Menyapa dengan hangat, seperti rekan kerja yang kamu hormati."
+      },
+      "helpful": {
+        "name": "Membantu",
+        "description": "Setiap masalah datang bersama langkah berikutnya."
+      },
+      "smart": {
+        "name": "Cerdas",
+        "description": "Menjelaskan dengan singkat, jelas, dan tepat."
+      },
+      "reliable": {
+        "name": "Andal",
+        "description": "Tenang dan tepat untuk hal penting seperti saldo dan persetujuan."
+      },
+      "playful": {
+        "name": "Ceria",
+        "description": "Sesekali jenaka, hanya di momen yang ringan."
+      }
+    }
+  },
+  "character": {
+    "intro": "Robot kecil yang ramah dengan proporsi chibi: kepalanya sekitar 55% dari tinggi badannya.",
+    "anatomyLabel": "Anatomi",
+    "parts": {
+      "head": {
+        "name": "Kepala",
+        "description": "Helm putih membulat dengan bayangan perak."
+      },
+      "face": {
+        "name": "Wajah",
+        "description": "Visor navy dengan kilau kecil. Mata dan mulutnya putih atau cyan."
+      },
+      "ears": {
+        "name": "Telinga",
+        "description": "Cakram seperti headphone, cyan dengan pinggiran navy."
+      },
+      "sprout": {
+        "name": "Tunas",
+        "description": "Dua daun hijau di atas kepala, tanda bertumbuh."
+      },
+      "body": {
+        "name": "Badan",
+        "description": "Badan putih yang pendek dengan huruf B koral yang tegas."
+      },
+      "limbs": {
+        "name": "Lengan dan kaki",
+        "description": "Lengan cyan, kaki navy, serta tangan dan sepatu putih."
+      }
+    },
+    "expressionsLabel": "Ekspresi",
+    "expressions": "Senang, mengedip, penasaran, berpikir, minta maaf, mengantuk, dan fokus.",
+    "doLabel": "Lakukan",
+    "dontLabel": "Hindari",
+    "do": {
+      "registry": "Pakai pose dari registri apa adanya.",
+      "colours": "Jaga warna dan proporsi BILO.",
+      "room": "Beri BILO ruang: di samping teks, tidak pernah di belakangnya."
+    },
+    "dont": {
+      "distort": "Mengubah warna, meregangkan, memutar, atau memotong BILO.",
+      "friends": "Menggambar karakter baru atau \"teman\" untuk BILO.",
+      "coral": "Memakai koral di bagian BILO selain huruf B.",
+      "filler": "Menambahkan BILO hanya untuk mengisi ruang.",
+      "text": "Menaruh teks di atas BILO."
+    }
+  },
+  "poses": {
+    "intro": "Setiap pose punya tugasnya. Pakai pose dari registri, jangan menggambar yang baru.",
+    "identifierLabel": "Pengenal",
+    "useCases": {
+      "welcome": "Halaman masuk, aktivasi, dan orientasi.",
+      "happy": "Berhasil, sapaan, dan semua beres.",
+      "notification": "Notifikasi, pengingat, dan ajakan notifikasi push.",
+      "empty": "Daftar kosong saat pertama kali dipakai.",
+      "error": "Gagal memuat atau menyimpan, dan tautan yang tidak berlaku.",
+      "loading": "Memuat aplikasi dan proses yang lama.",
+      "thinking": "Bantuan dan informasi.",
+      "tip": "Tips dan saran.",
+      "offline": "Tidak ada koneksi.",
+      "security": "Tidak ada akses, sesi berakhir, dan halaman keamanan.",
+      "search": "Pencarian atau filter tanpa hasil, dan halaman tidak ditemukan.",
+      "mark": "Tanda merek dan ikon aplikasi."
+    },
+    "sizesLabel": "Ukuran",
+    "sizes": {
+      "xs": "Di samping teks",
+      "sm": "Error, offline, dan tanpa akses; halaman masuk di ponsel",
+      "md": "Daftar kosong dan panel hasil",
+      "lg": "Hero halaman masuk di tablet",
+      "xl": "Hero halaman masuk di desktop"
+    },
+    "whereNotLabel": "BILO tidak muncul di",
+    "whereNot": "Validasi formulir, tombol yang sedang memuat, daftar yang sedang memuat, toast, tabel dan panel sempit, serta notifikasi penting."
+  },
+  "palette": {
+    "intro": "Palet Balanced: Navy tetap dominan, dan cyan memberi sentuhan modern.",
+    "roleLabel": "Peran",
+    "limitLabel": "Batas",
+    "colors": {
+      "navy": {
+        "name": "Navy",
+        "role": "Warna identitas: aksen utama tema terang, teks di permukaan merek, dan visor BILO.",
+        "limit": "Dominan."
+      },
+      "cyan": {
+        "name": "Cyan",
+        "role": "Teknologi dan interaksi: aksen tema gelap, detail aktif, telinga dan lengan BILO.",
+        "limit": "Di atas putih hanya 2,7:1, jadi tidak untuk teks atau satu-satunya penanda di tema terang."
+      },
+      "white": {
+        "name": "Putih",
+        "role": "Latar dan badan BILO.",
+        "limit": "Tidak ada."
+      },
+      "silver": {
+        "name": "Perak",
+        "role": "Bayangan dan detail BILO, permukaan merek yang lembut.",
+        "limit": "Hanya dekorasi."
+      },
+      "orange": {
+        "name": "Oranye",
+        "role": "Sorotan, ide, dan momen positif: kilau, lonceng, lampu.",
+        "limit": "Untuk isian atau ikon, tidak untuk teks di atas putih."
+      },
+      "coral": {
+        "name": "Koral",
+        "role": "Huruf B di dada BILO dan lencana peringatan kecil di pose error.",
+        "limit": "Hanya aksen. Warna merah untuk tindakan berbahaya tetap merah."
+      }
+    },
+    "sprout": "Hijau tunas adalah satu-satunya warna di luar palet. Warna ini dipertahankan karena berarti bertumbuh.",
+    "rulesLabel": "Aturan",
+    "rules": {
+      "dominant": "Navy tetap dominan, dan cyan memberi sentuhan modern.",
+      "accents": "Oranye dan koral hanya aksen kecil.",
+      "notAll": "Jangan pakai semua warna sekaligus dalam satu komponen.",
+      "neutrals": "Warna netral (zinc) dan warna status tidak berubah."
+    },
+    "tokensLabel": "Token UI",
+    "tokensIntro": "Komponen memakai token semantik, tidak pernah warna palet secara langsung.",
+    "lightLabel": "Terang",
+    "darkLabel": "Gelap",
+    "tokens": {
+      "primary": "Aksen: tombol utama, navigasi aktif, dan tautan.",
+      "ring": "Penanda fokus, sama dengan aksen.",
+      "brand": "BILO, permukaan merek, dan sorotan. Tidak untuk teks di bawah AA."
+    }
+  },
+  "voice": {
+    "intro": "BILO berbicara seperti rekan kerja yang ramah dan kompeten. Hangat dan sederhana, dan tetap jelas serta profesional saat informasinya penting.",
+    "principles": {
+      "friendly": {
+        "name": "Ramah dan dekat",
+        "description": "Menulis seperti kepada rekan yang kamu hormati: \"kamu\", \"yuk\", \"ya\" bila pas."
+      },
+      "simple": {
+        "name": "Sederhana dan jelas",
+        "description": "Kalimat pendek dan kata sehari-hari: \"bisa\", bukan \"dapat\"."
+      },
+      "positive": {
+        "name": "Positif, dengan jalan keluar",
+        "description": "Setiap masalah datang bersama langkah berikutnya."
+      },
+      "humour": {
+        "name": "Sedikit jenaka, jarang-jarang",
+        "description": "Hanya di momen ringan, tidak pernah di error yang merugikan."
+      },
+      "professional": {
+        "name": "Profesional saat penting",
+        "description": "Persetujuan, saldo cuti, absensi, dan keamanan tetap tepat."
+      },
+      "noBlame": {
+        "name": "Tanpa menyalahkan",
+        "description": "\"Ups, ada kendala\", bukan \"Kamu salah memasukkan…\"."
+      }
+    },
+    "examplesLabel": "Sebelum dan sesudah",
+    "avoidLabel": "Hindari",
+    "biloLabel": "Gaya BILO",
+    "examples": {
+      "login": {
+        "context": "Masuk",
+        "avoid": "Login berhasil",
+        "bilo": "Halo! Senang bertemu lagi. Yuk, mulai aktivitasmu!"
+      },
+      "loading": {
+        "context": "Memuat",
+        "avoid": "Memuat data...",
+        "bilo": "Sebentar ya, BILO sedang menyiapkan semuanya."
+      },
+      "empty": {
+        "context": "Daftar kosong",
+        "avoid": "Tidak ada data",
+        "bilo": "Belum ada data di sini. Yuk, tambahkan yang pertama!"
+      },
+      "error": {
+        "context": "Error",
+        "avoid": "Terjadi kesalahan",
+        "bilo": "Ups, sepertinya ada kendala. Yuk, coba sekali lagi."
+      },
+      "success": {
+        "context": "Berhasil",
+        "avoid": "Data berhasil disimpan",
+        "bilo": "Berhasil! Data kamu sudah tersimpan."
+      },
+      "notification": {
+        "context": "Notifikasi",
+        "avoid": "Anda memiliki persetujuan tertunda",
+        "bilo": "Ada 3 pengajuan yang menunggu persetujuanmu."
+      },
+      "search": {
+        "context": "Pencarian",
+        "avoid": "Hasil tidak ditemukan",
+        "bilo": "Hmm, belum menemukan yang kamu cari. Coba kata kunci lain, yuk."
+      },
+      "permission": {
+        "context": "Akses",
+        "avoid": "Akses ditolak",
+        "bilo": "Sepertinya kamu belum punya akses ke halaman ini."
+      },
+      "offline": {
+        "context": "Offline",
+        "avoid": "Kesalahan jaringan",
+        "bilo": "Koneksi internet sedang bermasalah. Periksa jaringanmu, ya."
+      }
+    }
+  },
+  "usage": {
+    "intro": "Komponen asli dengan BILO, persis seperti di aplikasi.",
+    "examples": {
+      "empty": "Daftar kosong",
+      "error": "Gagal memuat",
+      "noAccess": "Tanpa akses",
+      "offline": "Offline",
+      "success": "Hasil",
+      "loading": "Proses yang lama",
+      "greeting": "Sapaan di Beranda"
+    },
+    "emptyTitle": "Belum ada karyawan di sini",
+    "emptyDescription": "Yuk, tambahkan anggota tim pertamamu!",
+    "emptyAction": "Tambah Karyawan",
+    "successTitle": "Berhasil! Data kamu sudah tersimpan.",
+    "successDescription": "42 karyawan berhasil diimpor.",
+    "successAction": "Lihat Karyawan",
+    "greeting": "Selamat pagi, Dewi!",
+    "greetingSubline": "Ada 3 pengajuan yang menunggu persetujuanmu.",
+    "greetingAction": "Buka Persetujuan"
+  },
+  "name": {
+    "intro": "Nama produk bisa berubah, jadi nama hanya ditulis di satu tempat.",
+    "fullLabel": "Nama lengkap",
+    "shortLabel": "Nama pendek",
+    "rules": {
+      "running": "Pakai nama pendek di dalam kalimat.",
+      "full": "Pakai nama lengkap bila diperlukan: nama PWA, kaki email, dan judul halaman publik.",
+      "variables": "Teks UI memakai variabel, bukan nama yang ditulis langsung:",
+      "source": "Sumber nama di aplikasi web:"
+    },
+    "iconLabel": "Ikon aplikasi",
+    "iconDescription": "Kepala BILO di atas Navy, untuk tanda merek, favicon, dan ikon PWA."
+  }
+}

@@ -1,5 +1,6 @@
 import enApprovals from './locales/en/approvals.json'
 import enAttendance from './locales/en/attendance.json'
+import enBrand from './locales/en/brand.json'
 import enCommon from './locales/en/common.json'
 import enDev from './locales/en/dev.json'
 import enIam from './locales/en/iam.json'
@@ -9,6 +10,7 @@ import enPeople from './locales/en/people.json'
 import enPlatform from './locales/en/platform.json'
 import idApprovals from './locales/id/approvals.json'
 import idAttendance from './locales/id/attendance.json'
+import idBrand from './locales/id/brand.json'
 import idCommon from './locales/id/common.json'
 import idDev from './locales/id/dev.json'
 import idIam from './locales/id/iam.json'
@@ -25,6 +27,7 @@ export const resources = {
   id: {
     approvals: idApprovals,
     attendance: idAttendance,
+    brand: idBrand,
     common: idCommon,
     dev: idDev,
     iam: idIam,
@@ -36,6 +39,7 @@ export const resources = {
   en: {
     approvals: enApprovals,
     attendance: enAttendance,
+    brand: enBrand,
     common: enCommon,
     dev: enDev,
     iam: enIam,

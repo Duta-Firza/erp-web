@@ -12,6 +12,12 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Avatar } from '@/components/avatar'
+import { BiloGreeting } from '@/components/bilo/bilo-greeting'
+import { BiloHero } from '@/components/bilo/bilo-hero'
+import { BiloIllustration, biloSizes } from '@/components/bilo/bilo-illustration'
+import { BiloLoading } from '@/components/bilo/bilo-loading'
+import { BiloSuccess } from '@/components/bilo/bilo-success'
+import { biloPoses } from '@/components/bilo/poses'
 import { ClockButton } from '@/components/clock-button'
 import { ConfirmSheet } from '@/components/confirm-sheet'
 import { DateChip } from '@/components/date-chip'
@@ -22,6 +28,7 @@ import { List, ListItem } from '@/components/list'
 import { LocationMap } from '@/components/map'
 import { PageHeader } from '@/components/page-header'
 import { PasswordInput } from '@/components/password-input'
+import { NoAccessState, OfflineState } from '@/components/query-states'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { TopAppBar } from '@/components/shell/top-app-bar'
 import { StatCard } from '@/components/stat-card'
@@ -34,6 +41,15 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import { WeekdayPicker } from '@/components/weekday-picker'
 import { YearSwitcher } from '@/components/year-switcher'
+
+function SubSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-3">
+      <h3 className="text-base font-semibold">{title}</h3>
+      {children}
+    </div>
+  )
+}
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = useId()
@@ -226,6 +242,78 @@ export function ComponentShowcase() {
               </div>
             ))}
           </div>
+        </Section>
+
+        <Section title={t('showcase.sections.bilo')}>
+          <SubSection title={t('showcase.bilo.poses')}>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {biloPoses.map((pose) => (
+                <li
+                  key={pose}
+                  className="flex flex-col items-center gap-2 rounded-xl p-3 ring-1 ring-foreground/10"
+                >
+                  <div className="flex items-end gap-2">
+                    <BiloIllustration pose={pose} size="md" />
+                    <BiloIllustration pose={pose} size="sm" />
+                  </div>
+                  <code className="font-mono text-sm">{pose}</code>
+                </li>
+              ))}
+            </ul>
+          </SubSection>
+          <SubSection title={t('showcase.bilo.sizes')}>
+            <ul className="flex flex-wrap items-end gap-4">
+              {biloSizes.map((size) => (
+                <li key={size} className="flex flex-col items-center gap-1">
+                  <BiloIllustration pose="welcome" size={size} />
+                  <code className="font-mono text-sm">{size}</code>
+                </li>
+              ))}
+            </ul>
+          </SubSection>
+          <SubSection title={t('showcase.bilo.states')}>
+            <BiloGreeting
+              greeting={t('showcase.bilo.greeting')}
+              subline={t('showcase.bilo.greetingSubline')}
+              action={<Button variant="outline">{t('showcase.bilo.greetingAction')}</Button>}
+            />
+            <div className="grid gap-4 lg:grid-cols-2">
+              <EmptyState
+                illustration="empty"
+                title={t('showcase.bilo.emptyTitle')}
+                description={t('showcase.bilo.emptyDescription')}
+                action={
+                  <Button>
+                    <PlusIcon />
+                    {t('showcase.bilo.emptyAction')}
+                  </Button>
+                }
+              />
+              <BiloSuccess
+                className="rounded-xl ring-1 ring-foreground/10"
+                title={t('showcase.bilo.successTitle')}
+                description={t('showcase.bilo.successDescription')}
+                actions={<Button>{t('showcase.bilo.successAction')}</Button>}
+              />
+              <NoAccessState />
+              <OfflineState />
+              <ErrorState compact onRetry={() => toast(tc('actions.retry'))} />
+              <EmptyState
+                illustration="search"
+                illustrationSize="sm"
+                title={t('showcase.empty.title')}
+                description={t('showcase.empty.description')}
+              />
+              <BiloLoading className="rounded-xl ring-1 ring-foreground/10" />
+              <div className="flex justify-center rounded-xl p-6 ring-1 ring-foreground/10">
+                <BiloHero
+                  pose="welcome"
+                  heading={t('showcase.bilo.greeting')}
+                  text={t('showcase.bilo.greetingSubline')}
+                />
+              </div>
+            </div>
+          </SubSection>
         </Section>
 
         <Section title={t('showcase.sections.clock')}>

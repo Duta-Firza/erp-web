@@ -14,7 +14,8 @@
       "topBar": "Bilah atas",
       "map": "Peta",
       "calendar": "Kalender",
-      "clock": "Tombol absen"
+      "clock": "Tombol absen",
+      "bilo": "BILO"
     },
     "buttons": {
       "primary": "Ajukan Cuti",
@@ -89,6 +90,20 @@
     },
     "calendar": {
       "year": "Tahun contoh"
+    },
+    "bilo": {
+      "poses": "Semua pose",
+      "sizes": "Ukuran",
+      "states": "Komponen dengan BILO",
+      "emptyTitle": "Belum ada karyawan di sini",
+      "emptyDescription": "Yuk, tambahkan anggota tim pertamamu!",
+      "emptyAction": "Tambah Karyawan",
+      "successTitle": "Berhasil! Data kamu sudah tersimpan.",
+      "successDescription": "42 karyawan berhasil diimpor.",
+      "successAction": "Lihat Karyawan",
+      "greeting": "Selamat pagi, Dewi!",
+      "greetingSubline": "Ada 3 pengajuan yang menunggu persetujuanmu.",
+      "greetingAction": "Buka Persetujuan"
     }
   }
 }

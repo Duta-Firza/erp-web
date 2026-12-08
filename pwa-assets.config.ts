@@ -1,8 +1,8 @@
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config'
 
-// Generates the PWA icons in public/ from the placeholder mark. Run `pnpm gen:pwa-assets` after
-// changing public/favicon.svg, and commit the PNGs.
-const background = '#155dfc'
+// Generates the PWA icons in public/ from the brand mark (BILO's head on Navy, BRD-01). Run
+// `pnpm gen:pwa-assets` after changing public/favicon.svg, and commit the PNGs and the ICO.
+const background = '#102D68'
 
 export default defineConfig({
   headLinkOptions: { preset: '2023' },

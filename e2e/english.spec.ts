@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test'
 import { appRoutes } from './routes'
 import { expect, test } from './support/test'
 
@@ -6,7 +7,8 @@ import { expect, test } from './support/test'
 // width is enough here: the responsive spec covers the layouts.
 
 /** Words in the page text that look like a raw i18n key (`today.showMap`), not like an email. */
-async function rawKeys(page: import('@playwright/test').Page): Promise<string[]> {
+async function rawKeys(page: Page): Promise<string[]> {
+  // biome-ignore lint/performance/useDomNodeTextContent: the rendered text, with block elements apart
   const text = await page.locator('body').innerText()
   return text
     .split(/\s+/)

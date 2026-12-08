@@ -83,10 +83,15 @@ e2e/              # Playwright specs; routes.ts lists every route for the respon
   friendly professional (BRD-02, the superproject's `docs/03-design/voice-and-tone.md`): the
   Indonesian UI says "kamu" and "-mu", never "Anda", in short, simple sentences. Keys are typed, and a
   test fails when `id` and `en` have different keys.
-- **Lazy namespaces.** Long texts that one page needs (today `privacy`, "Kebijakan privasi" of OPS-05)
-  are not in the bundled resources: `src/i18n/lazy-namespaces.ts` imports the active language's file
-  with the page and adds it with `addResourceBundle`, and `useLazyNamespace` tells the page when it is
-  ready. Their keys are typed like the others.
+- **Loading the strings (OPS-07).** Only `id`'s core namespaces are bundled (`src/i18n/resources.ts`).
+  English loads in one chunk (`core-en.ts`) before the first render for a device or user that chose
+  it. Namespaces of rarely opened pages (`lazyNamespaces`: `brand`, `dev`, `privacy`) load with their
+  page: the route calls `loader: () => loadNamespace('<ns>')`, or the page uses `useLazyNamespace`
+  (`src/i18n/lazy-namespaces.ts`), which reports loading, ready or failed. A new namespace is either
+  core (add it to `resources.ts` and `core-en.ts`) or lazy (add it to `lazyNamespaces`, `loaders.ts`
+  and `AllResources`). `e2e/english.spec.ts` opens every route in English and fails on raw keys.
+- **Keep route files light.** Search validation and `beforeLoad` stay in the entry chunk, so they
+  import only small, component-free helpers (for example `holiday-search.ts`, `lib/day.ts`).
 - **Product name.** It lives in `src/app/brand.ts` only (`APP_NAME`, `APP_FULL_NAME`). Strings use the
   i18n default variables `{{appName}}` and `{{appFullName}}`; the manifest, `index.html` and the push
   fallback title read the file directly.

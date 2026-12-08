@@ -103,7 +103,7 @@ test.describe('mobile shell (< 768px)', () => {
     await page.goto('/dev/components')
     await page.getByRole('button', { name: 'Tampilkan notifikasi' }).click()
 
-    const toast = page.getByText('Pengajuan berhasil dikirim.')
+    const toast = page.getByText('Sip! Pengajuan berhasil dikirim.')
     await expect(toast).toBeVisible()
     const bounds = await toast.boundingBox()
     expect(bounds?.y ?? 1000).toBeLessThan(200)
@@ -190,7 +190,7 @@ test.describe('desktop shell (>= 1024px)', () => {
     await page.keyboard.press('Escape')
 
     await page.getByRole('button', { name: 'Tampilkan notifikasi' }).click()
-    const toast = await page.getByText('Pengajuan berhasil dikirim.').boundingBox()
+    const toast = await page.getByText('Sip! Pengajuan berhasil dikirim.').boundingBox()
     expect(toast?.y ?? 0).toBeGreaterThan((viewport?.height ?? 0) / 2)
     expect(toast?.x ?? 0).toBeGreaterThan((viewport?.width ?? 0) / 2)
   })
@@ -269,8 +269,8 @@ test('shows the offline banner while the network is down', async ({ page, contex
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
 
   await context.setOffline(true)
-  await expect(page.getByText('Anda sedang offline')).toBeVisible()
+  await expect(page.getByText('Kamu sedang offline')).toBeVisible()
 
   await context.setOffline(false)
-  await expect(page.getByText('Anda sedang offline')).toBeHidden()
+  await expect(page.getByText('Kamu sedang offline')).toBeHidden()
 })

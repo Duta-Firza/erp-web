@@ -58,14 +58,14 @@ describe('forgot password', () => {
     await screen.findByRole('heading', { level: 1, name: 'Lupa kata sandi' })
 
     await user.click(screen.getByRole('button', { name: 'Kirim tautan' }))
-    expect(await screen.findByText('Masukkan email Anda.')).toBeVisible()
+    expect(await screen.findByText('Masukkan emailmu.')).toBeVisible()
 
     await user.type(screen.getByLabelText(/^Email/), ' rina@example.test ')
     await user.click(screen.getByRole('button', { name: 'Kirim tautan' }))
 
-    const status = (await screen.findByText('Periksa email Anda')).closest('[role="status"]')
+    const status = (await screen.findByText('Cek emailmu, ya')).closest('[role="status"]')
     expect(status).not.toBeNull()
-    expect(status).toHaveTextContent('Jika rina@example.test terdaftar')
+    expect(status).toHaveTextContent('Kalau rina@example.test terdaftar')
     expect(bodies).toEqual([{ email: 'rina@example.test' }])
   })
 
@@ -79,7 +79,7 @@ describe('forgot password', () => {
     await user.type(await screen.findByLabelText(/^Email/), 'rina@example.test')
     await user.click(screen.getByRole('button', { name: 'Kirim tautan' }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Server tidak dapat dihubungi')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Server belum bisa dihubungi')
   })
 })
 
@@ -109,7 +109,9 @@ describe('reset password', () => {
     await user.click(screen.getByRole('button', { name: 'Simpan kata sandi' }))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Masuk' })).toBeVisible()
-    expect(screen.getByText('Kata sandi Anda telah diatur ulang.', { exact: false })).toBeVisible()
+    expect(
+      screen.getByText('Sip, kata sandimu sudah diatur ulang.', { exact: false }),
+    ).toBeVisible()
     expect(router.state.location.search).toEqual({ notice: 'password-reset' })
     expect(bodies).toEqual([{ token: 'abc123', newPassword: NEW_PASSWORD }])
   })
@@ -214,7 +216,7 @@ describe('change password', () => {
     await user.type(screen.getByLabelText(/^Kata sandi saat ini/), 'rahasia-123')
     await user.click(screen.getByRole('button', { name: 'Simpan' }))
 
-    expect(await screen.findByText(/Kata sandi Anda telah diubah\./)).toBeVisible()
+    expect(await screen.findByText(/Sip, kata sandimu sudah diubah\./)).toBeVisible()
     expect(bodies.at(-1)).toEqual({ currentPassword: 'rahasia-123', newPassword: NEW_PASSWORD })
   })
 
@@ -232,7 +234,7 @@ describe('change password', () => {
     await user.click(screen.getByRole('button', { name: 'Simpan' }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      /Terlalu banyak kata sandi saat ini yang salah\. Silakan coba lagi setelah pukul/,
+      /Terlalu banyak kata sandi saat ini yang salah\. Coba lagi setelah pukul/,
     )
   })
 

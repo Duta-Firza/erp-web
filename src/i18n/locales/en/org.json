@@ -8,7 +8,7 @@
     },
     "sectionNav": "Settings sections",
     "name": "Group name",
-    "nameHint": "Shown on the sign-in page and throughout the app.",
+    "nameHint": "Shown on the sign-in page and throughout {{appName}}.",
     "nameRequired": "Enter the group name.",
     "nameLength": "The group name must be 2–100 characters.",
     "logo": "Logo",
@@ -17,7 +17,7 @@
     "defaultLocale": "Default language",
     "defaultLocaleHint": "The language of the sign-in page and of new users.",
     "saved": "Group settings saved.",
-    "readOnly": "You can view these settings but not change them."
+    "readOnly": "You can see these settings, but you can't change them."
   },
   "companies": {
     "title": "Companies",
@@ -28,10 +28,10 @@
     "status": "Status",
     "statusChip": "Status: {{status}}",
     "list": "Companies",
-    "empty": "No companies yet.",
-    "emptyDescription": "Add the first company so it can start using the ERP.",
-    "noResults": "No matching companies.",
-    "noResultsDescription": "Change the search words or the filters.",
+    "empty": "No companies yet",
+    "emptyDescription": "Add the first company so the group can start using {{appName}}.",
+    "noResults": "Hmm, no companies match.",
+    "noResultsDescription": "Try another search or other filters.",
     "parentArchived": "{{name}} (archived)",
     "columns": {
       "code": "Code",
@@ -46,12 +46,12 @@
       "createTitle": "Add company",
       "editTitle": "Edit {{name}}",
       "code": "Code",
-      "codeHint": "2–10 upper-case letters or digits, starting with a letter. Used in addresses (for example /df18) and fixed once created.",
-      "codeFixed": "The code cannot be changed.",
+      "codeHint": "2–10 upper-case letters or digits, starting with a letter. Shown in the address (for example /df18) and can't be changed after creation.",
+      "codeFixed": "The code can't be changed.",
       "legalName": "Legal name",
       "legalNameHint": "For example: PT Duta Firza Mulia",
       "displayName": "Display name",
-      "displayNameHint": "The short name shown in the app.",
+      "displayNameHint": "The short name shown in {{appName}}.",
       "parent": "Parent company",
       "parentNone": "None",
       "parentHint": "For display and grouping only.",
@@ -82,14 +82,14 @@
       "createdAt": "Created",
       "updatedAt": "Last changed",
       "archivedAt": "Archived",
-      "archivedNotice": "This company is archived. Its members cannot open it, but its data is kept.",
+      "archivedNotice": "This company is archived. Its members can't open it, but its data is kept.",
       "notFound": "Company not found.",
-      "notFoundDescription": "This company does not exist or is no longer listed."
+      "notFoundDescription": "This company doesn't exist or was removed from the list. Check the company list again."
     },
     "archive": {
       "action": "Archive",
       "title": "Archive {{name}}?",
-      "description": "Its members will not be able to open it, and it disappears from the company switcher. The data is kept, and you can unarchive it.",
+      "description": "Members won't be able to open it, and it disappears from the company switcher. Its data is kept, and you can activate it again.",
       "confirmLabel": "Type the company code ({{code}}) to confirm",
       "done": "{{name}} was archived."
     },
@@ -106,7 +106,7 @@
       "assignDescription": "Choose the user who will manage {{name}}.",
       "alreadyAdmin": "Already an admin",
       "assigned": "{{user}} is now a Company Admin of {{company}}.",
-      "empty": "No Company Admin yet.",
+      "empty": "No Company Admin yet",
       "emptyDescription": "Assign an admin so the company can manage itself.",
       "remove": "Remove",
       "removeLabel": "Remove the Company Admin role from {{name}}",
@@ -124,17 +124,17 @@
   },
   "picker": {
     "title": "Choose a company",
-    "description": "You have access to several companies. Choose the one to open."
+    "description": "You have access to several companies. Choose the one you want to open."
   },
   "noCompany": {
     "title": "No company yet",
-    "description": "Your account is not linked to any company yet. Contact your company administrator."
+    "description": "Your account isn't linked to any company yet. Ask your company's admin or HR to add you."
   },
   "unavailable": {
     "notFoundTitle": "Company not found",
-    "notFoundDescription": "There is no company with the code {{code}}.",
+    "notFoundDescription": "There's no company with the code {{code}}. Pick one from your companies.",
     "noAccessTitle": "No access to this company",
-    "noAccessDescription": "You do not have access to the company with the code {{code}}, or it does not exist.",
+    "noAccessDescription": "You don't have access to the company with the code {{code}}, or it doesn't exist.",
     "switch": "Switch company"
   },
   "archivedBanner": "This company is archived. Only Group Super Admins can open it.",
@@ -157,12 +157,12 @@
     "defaultLocale": "Default language",
     "defaultLocaleHint": "Used for new accounts in this company. Existing users keep their own language.",
     "saved": "Company settings saved.",
-    "readOnly": "You can view these settings but cannot change them."
+    "readOnly": "You can see these settings, but you can't change them."
   },
   "locations": {
     "title": "Work locations",
     "description": "Offices and sites, with a map pin and a radius for attendance.",
-    "readOnly": "You can view the work locations but cannot change them.",
+    "readOnly": "You can see the work locations, but you can't change them.",
     "add": "Add location",
     "search": "Search locations",
     "searchPlaceholder": "Name, code or address",
@@ -172,8 +172,8 @@
     "list": "Work locations",
     "overviewMap": "Map of all work locations",
     "empty": "No work locations yet",
-    "emptyDescription": "Add your offices or sites so that attendance can recognise where people clock in.",
-    "noResults": "No locations match.",
+    "emptyDescription": "Add the first office or project site so attendance can recognize where people work.",
+    "noResults": "Hmm, no locations match.",
     "radiusValue": "{{meters}} m",
     "archivedBadge": "Archived",
     "view": "View",
@@ -207,7 +207,7 @@
         "unsupported": "This device cannot determine its location.",
         "denied": "Location permission was denied. Allow location access in the browser settings, or enter the coordinates by hand.",
         "unavailable": "The device location could not be determined. Try again in the open, or enter the coordinates by hand.",
-        "timeout": "Finding the location took too long. Please try again."
+        "timeout": "Finding the location took too long. Try again."
       },
       "latitude": "Latitude",
       "longitude": "Longitude",
@@ -231,13 +231,13 @@
       "codeInvalid": "Use 2–20 capital letters, digits or hyphens.",
       "fillAddress": "Fill in the address from the pin",
       "noAddressFound": "No address was found for this point. Type the address.",
-      "geocodingUnavailable": "The address cannot be looked up right now. Type the address."
+      "geocodingUnavailable": "The address can't be looked up right now. Type the address instead."
     }
   },
   "departments": {
     "title": "Departments",
     "description": "The department structure of this company.",
-    "readOnly": "You can view the department structure but cannot change it.",
+    "readOnly": "You can see the department structure, but you can't change it.",
     "add": "Add department",
     "addChild": "Add sub-department",
     "edit": "Edit or move",
@@ -256,7 +256,7 @@
     "childCount_other": "{{count}} sub-departments",
     "selectHint": "Select a department to see its details and actions.",
     "empty": "No departments yet",
-    "emptyDescription": "Create a top-level department first, then add sub-departments under it.",
+    "emptyDescription": "Start with a top-level department, then add sub-departments under it.",
     "archivedBadge": "Archived",
     "parentLabel": "Parent",
     "childrenLabel": "Active sub-departments",
@@ -266,7 +266,7 @@
     "archiveDescription": "An archived department no longer appears in pickers. Its code stays taken, and you can restore it at any time.",
     "archived": "{{name}} archived.",
     "restored": "{{name}} restored.",
-    "inUse": "This department cannot be archived yet because it still has {{children}} and {{employees}}. Move them to another department first.",
+    "inUse": "This department can't be archived yet because it still has {{children}} and {{employees}}. Move them to another department first.",
     "inUseChildren_one": "{{count}} active sub-department",
     "inUseChildren_other": "{{count}} active sub-departments",
     "inUseEmployees_one": "{{count}} active employee",
@@ -278,7 +278,7 @@
       "name": "Department name",
       "nameLength": "The department name must be 2–100 characters.",
       "code": "Code",
-      "codeHint": "2–20 capital letters, digits or hyphens. A code cannot be reused, not even an archived department's.",
+      "codeHint": "2–20 upper-case letters, digits or hyphens. A code can't be reused, not even by an archived department.",
       "codeInvalid": "Use 2–20 capital letters, digits or hyphens.",
       "parent": "Parent department",
       "parentNone": "None (top-level department)",
@@ -294,7 +294,7 @@
   "masterData": {
     "required": "Required.",
     "code": "Code",
-    "codeHint": "2–20 capital letters, digits or hyphens. A code cannot be reused, not even an archived item's.",
+    "codeHint": "2–20 upper-case letters, digits or hyphens. A code can't be reused, not even by archived records.",
     "codeInvalid": "Use 2–20 capital letters, digits or hyphens.",
     "status": "Status",
     "statusActive": "Active",
@@ -316,7 +316,7 @@
   "positions": {
     "title": "Positions and levels",
     "description": "Job titles and seniority levels for employee records.",
-    "readOnly": "You can view positions and levels but cannot change them.",
+    "readOnly": "You can see the positions and levels, but you can't change them.",
     "view": "View",
     "tabPositions": "Positions",
     "tabLevels": "Levels",
@@ -326,7 +326,7 @@
     "list": "Positions",
     "empty": "No positions yet",
     "emptyDescription": "Add the job titles used in this company, for example HR Manager or Warehouse Staff.",
-    "noResults": "No positions match.",
+    "noResults": "Hmm, no positions match.",
     "columns": {
       "title": "Position",
       "department": "Department",

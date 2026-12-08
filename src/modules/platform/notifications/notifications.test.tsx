@@ -122,9 +122,11 @@ describe('the notification list', () => {
     await waitFor(() => expect(screen.queryByText('Jangan lupa absen pulang')).toBeNull())
 
     await user.click(screen.getByRole('button', { name: 'Tandai semua dibaca' }))
-    expect(await screen.findByText('Semua notifikasi ditandai sudah dibaca.')).toBeVisible()
+    expect(await screen.findByText('Sip, semua notifikasi sudah ditandai dibaca.')).toBeVisible()
     expect(readAll).toEqual([{ upTo: initial[0]?.createdAt }])
-    expect(await screen.findByText('Tidak ada notifikasi yang belum dibaca.')).toBeVisible()
+    expect(
+      await screen.findByText('Semua beres! Tidak ada notifikasi yang belum dibaca.'),
+    ).toBeVisible()
   })
 
   it('shows an empty state', async () => {
@@ -172,13 +174,13 @@ describe('notification settings', () => {
     renderRoute('/account/notifications')
 
     expect(await screen.findByRole('heading', { name: 'Persetujuan' })).toBeVisible()
-    expect(screen.getAllByText('Selalu tampil di aplikasi').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Selalu tampil di BILO').length).toBeGreaterThan(0)
     const email = screen.getByRole('switch', {
-      name: 'Email untuk Pengajuan baru menunggu persetujuan Anda',
+      name: 'Email untuk Pengajuan baru menunggu persetujuanmu',
     })
     expect(email).toBeChecked()
     await user.click(email)
-    expect(await screen.findByText('Pengaturan notifikasi disimpan.')).toBeVisible()
+    expect(await screen.findByText('Pengaturan notifikasi sudah disimpan.')).toBeVisible()
     expect(updates).toEqual([{ items: [{ type: 'approval.requested', email: false }] }])
     expect(email).not.toBeChecked()
   })
@@ -253,7 +255,7 @@ describe('notification settings', () => {
     renderRoute('/account/notifications')
     await user.click(await screen.findByRole('button', { name: 'Aktifkan' }))
 
-    expect(await screen.findByText('Notifikasi push aktif di perangkat ini.')).toBeVisible()
+    expect(await screen.findByText('Sip, notifikasi push aktif di perangkat ini.')).toBeVisible()
     expect(requestPermission).toHaveBeenCalledTimes(1)
     expect(registered).toEqual([
       {

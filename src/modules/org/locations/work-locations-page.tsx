@@ -236,9 +236,9 @@ function WorkLocations({
       >
         {items.length === 0 ? (
           <EmptyState
-            icon={filtered ? SearchIcon : MapPinIcon}
+            illustration={filtered ? 'search' : 'empty'}
             title={filtered ? t('locations.noResults') : t('locations.empty')}
-            description={filtered ? undefined : t('locations.emptyDescription')}
+            description={filtered ? tc('states.searchHint') : t('locations.emptyDescription')}
             action={
               !filtered && canManage && isDesktop ? (
                 <Button type="button" onClick={() => setEditing({ mode: 'create' })}>

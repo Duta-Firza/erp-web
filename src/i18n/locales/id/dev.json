@@ -67,7 +67,7 @@
     },
     "empty": {
       "title": "Belum ada pengajuan",
-      "description": "Pengajuan yang Anda buat akan tampil di sini.",
+      "description": "Pengajuan yang kamu buat akan tampil di sini.",
       "action": "Ajukan Cuti"
     },
     "overlays": {
@@ -76,10 +76,10 @@
       "dialogDescription": "Di ponsel, ini tampil sebagai lembar dari bawah. Di layar lebar, sebagai dialog.",
       "openConfirm": "Batalkan pengajuan",
       "confirmTitle": "Batalkan pengajuan ini?",
-      "confirmDescription": "Pengajuan yang dibatalkan tidak dapat dikembalikan.",
+      "confirmDescription": "Pengajuan yang dibatalkan tidak bisa dikembalikan.",
       "confirmAction": "Ya, batalkan",
       "toast": "Tampilkan notifikasi",
-      "toastMessage": "Pengajuan berhasil dikirim."
+      "toastMessage": "Sip! Pengajuan berhasil dikirim."
     },
     "topBar": {
       "detailTitle": "Detail pengajuan"

@@ -6,7 +6,6 @@ import {
   ArrowLeftIcon,
   EllipsisIcon,
   PencilIcon,
-  SearchXIcon,
 } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -100,7 +99,7 @@ export function CompanyDetailPage({ companyId, tab, onTabChange }: CompanyDetail
         <>
           <PageHeader title={t('companies.detail.notFound')} />
           <EmptyState
-            icon={SearchXIcon}
+            illustration="search"
             title={t('companies.detail.notFound')}
             description={t('companies.detail.notFoundDescription')}
           />

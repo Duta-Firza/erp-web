@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { UserMinusIcon, UserPlusIcon, UsersIcon } from 'lucide-react'
+import { UserMinusIcon, UserPlusIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -104,7 +104,7 @@ export function CompanyAdmins({ company }: { company: Company }) {
       >
         {items.length === 0 ? (
           <EmptyState
-            icon={UsersIcon}
+            illustration="empty"
             title={t('companies.admins.empty')}
             description={t('companies.admins.emptyDescription')}
             action={assignButton}

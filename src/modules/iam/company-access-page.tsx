@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
-import { KeyRoundIcon, SearchIcon, UserCogIcon, UserPlusIcon } from 'lucide-react'
+import { KeyRoundIcon, UserCogIcon, UserPlusIcon } from 'lucide-react'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -206,8 +206,11 @@ function CompanyAccess({
       >
         {items.length === 0 ? (
           <EmptyState
-            icon={search.role ? SearchIcon : KeyRoundIcon}
+            illustration={search.role ? 'search' : 'empty'}
             title={search.role ? t('companyAccess.noResults') : t('companyAccess.empty')}
+            description={
+              search.role ? tc('states.searchHint') : t('companyAccess.emptyDescription')
+            }
           />
         ) : (
           <div className="grid gap-4">

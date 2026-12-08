@@ -44,7 +44,7 @@ test('an HR admin adds a level and a position, then archives the position', asyn
   await expect(form.getByText('Peringkat harus bilangan bulat 1–99.')).toBeVisible()
   await form.getByLabel(/^Peringkat/).fill('25')
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Kepala Bagian ditambahkan.')).toBeVisible()
+  await expect(page.getByText('Sip, Kepala Bagian sudah ditambahkan.')).toBeVisible()
   // Most senior first: Manajer (30), Kepala Bagian (25), Supervisor (20), Staf (10).
   const names = isDesktop(page)
     ? page.getByRole('row').locator('td:nth-child(2)')
@@ -59,7 +59,7 @@ test('an HR admin adds a level and a position, then archives the position', asyn
   await form.getByLabel(/^Departemen/).selectOption({ label: '  Produksi (PRD)' })
   await form.getByLabel(/^Level/).selectOption({ label: 'Kepala Bagian (peringkat 25)' })
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Kepala Gudang ditambahkan.')).toBeVisible()
+  await expect(page.getByText('Sip, Kepala Gudang sudah ditambahkan.')).toBeVisible()
   const [created] = api.requestsTo('POST', '/api/v1/positions').map((entry) => entry.body)
   expect(created).toMatchObject({ title: 'Kepala Gudang', code: 'WH-HEAD' })
 
@@ -80,7 +80,7 @@ test('a position or level held by active employees cannot be archived', async ({
   await form.getByRole('button', { name: 'Arsipkan' }).click()
   await page.getByRole('alertdialog').getByRole('button', { name: 'Arsipkan' }).click()
   await expect(form.getByRole('alert')).toHaveText(
-    'Jabatan ini masih dipegang 2 pegawai aktif. Akhiri atau ganti jabatan mereka terlebih dahulu.',
+    'Jabatan ini masih dipegang 2 pegawai aktif. Akhiri atau ganti jabatan mereka lebih dulu.',
   )
   await form.getByRole('button', { name: 'Batal' }).click()
 
@@ -130,7 +130,7 @@ test('read-only and no-access users', async ({ page, api }) => {
   api.me = reader
   await page.goto('/df/settings/positions')
   await expect(
-    page.getByText('Anda dapat melihat jabatan dan level, tetapi tidak dapat mengubahnya.'),
+    page.getByText('Kamu bisa melihat jabatan dan level, tapi belum bisa mengubahnya.'),
   ).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tambah jabatan' })).toHaveCount(0)
 

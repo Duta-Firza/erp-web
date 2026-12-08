@@ -59,7 +59,7 @@ test('HR adds a new employee with a position', async ({ page, api }) => {
   await page.getByLabel(/^Tanggal akhir kontrak/).fill('2027-11-30')
   await page.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText('Eko Prasetyo ditambahkan sebagai pegawai.')).toBeVisible()
+  await expect(page.getByText('Sip, Eko Prasetyo sudah ditambahkan sebagai pegawai.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 1, name: 'Eko Prasetyo' })).toBeVisible()
   const [body] = api
     .requestsTo('POST', '/api/v1/employees')
@@ -92,7 +92,7 @@ test('the email lookup says an account exists before saving, and links it', asyn
   await page.getByRole('button', { name: 'Simpan' }).click()
 
   // The notice after saving stays as the fallback.
-  await expect(page.getByText(/rina@example\.test sudah memiliki akun/)).toBeVisible()
+  await expect(page.getByText(/rina@example\.test sudah punya akun/)).toBeVisible()
   await expect(page.getByRole('heading', { level: 1, name: 'Rina Wulandari' })).toBeVisible()
   await expect(page.getByText(/DF18/)).toHaveCount(0)
   const created = api.requestsTo('POST', '/api/v1/employees').at(-1)?.body as CreateEmployeeRequest
@@ -149,13 +149,13 @@ test('API errors are shown at their fields', async ({ page, api }) => {
   await page.getByLabel(/^Nomor pegawai/).fill('DF-099')
   await page.getByRole('button', { name: 'Simpan' }).click()
   await expect(
-    page.getByText('Orang ini sudah memiliki kepegawaian aktif di perusahaan ini.'),
+    page.getByText('Orang ini sudah punya kepegawaian aktif di perusahaan ini.'),
   ).toBeVisible()
 })
 
 test('person data is read-only once the account is in use', async ({ page }) => {
   await page.goto(`/df/people/${employeeIds.siti}/edit`)
-  await expect(page.getByText(/Data pribadi dikelola oleh pemilik akun/)).toBeVisible()
+  await expect(page.getByText(/Data pribadi dikelola pemilik akun/)).toBeVisible()
   await expect(page.getByLabel(/^Nama lengkap/)).toBeDisabled()
 
   await page.goto(`/df/people/${employeeIds.dewi}/edit`)
@@ -171,7 +171,7 @@ test('a manager cycle is refused at the manager field', async ({ page }) => {
   await picker.getByRole('button', { name: /Dewi Lestari/ }).click()
   await page.getByRole('button', { name: 'Simpan' }).click()
   await expect(
-    page.getByText('Atasan ini akan membuat hubungan atasan yang berputar. Pilih atasan lain.'),
+    page.getByText('Atasan ini membuat hubungan atasan berputar. Pilih atasan lain.'),
   ).toBeVisible()
 })
 
@@ -183,10 +183,10 @@ test('adds and ends a position', async ({ page }) => {
   await sheet.getByLabel(/^Jabatan/).selectOption({ label: 'Manajer HR (HR-MGR)' })
   await sheet.getByLabel(/Jadikan jabatan utama/).check()
   await sheet.getByRole('button', { name: 'Simpan' }).click()
-  await expect(sheet.getByText(/sudah memiliki jabatan utama yang aktif/)).toBeVisible()
+  await expect(sheet.getByText(/sudah punya jabatan utama yang aktif/)).toBeVisible()
   await sheet.getByLabel(/Jadikan jabatan utama/).uncheck()
   await sheet.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Manajer HR ditambahkan.')).toBeVisible()
+  await expect(page.getByText('Manajer HR sudah ditambahkan.')).toBeVisible()
   await expect(page.getByText('Rangkap')).toBeVisible()
 
   await page.getByRole('button', { name: 'Akhiri jabatan Manajer HR' }).click()
@@ -228,7 +228,7 @@ test('ending an employment reassigns the reports, and the person loses the compa
   await picker.getByRole('button', { name: /Andi Wijaya/ }).click()
   await sheet.getByRole('button', { name: 'Akhiri kepegawaian' }).click()
   await expect(page.getByText('Kepegawaian Siti Rahma diakhiri.')).toBeVisible()
-  await expect(page.getByText(/Kepegawaian ini telah berakhir/)).toBeVisible()
+  await expect(page.getByText(/Kepegawaian ini sudah berakhir/)).toBeVisible()
   const dewi = api.employees.get(ids.df)?.find((employee) => employee.id === employeeIds.dewi)
   expect(dewi?.managerEmployeeId).toBe(employeeIds.andi)
 
@@ -269,7 +269,7 @@ test('searches and filters the list', async ({ page }) => {
   await expect(page).toHaveURL(/status=ended/)
   await expect(page.getByText('Joko Susilo').first()).toBeVisible()
   await openEmployee(page, 'Joko Susilo')
-  await expect(page.getByText(/Kepegawaian ini telah berakhir/)).toBeVisible()
+  await expect(page.getByText(/Kepegawaian ini sudah berakhir/)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Akhiri kepegawaian' })).toHaveCount(0)
 })
 
@@ -316,7 +316,7 @@ test('sets a department head from the employees', async ({ page, api }) => {
     .click()
   await form.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText('Perubahan Keuangan disimpan.')).toBeVisible()
+  await expect(page.getByText('Perubahan Keuangan sudah disimpan.')).toBeVisible()
   const finance = api.departments.get(ids.df)?.find((department) => department.code === 'FIN')
   expect(finance?.headEmployeeId).toBe(employeeIds.siti)
 })

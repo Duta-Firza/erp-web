@@ -338,7 +338,9 @@ describe('attendance reports (ATT-10)', () => {
     server.use(signedInAs(dewiAccount))
     renderRoute('/df/attendance/reports')
     expect(
-      await screen.findByText('Anda tidak memiliki akses ke halaman ini.', { exact: false }),
+      await screen.findByText('Sepertinya kamu belum punya akses ke halaman ini.', {
+        exact: false,
+      }),
     ).toBeVisible()
     expect(screen.queryByRole('link', { name: 'Laporan' })).toBeNull()
   })

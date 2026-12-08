@@ -51,7 +51,9 @@ describe('route guard', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Masuk' })).toBeVisible()
     expect(router.state.location.pathname).toBe('/login')
     expect(router.state.location.search).toEqual({ redirect: '/df/attendance?tab=history' })
-    expect(screen.queryByText('Sesi Anda telah berakhir. Silakan masuk kembali.')).toBeNull()
+    expect(
+      screen.queryByText('Sesimu sudah berakhir. Masuk lagi untuk melanjutkan, ya.'),
+    ).toBeNull()
   })
 
   it('shows a retry page when /me cannot be loaded for another reason', async () => {
@@ -67,9 +69,9 @@ describe('route guard', () => {
     const user = userEvent.setup()
     renderRoute('/df')
 
-    expect(await screen.findByText('Aplikasi tidak dapat dimuat')).toBeVisible()
+    expect(await screen.findByText('Ups, BILO belum bisa dimuat')).toBeVisible()
     expect(
-      screen.getByText('Server tidak dapat dihubungi. Periksa koneksi Anda, lalu coba lagi.'),
+      screen.getByText('Server belum bisa dihubungi. Periksa koneksi internetmu, lalu coba lagi.'),
     ).toBeVisible()
     await user.click(screen.getByRole('button', { name: 'Coba lagi' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
@@ -109,8 +111,8 @@ describe('login page', () => {
     await screen.findByRole('heading', { level: 1, name: 'Masuk' })
 
     await user.click(screen.getByRole('button', { name: 'Masuk' }))
-    expect(await screen.findByText('Masukkan email Anda.')).toBeVisible()
-    expect(screen.getByText('Masukkan kata sandi Anda.')).toBeVisible()
+    expect(await screen.findByText('Masukkan emailmu.')).toBeVisible()
+    expect(screen.getByText('Masukkan kata sandimu.')).toBeVisible()
     expect(screen.getByLabelText(/^Email/)).toHaveAttribute('aria-invalid', 'true')
 
     await user.type(screen.getByLabelText(/^Email/), 'not-an-email')
@@ -126,7 +128,9 @@ describe('login page', () => {
 
     await fillLogin('admin@example.test', 'salah')
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Email atau kata sandi salah.')
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Email atau kata sandi tidak cocok. Periksa lagi, ya.',
+    )
     expect(screen.getByLabelText(/^Kata sandi/)).toHaveValue('')
   })
 
@@ -143,7 +147,7 @@ describe('login page', () => {
     await fillLogin('admin@example.test', 'salah')
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      /Terlalu banyak percobaan masuk\. Silakan coba lagi setelah pukul \d{2}[.:]\d{2}\./,
+      /Terlalu banyak percobaan masuk\. Coba lagi setelah pukul \d{2}[.:]\d{2}, ya\./,
     )
   })
 
@@ -158,7 +162,7 @@ describe('login page', () => {
     await fillLogin('admin@example.test', 'rahasia-123')
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Akun Anda dinonaktifkan. Hubungi administrator.',
+      'Akunmu sedang dinonaktifkan. Hubungi admin untuk bantuan.',
     )
   })
 
@@ -207,7 +211,7 @@ describe('session expiry', () => {
     await queryClient.refetchQueries()
 
     expect(
-      await screen.findByText('Sesi Anda telah berakhir. Silakan masuk kembali.'),
+      await screen.findByText('Sesimu sudah berakhir. Masuk lagi untuk melanjutkan, ya.'),
     ).toBeVisible()
     expect(await screen.findByRole('heading', { level: 1, name: 'Masuk' })).toBeVisible()
     expect(router.state.location.search).toEqual({ redirect: '/df/more' })
@@ -223,15 +227,17 @@ describe('sign out', () => {
     expect(screen.getByText('admin@example.test')).toBeVisible()
 
     await user.click(screen.getByRole('button', { name: 'Keluar' }))
-    const dialog = await screen.findByRole('alertdialog', { name: 'Keluar dari aplikasi?' })
+    const dialog = await screen.findByRole('alertdialog', { name: 'Keluar dari BILO?' })
     await user.click(within(dialog).getByRole('button', { name: 'Keluar' }))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Masuk' })).toBeVisible()
     expect(router.state.location.pathname).toBe('/login')
     expect(router.state.location.search).toEqual({})
     expect(api.logouts).toBe(1)
-    expect(await screen.findByText('Anda telah keluar.')).toBeVisible()
-    expect(screen.queryByText('Sesi Anda telah berakhir. Silakan masuk kembali.')).toBeNull()
+    expect(await screen.findByText('Kamu sudah keluar. Sampai jumpa lagi!')).toBeVisible()
+    expect(
+      screen.queryByText('Sesimu sudah berakhir. Masuk lagi untuk melanjutkan, ya.'),
+    ).toBeNull()
   })
 
   it('keeps the user signed in when signing out fails', async () => {
@@ -246,7 +252,7 @@ describe('sign out', () => {
 
     expect(
       await screen.findByText(
-        'Server tidak dapat dihubungi. Periksa koneksi Anda, lalu coba lagi.',
+        'Server belum bisa dihubungi. Periksa koneksi internetmu, lalu coba lagi.',
       ),
     ).toBeVisible()
     await waitFor(() => expect(router.state.location.pathname).toBe('/df/more'))

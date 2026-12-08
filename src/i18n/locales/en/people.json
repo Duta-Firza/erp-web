@@ -32,8 +32,8 @@
     "searchPlaceholder": "Name, email or employee number",
     "listLabel": "Employees",
     "empty": "No employees yet",
-    "emptyDescription": "Add employees so that they can use the app in this company.",
-    "noResults": "No employees match.",
+    "emptyDescription": "Add your first team member so they can use {{appName}} in this company.",
+    "noResults": "Hmm, no employees match.",
     "filterStatus": "Status",
     "filterDepartment": "Department",
     "filterType": "Employment type",
@@ -64,7 +64,7 @@
     "select": "Select",
     "selectLabel": "Select {{name}}",
     "selectAll": "Select everyone who can be invited",
-    "notSelectable": "{{name}} cannot be invited",
+    "notSelectable": "{{name}} can't be invited",
     "selectHint": "Select employees without an active account, then invite them."
   },
   "form": {
@@ -81,7 +81,7 @@
     "email": "Email",
     "emailHint": "The email is the account identity. If it already has an account in the group, the employee is linked to it, and the name and phone below are not used.",
     "emailInvalid": "Enter a valid email address.",
-    "emailFixed": "The email cannot be changed here.",
+    "emailFixed": "The email can't be changed here.",
     "fullName": "Full name",
     "fullNameLength": "The full name must be 2–200 characters.",
     "phone": "Phone number",
@@ -111,13 +111,13 @@
     "primary": "Primary position",
     "removePosition": "Remove {{name}}",
     "choosePosition": "Choose a position",
-    "created": "{{name}} added as an employee.",
+    "created": "All set, {{name}} has been added as an employee.",
     "linkedTitle": "Account already exists",
     "linked": "{{email}} already has an account, so this employee was linked to it. The name and phone come from that account.",
     "saved": "{{name}} saved.",
     "lookupChecking": "Checking the email…",
     "linkedTitleWithName": "An account already exists: {{name}}",
-    "linkedHint": "This employee will be linked to that account. The name and phone come from the account, so you do not need to fill them in.",
+    "linkedHint": "This employee will be linked to that account. The name and phone come from the account, so you don't need to fill them in.",
     "linkedField": "Taken from the existing account.",
     "linkedPlaceholder": "From the account",
     "alreadyActive": "{{name}} is already an active employee of this company."
@@ -205,7 +205,7 @@
     "title": "My employment",
     "description": "Your employment record in this company, read-only.",
     "none": "No employment record",
-    "noneDescription": "You are not registered as an employee in this company. Contact HR if this is wrong.",
+    "noneDescription": "You're not registered as an employee in this company. Contact HR if this is wrong.",
     "correction": "If anything is wrong, contact your company's HR."
   },
   "accountStatus": {
@@ -228,10 +228,10 @@
     "emailHint": "Contact an admin to change your email.",
     "phone": "Phone number",
     "language": "Language",
-    "languageHint": "The language of the app and of the emails sent to you.",
+    "languageHint": "The language of {{appName}} and of the emails sent to you.",
     "showPhone": "Show my phone number in the directory",
     "showPhoneHint": "Colleagues can see your number in the company directory.",
-    "saved": "Your profile has been saved.",
+    "saved": "Done! Your profile has been saved.",
     "appearance": "This device",
     "themeHint": "The appearance is saved on this device only.",
     "more": "Other settings",
@@ -251,10 +251,10 @@
   },
   "myCompanies": {
     "title": "My companies",
-    "description": "The companies you can open. Your main company opens first on a device you have not used before.",
+    "description": "The companies you can open. Your main company opens first on a device you haven't used before.",
     "list": "Your companies",
     "empty": "No companies yet",
-    "emptyDescription": "You are not registered with any company yet. Contact your company's HR.",
+    "emptyDescription": "You're not registered with any company yet. Ask your company's HR to add you.",
     "default": "Main",
     "actions": "Actions for {{company}}",
     "makeDefault": "Make this my main company",
@@ -285,8 +285,8 @@
     "filterLocation": "Work location",
     "allLocations": "All locations",
     "chipLocation": "Location: {{value}}",
-    "empty": "There are no active employees in this company yet.",
-    "noResults": "No colleagues match.",
+    "empty": "There are no active employees in this company yet. Your colleagues show up here once HR adds them.",
+    "noResults": "Hmm, no colleagues match.",
     "notFound": "Profile not found",
     "noPosition": "No position yet",
     "columns": {
@@ -327,7 +327,7 @@
     "indirect": "Indirect",
     "contractUntil": "Contract until {{date}}",
     "empty": "No team members yet",
-    "emptyDescription": "Nobody reports to you in this company.",
+    "emptyDescription": "Nobody reports to you in this company yet. Your team shows up here once HR sets their manager.",
     "columns": {
       "name": "Name",
       "position": "Position",
@@ -351,7 +351,7 @@
       "description": "Fill in one row per employee. The template has the columns and an example; the XLSX file's \"Petunjuk\" sheet lists the department, position and location codes.",
       "xlsx": "Download XLSX template",
       "csv": "Download CSV template",
-      "failed": "The template could not be downloaded. Please try again."
+      "failed": "The template couldn't be downloaded. Try again in a moment."
     },
     "upload": {
       "title": "2. Upload the file",
@@ -362,8 +362,8 @@
       "typeNotAllowed": "Use an XLSX or CSV file.",
       "tooLarge": "The file can be at most {{size}}.",
       "empty": "This file is empty. Choose another one.",
-      "contentMismatch": "The file is not a valid XLSX or CSV. Save it again from your spreadsheet app, then retry.",
-      "uploadFailed": "The file could not be uploaded. Check your connection, then try again."
+      "contentMismatch": "The file isn't a valid XLSX or CSV. Save it again from your spreadsheet app, then try again.",
+      "uploadFailed": "The file couldn't be uploaded. Check your internet connection, then try again."
     },
     "validating": "Checking row {{processed}} of {{total}}…",
     "validatingStart": "Checking the file…",
@@ -383,7 +383,7 @@
     "rowCreated": "Created",
     "rowSkipped": "Skipped",
     "rowLinked": "Linked account",
-    "noInvalid": "Every row is ready to import.",
+    "noInvalid": "All set, every row is ready to import.",
     "noRows": "This file has no employee rows.",
     "confirm": "Import {{count}} employees",
     "confirmTitle": "Import {{count}} employees?",
@@ -396,7 +396,7 @@
     "cancelDescription": "No employee is created. You can upload another file.",
     "cancelled": "The import was cancelled.",
     "keep": "Keep",
-    "resultTitle": "Import finished",
+    "resultTitle": "Import finished!",
     "resultCreated_one": "{{count}} employee added.",
     "resultCreated_other": "{{count}} employees added.",
     "resultSkipped_one": "{{count}} row skipped.",
@@ -406,7 +406,7 @@
     "toEmployees": "See employees",
     "again": "Import another file",
     "failedTitle": "The import failed",
-    "failedDescription": "The file could not be processed. Upload another file.",
+    "failedDescription": "The file couldn't be processed. Upload another file.",
     "missingColumns": "Required columns are missing: {{columns}}. Use the template, then upload again.",
     "inProgress": "Another import is running in this company. Wait until it finishes, then try again.",
     "columns": {
@@ -443,16 +443,16 @@
       "manager_invalid": "{{field}}: not a valid manager.",
       "manager_cycle": "{{field}}: the managers form a reporting loop.",
       "contract_end_date_invalid": "{{field}}: cannot be before the join date.",
-      "manager_not_set": "{{field}}: the employee was created, but the manager could not be set.",
-      "not_imported": "{{field}}: this row could not be imported."
+      "manager_not_set": "{{field}}: the employee was created, but the manager couldn't be set.",
+      "not_imported": "{{field}}: this row couldn't be imported."
     },
     "fileErrors": {
-      "IMPORT_FILE_INVALID": "The file cannot be read. Use the template as XLSX, or as CSV in UTF-8.",
+      "IMPORT_FILE_INVALID": "The file can't be read. Use the template as XLSX, or as CSV in UTF-8.",
       "IMPORT_MISSING_COLUMNS": "Required columns are missing. Use the template, then upload again.",
       "IMPORT_EMPTY": "The file has no employee rows.",
       "IMPORT_TOO_MANY_ROWS": "The file has more than 1,000 rows. Split it into several files.",
-      "IMPORT_FAILED": "Something went wrong while processing the file. Please try again.",
-      "IMPORT_STALLED": "The import stopped because it made no progress for 30 minutes. Please upload the file again."
+      "IMPORT_FAILED": "Oops, something went wrong while processing the file. Try again in a moment.",
+      "IMPORT_STALLED": "The import stopped because it made no progress for 30 minutes. Upload the file again."
     },
     "columnsHeader": {
       "row": "Row",

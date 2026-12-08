@@ -10,7 +10,7 @@ function viewportWidth(page: Page): number {
 
 test('a super admin adds another super admin and removes them again', async ({ page, api }) => {
   await page.goto('/group/admins')
-  await expect(page.getByText('Admin Grup (Anda)')).toBeVisible()
+  await expect(page.getByText('Admin Grup (Kamu)')).toBeVisible()
   // The only super admin cannot be removed.
   await expect(page.getByRole('button', { name: /Cabut peran/ })).toHaveCount(0)
 
@@ -66,7 +66,7 @@ test('explains why the last super admin cannot be removed', async ({ page, api }
 
   await expect(
     page.getByText(
-      'Super Admin Grup terakhir tidak dapat dicabut. Tambahkan admin lain terlebih dahulu.',
+      'Super Admin Grup terakhir tidak bisa dicabut. Tambahkan admin lain lebih dulu.',
     ),
   ).toBeVisible()
 })

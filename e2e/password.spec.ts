@@ -29,8 +29,8 @@ test('a user resets a forgotten password from the email link and signs in', asyn
 
   await page.getByLabel(/^Email/).fill('Admin@Example.test ')
   await page.getByRole('button', { name: 'Kirim tautan' }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'Periksa email Anda' })).toContainText(
-    'Jika Admin@Example.test terdaftar',
+  await expect(page.getByRole('status').filter({ hasText: 'Cek emailmu, ya' })).toContainText(
+    'Kalau Admin@Example.test terdaftar',
   )
   // Sent trimmed; the API matches the email case-insensitively.
   expect(api.requestsTo('POST', '/api/v1/auth/password-reset/request')[0]?.body).toEqual({
@@ -67,7 +67,7 @@ test('a user resets a forgotten password from the email link and signs in', asyn
   await page.getByRole('button', { name: 'Simpan kata sandi' }).click()
 
   await expect(page).toHaveURL('/login?notice=password-reset')
-  await expect(page.getByRole('status').filter({ hasText: 'telah diatur ulang' })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'sudah diatur ulang' })).toBeVisible()
   expect(api.requestsTo('POST', '/api/v1/auth/password-reset/confirm').at(-1)?.body).toEqual({
     token: 'reset-token-1',
     newPassword: NEW_PASSWORD,
@@ -75,7 +75,9 @@ test('a user resets a forgotten password from the email link and signs in', asyn
 
   // The old password no longer works; the new one does.
   await signIn(page, 'admin@example.test', MOCK_PASSWORD)
-  await expect(page.getByRole('alert')).toContainText('Email atau kata sandi salah.')
+  await expect(page.getByRole('alert')).toContainText(
+    'Email atau kata sandi tidak cocok. Periksa lagi, ya.',
+  )
   await signIn(page, 'admin@example.test', NEW_PASSWORD)
   await expect(page.getByRole('heading', { level: 1, name: 'Pilih perusahaan' })).toBeVisible()
 })
@@ -85,7 +87,7 @@ test('the forgot-password answer is the same for an unknown email', async ({ pag
   await page.goto('/forgot-password')
   await page.getByLabel(/^Email/).fill('nobody@example.test')
   await page.getByRole('button', { name: 'Kirim tautan' }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'Periksa email Anda' })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'Cek emailmu, ya' })).toBeVisible()
   expect(api.outbox).toHaveLength(0)
 
   // "Use another email" brings the form back.
@@ -158,7 +160,7 @@ test('a signed-in user changes their password', async ({ page, api }) => {
 
   await page.getByLabel(/^Kata sandi saat ini/).fill(MOCK_PASSWORD)
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Kata sandi Anda telah diubah.')).toBeVisible()
+  await expect(page.getByText('Sip, kata sandimu sudah diubah.')).toBeVisible()
   await expect(page).toHaveURL('/df/more')
   expect(api.requestsTo('POST', '/api/v1/me/password').at(-1)?.body).toEqual({
     currentPassword: MOCK_PASSWORD,

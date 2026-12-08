@@ -186,12 +186,15 @@ export function NotificationsPage({ filter, onFilterChange }: NotificationsPageP
         />
         <QueryStates query={list} loading={<ListSkeleton />}>
           {items.length === 0 ? (
-            <EmptyState
-              icon={BellOffIcon}
-              title={
-                filter === 'unread' ? t('notifications.emptyUnread') : t('notifications.empty')
-              }
-            />
+            filter === 'unread' ? (
+              <EmptyState illustration="happy" title={t('notifications.emptyUnread')} />
+            ) : (
+              <EmptyState
+                illustration="notification"
+                title={t('notifications.empty')}
+                description={t('notifications.emptyDescription')}
+              />
+            )
           ) : (
             <div className="grid gap-4">
               <List aria-label={t('notifications.listLabel')}>

@@ -52,7 +52,7 @@ describe('company settings', () => {
     await user.selectOptions(screen.getByRole('combobox', { name: /^Zona waktu/ }), 'Asia/Makassar')
     await user.click(save)
 
-    expect(await screen.findByText('Pengaturan perusahaan disimpan.')).toBeVisible()
+    expect(await screen.findByText('Sip, pengaturan perusahaan sudah disimpan.')).toBeVisible()
     expect(api.patches).toEqual([{ workWeek: [1, 2, 3, 4, 5, 6], timezone: 'Asia/Makassar' }])
     await waitFor(() => expect(save).toBeDisabled())
   })
@@ -104,7 +104,7 @@ describe('company settings', () => {
     expect(await screen.findByRole('checkbox', { name: 'Senin' })).toBeDisabled()
     expect(screen.getByRole('combobox', { name: /^Zona waktu/ })).toBeDisabled()
     expect(
-      screen.getByText('Anda dapat melihat pengaturan ini, tetapi tidak dapat mengubahnya.'),
+      screen.getByText('Kamu bisa melihat pengaturan ini, tapi belum bisa mengubahnya.'),
     ).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Simpan' })).toBeNull()
   })
@@ -123,7 +123,9 @@ describe('company settings', () => {
     renderRoute('/df/settings/general')
 
     expect(
-      await screen.findByText('Terjadi kesalahan pada server. Silakan coba lagi nanti.'),
+      await screen.findByText(
+        'Ups, ada kendala di server. Datamu aman. Coba lagi beberapa saat lagi, ya.',
+      ),
     ).toBeVisible()
     expect(screen.getByRole('button', { name: 'Coba lagi' })).toBeVisible()
   })

@@ -10,23 +10,23 @@
     "emailRequired": "Enter your email.",
     "emailInvalid": "Enter a valid email address.",
     "passwordRequired": "Enter your password.",
-    "tooManyAttemptsUntil": "Too many sign-in attempts. Please try again after {{time}}.",
+    "tooManyAttemptsUntil": "Too many sign-in attempts. Try again after {{time}}.",
     "forgotPassword": "Forgot your password?",
-    "passwordResetNotice": "Your password has been reset. Sign in with your new password."
+    "passwordResetNotice": "All set, your password has been reset. Sign in with your new password."
   },
   "logout": {
     "action": "Sign out",
-    "confirmTitle": "Sign out of the app?",
-    "confirmDescription": "You will need to sign in again to use the app on this device.",
-    "done": "You have signed out.",
+    "confirmTitle": "Sign out of {{appName}}?",
+    "confirmDescription": "You'll need to sign in again to use {{appName}} on this device.",
+    "done": "You've signed out. See you soon!",
     "queuedTitle_one": "{{count}} clock event not sent yet",
     "queuedTitle_other": "{{count}} clock events not sent yet",
-    "queuedDescription": "If you sign out, they are removed from this device.",
+    "queuedDescription": "If you sign out now, they're removed from this device.",
     "queuedConfirm": "Sign out anyway"
   },
   "session": {
-    "expired": "Your session has ended. Please sign in again.",
-    "loadErrorTitle": "The app could not be loaded"
+    "expired": "Your session has ended. Sign in again to continue.",
+    "loadErrorTitle": "Oops, {{appName}} couldn't load"
   },
   "account": {
     "title": "Account",
@@ -46,14 +46,15 @@
     "removeDescription": "{{name}} will no longer be able to manage the group and its companies.",
     "removeSelfDescription": "You will lose access to the group area.",
     "removed": "The Group Super Admin role was removed from {{name}}.",
-    "lastAdmin": "The group needs at least one Group Super Admin, so the last admin cannot be removed.",
-    "empty": "There is no Group Super Admin yet.",
+    "lastAdmin": "The group needs at least one Group Super Admin, so the last admin can't be removed.",
+    "empty": "There's no Group Super Admin yet.",
     "columns": {
       "name": "Name",
       "email": "Email",
       "since": "Since",
       "actions": "Actions"
-    }
+    },
+    "emptyDescription": "Add the first admin so the group can be managed."
   },
   "companyAccess": {
     "title": "Company access",
@@ -63,8 +64,8 @@
     "roleChip": "Role: {{role}}",
     "list": "People with roles",
     "empty": "Nobody holds a role in this company yet.",
-    "noResults": "Nobody holds this role.",
-    "readOnly": "You can see who holds roles but cannot change them.",
+    "noResults": "Nobody holds this role yet.",
+    "readOnly": "You can see who holds roles, but you can't change them.",
     "columns": {
       "name": "Name",
       "email": "Email",
@@ -92,7 +93,8 @@
       "company_admin": "Manages the company's settings, structure and access.",
       "hr_admin": "Manages employees, attendance and leave."
     },
-    "held": "Held"
+    "held": "Held",
+    "emptyDescription": "Assign the first Company Admin or HR Admin."
   },
   "passwordPolicy": {
     "label": "Password requirements",
@@ -109,20 +111,20 @@
     "showConfirm": "Show the repeated password",
     "required": "Enter a new password.",
     "confirmRequired": "Repeat the new password.",
-    "mismatch": "The two passwords do not match.",
+    "mismatch": "The two passwords don't match.",
     "tooShort": "The password must have at least {{count}} characters.",
     "tooLong": "The password must have at most {{count}} characters.",
     "sameAsEmail": "The password must not be your email address.",
     "tooCommon": "This password is too common. Choose another one.",
-    "policy": "The password does not meet the requirements."
+    "policy": "The password doesn't meet the requirements yet."
   },
   "forgotPassword": {
     "title": "Forgot password",
-    "description": "Enter your account email. We will send you a link to reset your password.",
+    "description": "Enter your account email. We'll send you a link to reset your password.",
     "submit": "Send link",
     "submitting": "Sending…",
     "sentTitle": "Check your email",
-    "sentDescription": "If {{email}} is registered, we have sent a link to reset your password. The link is valid for 30 minutes.",
+    "sentDescription": "If {{email}} is registered, we've sent a link to reset your password. The link is valid for 30 minutes.",
     "sentHint": "No email? Check your spam folder, or try again in a few minutes.",
     "tryAgain": "Use another email",
     "backToLogin": "Back to sign in"
@@ -133,7 +135,7 @@
     "submit": "Save password",
     "submitting": "Saving…",
     "invalidTitle": "This link no longer works",
-    "invalidDescription": "The link has expired, has been used, or is not valid. Request a new link to reset your password.",
+    "invalidDescription": "The link has expired, has been used, or isn't valid. Request a new link to reset your password.",
     "missingTitle": "The link is incomplete",
     "missingDescription": "Open the link from your email again, or request a new one.",
     "requestNew": "Request a new link"
@@ -145,9 +147,9 @@
     "showCurrent": "Show the current password",
     "currentRequired": "Enter your current password.",
     "sessionsHint": "After the change you stay signed in on this device and are signed out on other devices.",
-    "saved": "Your password has been changed. Other devices have been signed out.",
-    "tooManyAttemptsUntil": "Too many wrong current passwords. Please try again after {{time}}.",
-    "tooManyAttempts": "Too many wrong current passwords. Please wait a moment, then try again."
+    "saved": "All set, your password has been changed. Other devices have been signed out.",
+    "tooManyAttemptsUntil": "Too many wrong current passwords. Try again after {{time}}.",
+    "tooManyAttempts": "Too many wrong current passwords. Wait a moment, then try again."
   },
   "invitations": {
     "cardTitle": "App access",
@@ -157,20 +159,20 @@
     "keep": "Keep it",
     "invite": "Invite",
     "inviting": "Inviting…",
-    "sentOne": "Invitation sent to {{email}}.",
+    "sentOne": "All set, invitation sent to {{email}}.",
     "notifiedOne": "{{name}} already has an account. A notice email has been sent.",
     "resent": "A new invitation was sent to {{email}}. The previous link no longer works.",
     "revoked": "The invitation for {{name}} was cancelled.",
     "revokeTitle": "Cancel the invitation?",
     "revokeDescription": "The activation link sent to {{email}} will stop working. You can send {{name}} a new invitation later.",
     "status": {
-      "notInvited": "{{name}} has not been invited yet. Send an invitation so they can create a password and sign in.",
+      "notInvited": "{{name}} hasn't been invited yet. Send an invitation so they can create a password and sign in to {{appName}}.",
       "invited": "Invitation sent on {{sent}}, valid until {{expires}}.",
       "invitedNoExpiry": "The invitation was sent and is waiting for activation.",
       "expired": "The invitation expired on {{date}}. Send it again to create a new link.",
       "expiredNoDate": "The invitation has expired. Send it again to create a new link.",
-      "active": "{{name}} can sign in to the app.",
-      "disabled": "{{name}}’s account was disabled by a Group Super Admin, so they cannot sign in."
+      "active": "{{name}} can sign in to {{appName}}.",
+      "disabled": "{{name}}’s account was disabled by a Group Super Admin, so they can't sign in to {{appName}}."
     },
     "resultTitle": "Invitation results",
     "resultSent_one": "{{count}} activation invitation sent.",
@@ -189,7 +191,7 @@
   },
   "activate": {
     "title": "Activate your account",
-    "description": "You were invited to {{company}}. Create a password to start using the app.",
+    "description": "You were invited to {{company}}. Create a password to start using {{appName}}.",
     "email": "Email",
     "emailHint": "You sign in with this email.",
     "submit": "Activate account",
@@ -197,14 +199,14 @@
     "welcome": "Your account is active. Welcome to {{company}}!",
     "invalidTitle": "This invitation no longer works",
     "invalidDescription": "The invitation has expired, has been used, or was cancelled. Ask HR at your company to send a new one.",
-    "invalidSignIn": "If your account is already active, sign in.",
+    "invalidSignIn": "If your account is already active, just sign in.",
     "missingTitle": "The link is incomplete",
     "missingDescription": "Open the link from your invitation email again.",
     "signIn": "Sign in"
   },
   "sessions": {
     "title": "Devices & sessions",
-    "description": "Where your account is signed in. Sign out any device you do not recognize.",
+    "description": "Where your account is signed in. Sign out any device you don't recognize.",
     "list": "Active sessions",
     "empty": "No active sessions.",
     "current": "This device",
@@ -224,7 +226,7 @@
     "revokeOthersDescription_other": "{{count}} other devices will be signed out. You stay signed in on this one.",
     "revokedOthers_one": "{{count}} other device has been signed out.",
     "revokedOthers_other": "{{count}} other devices have been signed out.",
-    "onlyThis": "Your account is signed in on this device only."
+    "onlyThis": "Your account is signed in on this device only. All good."
   },
   "groupUsers": {
     "title": "Users",
@@ -240,8 +242,8 @@
       "active": "Active",
       "disabled": "Disabled"
     },
-    "empty": "No users yet.",
-    "noResults": "No users match.",
+    "empty": "No users in this group yet.",
+    "noResults": "Hmm, no users match.",
     "notFound": "User not found",
     "columns": {
       "name": "Name",
@@ -267,13 +269,13 @@
     "revokedAll_other": "{{name}} was signed out of {{count}} sessions.",
     "disable": "Disable account",
     "disableTitle": "Disable {{name}}'s account?",
-    "disableDescription": "{{name}} will not be able to sign in. All their sessions and unused links are revoked. Their employment records, roles and history are kept.",
+    "disableDescription": "{{name}} won't be able to sign in. All their sessions and unused links are revoked. Their employment records, roles and history are kept.",
     "disabled": "{{name}}'s account has been disabled.",
     "enable": "Enable account",
     "enableTitle": "Enable {{name}}'s account again?",
     "enableDescription": "{{name}} can sign in again. Old sessions are not restored.",
     "enabled": "{{name}}'s account is active again.",
-    "cannotDisableSelf": "You cannot disable your own account.",
+    "cannotDisableSelf": "You can't disable your own account.",
     "lastSuperAdmin": "This is the last active Group Super Admin. Add another Group Super Admin before disabling this account."
   },
   "hero": {

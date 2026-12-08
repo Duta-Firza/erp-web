@@ -42,11 +42,9 @@ test('HR invites several employees from the list and reads what happened', async
     )
   }
   // People with an active account or a pending link cannot be picked.
+  await expect(page.getByRole('checkbox', { name: 'Eka Putri belum bisa diundang' })).toBeDisabled()
   await expect(
-    page.getByRole('checkbox', { name: 'Eka Putri tidak dapat diundang' }),
-  ).toBeDisabled()
-  await expect(
-    page.getByRole('checkbox', { name: 'Andi Wijaya tidak dapat diundang' }),
+    page.getByRole('checkbox', { name: 'Andi Wijaya belum bisa diundang' }),
   ).toBeDisabled()
   await page.getByRole('checkbox', { name: 'Pilih Budi Santoso' }).check()
   await page.getByRole('checkbox', { name: 'Pilih Fajar Nugroho' }).check()
@@ -112,7 +110,7 @@ test('HR resends, cancels and sends an invitation from the employee page', async
   await expect(badge(page, 'Belum diundang')).toBeVisible()
 
   await page.getByRole('button', { name: 'Kirim undangan' }).click()
-  await expect(page.getByText('Undangan terkirim ke eka@example.test.')).toBeVisible()
+  await expect(page.getByText('Sip, undangan terkirim ke eka@example.test.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Kirim ulang' })).toBeVisible()
 })
 
@@ -131,7 +129,7 @@ test('an invited employee activates the account from the email and lands in the 
   // HR invites Budi.
   await page.goto(`/df/people/${BUDI}`)
   await page.getByRole('button', { name: 'Kirim undangan' }).click()
-  await expect(page.getByText('Undangan terkirim ke budi@example.test.')).toBeVisible()
+  await expect(page.getByText('Sip, undangan terkirim ke budi@example.test.')).toBeVisible()
   const link = api.outbox.at(-1)?.link ?? ''
 
   // Budi opens the link in a fresh browser.
@@ -140,7 +138,7 @@ test('an invited employee activates the account from the email and lands in the 
   await page.goto(link)
   await expect(page.getByRole('heading', { level: 1, name: 'Aktifkan akun' })).toBeVisible()
   await expect(page).toHaveURL('/activate')
-  await expect(page.getByText('Anda diundang ke Duta Firza.', { exact: false })).toBeVisible()
+  await expect(page.getByText('Kamu diundang ke Duta Firza.', { exact: false })).toBeVisible()
   await expect(page.getByLabel(/^Email/)).toHaveValue('budi@example.test')
   await expect(page.getByLabel(/^Email/)).toHaveAttribute('readonly', '')
   // The token went in the body of the check, never in a URL.
@@ -159,7 +157,7 @@ test('an invited employee activates the account from the email and lands in the 
 
   await expect(page).toHaveURL('/df')
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
-  await expect(page.getByText('Akun Anda aktif. Selamat datang di Duta Firza!')).toBeVisible()
+  await expect(page.getByText('Akunmu sudah aktif. Selamat datang di Duta Firza!')).toBeVisible()
   expect(api.me?.user.email).toBe('budi@example.test')
 
   // The link works once.
@@ -171,7 +169,7 @@ test('an invalid or missing activation link explains what to do', async ({ page,
   api.signOut()
   await page.goto('/activate#token=used-token')
   await expect(page.getByRole('alert')).toContainText('Undangan tidak berlaku')
-  await expect(page.getByRole('alert')).toContainText('Minta HR di perusahaan Anda')
+  await expect(page.getByRole('alert')).toContainText('Minta HR di perusahaanmu')
   await page.getByRole('link', { name: 'Masuk' }).click()
   await expect(page).toHaveURL('/login')
 

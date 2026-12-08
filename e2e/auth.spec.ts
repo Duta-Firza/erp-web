@@ -44,12 +44,12 @@ test('signs in, stays signed in after a reload, and signs out', async ({ page, a
         .click()
     await page.getByRole('menuitem', { name: 'Keluar' }).click()
   }
-  const confirm = page.getByRole('alertdialog', { name: 'Keluar dari aplikasi?' })
+  const confirm = page.getByRole('alertdialog', { name: 'Keluar dari BILO?' })
   await expect(confirm).toBeVisible()
   await confirm.getByRole('button', { name: 'Keluar' }).click()
 
   await expect(page).toHaveURL('/login')
-  await expect(page.getByText('Anda telah keluar.')).toBeVisible()
+  await expect(page.getByText('Kamu sudah keluar. Sampai jumpa lagi!')).toBeVisible()
   expect(api.requestsTo('POST', '/api/v1/auth/logout')).toHaveLength(1)
 
   // The old session is gone: the app asks to sign in again.
@@ -84,16 +84,18 @@ test('shows the reason when signing in fails', async ({ page, api }) => {
   await page.goto('/login')
 
   await page.getByRole('button', { name: 'Masuk', exact: true }).click()
-  await expect(page.getByText('Masukkan email Anda.')).toBeVisible()
+  await expect(page.getByText('Masukkan emailmu.')).toBeVisible()
 
   await signIn(page, 'admin@example.test', 'salah')
-  await expect(page.getByRole('alert')).toHaveText('Email atau kata sandi salah.')
+  await expect(page.getByRole('alert')).toHaveText(
+    'Email atau kata sandi tidak cocok. Periksa lagi, ya.',
+  )
 
   api.on('POST', '/api/v1/auth/login', () =>
     problemResponse(429, 'TOO_MANY_ATTEMPTS', { 'Retry-After': '900' }),
   )
   await signIn(page, 'admin@example.test', 'salah')
-  await expect(page.getByRole('alert')).toContainText('Silakan coba lagi setelah pukul')
+  await expect(page.getByRole('alert')).toContainText('Coba lagi setelah pukul')
 })
 
 test('ends an expired session with a toast and a way back', async ({ page, api }) => {
@@ -110,7 +112,9 @@ test('ends an expired session with a toast and a way back', async ({ page, api }
     document.dispatchEvent(new Event('visibilitychange', { bubbles: true })),
   )
 
-  await expect(page.getByText('Sesi Anda telah berakhir. Silakan masuk kembali.')).toBeVisible()
+  await expect(
+    page.getByText('Sesimu sudah berakhir. Masuk lagi untuk melanjutkan, ya.'),
+  ).toBeVisible()
   await expect(page).toHaveURL('/login?redirect=%2Fdf%2Fmore')
 
   await signIn(page, 'admin@example.test')

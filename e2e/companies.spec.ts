@@ -36,7 +36,7 @@ test('a super admin creates a company and assigns its admin', async ({ page, api
   await form.getByLabel(/^Perusahaan induk/).selectOption(ids.df)
   await form.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText('DSAI ditambahkan.')).toBeVisible()
+  await expect(page.getByText('Sip, DSAI sudah ditambahkan.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 1, name: 'DSAI' })).toBeVisible()
   const created = api.requestsTo('POST', '/api/v1/group/companies')
   expect(created.map((entry) => entry.body)).toEqual([
@@ -44,7 +44,7 @@ test('a super admin creates a company and assigns its admin', async ({ page, api
   ])
 
   await page.getByRole('tab', { name: 'Admin' }).click()
-  await expect(page.getByText('Belum ada Admin Perusahaan.')).toBeVisible()
+  await expect(page.getByText('Belum ada Admin Perusahaan')).toBeVisible()
   await page.getByRole('button', { name: 'Tetapkan admin' }).click()
   const search = page.getByRole('dialog', { name: 'Tetapkan Admin Perusahaan' })
   await search.getByLabel('Cari pengguna').fill('siti')
@@ -86,7 +86,7 @@ test('searches and filters the list', async ({ page }) => {
     await page.getByLabel('Status').selectOption('archived')
   }
   await expect(page).toHaveURL(/status=archived/)
-  await expect(page.getByText('Tidak ada perusahaan yang cocok.')).toBeVisible()
+  await expect(page.getByText('Hmm, belum ketemu perusahaan yang cocok.')).toBeVisible()
 })
 
 test('archives a company after confirming its code, then unarchives it', async ({ page, api }) => {
@@ -116,7 +116,7 @@ test('edits a company profile', async ({ page, api }) => {
   await form.getByLabel(/^Zona waktu/).selectOption('Asia/Jayapura')
   await form.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText('Perubahan disimpan.')).toBeVisible()
+  await expect(page.getByText('Perubahan sudah disimpan.')).toBeVisible()
   await expect(page.getByRole('tabpanel').getByText('WIT (Asia/Jayapura)')).toBeVisible()
   expect(
     api.requestsTo('PATCH', `/api/v1/group/companies/${ids.df18}`).map((entry) => entry.body),

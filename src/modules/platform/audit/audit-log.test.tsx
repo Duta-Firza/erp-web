@@ -41,7 +41,7 @@ describe('company audit log', () => {
     expect(within(changes).getByText('DF Delapan Belas')).toBeVisible()
     expect(within(changes).getAllByText('Disembunyikan')).toHaveLength(2)
     expect(screen.getByText('203.0.113.7')).toBeVisible()
-    expect(screen.getByText(/Zona waktu Anda:/)).toBeVisible()
+    expect(screen.getByText(/Zona waktumu:/)).toBeVisible()
 
     await user.click(screen.getByRole('button', { name: 'Kembali ke log' }))
     expect(await screen.findByRole('list', { name: 'Entri audit' })).toBeVisible()

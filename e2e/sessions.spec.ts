@@ -37,7 +37,7 @@ test('a user signs out another device, then every other device', async ({ page, 
   const confirm = page.getByRole('alertdialog', { name: 'Keluarkan perangkat ini?' })
   await expect(confirm).toContainText('Safari · iOS akan dikeluarkan')
   await confirm.getByRole('button', { name: 'Keluar' }).click()
-  await expect(page.getByText('Safari · iOS telah dikeluarkan.')).toBeVisible()
+  await expect(page.getByText('Safari · iOS sudah dikeluarkan.')).toBeVisible()
   await expect(list.getByRole('listitem')).toHaveCount(2)
   expect(
     api.requestsTo('POST', '/api/v1/me/sessions/01938000-0000-7000-8000-00000000c002/revoke'),
@@ -50,9 +50,9 @@ test('a user signs out another device, then every other device', async ({ page, 
     .getByRole('alertdialog', { name: 'Keluar dari semua perangkat lain?' })
     .getByRole('button', { name: 'Keluar dari semua perangkat lain' })
     .click()
-  await expect(page.getByText('1 perangkat lain telah dikeluarkan.')).toBeVisible()
+  await expect(page.getByText('1 perangkat lain sudah dikeluarkan.')).toBeVisible()
   await expect(list.getByRole('listitem')).toHaveCount(1)
-  await expect(page.getByText('Akun Anda hanya masuk di perangkat ini.')).toBeVisible()
+  await expect(page.getByText('Akunmu hanya masuk di perangkat ini. Semuanya aman.')).toBeVisible()
   await expect(others).toBeHidden()
 })
 
@@ -85,7 +85,7 @@ test('a session revoked while the page is open sends the user to sign in', async
     .click()
   await expect(page).toHaveURL(/\/login\?redirect=%2Faccount%2Fsessions/)
   await expect(
-    page.getByText('Sesi Anda telah berakhir. Silakan masuk kembali.').first(),
+    page.getByText('Sesimu sudah berakhir. Masuk lagi untuk melanjutkan, ya.').first(),
   ).toBeVisible()
 })
 

@@ -60,8 +60,10 @@ describe('my sessions', () => {
     await user.click(
       within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Keluar' }),
     )
-    expect(await screen.findByText('Perangkat tidak dikenal telah dikeluarkan.')).toBeVisible()
-    expect(await screen.findByText('Akun Anda hanya masuk di perangkat ini.')).toBeVisible()
+    expect(await screen.findByText('Perangkat tidak dikenal sudah dikeluarkan.')).toBeVisible()
+    expect(
+      await screen.findByText('Akunmu hanya masuk di perangkat ini. Semuanya aman.'),
+    ).toBeVisible()
   })
 
   it('signs every other device out', async () => {
@@ -81,7 +83,7 @@ describe('my sessions', () => {
         name: 'Keluar dari semua perangkat lain',
       }),
     )
-    expect(await screen.findByText('1 perangkat lain telah dikeluarkan.')).toBeVisible()
+    expect(await screen.findByText('1 perangkat lain sudah dikeluarkan.')).toBeVisible()
   })
 
   it('explains a session that had already ended', async () => {

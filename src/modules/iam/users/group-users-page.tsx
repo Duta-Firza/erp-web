@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { SearchIcon, UsersRoundIcon } from 'lucide-react'
+import { SearchIcon } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getListGroupUsersQueryKey, listGroupUsers } from '@/api/generated/endpoints/group/group'
@@ -132,8 +132,9 @@ function GroupUsers({ search, onSearchChange }: GroupUsersPageProps) {
     >
       {items.length === 0 ? (
         <EmptyState
-          icon={filtered ? SearchIcon : UsersRoundIcon}
+          illustration={filtered ? 'search' : 'empty'}
           title={filtered ? t('groupUsers.noResults') : t('groupUsers.empty')}
+          description={filtered ? tc('states.searchHint') : undefined}
         />
       ) : (
         <div className="grid gap-4">

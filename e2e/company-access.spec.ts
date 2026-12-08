@@ -35,7 +35,7 @@ test('a Company Admin grants a role, and the member sees it after a refresh', as
   // Rina is HR Admin of DF18: she can see the access page but not change it.
   api.signOut()
   await signInAs(page, meFixtures.member.user.email, '/df18/settings/access')
-  await expect(page.getByText('Anda dapat melihat siapa memegang peran')).toBeVisible()
+  await expect(page.getByText('Kamu bisa melihat siapa memegang peran')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tambah peran' })).toHaveCount(0)
 
   // Siti, Company Admin of DF18, gives Rina the Company Admin role too.
@@ -51,7 +51,7 @@ test('a Company Admin grants a role, and the member sees it after a refresh', as
   await signInAs(page, meFixtures.member.user.email, '/df18/settings/access')
   await expect(page.getByRole('heading', { level: 1, name: 'Akses perusahaan' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tambah peran' })).toBeVisible()
-  await expect(page.getByText('Anda dapat melihat siapa memegang peran')).toHaveCount(0)
+  await expect(page.getByText('Kamu bisa melihat siapa memegang peran')).toHaveCount(0)
 })
 
 test('the last Company Admin cannot remove their own role', async ({ page, api }) => {
@@ -63,7 +63,7 @@ test('the last Company Admin cannot remove their own role', async ({ page, api }
 
   await expect(
     page.getByText(
-      'Admin Perusahaan terakhir tidak dapat dicabut. Tambahkan admin lain terlebih dahulu.',
+      'Admin Perusahaan terakhir tidak bisa dicabut. Tambahkan admin lain lebih dulu.',
     ),
   ).toBeVisible()
 })

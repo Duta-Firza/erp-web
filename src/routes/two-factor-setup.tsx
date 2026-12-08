@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, redirect, useRouter } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { applyUserLanguage } from '@/i18n'
 import { safeRedirect } from '@/lib/safe-redirect'
 import { TwoFactorSetupPage } from '@/modules/iam/mfa/two-factor-setup-page'
 import { fetchFreshSession } from '@/modules/iam/session'
@@ -27,6 +28,8 @@ export const Route = createFileRoute('/two-factor-setup')({
     if (!me.mfa.setupRequired) {
       throw redirect({ href: safeRedirect(search.redirect), replace: true })
     }
+    // The user's own language (PPL-05), loaded before the page renders (OPS-07).
+    await applyUserLanguage(me.user.locale)
     return { me }
   },
   errorComponent: SessionErrorPage,

@@ -62,6 +62,14 @@ export const appRoutes: readonly AppRoute[] = [
     signedOut: true,
     noShell: true,
   },
+  // OPS-05: public, read with or without a session.
+  {
+    name: 'privacy',
+    path: '/privacy',
+    heading: 'Kebijakan privasi',
+    signedOut: true,
+    noShell: true,
+  },
   // The default persona (Group Super Admin) has several companies: `/` is the company picker.
   { name: 'company-picker', path: '/', heading: 'Pilih perusahaan' },
   { name: 'home', path: '/df', heading: 'Beranda' },

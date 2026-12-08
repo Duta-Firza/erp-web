@@ -1,0 +1,228 @@
+{
+  "description": "What data {{appName}} keeps, why, for how long, who can see it, and what your rights are.",
+  "version": "Version {{version}} · In effect since {{date}}",
+  "contents": "Contents",
+  "sections": {
+    "whoWeAre": {
+      "title": "Who we are",
+      "intro": "{{appFullName}} is the work app the companies of Duta Firza Group use for attendance, leave and employee administration.",
+      "controller": "Each company is responsible for its own employees' data. Duta Firza Group runs the {{appName}} platform for all of those companies.",
+      "law": "This policy explains what data is kept, why, for how long, who can see it and what your rights are, under Indonesia's Personal Data Protection Law (Law No. 27 of 2022, UU PDP)."
+    },
+    "data": {
+      "title": "The data we collect",
+      "account": {
+        "term": "Account",
+        "text": "Your name, email, phone number, profile photo and language."
+      },
+      "authentication": {
+        "term": "Account security",
+        "text": "Your password (stored as a hash, so it can't be read), your sign-in sessions with their IP address and device type, and your two-step verification data (an encrypted secret key and recovery codes stored as hashes)."
+      },
+      "employment": {
+        "term": "Employment",
+        "text": "Your employee number, employment type, department, positions, manager, work location, and start and end dates."
+      },
+      "attendance": {
+        "term": "Attendance",
+        "text": "Clock times, statuses and notes. Only when you clock in and clock out: your location (coordinates, accuracy and address) and device type. Your location isn't tracked between clock events."
+      },
+      "leave": {
+        "term": "Leave and approvals",
+        "text": "Requests, reasons, attachments, leave balances and the approvers' decisions."
+      },
+      "notifications": {
+        "term": "Notifications",
+        "text": "The text and links of notifications, and your device's push subscription if you turn on push notifications."
+      },
+      "feedback": {
+        "term": "Feedback",
+        "text": "Your message, a screenshot if you attach one, and details of your device and the app version."
+      },
+      "technical": {
+        "term": "Technical records",
+        "text": "The audit log (who changed what, and when), operational logs, and error reports without names or emails."
+      }
+    },
+    "purposes": {
+      "title": "Why we use it",
+      "intro": "We use your data to:",
+      "signIn": "let you sign in and keep your account secure;",
+      "attendance": "record your attendance and working time, and check it against the company's work locations;",
+      "administration": "handle leave, approvals and employee administration;",
+      "inform": "send you what you need to know, through notifications and email;",
+      "security": "keep the system secure, trace changes to data and fix errors;",
+      "improve": "improve {{appName}} based on the feedback you send."
+    },
+    "legalBasis": {
+      "title": "Legal basis",
+      "intro": "We process your personal data on these grounds:",
+      "contract": {
+        "term": "Employment contract",
+        "text": "Account, employment, attendance and leave data are needed to carry out your employment with the company."
+      },
+      "legalObligation": {
+        "term": "Legal obligation",
+        "text": "Companies must keep attendance, leave and employment records under labour regulations."
+      },
+      "legitimateInterest": {
+        "term": "Legitimate interest",
+        "text": "Account security, the audit log, operational logs, error reports and feedback."
+      },
+      "consent": {
+        "term": "Your consent",
+        "text": "Your location at clock events, through the location notice you accept before your first clock-in, and push notifications, through your browser's permission."
+      },
+      "health": "Leave types and their attachments can reveal health information, which is specific personal data under UU PDP. Only you, your approvers and HR can see it, and it's never sent by email or push notification."
+    },
+    "retention": {
+      "title": "How long we keep it",
+      "account": {
+        "term": "Account",
+        "text": "While your account exists. Disabled accounts are kept. Deletion follows a separate procedure (see Your rights)."
+      },
+      "sessions": {
+        "term": "Sign-in sessions",
+        "text": "Up to 30 days after a session ends."
+      },
+      "twoFactor": {
+        "term": "Two-step verification",
+        "text": "Until you turn it off."
+      },
+      "location": {
+        "term": "Clock-in locations",
+        "text": "As your company sets it (365 days by default), then anonymized. Clock times and daily statuses are kept with your employment records."
+      },
+      "employment": {
+        "term": "Employment, leave and approvals",
+        "text": "For the duration of your employment, plus the retention period regulations require."
+      },
+      "notifications": {
+        "term": "Notifications",
+        "text": "180 days."
+      },
+      "feedback": {
+        "term": "Feedback",
+        "text": "12 months after it's resolved."
+      },
+      "files": {
+        "term": "Files",
+        "text": "Import files are kept for 30 days. Deleted files are removed for good after 30 days."
+      },
+      "logs": {
+        "term": "Operational logs and error reports",
+        "text": "30 days."
+      },
+      "audit": {
+        "term": "Audit log",
+        "text": "Kept without a time limit for now. A limit is under review."
+      },
+      "backups": {
+        "term": "Backups",
+        "text": "Up to 6 months."
+      }
+    },
+    "access": {
+      "title": "Who can see it",
+      "you": {
+        "term": "You",
+        "text": "Your account data, attendance, leave and sign-in sessions."
+      },
+      "colleagues": {
+        "term": "Colleagues",
+        "text": "Directory details: name, photo, position and department. Your phone number shows only if you allow it."
+      },
+      "managers": {
+        "term": "Your manager",
+        "text": "Their team's attendance and leave, as far as approvals and following the team require."
+      },
+      "hr": {
+        "term": "Your company's HR and admins",
+        "text": "Employment, attendance and leave data in their company. Company admins can also see their company's audit log."
+      },
+      "groupAdmins": {
+        "term": "Group Super Admins",
+        "text": "They manage accounts and companies across the group. When they open a company they don't work in, the access is recorded in the audit log."
+      },
+      "operator": {
+        "term": "System operator",
+        "text": "Operational logs and error reports, to keep {{appName}} running."
+      }
+    },
+    "thirdParties": {
+      "title": "Third parties and transfers abroad",
+      "intro": "We don't sell your personal data. A few third-party services help run {{appName}}:",
+      "sentry": {
+        "term": "Sentry (error tracking)",
+        "text": "Error reports cleaned of names, emails, phone numbers and locations, with a random user ID. Processed in the European Union."
+      },
+      "geoapify": {
+        "term": "Geoapify (addresses from coordinates)",
+        "text": "Coordinates of clock events outside work locations, rounded to about 11 metres, without your name or identity. Processed in Germany."
+      },
+      "email": {
+        "term": "Email provider",
+        "text": "Your name and email address, to send account and notification emails. Emails contain no reasons, leave types or balances."
+      },
+      "push": {
+        "term": "Browser push services (Google, Mozilla, Apple, Microsoft)",
+        "text": "Your device's push subscription and the encrypted notification content."
+      },
+      "maps": {
+        "term": "OpenStreetMap",
+        "text": "When you view a map, its tile servers receive your IP address and the map area you view."
+      },
+      "hosting": {
+        "term": "Server, file storage and backup providers",
+        "text": "They store all data as the host, under contract and with encryption."
+      },
+      "transfers": "Some of these services process data outside Indonesia. Under Article 56 of UU PDP, such transfers go to countries with equal or higher protection, or rely on binding data processing agreements."
+    },
+    "rights": {
+      "title": "Your rights and how to use them",
+      "intro": "Under UU PDP, you have the right to:",
+      "information": {
+        "term": "Be informed",
+        "text": "This page explains how your data is processed."
+      },
+      "copy": {
+        "term": "Access and get a copy of your data",
+        "text": "Make a request, and you'll receive a copy of your personal data as a file."
+      },
+      "rectification": {
+        "term": "Correct wrong data",
+        "text": "Change your profile in My account, or ask HR to correct your employment data."
+      },
+      "withdrawConsent": {
+        "term": "Withdraw consent for location",
+        "text": "Stop using GPS clock-in. HR will record your attendance another way."
+      },
+      "deletion": {
+        "term": "Ask for deletion",
+        "text": "After your employment ends, your account can be anonymized, taking into account the company's duty to keep employment records."
+      },
+      "objection": {
+        "term": "Object or ask for restriction",
+        "text": "Every request is considered and recorded."
+      },
+      "howTo": "Send your request to your company's HR team (see Contact). We confirm the request comes from you by matching it to your account email, record every request, and answer within the deadlines UU PDP sets."
+    },
+    "security": {
+      "title": "Security",
+      "passwords": "Passwords are stored as argon2id hashes, so no one can read them.",
+      "twoFactor": "Two-step verification is required for admins, and you can turn it on yourself in My account, under Security.",
+      "isolation": "Each company's data is kept apart in the database, so other companies can't see it.",
+      "audit": "Every connection uses HTTPS, and every change to data is recorded in the audit log.",
+      "scrubbing": "Error reports and logs are cleaned of personal data.",
+      "breach": "If personal data is breached, we notify you and the data protection authority in writing within 3 × 24 hours, including what data was affected, when and how it happened, and how it's being handled."
+    },
+    "contact": {
+      "title": "Contact",
+      "text": "Questions about your personal data, or a request to make? Contact your company's HR team. A dedicated privacy email address will be listed here once it's available."
+    },
+    "changes": {
+      "title": "Changes to this policy",
+      "text": "This policy can change, for example with new features or new regulations. Its version and effective date are always shown at the top of this page."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { supportedLanguages } from './index'
+import { lazyNamespaces } from './lazy-namespaces'
 import { resources } from './resources'
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json }
@@ -63,9 +64,12 @@ describe('locales', () => {
     }
   })
 
-  it('registers every namespace file in the bundled resources', () => {
+  it('registers every namespace file in the bundled resources or as a lazy namespace', () => {
     for (const language of supportedLanguages) {
-      expect(Object.keys(resources[language]).sort()).toEqual(Object.keys(source).sort())
+      const bundled = Object.keys(resources[language])
+      const lazy: readonly string[] = lazyNamespaces
+      expect(bundled.filter((namespace) => lazy.includes(namespace))).toEqual([])
+      expect([...bundled, ...lazy].sort()).toEqual(Object.keys(source).sort())
     }
   })
 })

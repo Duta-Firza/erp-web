@@ -6,6 +6,7 @@ import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import type { PositionErrorReason } from '@/lib/use-current-position'
+import { PrivacyLink } from '@/modules/privacy/privacy-link'
 
 /** The longest note a clock event takes (ATT-04). */
 export const NOTE_MAX_LENGTH = 500
@@ -187,6 +188,7 @@ export function ConsentSheet({
           </div>
         ))}
       </dl>
+      <PrivacyLink newTab className="justify-self-start" />
     </ResponsiveDialog>
   )
 }

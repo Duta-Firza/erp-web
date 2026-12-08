@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as ActivateRouteImport } from './routes/activate'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppCompanyRouteRouteImport } from './routes/_app/$company/route'
@@ -108,6 +109,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -546,6 +552,7 @@ export interface FileRoutesByFullPath {
   '/activate': typeof ActivateRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/$company': typeof AppCompanyRouteRouteWithChildren
   '/account': typeof AppAccountRouteRouteWithChildren
@@ -627,6 +634,7 @@ export interface FileRoutesByTo {
   '/activate': typeof ActivateRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/notifications': typeof AppNotificationsRoute
   '/': typeof AppIndexRoute
@@ -705,6 +713,7 @@ export interface FileRoutesById {
   '/activate': typeof ActivateRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_app/$company': typeof AppCompanyRouteRouteWithChildren
   '/_app/account': typeof AppAccountRouteRouteWithChildren
@@ -790,6 +799,7 @@ export interface FileRouteTypes {
     | '/activate'
     | '/forgot-password'
     | '/login'
+    | '/privacy'
     | '/reset-password'
     | '/$company'
     | '/account'
@@ -871,6 +881,7 @@ export interface FileRouteTypes {
     | '/activate'
     | '/forgot-password'
     | '/login'
+    | '/privacy'
     | '/reset-password'
     | '/notifications'
     | '/'
@@ -948,6 +959,7 @@ export interface FileRouteTypes {
     | '/activate'
     | '/forgot-password'
     | '/login'
+    | '/privacy'
     | '/reset-password'
     | '/_app/$company'
     | '/_app/account'
@@ -1032,6 +1044,7 @@ export interface RootRouteChildren {
   ActivateRoute: typeof ActivateRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
@@ -1063,6 +1076,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -1845,6 +1865,7 @@ const rootRouteChildren: RootRouteChildren = {
   ActivateRoute: ActivateRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
+  PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport

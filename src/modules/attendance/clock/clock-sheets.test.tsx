@@ -64,6 +64,10 @@ describe('ConsentSheet', () => {
     )
     expect(screen.getByText('Apa yang dicatat')).toBeVisible()
     expect(screen.getByText(/disimpan selama 365 hari/)).toBeVisible()
+    // The full notice (OPS-05) opens in a new tab, so the clock-in in progress is kept.
+    const privacy = screen.getByRole('link', { name: 'Kebijakan privasi' })
+    expect(privacy).toHaveAttribute('href', '/privacy')
+    expect(privacy).toHaveAttribute('target', '_blank')
     await user.click(screen.getByRole('button', { name: 'Saya mengerti' }))
     expect(onAccept).toHaveBeenCalledOnce()
   })

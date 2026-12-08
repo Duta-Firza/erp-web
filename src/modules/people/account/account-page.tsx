@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { ShieldCheckIcon } from 'lucide-react'
 import { useId, useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -248,6 +249,19 @@ function AccountForms({ user, onImageError }: AccountFormsProps) {
           </List>
         </section>
       )}
+      <section aria-labelledby="account-privacy" className="grid gap-3">
+        <h2 id="account-privacy" className="text-base font-semibold">
+          {t('account.privacy')}
+        </h2>
+        <List>
+          <ListItem
+            leading={<ShieldCheckIcon />}
+            title={tc('privacyNotice.title')}
+            description={tc('privacyNotice.description')}
+            to="/privacy"
+          />
+        </List>
+      </section>
       {!isTablet && <StickyActionBar>{saveButton}</StickyActionBar>}
     </div>
   )

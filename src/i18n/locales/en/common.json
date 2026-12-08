@@ -462,5 +462,9 @@
   },
   "bilo": {
     "loading": "Hang on, BILO is getting everything ready."
+  },
+  "privacyNotice": {
+    "title": "Privacy policy",
+    "description": "The data kept about you and your rights"
   }
 }

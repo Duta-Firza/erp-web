@@ -462,5 +462,9 @@
   },
   "bilo": {
     "loading": "Sebentar ya, BILO sedang menyiapkan semuanya."
+  },
+  "privacyNotice": {
+    "title": "Kebijakan privasi",
+    "description": "Data yang disimpan tentangmu dan hak-hakmu"
   }
 }

@@ -19,8 +19,11 @@
   --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
-  /* The one accent colour, for primary actions and active navigation: blue-600, #155dfc. */
-  --primary: oklch(0.546 0.245 262.881);
+  /*
+   * The one accent colour, for primary actions, active navigation and links: BILO Navy, #102D68
+   * (BRD-01). White text on it is 13.2:1; as text on white, 13.2:1; on its 10% tint, 10.9:1.
+   */
+  --primary: oklch(0.315 0.109 262.3);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.967 0.001 286.375); /* zinc-100 */
   --secondary-foreground: oklch(0.21 0.006 285.885); /* zinc-900 */
@@ -39,7 +42,17 @@
   --info-foreground: oklch(1 0 0);
   --border: oklch(0.92 0.004 286.32); /* zinc-200, decorative dividers */
   --input: oklch(0.65 0.014 286); /* #8e8e98, 3.2:1 on white for field outlines */
-  --ring: oklch(0.546 0.245 262.881);
+  --ring: oklch(0.315 0.109 262.3);
+
+  /*
+   * The Balanced brand palette (BRD-01): for BILO, brand surfaces and small highlights only, never
+   * for text below AA. Cyan on white is 2.7:1, so it is never text or the only state cue here.
+   */
+  --brand-navy: oklch(0.315 0.109 262.3); /* #102D68 */
+  --brand-cyan: oklch(0.685 0.128 226); /* #12A9D6 */
+  --brand-silver: oklch(0.817 0.026 257.7); /* #B9C4D4 */
+  --brand-orange: oklch(0.803 0.163 71.1); /* #FFAA28 */
+  --brand-coral: oklch(0.668 0.185 26.4); /* #F15C54 */
 
   --radius: 0.5rem;
 
@@ -67,8 +80,12 @@
   --card-foreground: oklch(0.905 0.004 286);
   --popover: oklch(0.295 0.007 286); /* #2c2c30 */
   --popover-foreground: oklch(0.905 0.004 286);
-  /* A softened blue, #6aaafe, with dark text (white text on a mid blue fails AA). */
-  --primary: oklch(0.73 0.14 256);
+  /*
+   * A cyan-blue tuned from BILO Cyan, #57b8e3, with dark text (white text on it fails AA): 7.4:1.
+   * As text: 7.4:1 on the background, 6.7:1 on a card, 6.2:1 on a popover; on its 10% tint, 5.2:1
+   * or more.
+   */
+  --primary: oklch(0.74 0.11 230);
   --primary-foreground: oklch(0.235 0.006 286);
   --secondary: oklch(0.325 0.007 286); /* #343438 */
   --secondary-foreground: oklch(0.905 0.004 286);
@@ -87,7 +104,14 @@
   --info-foreground: oklch(0.235 0.006 286);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(0.6 0.014 286); /* #7f7f88, 3.5:1 on popover for field outlines */
-  --ring: oklch(0.73 0.14 256);
+  --ring: oklch(0.74 0.11 230);
+
+  /* The brand palette, with the cyan surfaces dimmed so they do not glow on gray. */
+  --brand-navy: oklch(0.315 0.109 262.3);
+  --brand-cyan: oklch(0.6 0.105 226);
+  --brand-silver: oklch(0.817 0.026 257.7);
+  --brand-orange: oklch(0.803 0.163 71.1);
+  --brand-coral: oklch(0.668 0.185 26.4);
 }
 
 @theme inline {
@@ -121,6 +145,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-silver: var(--brand-silver);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-coral: var(--brand-coral);
 
   /* Radius: 8px on controls (rounded-md), 12px on cards (rounded-xl), 16px on sheets (rounded-2xl). */
   --radius-sm: 0.375rem;
@@ -136,6 +165,34 @@
   /* Motion: 150–250 ms, ease-out. Transitions default to 150 ms. */
   --default-transition-duration: 150ms;
   --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+
+  /*
+   * BILO's only motion (BRD-01), used under motion-safe: a gentle bob while loading (loops, since
+   * loading ends), and a blink on the welcome pose that stops after three.
+   */
+  --animate-bilo-bob: bilo-bob 3.2s ease-in-out infinite;
+  --animate-bilo-blink: bilo-blink 4s ease-in-out 1s 3;
+
+  @keyframes bilo-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes bilo-blink {
+    0%,
+    90%,
+    100% {
+      transform: scaleY(1);
+    }
+    95% {
+      transform: scaleY(0.12);
+    }
+  }
 }
 
 /* Horizontal page padding: 16px on mobile (or the safe area, if larger), 24px tablet, 32px desktop. */

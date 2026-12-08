@@ -250,7 +250,7 @@ export function CorrectionEditor({
       {draft.additions.length > 0 && (
         <section aria-label={t('corrections.additions')} className="grid gap-2">
           <h2 className="text-sm font-semibold">{t('corrections.additions')}</h2>
-          <ul className="divide-y overflow-hidden rounded-xl border border-primary/40 bg-primary/5">
+          <ul className="divide-y overflow-hidden rounded-xl border border-primary/40 bg-primary/4">
             {draft.additions.map((addition) => {
               const Icon = addition.kind === 'in' ? LogInIcon : LogOutIcon
               const name = additionName(addition)

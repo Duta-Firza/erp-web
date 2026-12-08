@@ -160,6 +160,7 @@ function StatusSkeleton() {
       <Skeleton className="h-28 rounded-xl lg:col-span-2" />
       <Skeleton className="h-64 rounded-xl" />
       <Skeleton className="h-64 rounded-xl" />
+      <Skeleton className="h-64 rounded-xl lg:col-span-2" />
     </div>
   )
 }
@@ -174,10 +175,13 @@ function StatusContent({ status }: { status: SystemStatus }) {
           <WorkerCard status={status} />
           <VersionsCard status={status} />
         </div>
-        <div className="grid min-w-0 gap-4">
+        <div className="min-w-0">
           <QueuesCard queues={status.queues} />
-          <JobsCard jobs={status.scheduledJobs} />
         </div>
+      </div>
+      {/* Full width: a half column wrapped every job name, schedule and last run. */}
+      <div className="min-w-0">
+        <JobsCard jobs={status.scheduledJobs} />
       </div>
     </div>
   )

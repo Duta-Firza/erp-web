@@ -33,6 +33,22 @@ describe('BiloIllustration', () => {
     }
   })
 
+  it.each(biloPoses)('keeps the %s pose under the node budget', (pose) => {
+    const { container } = render(<BiloIllustration pose={pose} size="lg" />)
+    // /dev/brand renders dozens of drawings: each stays under about 300 SVG nodes.
+    expect(container.querySelectorAll('svg, svg *').length).toBeLessThan(300)
+  })
+
+  it('blurs shadows and glows only from md, with at most two filters', () => {
+    for (const size of biloSizes) {
+      const { container, unmount } = render(<BiloIllustration pose="welcome" size={size} />)
+      const filters = container.querySelectorAll('filter')
+      expect(filters.length).toBe(size === 'xs' || size === 'sm' ? 0 : 2)
+      expect(container.querySelectorAll('[filter]').length).toBeLessThanOrEqual(filters.length)
+      unmount()
+    }
+  })
+
   it('is decorative by default', () => {
     const { container } = render(<BiloIllustration pose="welcome" />)
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')

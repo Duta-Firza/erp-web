@@ -1,11 +1,20 @@
 import { useId } from 'react'
 import { cn } from '@/lib/utils'
-import { BiloDefs, BiloIdProvider } from './defs'
+import { BiloDefs, type BiloDetail, BiloProvider } from './defs'
 import { type BiloPose, poseDefinitions } from './poses'
 
 /** The illustration sizes (BRD-01): xs 40, sm 72, md 128, lg 200 and xl 280 px. */
 export const biloSizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
 export type BiloSize = (typeof biloSizes)[number]
+
+/** Small drawings skip the blurred shadows and glows (BRD-01 technique budget). */
+const detailBySize: Record<BiloSize, BiloDetail> = {
+  xs: 'low',
+  sm: 'low',
+  md: 'high',
+  lg: 'high',
+  xl: 'high',
+}
 
 const sizeClasses: Record<BiloSize, string> = {
   xs: 'w-10',
@@ -44,10 +53,11 @@ export function BiloIllustration({ pose, size = 'md', className, title }: BiloIl
     focusable: 'false' as const,
     className: cn('aspect-square h-auto max-w-full shrink-0', sizeClasses[size], className),
   }
+  const detail = detailBySize[size]
   const drawing = (
     <>
-      <BiloDefs prefix={prefix} />
-      <BiloIdProvider value={prefix}>{definition.render()}</BiloIdProvider>
+      <BiloDefs prefix={prefix} detail={detail} />
+      <BiloProvider value={{ prefix, detail }}>{definition.render()}</BiloProvider>
     </>
   )
 

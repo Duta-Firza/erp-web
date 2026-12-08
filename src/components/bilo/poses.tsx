@@ -1,20 +1,23 @@
 import type { ReactNode } from 'react'
+import type { Point } from './geometry'
 import {
   AlertBadge,
   Arm,
+  ArmShadow,
   Bell,
   BigEye,
   type BiloExpression,
+  CastShadow,
   Clipboard,
   Confetti,
   GroundShadow,
-  HandAt,
   Head,
   Lightbulb,
   MagnifyingGlass,
   Mug,
   QuestionBubble,
   Shield,
+  Shorts,
   SittingLegs,
   Sparkles,
   StandingLegs,
@@ -51,15 +54,17 @@ interface PoseDefinition {
 
 const FULL_BODY = '0 0 240 240'
 
-/** The shoulders, in the standing frame. */
-const LEFT = { x: 88, y: 147, side: -1 } as const
-const RIGHT = { x: 152, y: 147, side: 1 } as const
+/** The shoulder joints, in the standing frame. */
+const LEFT: Point = [89, 146]
+const RIGHT: Point = [151, 146]
 
 interface FigureProps {
   expression: BiloExpression
   sitting?: boolean
   /** Head tilt in degrees. */
   tilt?: number
+  /** The head sinks a little into the shoulders (apologetic). */
+  slump?: boolean
   blink?: boolean
   /** A gentle up-and-down bob (loading only). */
   bob?: boolean
@@ -67,6 +72,8 @@ interface FigureProps {
   behind?: ReactNode
   /** Behind the body (arms by the side), in BILO's frame. */
   back?: ReactNode
+  /** Shadows cast on the body by what is in front of it. */
+  bodyShadows?: ReactNode
   /** In front of the body, behind the head. */
   front?: ReactNode
   /** In front of the head (a hand on the chin). */
@@ -80,26 +87,31 @@ function Figure({
   expression,
   sitting = false,
   tilt,
+  slump,
   blink,
   bob,
   behind,
   back,
+  bodyShadows,
   front,
   over,
   props,
 }: FigureProps) {
   return (
     <>
-      {sitting ? <GroundShadow cy={232} rx={66} /> : <GroundShadow />}
+      {sitting ? <GroundShadow cy={234} rx={54} /> : <GroundShadow />}
       {behind}
       <g className={bob ? 'motion-safe:animate-bilo-bob' : undefined}>
-        <g transform={sitting ? 'translate(0 12)' : undefined}>
+        <g transform={sitting ? 'translate(0 10)' : undefined}>
           {back}
           {!sitting && <StandingLegs />}
-          <Torso />
+          <Shorts />
+          <Torso shadows={bodyShadows} />
           {sitting && <SittingLegs />}
           {front}
-          <Head expression={expression} tilt={tilt} blink={blink} />
+          <g transform={slump ? 'translate(0 3)' : undefined}>
+            <Head expression={expression} tilt={tilt} blink={blink} />
+          </g>
           {over}
         </g>
         {props}
@@ -108,11 +120,42 @@ function Figure({
   )
 }
 
-/** An arm hanging by the side. */
-function RestingArm({ side, angle = 14 }: { side: -1 | 1; angle?: number }) {
-  const shoulder = side === -1 ? LEFT : RIGHT
-  return <Arm x={shoulder.x} y={shoulder.y} side={side} angle={-side * angle} />
+/** An arm hanging by the side, slightly away from the body. */
+function RestingArm({ side }: { side: -1 | 1 }) {
+  const [x, y] = side === -1 ? LEFT : RIGHT
+  return <Arm side={side} from={[x, y]} via={[x + side * 10, 168]} to={[x + side * 12, 187]} />
 }
+
+/** Arms resting on the knees, in front of the body (sitting). */
+const lapArms = {
+  left: { from: LEFT, elbow: [77, 164] as Point, to: [86, 172] as Point },
+  right: { from: RIGHT, elbow: [163, 164] as Point, to: [154, 172] as Point },
+}
+
+function LapArms() {
+  return (
+    <>
+      <Arm side={-1} {...lapArms.left} />
+      <Arm side={1} {...lapArms.right} />
+    </>
+  )
+}
+
+function LapShadows() {
+  return (
+    <>
+      <ArmShadow {...lapArms.left} />
+      <ArmShadow {...lapArms.right} />
+    </>
+  )
+}
+
+const wave = { from: LEFT, via: [60, 150] as Point, to: [46, 124] as Point }
+/** The elbow bends in front of the belly and the forearm rises to the face. */
+const chin = { from: RIGHT, elbow: [147, 184] as Point, to: [130, 153] as Point }
+const lens = { from: RIGHT, elbow: [150, 186] as Point, to: [146, 136] as Point }
+const mug = { from: RIGHT, elbow: [175, 182] as Point, to: [171, 157] as Point }
+const clipboard = { from: RIGHT, via: [166, 170] as Point, to: [168, 184] as Point }
 
 export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
   welcome: {
@@ -122,10 +165,11 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
         expression="wink"
         blink
         back={<RestingArm side={1} />}
-        over={<Arm {...LEFT} angle={105} bend={30} hand="open" />}
+        bodyShadows={<ArmShadow {...wave} />}
+        over={<Arm side={-1} {...wave} hand="open" />}
         props={
           <>
-            <Sparkles x={28} y={104} rotate={-42} />
+            <Sparkles x={26} y={102} rotate={-42} />
             <Star x={200} y={50} size={0.9} />
           </>
         }
@@ -140,8 +184,8 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
         behind={<Confetti />}
         back={
           <>
-            <Arm {...LEFT} angle={108} bend={22} hand="open" />
-            <Arm {...RIGHT} angle={-108} bend={-22} hand="open" />
+            <Arm side={-1} from={LEFT} via={[60, 148]} to={[48, 124]} hand="open" />
+            <Arm side={1} from={RIGHT} via={[180, 148]} to={[192, 124]} hand="open" />
           </>
         }
       />
@@ -154,13 +198,13 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
         expression="bright"
         back={<RestingArm side={-1} />}
         front={
-          <Arm {...RIGHT} angle={-90} bend={-50} hand="grip">
-            <g transform="rotate(140) translate(0 27) rotate(-14) scale(1.2)">
+          <Arm side={1} from={RIGHT} via={[182, 152]} to={[194, 128]} hand="grip">
+            <g transform="translate(197 144) rotate(-8) scale(1.2)">
               <Bell />
             </g>
           </Arm>
         }
-        props={<Sparkles x={220} y={126} rotate={48} size={0.75} />}
+        props={<Sparkles x={222} y={124} rotate={48} size={0.75} />}
       />
     ),
   },
@@ -171,15 +215,15 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
         expression="curious"
         tilt={4}
         back={<RestingArm side={-1} />}
+        bodyShadows={<ArmShadow {...clipboard} />}
         front={
-          <>
-            <g transform="translate(186 172) rotate(8) scale(1.25)">
+          <Arm side={1} {...clipboard} hand="grip">
+            <g transform="translate(185 168) rotate(8) scale(1.2)">
               <Clipboard />
             </g>
-            <Arm {...RIGHT} angle={-18} hand="grip" />
-          </>
+          </Arm>
         }
-        props={<QuestionBubble x={34} y={36} />}
+        props={<QuestionBubble x={34} y={38} />}
       />
     ),
   },
@@ -189,15 +233,12 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
       <Figure
         expression="apologetic"
         sitting
-        tilt={-5}
-        front={
-          <>
-            <Arm {...LEFT} angle={10} bend={-45} hand="mitten" />
-            <Arm {...RIGHT} angle={-10} bend={45} hand="mitten" />
-          </>
-        }
+        slump
+        tilt={-7}
+        bodyShadows={<LapShadows />}
+        front={<LapArms />}
         over={<SweatDrop x={180} y={50} />}
-        props={<AlertBadge x={208} y={42} />}
+        props={<AlertBadge x={208} y={44} />}
       />
     ),
   },
@@ -208,9 +249,11 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
         expression="calm"
         bob
         back={<RestingArm side={-1} />}
+        bodyShadows={<ArmShadow {...mug} />}
         front={
-          <Arm {...RIGHT} angle={-10} bend={-118} hand="grip">
-            <g transform="rotate(128) translate(3 -9) scale(1.1)">
+          <Arm side={1} {...mug} hand="grip">
+            <CastShadow cx={176} cy={150} rx={12} ry={14} />
+            <g transform="translate(180 144) scale(1.1)">
               <Mug />
             </g>
           </Arm>
@@ -225,7 +268,8 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
         expression="thinking"
         tilt={-6}
         back={<RestingArm side={-1} />}
-        over={<Arm {...RIGHT} angle={-25} bend={165} hand="mitten" />}
+        bodyShadows={<ArmShadow {...chin} />}
+        over={<Arm side={1} {...chin} hand="fist" />}
         props={<QuestionBubble x={206} y={40} />}
       />
     ),
@@ -238,7 +282,7 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
         back={
           <>
             <RestingArm side={-1} />
-            <Arm {...RIGHT} angle={-100} bend={-30} hand="open" />
+            <Arm side={1} from={RIGHT} via={[180, 148]} to={[192, 124]} hand="open" />
           </>
         }
         props={<Lightbulb x={204} y={62} />}
@@ -252,12 +296,8 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
         expression="sleepy"
         sitting
         tilt={6}
-        front={
-          <>
-            <Arm {...LEFT} angle={10} bend={-45} hand="mitten" />
-            <Arm {...RIGHT} angle={-10} bend={45} hand="mitten" />
-          </>
-        }
+        bodyShadows={<LapShadows />}
+        front={<LapArms />}
         props={
           <>
             <WifiOffSign x={38} y={46} />
@@ -275,11 +315,12 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
         back={
           <>
             <RestingArm side={-1} />
-            <Arm {...RIGHT} angle={-50} bend={40} fore={14} hand="grip" />
+            <Arm side={1} from={RIGHT} via={[170, 168]} to={[172, 178]} hand="grip" />
           </>
         }
+        bodyShadows={<ellipse cx="160" cy="172" rx="9" ry="24" fill="#0A1E4A" opacity="0.28" />}
         front={
-          <g transform="translate(178 168) scale(1.2)">
+          <g transform="translate(177 168) scale(1.2)">
             <Shield />
           </g>
         }
@@ -292,26 +333,25 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
       <Figure
         expression="curious"
         back={<RestingArm side={-1} />}
-        front={<Arm {...RIGHT} angle={-80} bend={-119} hand="none" />}
+        bodyShadows={<ArmShadow {...lens} />}
         over={
-          <>
-            <g transform="translate(139 86) rotate(-37) scale(1.05)">
+          <Arm side={1} {...lens} hand="grip">
+            <g transform="translate(140 86) rotate(-6) scale(1.05)">
               <MagnifyingGlass
                 lens={
-                  <g transform="rotate(37)">
+                  <g transform="rotate(6)">
                     <BigEye />
                   </g>
                 }
               />
             </g>
-            <HandAt x={166} y={122} rotate={-37} side={1} />
-          </>
+          </Arm>
         }
       />
     ),
   },
   mark: {
     viewBox: '36 -12 168 168',
-    render: () => <Head expression="happy" />,
+    render: () => <Head expression="happy" neck={false} />,
   },
 }

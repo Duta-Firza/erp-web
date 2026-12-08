@@ -1,68 +1,102 @@
 import type { ReactNode } from 'react'
-import { useBiloPaint } from './defs'
+import { useBiloDetail, useBiloPaint } from './defs'
+import { type Point, type Tube, tube } from './geometry'
 import { BILO_COLORS as C, SPROUT_GREEN } from './palette'
 
 /*
- * BILO's shared SVG parts (BRD-01, ADR 0014). Every pose is drawn on a 240 × 240 canvas from these
- * parts, so the proportions stay the same everywhere: the head is about 55% of BILO's height. The
- * figure stands centred on x = 120 with its feet on y ≈ 225.
+ * BILO's shared SVG parts (BRD-01, ADR 0014), drawn as soft, glossy toy volumes under one light:
+ * a key light from the top left, cool navy shadows on the lower right, a faint cyan bounce on the
+ * lower-right edges and speculars on the upper left. Every pose sits on a 240 × 240 canvas; the
+ * figure stands centred on x = 120 with its feet on y ≈ 226, and the head is about 55% of its height.
  */
+
+const SHADOW = '#0A1E4A'
+const BOUNCE = '#A6ECFF'
 
 // ---------------------------------------------------------------------------------------------
 // Head
 // ---------------------------------------------------------------------------------------------
 
-const HELMET =
-  'M120 30C160.5 30 186.5 48.5 187.5 84C188.5 118.5 164 140 120 140C76 140 51.5 118.5 52.5 84C53.5 48.5 79.5 30 120 30Z'
+export const HELMET =
+  'M120 28C158.5 28 186.5 46 188 82C189.5 116.5 166 141 120 141C74 141 50.5 116.5 52 82C53.5 46 81.5 28 120 28Z'
+/** The visor sits a touch right of centre: BILO is turned very slightly towards the viewer's right. */
 const VISOR =
-  'M120 52C151.5 52 170 60.5 171 86C172 111.5 152 124 120 124C88 124 68 111.5 69 86C70 60.5 88.5 52 120 52Z'
+  'M122 52C153.5 52 172 60.5 173 86C174 111.5 154 124 122 124C90 124 70 111.5 71 86C72 60.5 90.5 52 122 52Z'
 
-/** The two-leaf sprout. Its stem starts under the top of the helmet. */
 function Sprout() {
   const paint = useBiloPaint()
   return (
     <g>
       <path
-        d="M120 36C120 29 120.8 22.5 123 16.5"
+        d="M120 32C119.5 25.5 120.5 20 123.5 15"
         fill="none"
         stroke={SPROUT_GREEN.deep}
-        strokeWidth="4"
+        strokeWidth="4.4"
         strokeLinecap="round"
+      />
+      <path
+        d="M118.9 29C118.8 25 119.4 21 121.4 17.6"
+        fill="none"
+        stroke={SPROUT_GREEN.light}
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        opacity="0.8"
       />
       <path
         d="M121.5 22C116.5 13 106 10 96.5 13.5C100.5 23.5 112 27 121.5 22Z"
         fill={paint('sprout')}
       />
-      <path d="M123 18C125 6 137.5-1 153.5 2.5C152 15 139.5 23.5 123 18Z" fill={paint('sprout')} />
       <path
-        d="M126 15.5C132.5 10 140 6.5 148 5"
-        fill="none"
-        stroke={SPROUT_GREEN.light}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        opacity="0.8"
+        d="M123.5 18C125.5 7 137 0.8 152 3.8C150.5 15 139 22.5 123.5 18Z"
+        fill={paint('sprout')}
+      />
+      {/* The underside of the big leaf turns away from the light. */}
+      <path
+        d="M123.5 18C135 21.5 147 15 152 3.8C150 14.5 139.5 22 123.5 18Z"
+        fill={SPROUT_GREEN.deep}
+        opacity="0.55"
       />
       <path
-        d="M118.5 20C113.5 16.5 107.5 15 101.5 15.5"
+        d="M126 15.6C132.5 10.6 140 7.4 147.5 5.8M118.5 20C113.5 16.5 107.5 15 101.5 15.5"
         fill="none"
         stroke={SPROUT_GREEN.light}
-        strokeWidth="1.6"
+        strokeWidth="1.5"
         strokeLinecap="round"
-        opacity="0.7"
+        opacity="0.85"
+      />
+      <ellipse
+        cx="134"
+        cy="9.5"
+        rx="5"
+        ry="1.7"
+        transform="rotate(-24 134 9.5)"
+        fill={C.white}
+        opacity="0.5"
       />
     </g>
   )
 }
 
-/** A headphone-like ear disc: a navy rim around a cyan face. `side` is -1 (left) or 1 (right). */
+/** A headphone cup: a navy rim with a bevel, a cyan face, and the cup's depth towards the head. */
 function Ear({ side }: { side: -1 | 1 }) {
   const paint = useBiloPaint()
   const cx = 120 + side * 67
+  const face = cx + side * 2.5
   return (
     <g>
-      <ellipse cx={cx} cy="88" rx="14.5" ry="22.5" fill={paint('navy')} />
-      <ellipse cx={cx + side * 3.2} cy="88" rx="9.2" ry="16.5" fill={paint('cyan')} />
-      <ellipse cx={cx + side * 1.6} cy="79.5" rx="2.8" ry="6" fill={C.white} opacity="0.55" />
+      <ellipse cx={cx - side * 3} cy="89.5" rx="13" ry="22" fill="#091A40" />
+      <ellipse cx={cx + side * 1.2} cy="88" rx="13.2" ry="22.4" fill={paint('navyBall')} />
+      <path
+        d={`M${cx + side * 1.2 - 12.4} 82A13.2 22.4 0 0 1 ${cx + side * 1.2 - 3} 66.2`}
+        fill="none"
+        stroke="#7398DB"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+      <ellipse cx={face} cy="88" rx="8.6" ry="16" fill={paint('cyanBall')} />
+      {side === 1 && <ellipse cx={face} cy="88" rx="8.6" ry="16" fill={SHADOW} opacity="0.22" />}
+      <ellipse cx={face - 2.6} cy="80" rx="2.4" ry="5" fill={C.white} opacity="0.75" />
     </g>
   )
 }
@@ -102,7 +136,7 @@ const expressions: Record<
 const EYE_Y = 86
 const EYE_X = { left: 101, right: 139 } as const
 
-/** `glow` widens every line (and outlines the filled shapes) for the soft screen glow layer. */
+/** `glow` widens every line (and outlines the filled shapes) for the glow layer. */
 function Eye({ kind, x, glow }: { kind: EyeKind; x: number; glow: number }) {
   const y = EYE_Y
   const w = (base: number) => base + glow
@@ -189,12 +223,7 @@ function Mouth({ kind, glow }: { kind: MouthKind; glow: number }) {
 function Brows({ kind, glow }: { kind: BrowKind; glow: number }) {
   switch (kind) {
     case 'sad':
-      return (
-        <g fill="none" strokeWidth={3.6 + glow}>
-          <path d="M92 76.5L107 71" />
-          <path d="M133 71L148 76.5" />
-        </g>
-      )
+      return <path d="M92 76.5L107 71M133 71L148 76.5" fill="none" strokeWidth={3.6 + glow} />
     case 'raised':
       return <path d="M132 69.5Q139.5 64.5 147 69.5" fill="none" strokeWidth={3.6 + glow} />
     case 'none':
@@ -228,12 +257,14 @@ function FaceShapes({ expression, glow, blink }: FaceShapesProps) {
   )
 }
 
-/** The face on the visor: white shapes over a soft cyan screen glow. */
+/** The face glows on the visor: crisp white shapes over a faint, tight cyan glow. */
 function Face({ expression, blink }: { expression: BiloExpression; blink?: boolean }) {
+  const { filter } = useBiloDetail()
+  const soft = filter('glow')
   return (
-    <g strokeLinecap="round" strokeLinejoin="round">
-      <g stroke={C.cyanLight} fill={C.cyanLight} opacity="0.32">
-        <FaceShapes expression={expression} glow={3.4} blink={blink} />
+    <g strokeLinecap="round" strokeLinejoin="round" transform="translate(2 0)">
+      <g stroke={C.cyanLight} fill={C.cyanLight} opacity={soft ? 0.55 : 0.18} filter={soft}>
+        <FaceShapes expression={expression} glow={soft ? 1.2 : 2.2} blink={blink} />
       </g>
       <g stroke={C.white} fill={C.white}>
         <FaceShapes expression={expression} glow={0} blink={blink} />
@@ -253,39 +284,76 @@ interface HeadProps {
   /** Degrees, around the neck. */
   tilt?: number
   blink?: boolean
+  /** The neck ring under the helmet; off for the head-only mark. */
+  neck?: boolean
 }
 
-/** Helmet, visor with glare, face, ears and sprout. */
-export function Head({ expression, tilt = 0, blink }: HeadProps) {
+/** The helmet, visor, face, ears and sprout. */
+export function Head({ expression, tilt = 0, blink, neck = true }: HeadProps) {
   const paint = useBiloPaint()
+  const { id } = useBiloDetail()
+  const clip = id('helmet-clip')
   return (
     <g transform={tilt ? `rotate(${tilt} 120 136)` : undefined}>
+      {/* The neck ring where the helmet sits on the body. */}
+      {neck && <ellipse cx="121" cy="139.5" rx="29" ry="7" fill={paint('silver')} />}
       <Sprout />
-      <ellipse cx="120" cy="33" rx="7" ry="3.2" fill={C.silver} />
-      <path d={HELMET} fill={paint('helmet')} />
-      {/* Soft highlight on the dome. */}
-      <ellipse cx="92" cy="46" rx="20" ry="9" transform="rotate(-24 92 46)" fill={paint('shine')} />
+      <path d={HELMET} fill={paint('plastic')} />
+      <clipPath id={clip}>
+        <path d={HELMET} />
+      </clipPath>
+      <g clipPath={`url(#${clip})`}>
+        {/* Core shadow on the lower right, and the cyan bounce along that edge. */}
+        <ellipse cx="170" cy="126" rx="58" ry="38" fill={paint('shade')} />
+        <path d={HELMET} fill="none" stroke={paint('rim')} strokeWidth="6" />
+      </g>
+      {/* The socket the sprout grows from. */}
+      <ellipse cx="120" cy="31" rx="7.5" ry="3.6" fill={paint('plastic')} />
+      <ellipse cx="120" cy="30.2" rx="3.4" ry="1.4" fill="#8395B0" />
+      {/* Specular: a soft bloom and a crisp glint on the upper left. */}
+      <ellipse
+        cx="88"
+        cy="50"
+        rx="26"
+        ry="14"
+        transform="rotate(-32 88 50)"
+        fill={paint('shine')}
+      />
+      <ellipse
+        cx="82"
+        cy="53"
+        rx="7.5"
+        ry="3.4"
+        transform="rotate(-38 82 53)"
+        fill={C.white}
+        opacity="0.95"
+      />
       <Ear side={-1} />
       <Ear side={1} />
-      {/* The groove around the visor, deeper at the chin. */}
+      {/* The visor sits in a recess; its glass is deep at the top and glossy. */}
       <path
         d={VISOR}
-        fill={paint('bezel')}
-        transform="translate(120 90) scale(1.075) translate(-120 -87.5)"
+        transform="translate(122 90) scale(1.075) translate(-122 -87.5)"
+        fill={paint('recess')}
       />
       <path d={VISOR} fill={paint('visor')} />
-      {/* Glare. */}
+      <ellipse cx="122" cy="94" rx="34" ry="19" fill={paint('glow')} opacity="0.3" />
+      <Face expression={expression} blink={blink} />
       <path
-        d="M80 76C82.5 66 91 59.5 104 58"
+        d="M79 76C86 61 104 55.5 128 55.5C110 59.5 94 65 84.5 79Z"
+        fill={C.white}
+        opacity="0.13"
+      />
+      <path
+        d="M81 74C84.5 65 93.5 59.5 106 58.5"
         fill="none"
         stroke={C.white}
-        strokeWidth="4.2"
+        strokeWidth="3.4"
         strokeLinecap="round"
-        opacity="0.42"
+        opacity="0.6"
       />
-      <circle cx="78.6" cy="83.5" r="2.1" fill={C.white} opacity="0.35" />
-      <ellipse cx="128" cy="62" rx="26" ry="5" fill={C.white} opacity="0.06" />
-      <Face expression={expression} blink={blink} />
+      <circle cx="78.4" cy="82" r="2.1" fill={C.white} opacity="0.55" />
+      <path d={VISOR} fill="none" stroke={paint('bevel')} strokeWidth="2.6" />
     </g>
   )
 }
@@ -294,131 +362,256 @@ export function Head({ expression, tilt = 0, blink }: HeadProps) {
 // Body
 // ---------------------------------------------------------------------------------------------
 
-/** A thin light edge on the navy hips and legs in the dark theme only (none in the light theme). */
-const DARK_RIM = { className: 'stroke-none dark:stroke-white/25', strokeWidth: 1.5 }
-
+/** A pebble-shaped body, a little wider at the bottom. */
 const TORSO =
-  'M96 130H144C151 130 154.5 134 155.5 140L158.5 176C159.5 185 154 190 145.5 190H94.5C86 190 80.5 185 81.5 176L84.5 140C85.5 134 89 130 96 130Z'
+  'M98 127C110 124.5 130 124.5 142 127C152.5 130 157 139.5 158.5 151C160.5 165 161.5 177 155.5 185.5C149.5 193 136 195 120 195C104 195 90.5 193 84.5 185.5C78.5 177 79.5 165 81.5 151C83 139.5 87.5 130 98 127Z'
+
+const SHORTS =
+  'M85 180H155C157.5 190 154 204 141 205.5C133 206.5 127 203 120 203C113 203 107 206.5 99 205.5C86 204 82.5 190 85 180Z'
 
 /** A bold, rounded "B", centred on (0, 0), 28 units tall. */
 const LETTER_B =
   'M-11-14H1.5C8.5-14 12.5-10.6 12.5-5.6C12.5-2.6 10.9-.5 8.4.5C11.9 1.5 14.5 4.3 14.5 8C14.5 11.8 11.3 14 4 14H-11C-12.6 14-13.5 13-13.5 11.5V-11.5C-13.5-13-12.6-14-11-14ZM-5.5-8.5V-2.6H.8C3.9-2.6 5.6-3.8 5.6-5.6C5.6-7.4 3.9-8.5.8-8.5ZM-5.5 2.6V8.6H1.8C5.4 8.6 7.4 7.4 7.4 5.6C7.4 3.8 5.4 2.6 1.8 2.6Z'
 
-/** The white body with the coral B, and the navy hips. */
-export function Torso() {
+/** The navy shorts, flowing into the body through soft occlusion under its hem. */
+export function Shorts() {
   const paint = useBiloPaint()
   return (
     <g>
+      <path d={SHORTS} fill={paint('navyBall')} />
       <path
-        d="M86 182H154V194C154 200.5 149 205 142.5 205H97.5C91 205 86 200.5 86 194Z"
-        fill={paint('navy')}
-        {...DARK_RIM}
+        d="M155.4 184C156.6 193 153 203.5 141.5 205.4"
+        fill="none"
+        stroke={BOUNCE}
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        opacity="0.55"
       />
-      <path d={TORSO} fill={paint('body')} />
-      {/* The head's soft shadow on the body. */}
-      <ellipse cx="120" cy="139" rx="36" ry="7" fill={C.navy} opacity="0.12" />
-      <ellipse cx="97" cy="153" rx="6" ry="12" fill={paint('shine')} opacity="0.8" />
-      <g transform="translate(121 161) scale(0.9)">
-        <path d={LETTER_B} fill={C.coralDeep} fillRule="evenodd" transform="translate(0 1.6)" />
+      <path
+        d="M120 197V202.5"
+        stroke="#06143A"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
+      <ellipse cx="120" cy="196" rx="44" ry="9" fill={paint('shade')} />
+    </g>
+  )
+}
+
+interface TorsoProps {
+  /** Cast shadows that fall on the body (an arm in front of it), clipped to the body. */
+  shadows?: ReactNode
+}
+
+/** The white body with the embossed coral B. The head casts a soft shadow under the chin. */
+export function Torso({ shadows }: TorsoProps) {
+  const paint = useBiloPaint()
+  const { detail, filter, id } = useBiloDetail()
+  const clip = id('torso-clip')
+  return (
+    <g>
+      <path d={TORSO} fill={paint('plastic')} />
+      <clipPath id={clip}>
+        <path d={TORSO} />
+      </clipPath>
+      <g clipPath={`url(#${clip})`}>
+        {/* The lit top plane, the core shadow and the bounce on the lower right. */}
+        <ellipse cx="116" cy="129" rx="44" ry="11" fill={paint('shine')} />
+        <ellipse cx="162" cy="178" rx="34" ry="42" fill={paint('shade')} />
+        <path d={TORSO} fill="none" stroke={paint('rim')} strokeWidth="5" />
+        <ellipse cx="120" cy="198" rx="50" ry="13" fill={paint('shade')} />
+        <g filter={filter('soft')}>
+          {detail === 'high' ? (
+            <path d={HELMET} transform="translate(3 13)" fill={SHADOW} opacity="0.3" />
+          ) : (
+            <ellipse cx="123" cy="141" rx="36" ry="9" fill={paint('shade')} />
+          )}
+          {shadows}
+        </g>
+      </g>
+      <ellipse cx="97" cy="153" rx="6" ry="12" fill={paint('shine')} opacity="0.85" />
+      {/* The B is raised print: a soft drop shadow, a dark lower-right edge, a lit upper-left edge. */}
+      <g transform="translate(123 163) scale(0.9)">
+        <path
+          d={LETTER_B}
+          fill={SHADOW}
+          fillRule="evenodd"
+          opacity="0.16"
+          transform="translate(1.6 2.4)"
+        />
+        <path d={LETTER_B} fill="#B8342E" fillRule="evenodd" transform="translate(0.9 1.1)" />
+        <path d={LETTER_B} fill="#FFC1BC" fillRule="evenodd" transform="translate(-0.7 -0.7)" />
         <path d={LETTER_B} fill={paint('coral')} fillRule="evenodd" />
+        <path
+          d="M-10.5-11V-3"
+          stroke={C.white}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          opacity="0.55"
+        />
       </g>
     </g>
   )
 }
 
-/** Navy legs and white shoes, standing. */
-export function StandingLegs() {
+/** A chunky rounded shoe, foreshortened towards the viewer, with a toe cap glint and a sole edge. */
+function Shoe({ cx }: { cx: number }) {
   const paint = useBiloPaint()
-  const leg = (side: -1 | 1) => {
-    const cx = 120 + side * 17.5
-    return (
-      <g key={side}>
-        <rect
-          x={120 + side * 14 - 8.5}
-          y="194"
-          width="17"
-          height="20"
-          rx="8.5"
-          fill={paint('navy')}
-          {...DARK_RIM}
-        />
-        <path
-          d={`M${cx - 16.5} 221C${cx - 16.5} 210 ${cx - 9.5} 203.5 ${cx} 203.5C${cx + 9.5} 203.5 ${cx + 16.5} 210 ${cx + 16.5} 221C${cx + 16.5} 223.6 ${cx + 15} 225 ${cx + 12.5} 225H${cx - 12.5}C${cx - 15} 225 ${cx - 16.5} 223.6 ${cx - 16.5} 221Z`}
-          fill={paint('white')}
-        />
-        <path
-          d={`M${cx - 15.6} 221.8H${cx + 15.6}`}
-          stroke={C.silver}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <ellipse cx={cx - side * 4} cy="210" rx="5.5" ry="3" fill={paint('shine')} />
-      </g>
-    )
-  }
   return (
     <g>
-      {leg(-1)}
-      {leg(1)}
+      <path
+        d={`M${cx - 17} 221.5C${cx - 17} 210.5 ${cx - 10} 205 ${cx} 205C${cx + 10} 205 ${cx + 17} 210.5 ${cx + 17} 221.5C${cx + 17} 225 ${cx + 14} 226.6 ${cx + 10.5} 226.6H${cx - 10.5}C${cx - 14} 226.6 ${cx - 17} 225 ${cx - 17} 221.5Z`}
+        fill={paint('plastic')}
+      />
+      <path
+        d={`M${cx - 16.9} 220.8C${cx - 8} 223.8 ${cx + 8} 223.8 ${cx + 16.9} 220.8C${cx + 17} 224.6 ${cx + 14} 226.6 ${cx + 10.5} 226.6H${cx - 10.5}C${cx - 14} 226.6 ${cx - 17} 224.6 ${cx - 16.9} 220.8Z`}
+        fill={paint('silver')}
+      />
+      <ellipse cx={cx - 4} cy="212" rx="7.5" ry="4" fill={paint('shine')} />
+      <ellipse
+        cx={cx - 6}
+        cy="210.6"
+        rx="3"
+        ry="1.4"
+        transform={`rotate(-18 ${cx - 6} 210.6)`}
+        fill={C.white}
+      />
+      <path
+        d={`M${cx + 15.4} 213C${cx + 16.6} 216 ${cx + 16.8} 218.5 ${cx + 16} 220.6`}
+        fill="none"
+        stroke={BOUNCE}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+    </g>
+  )
+}
+
+/** Short navy legs flowing into the shoes, standing. */
+export function StandingLegs() {
+  return (
+    <g>
+      {([-1, 1] as const).map((side) => {
+        const leg = tube(
+          [120 + side * 14, 196],
+          [120 + side * 15, 204],
+          [120 + side * 17, 212],
+          16,
+          14,
+          5,
+        )
+        return (
+          <g key={side}>
+            <path d={leg.outline} fill="#143477" />
+            <path
+              d={leg.along(-0.22)}
+              fill="none"
+              stroke="#4F75BD"
+              strokeWidth="3"
+              strokeLinecap="round"
+              opacity="0.7"
+            />
+          </g>
+        )
+      })}
+      <Shoe cx={102} />
+      <Shoe cx={138} />
+    </g>
+  )
+}
+
+/** A shoe seen from the front while sitting: the rounded white upper and toe, a thin navy sole. */
+function FrontShoe({ cx }: { cx: number }) {
+  const paint = useBiloPaint()
+  const x = (dx: number) => cx + dx
+  return (
+    <g>
+      <path
+        d={`M${x(-16)} 219.5C${x(-16)} 210.5 ${x(-9)} 206 ${cx} 206C${x(9)} 206 ${x(16)} 210.5 ${x(16)} 219.5C${x(16)} 221.6 ${x(14.8)} 222.8 ${x(13)} 222.8H${x(-13)}C${x(-14.8)} 222.8 ${x(-16)} 221.6 ${x(-16)} 219.5Z`}
+        fill={paint('plastic')}
+      />
+      <path
+        d={`M${x(-16)} 220C${x(-16)} 223.2 ${x(-13.6)} 225.6 ${x(-10.6)} 225.6H${x(10.6)}C${x(13.6)} 225.6 ${x(16)} 223.2 ${x(16)} 220C${x(10)} 222.8 ${x(-10)} 222.8 ${x(-16)} 220Z`}
+        fill={paint('navyBall')}
+      />
+      <path
+        d={`M${x(-14.4)} 220.9C${x(-9)} 223.2 ${x(9)} 223.2 ${x(14.4)} 220.9`}
+        fill="none"
+        stroke="#6F92D2"
+        strokeWidth="1"
+        opacity="0.75"
+      />
+      <ellipse cx={x(-4.5)} cy="212" rx="7.2" ry="3.8" fill={paint('shine')} />
+      <ellipse
+        cx={x(-6.4)}
+        cy="210.8"
+        rx="3"
+        ry="1.3"
+        transform={`rotate(-18 ${x(-6.4)} 210.8)`}
+        fill={C.white}
+      />
+      <path
+        d={`M${x(14.4)} 211.5C${x(15.6)} 214.5 ${x(15.9)} 217 ${x(15.2)} 219.4`}
+        fill="none"
+        stroke={BOUNCE}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
     </g>
   )
 }
 
 /**
- * Legs pointing forwards with the soles towards the viewer: BILO sits on the ground. Drawn in
- * BILO's frame (the sitting figure is lowered by 12), in front of the hips.
+ * Sitting: the thighs come towards the viewer, so the knees read as round navy volumes either side;
+ * short white lower legs drop to shoes seen from the front. Drawn in BILO's frame (the sitting
+ * figure is lowered by 10), in front of the hips.
  */
 export function SittingLegs() {
   const paint = useBiloPaint()
-  const leg = (side: -1 | 1) => {
-    const x = (value: number) => 120 + side * value
-    const cx = x(39)
-    return (
-      <g key={side}>
-        <rect
-          x={x(15) - 9}
-          y="190"
-          width="18"
-          height="26"
-          rx="9"
-          transform={`rotate(${side * -56} ${x(15)} 192)`}
-          fill={paint('navy')}
-          {...DARK_RIM}
-        />
-        {/* The shoe seen from the front: a white rim around a navy sole with a heel and tread. */}
-        <g transform={`rotate(${side * -14} ${cx} 207)`}>
-          <rect x={cx - 14} y="190.5" width="28" height="32" rx="13" fill={paint('white')} />
-          <path
-            d={`M${cx} 195C${cx + 6} 195 ${cx + 9.5} 199 ${cx + 9.5} 204.5V209C${cx + 9.5} 214.5 ${cx + 6} 218.5 ${cx} 218.5C${cx - 6} 218.5 ${cx - 9.5} 214.5 ${cx - 9.5} 209V204.5C${cx - 9.5} 199 ${cx - 6} 195 ${cx} 195Z`}
-            fill={paint('navy')}
-          />
-          <path
-            d={`M${cx - 9.5} 209.5H${cx + 9.5}`}
-            stroke={C.white}
-            strokeWidth="1.6"
-            opacity="0.55"
-          />
-          <g stroke={C.silver} strokeWidth="2" strokeLinecap="round">
-            <path d={`M${cx - 4} 200.5H${cx + 4}`} />
-            <path d={`M${cx - 5} 204.5H${cx + 5}`} />
-            <path d={`M${cx - 3.5} 214H${cx + 3.5}`} />
-          </g>
-        </g>
-      </g>
-    )
-  }
   return (
     <g>
-      {leg(-1)}
-      {leg(1)}
+      {([-1, 1] as const).map((side) => {
+        const knee = 120 + side * 29
+        const shin = tube(
+          [knee, 196],
+          [knee + side * 1.5, 203],
+          [knee + side * 2.5, 210],
+          15,
+          14,
+          4,
+        )
+        return (
+          <g key={side}>
+            <path d={shin.outline} fill={paint('plastic')} />
+            <path
+              d={shin.along(0.42)}
+              fill="none"
+              stroke={BOUNCE}
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              opacity="0.6"
+            />
+            <ellipse cx={knee} cy="190" rx="15.5" ry="13" fill={paint('navyBall')} />
+            <ellipse cx={knee - 5.5} cy="184" rx="4.6" ry="2.5" fill={C.white} opacity="0.38" />
+            <FrontShoe cx={knee + side * 2.5} />
+          </g>
+        )
+      })}
     </g>
   )
 }
 
-/** The soft ground shadow. Darker in the dark theme, so it still reads on a dark surface. */
-export function GroundShadow({ cy = 227, rx = 46 }: { cy?: number; rx?: number }) {
+/** The contact shadow: a tight core under the feet and a wide soft ellipse. */
+export function GroundShadow({ cy = 227, rx = 58 }: { cy?: number; rx?: number }) {
+  const paint = useBiloPaint()
   return (
-    <ellipse cx="120" cy={cy} rx={rx} ry="5.5" className="fill-[#0a1d47]/14 dark:fill-black/45" />
+    <g>
+      <ellipse cx="120" cy={cy + 1} rx={rx} ry="8.5" fill={paint('ground')} opacity="0.75" />
+      <ellipse cx="120" cy={cy} rx={rx * 0.6} ry="3.6" fill={paint('ground')} />
+    </g>
   )
 }
 
@@ -426,135 +619,259 @@ export function GroundShadow({ cy = 227, rx = 46 }: { cy?: number; rx?: number }
 // Arms and hands
 // ---------------------------------------------------------------------------------------------
 
-export type HandKind = 'mitten' | 'open' | 'grip' | 'none'
+export type HandKind = 'mitten' | 'fist' | 'open' | 'grip' | 'none'
 
-interface ArmProps {
-  /** The shoulder. */
-  x: number
-  y: number
-  /** Degrees. 0 points straight down; positive turns towards the viewer's left. */
+/** Rotates a point given in the hand's frame (+y along the arm) into the canvas. */
+function placer(origin: Point, angle: number) {
+  const radians = (angle * Math.PI) / 180
+  const cos = Math.cos(radians)
+  const sin = Math.sin(radians)
+  return (x: number, y: number): Point => [
+    origin[0] + x * cos - y * sin,
+    origin[1] + x * sin + y * cos,
+  ]
+}
+
+interface HandProps {
+  /** The wrist. */
+  at: Point
+  /** Degrees; 0 means the hand points down. */
   angle: number
-  /** Extra degrees at the elbow. */
-  bend?: number
-  upper?: number
-  fore?: number
-  hand?: HandKind
+  kind: HandKind
   /** Which side of the body the arm belongs to (puts the thumb on the inside). */
   side: -1 | 1
-  /** Drawn in the hand's frame (for props the hand holds). */
+  /** Drawn between the palm and the fingers: the prop the hand holds. */
   children?: ReactNode
 }
 
-/** A cyan sleeve in two segments and a white mitten hand. */
-export function Arm({
-  x,
-  y,
-  angle,
-  bend = 0,
-  upper = 24,
-  fore = 24,
-  hand = 'mitten',
-  side,
-  children,
-}: ArmProps) {
+/**
+ * A rounded mitten with a visible thumb. Shapes are placed with the arm's angle but shaded in canvas
+ * space, so the light stays on the upper left whatever the pose.
+ */
+export function Hand({ at, angle, kind, side, children }: HandProps) {
   const paint = useBiloPaint()
+  const p = placer(at, angle)
   const thumb = -side
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${angle})`}>
-      <rect x="-8.5" y="-8.5" width="17" height={upper + 17} rx="8.5" fill={paint('cyan')} />
-      <g transform={`translate(0 ${upper}) rotate(${bend})`}>
-        <rect x="-8.5" y="-8.5" width="17" height={fore + 12} rx="8.5" fill={paint('cyan')} />
-        <rect x="-8.9" y={fore - 1.5} width="17.8" height="5" rx="2.5" fill={C.cyanDeep} />
-        <g transform={`translate(0 ${fore + 8.5})`}>
-          {children}
-          <Hand kind={hand} thumb={thumb} />
-        </g>
-      </g>
-    </g>
-  )
-}
-
-/** A hand on its own, for a grip drawn in front of a prop. */
-export function HandAt({
-  x,
-  y,
-  rotate = 0,
-  kind = 'grip',
-  side,
-}: {
-  x: number
-  y: number
-  rotate?: number
-  kind?: HandKind
-  side: -1 | 1
-}) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
-      <Hand kind={kind} thumb={-side} />
-    </g>
-  )
-}
-
-function Hand({ kind, thumb }: { kind: HandKind; thumb: number }) {
-  const paint = useBiloPaint()
-  switch (kind) {
-    case 'none':
-      return null
-    case 'open':
-      return (
-        <g>
-          <ellipse
-            cx={thumb * 9.5}
-            cy="-1"
-            rx="4.4"
-            ry="7"
-            transform={`rotate(${thumb * -38} ${thumb * 9.5} -1)`}
-            fill={paint('white')}
-          />
-          <ellipse cx="0" cy="3" rx="11.5" ry="13" fill={paint('white')} />
-          <path
-            d="M-4.5 11.5V7M0.5 12.8V7.8M5 11.5V7.5"
-            stroke={C.silver}
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          />
-        </g>
-      )
-    case 'grip':
-      return (
-        <g>
-          <circle cx="0" cy="0" r="10.5" fill={paint('white')} />
-          <path
-            d={`M${thumb * -6.5} 3Q0 7 ${thumb * 6.5} 3`}
-            fill="none"
-            stroke={C.silver}
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          />
-        </g>
-      )
-    case 'mitten':
-      return (
-        <g>
-          <ellipse
-            cx={thumb * 8.2}
-            cy="-3"
-            rx="4.2"
-            ry="6"
-            transform={`rotate(${thumb * -25} ${thumb * 8.2} -3)`}
-            fill={paint('white')}
-          />
-          <circle cx="0" cy="0" r="10.5" fill={paint('white')} />
-        </g>
-      )
+  if (kind === 'none') return <>{children}</>
+  const path = (points: Point[]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join('')
+  const thumbShape = (x: number, y: number, rx: number, ry: number, turn: number) => {
+    const [cx, cy] = p(x, y)
+    return (
+      <ellipse
+        cx={cx}
+        cy={cy}
+        rx={rx}
+        ry={ry}
+        transform={`rotate(${angle + turn} ${cx} ${cy})`}
+        fill={paint('plastic')}
+        stroke="#B3C1D4"
+        strokeWidth="0.8"
+      />
+    )
   }
+  const glint = ([cx, cy]: Point, radius: number) => (
+    <ellipse
+      cx={cx - radius * 0.38}
+      cy={cy - radius * 0.42}
+      rx={radius * 0.3}
+      ry={radius * 0.19}
+      fill={C.white}
+    />
+  )
+  if (kind === 'open') {
+    const palm = p(0, 11)
+    return (
+      <g>
+        <circle cx={palm[0]} cy={palm[1]} r="12.8" fill={paint('plastic')} />
+        {thumbShape(thumb * 11.6, 5.6, 5, 7.6, thumb * -38)}
+        <path
+          d={`${path([p(-5, 17), p(-5, 22)])}${path([p(0, 18), p(0, 23.4)])}${path([p(5, 17), p(5, 22)])}`}
+          stroke="#A3B3C9"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        {glint(palm, 12.8)}
+      </g>
+    )
+  }
+  if (kind === 'grip') {
+    const palm = p(0, 8)
+    const fingers = p(0, 10.5)
+    return (
+      <g>
+        <circle cx={palm[0]} cy={palm[1]} r="11" fill={paint('plastic')} />
+        {children}
+        {/* The fingers wrap around the prop, in front of it; the thumb closes over them. */}
+        <rect
+          x={fingers[0] - 11}
+          y={fingers[1] - 5.8}
+          width="22"
+          height="11.6"
+          rx="5.8"
+          transform={`rotate(${angle} ${fingers[0]} ${fingers[1]})`}
+          fill={paint('plastic')}
+        />
+        <path
+          d={`${path([p(-3.8, 6.4), p(-3.8, 14.6)])}${path([p(1.2, 6.2), p(1.2, 14.8)])}`}
+          stroke="#A3B3C9"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+        {thumbShape(thumb * 8.6, 5.4, 4.6, 6.6, thumb * -18)}
+        {glint(fingers, 11)}
+      </g>
+    )
+  }
+  const palm = p(0, 9)
+  return (
+    <g>
+      <circle cx={palm[0]} cy={palm[1]} r="11.2" fill={paint('plastic')} />
+      {kind === 'fist' && (
+        <path
+          d={`${path([p(-5, 15.5), p(-4, 19)])}${path([p(0, 16.5), p(0, 20)])}${path([p(5, 15.5), p(4, 19)])}`}
+          stroke="#A3B3C9"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+      )}
+      {thumbShape(thumb * 9.4, 4.8, 4.8, 6.8, thumb * -24)}
+      {glint(palm, 11.2)}
+    </g>
+  )
+}
+
+interface ArmProps {
+  /** The shoulder joint. */
+  from: Point
+  /** Pulls a straight-ish arm into a gentle bend. */
+  via?: Point
+  /** A real elbow: the arm bends here, the forearm in front of the upper arm. */
+  elbow?: Point
+  /** The wrist. */
+  to: Point
+  side: -1 | 1
+  hand?: HandKind
+  /** The prop the hand holds, drawn between the palm and the fingers (with `hand="grip"`). */
+  children?: ReactNode
+}
+
+const midpoint = (a: Point, b: Point, bulge: Point = [0, 0]): Point => [
+  (a[0] + b[0]) / 2 + bulge[0],
+  (a[1] + b[1]) / 2 + bulge[1],
+]
+
+/** The sleeve segments of an arm: one soft bend, or an upper arm and a forearm. */
+function segments({
+  from,
+  via,
+  elbow,
+  to,
+}: Pick<ArmProps, 'from' | 'via' | 'elbow' | 'to'>): Tube[] {
+  if (elbow) {
+    return [
+      tube(from, midpoint(from, elbow, [1.5, 0]), elbow, 17, 15.5, 7),
+      tube(elbow, midpoint(elbow, to), to, 15.5, 14, 7),
+    ]
+  }
+  return [tube(from, via ?? midpoint(from, to), to, 17, 14)]
+}
+
+/** One cyan sleeve segment, shaded as a cylinder: core shadow, lit side, glint and bounce. */
+function Sleeve({ shape }: { shape: Tube }) {
+  return (
+    <g>
+      <path d={shape.outline} fill="#14A4D1" />
+      <path
+        d={shape.along(0.21)}
+        fill="none"
+        stroke="#0874A2"
+        strokeWidth="7"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
+      <path
+        d={shape.along(-0.2, 0.06, 0.94)}
+        fill="none"
+        stroke="#8AE2F9"
+        strokeWidth="5.2"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      <path
+        d={shape.along(-0.26, 0.16, 0.46)}
+        fill="none"
+        stroke={C.white}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.55"
+      />
+      <path
+        d={shape.along(0.43)}
+        fill="none"
+        stroke={BOUNCE}
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        opacity="0.75"
+      />
+    </g>
+  )
+}
+
+/** A soft cyan sleeve under a rounded shoulder volume, with a cuff and a mitten. */
+export function Arm({ from, via, elbow, to, side, hand = 'mitten', children }: ArmProps) {
+  const paint = useBiloPaint()
+  const parts = segments({ from, via, elbow, to })
+  const last = parts[parts.length - 1] as Tube
+  return (
+    <g>
+      <Sleeve shape={parts[0] as Tube} />
+      {elbow && (
+        <>
+          <circle cx={elbow[0]} cy={elbow[1]} r="8" fill={paint('cyanBall')} />
+          <Sleeve shape={last} />
+        </>
+      )}
+      {/* The shoulder: a round volume over the top of the sleeve, tucked against the body. */}
+      <ellipse
+        cx={from[0] + side * 1.5}
+        cy={from[1] + 0.5}
+        rx="11.2"
+        ry="11.8"
+        fill={paint('cyanBall')}
+      />
+      <ellipse cx={from[0] - side * 5} cy={from[1] + 5} rx="6" ry="11" fill={paint('shade')} />
+      <ellipse
+        cx={to[0]}
+        cy={to[1]}
+        rx="8.4"
+        ry="3.2"
+        transform={`rotate(${last.endAngle} ${to[0]} ${to[1]})`}
+        fill="#0A80AE"
+      />
+      <Hand at={to} angle={last.endAngle} kind={hand} side={side}>
+        {children}
+      </Hand>
+    </g>
+  )
+}
+
+/** The soft shadow an arm in front of the body casts on it (for Torso's `shadows`). */
+export function ArmShadow(props: Pick<ArmProps, 'from' | 'via' | 'elbow' | 'to'>) {
+  const { detail } = useBiloDetail()
+  return (
+    <g transform="translate(3 4)" fill={SHADOW} opacity={detail === 'high' ? 0.3 : 0.14}>
+      {segments(props).map((part) => (
+        <path key={part.outline} d={part.outline} />
+      ))}
+    </g>
+  )
 }
 
 // ---------------------------------------------------------------------------------------------
-// Props
+// Props: the same light, some thickness, and soft shadows
 // ---------------------------------------------------------------------------------------------
 
-/** Three short orange strokes and a small star: a "hello" burst. */
+/** Three short orange strokes: a "hello" burst. */
 export function Sparkles({
   x,
   y,
@@ -567,38 +884,30 @@ export function Sparkles({
   size?: number
 }) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rotate}) scale(${size})`}>
-      <g stroke={C.orange} strokeWidth="5" strokeLinecap="round">
-        <path d="M0-14V-24" />
-        <path d="M-12-8L-19.5-14.5" />
-        <path d="M12-8L19.5-14.5" />
-      </g>
+    <g
+      transform={`translate(${x} ${y}) rotate(${rotate}) scale(${size})`}
+      stroke={C.orange}
+      strokeWidth="5"
+      strokeLinecap="round"
+    >
+      <path d="M0-14V-24M-12-8L-19.5-14.5M12-8L19.5-14.5" />
     </g>
   )
 }
 
 /** A four-pointed sparkle. */
-export function Star({
-  x,
-  y,
-  size = 1,
-  color = C.orange,
-}: {
-  x: number
-  y: number
-  size?: number
-  color?: string
-}) {
+export function Star({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
+  const paint = useBiloPaint()
   return (
     <path
       transform={`translate(${x} ${y}) scale(${size})`}
       d="M0-9C1.2-3 3-1.2 9 0C3 1.2 1.2 3 0 9C-1.2 3-3 1.2-9 0C-3-1.2-1.2-3 0-9Z"
-      fill={color}
+      fill={paint('orange')}
     />
   )
 }
 
-/** Confetti in orange, cyan and navy (never every brand colour at once). */
+/** Confetti in orange and cyan (never every brand colour at once). */
 export function Confetti() {
   const pieces: Array<[number, number, number, string, 'rect' | 'dot']> = [
     [34, 58, 25, C.orange, 'rect'],
@@ -631,16 +940,9 @@ export function Confetti() {
         ),
       )}
       <path
-        d="M196 86C202 80 208 88 214 82"
+        d="M196 86C202 80 208 88 214 82M26 82C32 76 38 84 44 78"
         fill="none"
         stroke={C.orange}
-        strokeWidth="3.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M26 82C32 76 38 84 44 78"
-        fill="none"
-        stroke={C.cyan}
         strokeWidth="3.6"
         strokeLinecap="round"
       />
@@ -653,70 +955,61 @@ export function Bell() {
   const paint = useBiloPaint()
   return (
     <g>
-      <circle cx="0" cy="-19" r="4" fill={C.orangeDeep} />
-      <circle cx="0" cy="19" r="5.5" fill={C.orangeDeep} />
+      <circle cx="0" cy="-19" r="4.2" fill={paint('orange')} />
       <path
         d="M-16 7C-16-7-11.5-17 0-17C11.5-17 16-7 16 7L20.5 12.5C22 14.5 20.8 17 18.3 17H-18.3C-20.8 17-22 14.5-20.5 12.5Z"
         fill={paint('orange')}
       />
-      <path
-        d="M-9.5 4C-9.5-4-7-10 -1.5-11.5"
-        fill="none"
-        stroke={C.white}
-        strokeWidth="3.4"
-        strokeLinecap="round"
-        opacity="0.6"
+      {/* The open mouth shows the bell's thickness and its darker inside. */}
+      <ellipse cx="0" cy="16.4" rx="19.8" ry="3.6" fill="#E3860F" />
+      <ellipse cx="0" cy="16.8" rx="15.4" ry="2.2" fill="#A85A08" />
+      <circle cx="0" cy="20" r="4.8" fill="#D9770B" />
+      <ellipse
+        cx="-7.5"
+        cy="-5"
+        rx="3.8"
+        ry="8"
+        transform="rotate(18 -7.5 -5)"
+        fill={paint('shine')}
       />
-      <circle cx="14" cy="-13" r="7" fill={C.cyan} stroke={C.white} strokeWidth="3" />
+      <ellipse cx="-8.5" cy="-8" rx="1.5" ry="3.2" transform="rotate(18 -8.5 -8)" fill={C.white} />
+      <circle cx="14" cy="-13" r="7" fill={paint('cyanBall')} stroke={C.white} strokeWidth="3" />
+      <circle cx="12" cy="-15" r="1.8" fill={C.white} opacity="0.9" />
     </g>
   )
 }
 
-/** Short arcs either side of something that rings or shines. */
-export function RingLines({ x, y, color = C.orange }: { x: number; y: number; color?: string }) {
-  return (
-    <g
-      transform={`translate(${x} ${y})`}
-      fill="none"
-      stroke={color}
-      strokeWidth="3.6"
-      strokeLinecap="round"
-    >
-      <path d="M-30-12Q-35-2-30 8" />
-      <path d="M30-12Q35-2 30 8" />
-    </g>
-  )
-}
-
-/** An empty clipboard, centred on (0, 0). */
+/** An empty clipboard with a little thickness, centred on (0, 0). */
 export function Clipboard() {
   const paint = useBiloPaint()
   return (
     <g>
-      <rect x="-21" y="-27" width="42" height="54" rx="7" fill={paint('navy')} />
-      <rect x="-16.5" y="-20.5" width="33" height="43" rx="4" fill={C.white} />
+      <rect x="-19.2" y="-24.6" width="42" height="54" rx="7" fill="#06143A" />
+      <rect x="-21" y="-27" width="42" height="54" rx="7" fill={paint('navyBall')} />
+      <rect x="-16.5" y="-20.5" width="33" height="43" rx="4" fill={paint('plastic')} />
+      <path
+        d="M-10-9H10M-10 0H10M-10 9H3"
+        stroke="#CBD5E3"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
       <rect x="-9" y="-31" width="18" height="10" rx="4" fill={paint('silver')} />
-      <g stroke={C.silverLight} strokeWidth="3.2" strokeLinecap="round">
-        <path d="M-10-9H10" />
-        <path d="M-10 0H10" />
-        <path d="M-10 9H3" />
-      </g>
+      <path d="M-6-28.6H5" stroke={C.white} strokeWidth="1.6" strokeLinecap="round" />
     </g>
   )
 }
 
-/** A white speech bubble with a navy question mark. Reads in both themes. */
+/** A speech bubble in white plastic with a navy question mark. Reads in both themes. */
 export function QuestionBubble({ x, y }: { x: number; y: number }) {
+  const paint = useBiloPaint()
+  const bubble =
+    'M-15-17H15C19.4-17 23-13.4 23-9V9C23 13.4 19.4 17 15 17H-4L-13 25V17H-15C-19.4 17-23 13.4-23 9V-9C-23-13.4-19.4-17-15-17Z'
   return (
     <g transform={`translate(${x} ${y})`}>
+      <path d={bubble} transform="translate(1.6 2.2)" fill="#94A3BA" />
+      <path d={bubble} fill={paint('plastic')} stroke="#C3CDDC" strokeWidth="1.2" />
       <path
-        d="M-15-17H15C19.4-17 23-13.4 23-9V9C23 13.4 19.4 17 15 17H-4L-13 25V17H-15C-19.4 17-23 13.4-23 9V-9C-23-13.4-19.4-17-15-17Z"
-        fill={C.white}
-        stroke={C.silver}
-        strokeWidth="2"
-      />
-      <path
-        d="M-6-4.5C-6-9 -3-11.5 0.5-11.5C4.5-11.5 7-9 7-5.5C7-1.5 2.5-0.5 1 2.5V4"
+        d="M-6-4.5C-6-9-3-11.5 0.5-11.5C4.5-11.5 7-9 7-5.5C7-1.5 2.5-0.5 1 2.5V4"
         fill="none"
         stroke={C.navy}
         strokeWidth="4.2"
@@ -733,28 +1026,36 @@ export function Lightbulb({ x, y }: { x: number; y: number }) {
   const paint = useBiloPaint()
   return (
     <g transform={`translate(${x} ${y})`}>
-      <g stroke={C.orange} strokeWidth="3.6" strokeLinecap="round">
-        <path d="M0-30V-36" />
-        <path d="M-21-21L-25.5-25.5" />
-        <path d="M21-21L25.5-25.5" />
-        <path d="M-29-2H-35" />
-        <path d="M29-2H35" />
-      </g>
-      <circle cx="0" cy="-4" r="22" fill={C.orange} opacity="0.18" />
+      <path
+        d="M0-30V-36M-21-21L-25.5-25.5M21-21L25.5-25.5M-29-2H-35M29-2H35"
+        stroke={C.orange}
+        strokeWidth="3.6"
+        strokeLinecap="round"
+      />
+      <circle cx="0" cy="-4" r="24" fill={C.orange} opacity="0.16" />
       <path
         d="M0-21C9.4-21 16-14.2 16-5.5C16 0.5 12.8 4.6 9.5 8C8 9.6 7.5 11.2 7.5 13H-7.5C-7.5 11.2-8 9.6-9.5 8C-12.8 4.6-16 0.5-16-5.5C-16-14.2-9.4-21 0-21Z"
         fill={paint('orange')}
       />
+      <ellipse cx="-1" cy="-6" rx="8" ry="9" fill={paint('shine')} opacity="0.7" />
       <path
-        d="M-8-9C-7-13.5-4-16-0.5-16.5"
+        d="M-4 8V2L-1.5-2L1.5 2V8"
+        fill="none"
+        stroke="#FFF4D9"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+        opacity="0.9"
+      />
+      <path
+        d="M-8.5-9C-7.5-13.5-4.5-16-1-16.5"
         fill="none"
         stroke={C.white}
-        strokeWidth="3.2"
+        strokeWidth="3"
         strokeLinecap="round"
-        opacity="0.75"
       />
       <rect x="-8.5" y="13" width="17" height="11" rx="3.5" fill={paint('silver')} />
-      <path d="M-8 17.5H8M-7 21H7" stroke={C.silverDeep} strokeWidth="1.6" />
+      <path d="M-8 17.5H8M-7 21H7" stroke="#8C9BB1" strokeWidth="1.6" />
+      <path d="M-4.5 24H4.5L2.5 27.5H-2.5Z" fill="#7F8FA7" />
     </g>
   )
 }
@@ -764,20 +1065,34 @@ export function Mug() {
   const paint = useBiloPaint()
   return (
     <g>
-      <g fill="none" stroke={C.silver} strokeWidth="3.2" strokeLinecap="round" opacity="0.9">
-        <path d="M-5-17C-9-21-1-25-5-30" />
-        <path d="M5-17C1-21 9-25 5-30" />
-      </g>
+      <path
+        d="M-5-17C-9-21-1-25-5-30M5-17C1-21 9-25 5-30"
+        fill="none"
+        stroke={C.silver}
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        opacity="0.9"
+      />
       <path
         d="M13-4H16.5C21.5-4 24.5-0.5 24.5 4C24.5 8.5 21.5 12 16.5 12H13"
         fill="none"
         stroke={C.navy}
-        strokeWidth="4.5"
+        strokeWidth="4.6"
       />
-      <path d="M-14-12H14V10C14 15 10.5 18 6 18H-6C-10.5 18-14 15-14 10Z" fill={paint('navy')} />
-      <ellipse cx="0" cy="-12" rx="14" ry="3.5" fill="#0B2152" />
-      <rect x="-14" y="0" width="28" height="5" fill={C.cyan} />
-      <path d="M-9-6V8" stroke={C.white} strokeWidth="2.6" strokeLinecap="round" opacity="0.3" />
+      <path
+        d="M-14-12H14V10C14 15 10.5 18 6 18H-6C-10.5 18-14 15-14 10Z"
+        fill={paint('navyBall')}
+      />
+      <rect x="-14" y="0" width="28" height="5" fill={paint('cyanBall')} />
+      <ellipse cx="0" cy="-12" rx="14" ry="3.6" fill="#2D5299" />
+      <ellipse cx="0" cy="-11.6" rx="11.4" ry="2.3" fill="#061533" />
+      <path
+        d="M-9.5-7V12"
+        stroke={C.white}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        opacity="0.32"
+      />
     </g>
   )
 }
@@ -787,7 +1102,17 @@ export function AlertBadge({ x, y }: { x: number; y: number }) {
   const paint = useBiloPaint()
   return (
     <g transform={`translate(${x} ${y})`}>
+      <circle cx="1.4" cy="2" r="16" fill="#A82D27" />
       <circle r="16" fill={paint('coral')} stroke={C.white} strokeWidth="3" />
+      <ellipse
+        cx="-6"
+        cy="-7"
+        rx="4.5"
+        ry="2.6"
+        transform="rotate(-35 -6 -7)"
+        fill={C.white}
+        opacity="0.55"
+      />
       <rect x="-2.6" y="-9.5" width="5.2" height="12" rx="2.6" fill={C.white} />
       <circle cx="0" cy="7.5" r="2.9" fill={C.white} />
     </g>
@@ -796,26 +1121,32 @@ export function AlertBadge({ x, y }: { x: number; y: number }) {
 
 /** A cyan sweat drop. */
 export function SweatDrop({ x, y }: { x: number; y: number }) {
+  const paint = useBiloPaint()
   return (
     <g transform={`translate(${x} ${y})`}>
       <path
         d="M0-11C4 -5 7-1.5 7 3C7 7 3.9 10 0 10C-3.9 10-7 7-7 3C-7-1.5-4-5 0-11Z"
-        fill={C.cyan}
+        fill={paint('cyanBall')}
       />
-      <ellipse cx="-2.4" cy="3" rx="1.6" ry="2.8" fill={C.white} opacity="0.65" />
+      <ellipse cx="-2.4" cy="3" rx="1.6" ry="2.8" fill={C.white} opacity="0.75" />
     </g>
   )
 }
 
-/** A white sign with a navy "no wifi" symbol. Reads in both themes. */
+/** A white sign with a navy "no wifi" symbol, with a little thickness. Reads in both themes. */
 export function WifiOffSign({ x, y }: { x: number; y: number }) {
+  const paint = useBiloPaint()
   return (
     <g transform={`translate(${x} ${y})`}>
-      <circle r="21" fill={C.white} stroke={C.silver} strokeWidth="2" />
-      <g fill="none" stroke={C.navy} strokeWidth="3.6" strokeLinecap="round">
-        <path d="M-12.5-2.5C-5.5-9 5.5-9 12.5-2.5" />
-        <path d="M-7 3C-3 -0.5 3-0.5 7 3" />
-      </g>
+      <circle cx="1.6" cy="2.2" r="21" fill="#94A3BA" />
+      <circle r="21" fill={paint('plastic')} stroke="#C3CDDC" strokeWidth="1.2" />
+      <path
+        d="M-12.5-2.5C-5.5-9 5.5-9 12.5-2.5M-7 3C-3-0.5 3-0.5 7 3"
+        fill="none"
+        stroke={C.navy}
+        strokeWidth="3.6"
+        strokeLinecap="round"
+      />
       <circle cx="0" cy="9" r="2.8" fill={C.navy} />
       <path d="M-11-12L11 12" stroke={C.white} strokeWidth="7" strokeLinecap="round" />
       <path d="M-11-12L11 12" stroke={C.cyanDeep} strokeWidth="3.6" strokeLinecap="round" />
@@ -839,14 +1170,16 @@ export function Zzz({ x, y }: { x: number; y: number }) {
   )
 }
 
-/** A navy shield with a white lock, centred on (0, 0). */
+/** A navy shield with a bevel and a white lock, centred on (0, 0). */
 export function Shield() {
   const paint = useBiloPaint()
+  const outline = 'M0-28L23-19.5V-2C23 12.5 13.5 23.5 0 29C-13.5 23.5-23 12.5-23-2V-19.5Z'
   return (
     <g>
+      <path d={outline} transform="translate(2.4 3)" fill="#06143A" />
       <path
-        d="M0-28L23-19.5V-2C23 12.5 13.5 23.5 0 29C-13.5 23.5-23 12.5-23-2V-19.5Z"
-        fill={paint('navy')}
+        d={outline}
+        fill={paint('navyBall')}
         stroke={C.white}
         strokeWidth="3"
         strokeLinejoin="round"
@@ -855,18 +1188,26 @@ export function Shield() {
         d="M0-21.5L17-15V-2C17 9 10 17.5 0 22C-10 17.5-17 9-17-2V-15Z"
         fill="none"
         stroke={C.cyan}
-        strokeWidth="2.4"
+        strokeWidth="2.2"
         strokeLinejoin="round"
       />
+      <ellipse
+        cx="-8"
+        cy="-12"
+        rx="7"
+        ry="3.6"
+        transform="rotate(-32 -8 -12)"
+        fill={C.white}
+        opacity="0.2"
+      />
       <path
-        d="M-5.5-4V-7.5C-5.5-11 -3-13.5 0-13.5C3-13.5 5.5-11 5.5-7.5V-4"
+        d="M-5.5-4V-7.5C-5.5-11-3-13.5 0-13.5C3-13.5 5.5-11 5.5-7.5V-4"
         fill="none"
-        stroke={C.white}
+        stroke="#E4EAF2"
         strokeWidth="3.2"
       />
-      <rect x="-9" y="-4.5" width="18" height="14.5" rx="3" fill={C.white} />
-      <circle cx="0" cy="1.5" r="2.3" fill={C.navy} />
-      <path d="M0 2.5V6" stroke={C.navy} strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="-9" y="-4.5" width="18" height="14.5" rx="3" fill={paint('plastic')} />
+      <path d="M0 0V6" stroke={C.navy} strokeWidth="2.6" strokeLinecap="round" />
     </g>
   )
 }
@@ -885,23 +1226,22 @@ export function MagnifyingGlass({ lens }: { lens?: ReactNode }) {
         width="11"
         height="28"
         rx="5.5"
-        fill={paint('navy')}
-        stroke={C.silverLight}
+        fill={paint('navyBall')}
+        stroke="#E4EAF2"
         strokeWidth="2"
       />
       <rect x="-6.5" y="18" width="13" height="8" rx="3" fill={paint('silver')} />
       <circle r="21" fill={lens ? paint('visor') : paint('glass')} />
       {lens}
-      <circle r="21" fill={C.cyanLight} opacity="0.16" />
+      <path d="M-15-8C-12-15-6-18.5 2-19C-5-16-10-11-12.5-4Z" fill={C.white} opacity="0.32" />
       <circle r="21" fill="none" stroke={paint('silver')} strokeWidth="6.5" />
-      <circle r="24.2" fill="none" stroke={C.silverDeep} strokeWidth="1" opacity="0.5" />
+      <circle r="17.8" fill="none" stroke={SHADOW} strokeWidth="1.2" opacity="0.3" />
       <path
-        d="M-12-4C-11-10.5-5.5-14.5 0.5-14.5"
+        d="M-19-6A20 20 0 0 1-6-19.2"
         fill="none"
         stroke={C.white}
-        strokeWidth="3.6"
+        strokeWidth="1.8"
         strokeLinecap="round"
-        opacity="0.85"
       />
     </g>
   )
@@ -915,4 +1255,10 @@ export function BigEye() {
       <ellipse rx="9.5" ry="12" fill="none" stroke={C.white} strokeWidth="6.4" />
     </g>
   )
+}
+
+/** A soft shadow blob a prop casts on BILO or a hand. */
+export function CastShadow({ cx, cy, rx, ry }: { cx: number; cy: number; rx: number; ry: number }) {
+  const paint = useBiloPaint()
+  return <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={paint('shade')} />
 }

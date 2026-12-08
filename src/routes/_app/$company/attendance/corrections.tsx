@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useCallback } from 'react'
 import { AttendanceCorrectionStatus } from '@/api/generated/model'
+import { isDay } from '@/lib/day'
 import {
   CorrectionsListPage,
   type CorrectionsSearch,
 } from '@/modules/attendance/corrections/corrections-list'
-import { isDay } from '@/modules/people/dates'
 
 function isStatus(value: unknown): value is AttendanceCorrectionStatus {
   return Object.values(AttendanceCorrectionStatus).some((status) => status === value)

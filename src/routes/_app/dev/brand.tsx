@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { showcaseEnabled } from '@/app/dev/showcase'
+import { loadNamespace } from '@/i18n'
 import { BrandPage } from '@/modules/brand/brand-page'
 
 /**
@@ -10,5 +11,7 @@ export const Route = createFileRoute('/_app/dev/brand')({
   beforeLoad: () => {
     if (!showcaseEnabled) throw notFound()
   },
+  // The `brand` strings load with the page (OPS-07).
+  loader: () => loadNamespace('brand'),
   component: BrandPage,
 })

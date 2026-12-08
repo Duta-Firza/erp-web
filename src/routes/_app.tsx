@@ -30,7 +30,7 @@ export const Route = createFileRoute('/_app')({
       })
     }
     // Before the first paint of the app, so it never flashes in the device's language.
-    applyUserLanguage(me.user.locale)
+    await applyUserLanguage(me.user.locale)
     return { me }
   },
   errorComponent: SessionErrorPage,
@@ -48,7 +48,9 @@ function AppLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const company = useActiveCompany()
   // Signed in, the user's own language applies (PPL-05); a change in "Akun saya" lands here.
-  useEffect(() => applyUserLanguage(locale), [locale])
+  useEffect(() => {
+    void applyUserLanguage(locale)
+  }, [locale])
   // Keeps this device's push subscription in step with the server (PLT-04), once a day.
   usePushSync(Boolean(me))
   // Inside a company, the company switcher takes the place of the app name (ORG-03).

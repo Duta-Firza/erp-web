@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { supportedLanguages } from './index'
-import { lazyNamespaces } from './lazy-namespaces'
-import { resources } from './resources'
+import { i18n, loadAllResources, supportedLanguages } from './index'
+import { coreNamespaces, lazyNamespaces, resources } from './resources'
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json }
 
@@ -64,12 +63,23 @@ describe('locales', () => {
     }
   })
 
-  it('registers every namespace file in the bundled resources or as a lazy namespace', () => {
+  it('registers every namespace file as a core or a lazy namespace', () => {
+    expect([...coreNamespaces, ...lazyNamespaces].sort()).toEqual(Object.keys(source).sort())
+  })
+
+  it('bundles only the core namespaces in id (OPS-07)', () => {
+    expect(Object.keys(resources)).toEqual(['id'])
+    expect(Object.keys(resources.id).sort()).toEqual([...coreNamespaces].sort())
+  })
+
+  it('loads every namespace file in every language on demand', async () => {
+    await loadAllResources()
     for (const language of supportedLanguages) {
-      const bundled = Object.keys(resources[language])
-      const lazy: readonly string[] = lazyNamespaces
-      expect(bundled.filter((namespace) => lazy.includes(namespace))).toEqual([])
-      expect([...bundled, ...lazy].sort()).toEqual(Object.keys(source).sort())
+      for (const [namespace, json] of Object.entries(disk[language] ?? {})) {
+        expect(i18n.getResourceBundle(language, namespace), `${language}/${namespace}`).toEqual(
+          json,
+        )
+      }
     }
   })
 })

@@ -4,7 +4,7 @@ import { GroupHolidaysPage } from '@/modules/attendance/holidays/group-holidays-
 import {
   type HolidaysSearch,
   validateHolidaysSearch,
-} from '@/modules/attendance/holidays/holiday-parts'
+} from '@/modules/attendance/holidays/holiday-search'
 
 /** The group calendar of national holidays and collective leave (ATT-01). */
 export const Route = createFileRoute('/_app/group/holidays')({

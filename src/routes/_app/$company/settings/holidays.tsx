@@ -4,7 +4,7 @@ import { CompanyHolidaysPage } from '@/modules/attendance/holidays/company-holid
 import {
   type HolidaysSearch,
   validateHolidaysSearch,
-} from '@/modules/attendance/holidays/holiday-parts'
+} from '@/modules/attendance/holidays/holiday-search'
 
 /** The company's holiday calendar (ATT-01). */
 export const Route = createFileRoute('/_app/$company/settings/holidays')({

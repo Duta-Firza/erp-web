@@ -26,22 +26,9 @@ import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { YearSwitcher } from '@/components/year-switcher'
 import { formatMonth, groupByMonth } from '../dates'
+import type { HolidaysSearch } from './holiday-search'
 
 /** Holidays shown per year; `status=all` also lists archived ones (to restore them). */
-export interface HolidaysSearch {
-  year?: number
-  status?: 'all'
-}
-
-/** The year and status of a holidays page from its raw search params. */
-export function validateHolidaysSearch(search: Record<string, unknown>): HolidaysSearch {
-  const year = Number(search.year)
-  return {
-    ...(Number.isInteger(year) && year >= 2000 && year <= 2100 && { year }),
-    ...(search.status === 'all' && { status: 'all' as const }),
-  }
-}
-
 const typeIcons = {
   national: FlagIcon,
   collective_leave: CalendarHeartIcon,

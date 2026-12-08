@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useCallback } from 'react'
 import { TeamFilter, TeamScope } from '@/api/generated/model'
+import { isDay } from '@/lib/day'
 import {
   TeamAttendancePage,
   type TeamAttendanceSearch,
 } from '@/modules/attendance/team/team-attendance-page'
-import { isDay } from '@/modules/people/dates'
 
 function isScope(value: unknown): value is TeamScope {
   return Object.values(TeamScope).some((scope) => scope === value)

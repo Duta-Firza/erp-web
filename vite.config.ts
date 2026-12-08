@@ -22,6 +22,40 @@ function brandHtml(): Plugin {
   }
 }
 
+/**
+ * Preloads Inter's Latin subset from index.html (OPS-07). Without it the font is requested only when
+ * the first text renders, and the swap from the fallback font shifts the layout (CLS). Only the
+ * Latin subset is preloaded: it covers Indonesian and English; the others load by unicode-range.
+ */
+function preloadLatinFont(): Plugin {
+  return {
+    name: 'erp:preload-latin-font',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (_html, context) => {
+        const font = Object.keys(context.bundle ?? {}).find((file) =>
+          /\/inter-latin-wght-normal-[\w-]+\.woff2$/.test(file),
+        )
+        if (!font) throw new Error('The Inter Latin font is missing from the build')
+        return [
+          {
+            tag: 'link',
+            attrs: {
+              rel: 'preload',
+              href: `/${font}`,
+              as: 'font',
+              type: 'font/woff2',
+              crossorigin: '',
+            },
+            injectTo: 'head',
+          },
+        ]
+      },
+    },
+  }
+}
+
 const { version } = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
 ) as {
@@ -53,6 +87,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       brandHtml(),
+      preloadLatinFont(),
       VitePWA({
         // Our own worker, src/sw.ts (ADR 0013): the precache and offline shell, plus Web Push.
         strategies: 'injectManifest',
@@ -120,9 +155,13 @@ export default defineConfig(({ mode }) => {
               },
               { name: 'tanstack', test: /node_modules[\\/]@tanstack[\\/]/, priority: 20 },
               { name: 'i18n', test: /node_modules[\\/](i18next|react-i18next)[\\/]/, priority: 10 },
+              // The shell's UI libraries (OPS-07): the Radix primitives it uses, with their
+              // dependencies, sonner and the class helpers. Icons and the primitives only some pages
+              // use (tabs, switch, popover, label) ship with those pages instead. The `radix-ui`
+              // barrel is left out on purpose: as a group member it would pull in every primitive.
               {
                 name: 'ui',
-                test: /node_modules[\\/](radix-ui|@radix-ui|sonner|lucide-react|cn|class-variance-authority)[\\/]/,
+                test: /node_modules[\\/](@radix-ui[\\/]react-(?!tabs|switch|popover|label)[^\\/]+|sonner|cn|class-variance-authority)[\\/]/,
                 priority: 10,
               },
             ],

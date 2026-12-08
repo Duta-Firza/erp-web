@@ -38,7 +38,7 @@ const KIB = 1024
 /** The budgets in KiB of gzip (OPS-07). */
 /** @type {Budgets} */
 export const budgets = {
-  initialJs: 360,
+  initialJs: 291,
   initialCss: 20,
   routeChunk: 15,
   lazyChunk: 60,

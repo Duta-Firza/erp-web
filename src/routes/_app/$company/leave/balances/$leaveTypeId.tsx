@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useCallback } from 'react'
+import { isDay } from '@/lib/day'
 import { BalanceDetailPage } from '@/modules/leave/my/balance-detail-page'
-import { isDay } from '@/modules/people/dates'
 
 interface BalanceSearch {
   /** Any date of the leave year; the current one when missing. */

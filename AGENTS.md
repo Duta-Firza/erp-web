@@ -1,7 +1,8 @@
 # Agent Rules — erp-web
 
-This repository is the web app and PWA of the Duta Firza Group ERP. It is normally checked out as the
-`erp-web/` submodule of the superproject [Duta-Firza/erp](https://github.com/Duta-Firza/erp).
+This repository is the web app and PWA of the Duta Firza Group ERP, branded **BILO by Duta Firza**.
+It is normally checked out as the `erp-web/` submodule of the superproject
+[Duta-Firza/erp](https://github.com/Duta-Firza/erp).
 
 **Read the superproject `AGENTS.md` first** (`../AGENTS.md` locally, or
 [on GitHub](https://github.com/Duta-Firza/erp/blob/main/AGENTS.md)). Its rules apply here and win on
@@ -47,8 +48,15 @@ When you add a route, add it to `e2e/routes.ts` so the responsive check covers i
    erp-api's `origin/main`. Never edit generated files.
 5. **Tenant context comes from the URL.** Company-scoped routes live under `$company`, and the fetch
    wrapper adds `X-Company-Id`.
-6. **Text.** All user-facing text goes through i18n, with both `id` and `en` provided.
-7. **States.** Every screen handles loading, empty, error, offline and no-permission states.
+6. **Text.** All user-facing text goes through i18n, with both `id` and `en` provided. Write in the
+   friendly professional voice (BRD-02, the superproject's `docs/03-design/voice-and-tone.md`): "kamu"
+   and "-mu", never "Anda". Never write the product name literally: use `{{appName}}` or
+   `{{appFullName}}` in strings, or `src/app/brand.ts` in code.
+7. **States.** Every screen handles loading, empty, error, offline and no-permission states. Use the
+   state components, which carry BILO (`src/components/bilo/`, BRD-01): `EmptyState` with an
+   `illustration` for page-level empty lists, `ErrorState`, `NoAccessState` and `OfflineState` (pass
+   `compact` in cards, panels and pickers), `BiloLoading` for long waits and `BiloSuccess` for results.
+   Never draw BILO by hand; add a pose to the registry instead.
 8. **Code hygiene.** No `any`, and the code must pass Biome.
 
 ## Commits

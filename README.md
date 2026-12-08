@@ -1,6 +1,6 @@
 # erp-web
 
-Web app and PWA for the Duta Firza Group ERP.
+Web app and PWA for **BILO by Duta Firza**, the Duta Firza Group ERP.
 
 This repository is a submodule of the superproject [Duta-Firza/erp](https://github.com/Duta-Firza/erp).
 The superproject holds all documentation, specs, the roadmap and the progress board. Clone the
@@ -77,8 +77,13 @@ e2e/              # Playwright specs; routes.ts lists every route for the respon
 
 - **Routes.** Add a file under `src/routes/`. The Vite plugin regenerates `src/routeTree.gen.ts`
   during `pnpm dev` and `pnpm build`. Commit it. Add the route to `e2e/routes.ts`.
-- **Text.** Every user-facing string goes through i18next, with both `id` and `en`. The Indonesian
-  tone is formal ("Anda"). Keys are typed, and a test fails when `id` and `en` have different keys.
+- **Text.** Every user-facing string goes through i18next, with both `id` and `en`. The voice is
+  friendly professional (BRD-02, the superproject's `docs/03-design/voice-and-tone.md`): the
+  Indonesian UI says "kamu" and "-mu", never "Anda", in short, simple sentences. Keys are typed, and a
+  test fails when `id` and `en` have different keys.
+- **Product name.** It lives in `src/app/brand.ts` only (`APP_NAME`, `APP_FULL_NAME`). Strings use the
+  i18n default variables `{{appName}}` and `{{appFullName}}`; the manifest, `index.html` and the push
+  fallback title read the file directly.
 - **UI primitives.** Add shadcn components with `pnpm dlx shadcn@latest add <name>`, then run
   `pnpm lint:fix`.
 - **Responsive.** No horizontal scrolling at any width. `e2e/responsive.spec.ts` checks every route in
@@ -158,7 +163,14 @@ The rules live in the superproject's `docs/03-design/`. In this repo:
 - **Components** (`src/components/`): PageHeader, List/ListItem, StatCard, StatusBadge, FormField,
   StickyActionBar, ResponsiveDialog, ConfirmSheet, EmptyState, ErrorState, OfflineBanner,
   SegmentedControl, and the shadcn primitives in `ui/`.
-- **Gallery**: `/dev/components` shows every component. It is linked from the More page when enabled.
+- **BILO** (`src/components/bilo/`, BRD-01, ADR 0014): the mascot drawn as SVG from shared parts and a
+  typed pose registry. Use `<BiloIllustration pose="empty" size="md" />` (decorative unless it gets a
+  `title`), or the components that carry it: `EmptyState` (`illustration`), `ErrorState`,
+  `NoAccessState` and `OfflineState` (BILO at `sm`, `compact` keeps the icon), `BiloLoading`,
+  `BiloSuccess`, `BiloHero` (the public pages) and `BiloGreeting`. Lists keep skeletons, buttons keep
+  spinners, and toasts and form validation never show BILO.
+- **Gallery**: `/dev/components` shows every component and `/dev/brand` is the brand guideline page.
+  Both are linked from the More page when enabled.
 
 ## PWA
 
@@ -167,4 +179,6 @@ subsets of the self-hosted Inter font. Unknown navigations fall back to `index.h
 never served from the service worker. Updates use the "prompt" strategy: when a new version is
 waiting, a toast offers "Muat ulang" (reload), and until then the current version keeps running, so a
 reload never interrupts a form.
-The icons are generated from a placeholder mark until the owner supplies a logo.
+The icons show BILO's head on Navy. `public/favicon.svg` is generated from `src/components/brand-mark.tsx`
+(`UPDATE_FAVICON=1 pnpm test brand-mark`; a test keeps them equal), then `pnpm gen:pwa-assets` makes the
+PNG and ICO icons. Commit all of them.

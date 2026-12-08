@@ -167,7 +167,8 @@
       "requests": "Pengajuan",
       "attendance": "Absensi",
       "leave": "Cuti",
-      "account": "Akun"
+      "account": "Akun",
+      "feedback": "Masukan"
     },
     "settings": {
       "title": "Notifikasi",
@@ -195,7 +196,9 @@
         "leave_balance_adjusted": "Saldo cuti diperbarui HR",
         "leave_request_recorded": "HR mencatat cuti untukmu",
         "leave_request_cancelled_by_hr": "HR membatalkan cutimu",
-        "account_security": "Keamanan akun"
+        "account_security": "Keamanan akun",
+        "feedback_received": "Masukan baru dari pengguna",
+        "feedback_resolved": "Masukanmu sudah ditindaklanjuti"
       }
     },
     "push": {

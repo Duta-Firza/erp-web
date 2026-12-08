@@ -1,5 +1,11 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ArrowLeftIcon, Building2Icon, CircleHelpIcon, LogOutIcon } from 'lucide-react'
+import {
+  ArrowLeftIcon,
+  Building2Icon,
+  CircleHelpIcon,
+  LogOutIcon,
+  MessageSquarePlusIcon,
+} from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { navAreaOf } from '@/app/navigation'
@@ -15,6 +21,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { refetchOnImageError } from '@/lib/presigned-image'
 import { cn } from '@/lib/utils'
+import { useFeedback } from '@/modules/help/feedback/use-feedback'
 import { accountSections } from '@/modules/people/account/account-sections'
 import { hasGroupArea } from './permissions'
 import { useMeQuery } from './session'
@@ -39,6 +46,7 @@ export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProp
   const me = meQuery.data
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const feedback = useFeedback()
   if (!me) return null
   const { fullName, email, avatarUrl } = me.user
   const inGroupArea = navAreaOf(pathname) === 'group'
@@ -121,6 +129,10 @@ export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProp
               <CircleHelpIcon aria-hidden="true" />
               {tc('nav.items.help')}
             </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => feedback.open()}>
+            <MessageSquarePlusIcon aria-hidden="true" />
+            {tc('feedback.send')}
           </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirmOpen(true)}>
             <LogOutIcon aria-hidden="true" />

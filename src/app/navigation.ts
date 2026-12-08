@@ -21,6 +21,7 @@ import {
   MapPinCheckIcon,
   MapPinIcon,
   MenuIcon,
+  MessageSquareTextIcon,
   NetworkIcon,
   SettingsIcon,
   ShieldCheckIcon,
@@ -30,6 +31,7 @@ import {
   UsersIcon,
   UsersRoundIcon,
 } from 'lucide-react'
+import { useGetFeedbackSummary } from '@/api/generated/endpoints/group/group'
 import type { MeCompany, MeResponse, PermissionCode } from '@/api/generated/model'
 import { useApprovalsSummary } from '@/modules/approvals/use-approvals-summary'
 import { can, hasGroupArea } from '@/modules/iam/permissions'
@@ -66,6 +68,7 @@ export type NavItemId =
   | 'groupAudit'
   | 'groupSettings'
   | 'groupSystem'
+  | 'groupFeedback'
   | 'groupMore'
   | 'backToApp'
   | 'help'
@@ -103,6 +106,7 @@ type PlainPath =
   | '/group/audit'
   | '/group/settings'
   | '/group/system'
+  | '/group/feedback'
   | '/group/more'
   | '/help'
 
@@ -402,6 +406,15 @@ const groupNavDefinitions: readonly GroupNavDefinition[] = [
     permission: 'org.group_settings.read',
     desktopOnly: true,
   },
+  // OPS-06: the feedback inbox, with the number of new items.
+  {
+    id: 'groupFeedback',
+    to: '/group/feedback',
+    icon: MessageSquareTextIcon,
+    group: 'group',
+    permission: 'platform.feedback.read',
+    desktopOnly: true,
+  },
   // OPS-04: dependencies, queues and scheduled jobs, read-only.
   {
     id: 'groupSystem',
@@ -471,12 +484,17 @@ export function navAreaOf(pathname: string): NavArea {
   return pathname === '/group' || pathname.startsWith('/group/') ? 'group' : 'app'
 }
 
-/** The group area's items the user can use, in order. */
-export function groupNavItems(me: MeResponse | undefined): NavItem[] {
+/**
+ * The group area's items the user can use, in order. `feedbackNew` is the count on "Masukan"
+ * (OPS-06).
+ */
+export function groupNavItems(me: MeResponse | undefined, feedbackNew?: number): NavItem[] {
   if (!me) return []
   return groupNavDefinitions
     .filter((item) => item.permission === undefined || can(me, item.permission))
-    .map(({ permission: _permission, ...item }) => item)
+    .map(({ permission: _permission, ...item }) =>
+      item.id === 'groupFeedback' && feedbackNew ? { ...item, badge: feedbackNew } : item,
+    )
 }
 
 /**
@@ -539,7 +557,16 @@ export function useNavItems(): readonly NavItem[] {
   const group = navAreaOf(pathname) === 'group'
   // The count is per company: asked only inside one (the URL's), from people who can approve.
   const summary = useApprovalsSummary(Boolean(active?.canApprove) && !group)
-  if (group) return groupNavItems(me)
+  // The new feedback count (OPS-06): on focus and every 60 seconds while visible.
+  const feedback = useGetFeedbackSummary({
+    query: {
+      enabled: group && Boolean(me && can(me, 'platform.feedback.read')),
+      refetchInterval: 60_000,
+      refetchIntervalInBackground: false,
+      retry: false,
+    },
+  })
+  if (group) return groupNavItems(me, feedback.data?.new)
   const last = lastCompanyCode()
   const fallback = last ? findCompany(me, last) : undefined
   return companyNavItems(me, active ?? fallback, active ? summary.data?.pending : undefined)

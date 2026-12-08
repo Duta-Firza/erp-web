@@ -730,5 +730,77 @@
         "states": "Some services need attention means storage, email, the worker, a queue or a scheduled job needs a look. The system is having problems means the database or Redis can't be reached."
       }
     }
+  },
+  "inbox": {
+    "title": "Feedback",
+    "description": "Bug reports, suggestions and questions from {{appName}} users.",
+    "counts": {
+      "new": "New {{count}}",
+      "inReview": "In review {{count}}"
+    },
+    "filters": {
+      "title": "Filter feedback",
+      "status": "Status",
+      "category": "Type",
+      "company": "Company",
+      "from": "From",
+      "to": "To",
+      "allCategories": "All types",
+      "allCompanies": "All companies",
+      "statuses": {
+        "open": "Open",
+        "new": "New",
+        "in_review": "In review",
+        "done": "Done",
+        "all": "All"
+      }
+    },
+    "emptyTitle": "No feedback yet",
+    "empty": "No feedback matches these filters yet.",
+    "columns": {
+      "time": "Time",
+      "category": "Type",
+      "message": "Message",
+      "reporter": "Reporter",
+      "company": "Company",
+      "status": "Status"
+    },
+    "hasScreenshot": "Has a screenshot",
+    "noCompany": "No company",
+    "back": "Feedback",
+    "detail": {
+      "title": "Feedback details",
+      "message": "Message",
+      "screenshot": "Screenshot",
+      "openScreenshot": "Open the screenshot at full size",
+      "context": "Info sent along",
+      "reporter": "Reporter",
+      "reply": "Reply by email",
+      "status": "Status",
+      "note": "Internal note",
+      "noteHint": "Only group admins see it, never the reporter.",
+      "noteTooLong": "The note can have at most 2,000 characters.",
+      "save": "Save",
+      "saved": "Done! The feedback has been saved.",
+      "changed": "Status changed {{time}} by {{name}}",
+      "sentAt": "Sent {{time}}",
+      "notFound": "This feedback doesn't exist or was deleted.",
+      "readOnly": "You can see this feedback, but you don't have access to change it yet."
+    },
+    "context": {
+      "route": "Page",
+      "app": "App version",
+      "device": "Device",
+      "viewport": "Screen size",
+      "displayMode": "Opened as",
+      "language": "Language",
+      "timezone": "Time zone",
+      "online": "Connection",
+      "onlineYes": "Online",
+      "onlineNo": "Offline",
+      "requestId": "Request ID",
+      "errorEventId": "Error ID",
+      "company": "Active company"
+    }
   }
 }

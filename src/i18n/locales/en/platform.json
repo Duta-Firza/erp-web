@@ -167,7 +167,8 @@
       "requests": "Requests",
       "attendance": "Attendance",
       "leave": "Leave",
-      "account": "Account"
+      "account": "Account",
+      "feedback": "Feedback"
     },
     "settings": {
       "title": "Notifications",
@@ -195,7 +196,9 @@
         "leave_balance_adjusted": "HR updated your leave balance",
         "leave_request_recorded": "HR recorded leave for you",
         "leave_request_cancelled_by_hr": "HR cancelled your leave",
-        "account_security": "Account security"
+        "account_security": "Account security",
+        "feedback_received": "New feedback from a user",
+        "feedback_resolved": "Your feedback was handled"
       }
     },
     "push": {

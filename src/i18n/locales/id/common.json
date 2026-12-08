@@ -49,7 +49,8 @@
       "leaveSettings": "Pengaturan cuti",
       "groupMore": "Lainnya",
       "help": "Bantuan",
-      "groupSystem": "Status sistem"
+      "groupSystem": "Status sistem",
+      "groupFeedback": "Masukan"
     }
   },
   "accountArea": {
@@ -498,5 +499,9 @@
   "help": {
     "pageButton": "Bantuan untuk halaman ini",
     "description": "Panduan memakai {{appName}}, juga saat offline"
+  },
+  "feedback": {
+    "send": "Kirim masukan",
+    "report": "Laporkan masalah"
   }
 }

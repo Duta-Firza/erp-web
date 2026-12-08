@@ -38,4 +38,5 @@ export const pageHelp = {
   groupUsers: 'group-users',
   groupHolidays: 'group-holidays',
   groupOperations: 'group-operations',
+  feedback: 'feedback',
 } as const satisfies Record<string, HelpArticleId>

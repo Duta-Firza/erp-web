@@ -28,6 +28,7 @@ export function SessionErrorPage({ error }: ErrorComponentProps) {
       <ErrorState
         className="w-full max-w-md"
         title={t('session.loadErrorTitle')}
+        error={error}
         description={problemMessage(tc, error)}
         onRetry={() => void router.invalidate()}
       />

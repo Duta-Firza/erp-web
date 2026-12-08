@@ -1,0 +1,734 @@
+{
+  "home": {
+    "title": "Bantuan",
+    "description": "Panduan singkat memakai {{appName}}. Tetap bisa dibuka tanpa koneksi.",
+    "searchLabel": "Cari bantuan",
+    "searchPlaceholder": "Cari bantuan, misalnya \"absen\"",
+    "forYou": "Untuk kamu",
+    "allTopics": "Semua topik",
+    "showAll": "Lihat semua topik",
+    "articleCount_one": "{{count}} artikel",
+    "articleCount_other": "{{count}} artikel",
+    "install": {
+      "title": "Pasang aplikasi",
+      "description": "Buka {{appName}} seperti aplikasi dan terima notifikasi."
+    },
+    "more": "Masukan dan info",
+    "feedback": {
+      "title": "Kirim masukan",
+      "description": "Laporkan masalah atau bagikan idemu."
+    },
+    "myFeedback": {
+      "title": "Masukan saya",
+      "description": "Lihat masukan yang sudah kamu kirim."
+    },
+    "privacy": "Kebijakan privasi",
+    "version": "{{appName}} versi {{version}}"
+  },
+  "search": {
+    "results_one": "{{count}} artikel cocok",
+    "results_other": "{{count}} artikel cocok",
+    "minLength": "Ketik minimal 2 huruf untuk mencari.",
+    "emptyTitle": "Belum ketemu",
+    "empty": "Hmm, belum ketemu artikel yang cocok. Coba kata kunci lain, yuk."
+  },
+  "article": {
+    "back": "Bantuan",
+    "topicArticles": "Artikel di topik ini",
+    "related": "Artikel terkait",
+    "helpful": "Apakah ini membantu?",
+    "helpfulDescription": "Ceritakan apa yang masih membingungkan, biar panduannya makin jelas.",
+    "sendFeedback": "Kirim masukan",
+    "openInHelp": "Buka di Bantuan",
+    "notFoundTitle": "Artikel tidak ditemukan",
+    "notFound": "Artikel ini tidak ada atau sudah dipindahkan. Coba cari di Bantuan, yuk.",
+    "steps": "Langkah-langkah",
+    "tip": "Tips",
+    "note": "Catatan",
+    "warning": "Penting",
+    "platformsLabel": "Perangkat",
+    "platforms": {
+      "android": "Android",
+      "ios": "iPhone/iPad",
+      "desktop": "Komputer"
+    },
+    "hintKinds": {
+      "button": "Tombol",
+      "tab": "Tab",
+      "menu": "Menu",
+      "field": "Kolom",
+      "toggle": "Sakelar"
+    }
+  },
+  "install": {
+    "installNow": "Pasang sekarang",
+    "installed": "{{appName}} sudah terpasang di perangkat ini.",
+    "accepted": "Sip! {{appName}} sedang dipasang di perangkatmu."
+  },
+  "feedback": {
+    "title": "Kirim masukan",
+    "description": "Ceritakan masalah, ide, atau pertanyaanmu. Tim kami membaca setiap masukan.",
+    "aboutArticle": "Tentang artikel: {{title}}",
+    "category": {
+      "label": "Jenis masukan",
+      "bug": "Bug",
+      "suggestion": "Saran",
+      "question": "Pertanyaan"
+    },
+    "message": {
+      "label": "Pesan",
+      "placeholder": "Ceritakan apa yang terjadi, atau idemu untuk {{appName}}.",
+      "counter": "{{count}}/{{max}}",
+      "tooShort": "Pesan minimal {{min}} karakter.",
+      "tooLong": "Pesan maksimal {{max}} karakter."
+    },
+    "screenshot": {
+      "label": "Tangkapan layar (opsional)",
+      "hint": "Ambil tangkapan layar dengan tombol di HP-mu, lalu pilih di sini.",
+      "choose": "Pilih gambar",
+      "replace": "Ganti",
+      "remove": "Hapus",
+      "uploading": "Mengunggah gambar…",
+      "uploaded": "Gambar siap dikirim.",
+      "tooLarge": "Ukuran gambar maksimal 5 MB.",
+      "wrongType": "Pilih gambar PNG, JPEG, atau WebP.",
+      "failed": "Gambar belum bisa diunggah. Coba lagi, ya."
+    },
+    "privacy": "Tangkapan layar bisa memuat data pribadi. Pastikan hanya yang perlu terlihat, ya.",
+    "context": {
+      "title": "Info yang ikut terkirim",
+      "description": "Info ini membantu tim memahami masalahnya. Isinya:",
+      "route": "Halaman: {{route}}",
+      "app": "Versi aplikasi: {{version}}",
+      "device": "Browser, sistem, dan jenis perangkat",
+      "viewport": "Ukuran layar: {{width}} × {{height}}",
+      "displayMode": "Cara membuka: {{mode}}",
+      "standalone": "aplikasi terpasang",
+      "browser": "browser",
+      "language": "Bahasa: {{language}}",
+      "timezone": "Zona waktu perangkat: {{timezone}}",
+      "online": "Status koneksi",
+      "company": "Perusahaan aktif: {{company}}",
+      "requestId": "ID permintaan: {{id}}",
+      "errorEventId": "ID error: {{id}}"
+    },
+    "submit": "Kirim",
+    "sent": "Terima kasih! Masukanmu sudah terkirim.",
+    "offline": "Kamu sedang offline. Kirim masukan saat sudah terhubung, ya.",
+    "rateLimited": "Kamu sudah mengirim cukup banyak masukan. Coba lagi {{when}}, ya.",
+    "rateLimitedSoon": "Kamu sudah mengirim cukup banyak masukan. Coba lagi sebentar lagi, ya."
+  },
+  "myFeedback": {
+    "title": "Masukan saya",
+    "description": "Masukan yang sudah kamu kirim dan statusnya.",
+    "emptyTitle": "Belum ada masukan",
+    "empty": "Belum ada masukan. Ceritakan pengalamanmu, yuk!",
+    "columns": {
+      "date": "Tanggal",
+      "category": "Jenis",
+      "message": "Pesan",
+      "status": "Status"
+    },
+    "status": {
+      "new": "Baru",
+      "in_review": "Ditinjau",
+      "done": "Selesai"
+    },
+    "resolvedOn": "Selesai {{date}}"
+  },
+  "topics": {
+    "getting_started": {
+      "title": "Memulai",
+      "description": "Kenalan dengan {{appName}}, pasang aplikasinya, dan pakai saat offline."
+    },
+    "attendance": {
+      "title": "Absensi",
+      "description": "Absen masuk dan pulang, izin lokasi, riwayat, dan koreksi."
+    },
+    "leave": {
+      "title": "Cuti",
+      "description": "Mengajukan cuti, memahami saldo, dan membatalkan cuti."
+    },
+    "approvals": {
+      "title": "Persetujuan",
+      "description": "Menyetujui pengajuan dan memantau absensi serta cuti tim."
+    },
+    "notifications": {
+      "title": "Notifikasi",
+      "description": "Notifikasi di aplikasi, email, dan push."
+    },
+    "account": {
+      "title": "Akun dan keamanan",
+      "description": "Profil, kata sandi, verifikasi dua langkah, perangkat, dan data pribadimu."
+    },
+    "company_admin": {
+      "title": "Admin perusahaan",
+      "description": "Mengelola karyawan, struktur, jadwal, absensi, cuti, dan akses."
+    },
+    "group_admin": {
+      "title": "Admin grup",
+      "description": "Perusahaan, pengguna, hari libur nasional, masukan, dan status sistem."
+    }
+  },
+  "articles": {
+    "getting-started": {
+      "title": "Mengenal {{appName}}",
+      "summary": "Masuk, kenali Beranda, ganti perusahaan, dan atur bahasa serta tampilan.",
+      "keywords": "mulai, login, beranda, aktivasi, undangan, ganti perusahaan, bahasa, tema, mode gelap",
+      "body": {
+        "intro": "{{appName}} adalah aplikasi kerja Duta Firza Group untuk absen, cuti, dan persetujuan. Satu akun dipakai di semua perusahaan tempat kamu bekerja.",
+        "s1": "Buka tautan undangan di emailmu, lalu buat kata sandi untuk mengaktifkan akun. Tautannya berlaku 7 hari.",
+        "s2": "Masuk dengan email dan kata sandimu.",
+        "s3": "Di Beranda, absen dari kartu Hari ini, lalu lihat saldo cuti dan pengajuan yang menunggumu.",
+        "s4": "Kalau kamu bekerja di beberapa perusahaan, ketuk nama perusahaan di bagian atas untuk berpindah.",
+        "s5": "Buka Lainnya untuk halaman lain, Akun saya, dan Bantuan.",
+        "s6": "Atur bahasa di Akun saya, dan tampilan Terang, Gelap, atau Sistem di bagian Perangkat ini.",
+        "tip": "Pasang {{appName}} di layar utama supaya bisa dibuka seperti aplikasi dan menerima notifikasi."
+      }
+    },
+    "install-app": {
+      "title": "Pasang aplikasi {{appName}}",
+      "summary": "Pasang {{appName}} di Android, iPhone, iPad, atau komputer supaya terbuka seperti aplikasi.",
+      "keywords": "instal, install, unduh, download, layar utama, home screen, pwa, android, iphone, laptop",
+      "body": {
+        "intro": "{{appName}} bisa dipasang langsung dari browser, tanpa Play Store atau App Store. Setelah terpasang, {{appName}} terbuka dari layar utama dan bisa mengirim notifikasi push.",
+        "android1": "Buka {{appName}} di Chrome.",
+        "android2": "Ketuk menu titik tiga di kanan atas.",
+        "android3": "Pilih Instal aplikasi atau Tambahkan ke layar utama.",
+        "android4": "Ketuk Instal, lalu buka {{appName}} dari layar utama.",
+        "ios1": "Ketuk tombol Bagikan di Safari.",
+        "ios2": "Pilih \"Tambahkan ke Layar Utama\".",
+        "ios3": "Buka {{appName}} dari Layar Utama.",
+        "ios4": "Buka Akun saya → Notifikasi, lalu ketuk \"Aktifkan\".",
+        "desktop1": "Buka {{appName}} di Chrome atau Edge.",
+        "desktop2": "Klik ikon instal di ujung kanan bilah alamat.",
+        "desktop3": "Klik Instal. {{appName}} terbuka di jendelanya sendiri.",
+        "note": "Di iPhone dan iPad, pasang lewat Safari. Notifikasi push butuh iOS 16.4 atau lebih baru dan hanya berfungsi setelah {{appName}} ditambahkan ke Layar Utama.",
+        "tip": "Kalau tombol Pasang sekarang muncul di halaman ini, ketuk saja untuk langsung memasang.",
+        "link": "Atur notifikasi"
+      }
+    },
+    "offline": {
+      "title": "Saat tidak ada koneksi",
+      "summary": "Apa yang tetap bisa dipakai saat offline, dan apa yang menunggu koneksi.",
+      "keywords": "offline, tanpa internet, tidak ada sinyal, koneksi putus, luring, jaringan",
+      "body": {
+        "intro": "Saat koneksi putus, {{appName}} tetap terbuka dan menampilkan data terakhir yang dimuat. Data yang tampil mungkin belum yang terbaru.",
+        "works": "Tetap bisa: absen masuk dan pulang kalau perusahaanmu mengizinkan absen offline, membaca Bantuan, dan melihat absensi serta cuti yang terakhir dimuat.",
+        "waits": "Menunggu koneksi: mengajukan cuti atau koreksi absensi, menyetujui pengajuan, mengirim masukan, dan memuat peta.",
+        "tip": "Absen offline dikirim otomatis begitu perangkatmu online lagi, selama {{appName}} terbuka. Buka {{appName}} sebentar setelah sinyal kembali.",
+        "note": "Jangan keluar dari akun selagi ada absen yang belum terkirim. Absen itu akan terhapus dari perangkat ini."
+      }
+    },
+    "clock-in-out": {
+      "title": "Absen masuk dan pulang",
+      "summary": "Absen dari kartu Hari ini, dengan lokasi, akurasi GPS, dan catatan.",
+      "keywords": "absen, presensi, kehadiran, masuk kerja, pulang kerja, clock in, clock out, check in",
+      "body": {
+        "intro": "Absen dilakukan dari kartu Hari ini di Beranda. Lokasimu hanya diambil saat kamu menekan tombol absen, tidak dilacak di antara waktu absen.",
+        "s1": "Buka Beranda dan cari kartu Hari ini.",
+        "s2": "Sebelum absen pertama, baca informasi data lokasi, lalu ketuk Saya mengerti.",
+        "s3": "Ketuk Absen Masuk. Izinkan akses lokasi kalau browser bertanya.",
+        "s4": "Tunggu sampai lokasimu ditemukan. Absen terkirim otomatis, lalu jam dan tempatnya muncul di Absen hari ini.",
+        "s5": "Saat selesai bekerja, ketuk Absen Pulang.",
+        "accuracy": "Kalau lokasimu kurang akurat dari batas perusahaan, pilih Coba lagi atau Tetap kirim. Absen yang tetap dikirim ditandai Akurasi rendah.",
+        "tip": "Ketuk Tambah catatan sebelum absen untuk menulis catatan, misalnya tujuan kunjungan lapangan. Perusahaan bisa mewajibkan catatan untuk absen yang ditandai.",
+        "note": "Kamu bisa absen masuk dan pulang beberapa kali sehari, misalnya untuk kunjungan lapangan, sampai 20 absen per hari. Di hari libur, absen tetap dicatat."
+      }
+    },
+    "location-permission": {
+      "title": "Izin lokasi dan akurasi GPS",
+      "summary": "Izinkan lokasi di Chrome Android atau Safari iPhone, dan buat lokasimu lebih akurat.",
+      "keywords": "izin lokasi, lokasi ditolak, gps, akurasi rendah, lokasi tidak ditemukan, permission",
+      "body": {
+        "intro": "Absen butuh izin lokasi dari browser. Kalau izin ditolak, ketuk Cara mengizinkan lokasi di kartu Hari ini, atau ikuti langkah berikut.",
+        "android1": "Ketuk ikon di sebelah kiri alamat situs (ikon gembok atau pengaturan).",
+        "android2": "Pilih Izin, lalu Lokasi, dan pilih Izinkan.",
+        "android3": "Pastikan Lokasi di pengaturan ponsel menyala, dengan akurasi lokasi aktif.",
+        "android4": "Kembali ke aplikasi, lalu ketuk tombol absen lagi.",
+        "ios1": "Buka Pengaturan, lalu Privasi & Keamanan, lalu Layanan Lokasi, dan pastikan menyala.",
+        "ios2": "Di daftar yang sama, pilih Situs Web Safari, pilih Saat Menggunakan App, dan nyalakan Lokasi Akurat.",
+        "ios3": "Di Safari, ketuk ikon aA di bilah alamat, pilih Pengaturan Situs Web, lalu izinkan Lokasi.",
+        "ios4": "Muat ulang halaman, lalu ketuk tombol absen lagi.",
+        "accuracy": "Akurasi rendah biasanya karena sinyal GPS lemah di dalam gedung. Coba langkah ini:",
+        "a1": "Pindah ke tempat terbuka atau dekat jendela.",
+        "a2": "Pastikan GPS atau layanan lokasi ponsel menyala dengan akurasi tinggi.",
+        "a3": "Tunggu beberapa detik, lalu ketuk Coba lagi.",
+        "note": "Kalau perusahaanmu mewajibkan lokasi, absen tanpa lokasi belum dikirim. Kalau tidak wajib, absen dikirim tanpa lokasi dan ditandai Tanpa lokasi."
+      }
+    },
+    "offline-clock": {
+      "title": "Absen saat offline",
+      "summary": "Absen tanpa koneksi, kapan absenmu dikirim, dan arti absen tidak terkirim.",
+      "keywords": "absen offline, tanpa sinyal, menunggu dikirim, tidak terkirim, antrean, sinkron, gagal kirim",
+      "body": {
+        "intro": "Kalau perusahaanmu mengizinkan absen offline, kamu tetap bisa absen tanpa koneksi. Absenmu disimpan di perangkat dan dikirim begitu online lagi.",
+        "s1": "Ketuk Absen Masuk atau Absen Pulang seperti biasa. GPS tetap bekerja tanpa koneksi.",
+        "s2": "Absenmu muncul di Absen hari ini dengan tanda Menunggu dikirim.",
+        "s3": "Buka {{appName}} saat sudah online. Absen dikirim satu per satu sesuai urutan, lalu muncul pesan bahwa absen offline sudah terkirim.",
+        "rejected": "Absen yang ditolak muncul di kartu Hari ini sebagai absen tidak terkirim, dengan alasannya, misalnya absen offline tidak diterima, absennya terlalu lama, atau jam perangkat tidak sesuai.",
+        "r1": "Ketuk Ajukan koreksi untuk menambahkan absen itu lewat koreksi.",
+        "r2": "Ketuk Tutup setelah selesai.",
+        "note": "Absen offline ditandai Offline supaya HR bisa meninjaunya. Kalau kamu keluar dari akun sebelum absen terkirim, absen itu terhapus dari perangkat ini.",
+        "tip": "Biarkan jam ponselmu diatur otomatis supaya waktu absen offline tercatat benar."
+      }
+    },
+    "my-attendance": {
+      "title": "Riwayat absensimu",
+      "summary": "Kalender, daftar, status harian, dan ringkasan absensi bulananmu.",
+      "keywords": "riwayat absen, kalender, rekap, status, hadir, terlambat, tidak lengkap, jam kerja",
+      "body": {
+        "intro": "Tab Absensi menampilkan absensimu per bulan, dengan Ringkasan bulan ini di bagian atas.",
+        "s1": "Buka tab Absensi.",
+        "s2": "Pilih bulan dengan tombol panah.",
+        "s3": "Pilih Kalender atau Daftar.",
+        "s4": "Ketuk satu hari untuk melihat jam absen, tempat, penanda, dan catatannya.",
+        "statuses": "Status harian: Hadir, Sedang bekerja, Belum absen, Tidak lengkap (ada absen masuk tanpa absen pulang), Tidak hadir, Libur, Bukan hari kerja, dan Cuti. Terlambat dan Pulang cepat dihitung dari jadwalmu, setelah toleransi.",
+        "totals": "Ringkasan menghitung hari per status dan Total jam kerja sampai hari ini. Jam kerja adalah waktu hadir dikurangi istirahat.",
+        "tip": "Ada absen yang salah atau terlewat? Buka hari itu, lalu ketuk Ajukan koreksi.",
+        "link": "Buka Absensi"
+      }
+    },
+    "attendance-correction": {
+      "title": "Mengajukan koreksi absensi",
+      "summary": "Ubah, hapus, atau tambah absen yang salah atau terlewat, lalu tunggu persetujuan.",
+      "keywords": "koreksi, lupa absen, lupa absen pulang, salah absen, perbaiki absen, ubah jam",
+      "body": {
+        "intro": "Kalau absenmu salah atau terlewat, ajukan koreksi. Absen asli tetap tersimpan, dan koreksi baru berlaku setelah disetujui.",
+        "s1": "Buka tab Absensi, lalu ketuk hari yang ingin dikoreksi.",
+        "s2": "Ketuk Ajukan koreksi.",
+        "s3": "Ketuk Ubah jam untuk memperbaiki jam absen yang salah.",
+        "s4": "Ketuk Hapus untuk membatalkan absen yang keliru.",
+        "s5": "Ketuk Tambah absen masuk atau Tambah absen pulang untuk absen yang terlewat.",
+        "s6": "Periksa Hasil koreksi, tulis alasan, dan lampirkan bukti kalau ada.",
+        "s7": "Ketuk Kirim koreksi.",
+        "after": "Koreksi menunggu persetujuan sesuai alur perusahaanmu, dan statusnya bisa kamu pantau di Pengajuan. Selama menunggu, kamu bisa membatalkannya dengan Batalkan pengajuan.",
+        "note": "Koreksi hanya bisa diajukan untuk hari ini sampai beberapa hari ke belakang, sesuai batas perusahaanmu. Satu hari hanya bisa punya satu koreksi yang menunggu.",
+        "tip": "Kamu juga bisa mulai dari Pengajuan: ketuk Ajukan, lalu pilih Koreksi absensi.",
+        "link": "Buka Pengajuan"
+      }
+    },
+    "leave-request": {
+      "title": "Mengajukan cuti",
+      "summary": "Pilih jenis dan tanggal, lihat jumlah hari dan sisa saldo, lalu kirim pengajuan.",
+      "keywords": "cuti, izin, libur, cuti tahunan, cuti sakit, setengah hari, surat dokter, pengganti",
+      "body": {
+        "intro": "Jumlah hari dan sisa saldo langsung terlihat sebelum kamu mengirim pengajuan cuti.",
+        "s1": "Buka Cuti, lalu ketuk Ajukan cuti.",
+        "s2": "Pilih jenis cuti.",
+        "s3": "Isi tanggal mulai dan selesai. Untuk satu hari, kamu bisa memilih Setengah hari, pagi atau siang.",
+        "s4": "Periksa Hari yang dihitung dan Saldo. Hari libur dan hari tidak bekerja tidak dihitung.",
+        "s5": "Tulis alasan, 3–500 karakter. Alasan terlihat oleh penyetuju dan HR.",
+        "s6": "Tambahkan lampiran kalau diminta, misalnya surat dokter: PDF, PNG, atau JPEG, paling besar 10 MB.",
+        "s7": "Pilih pengganti selama cuti kalau perlu. Ia diberi tahu setelah cutimu disetujui.",
+        "s8": "Ketuk Kirim pengajuan.",
+        "after": "Pengajuan menunggu persetujuan sesuai alur perusahaanmu. Selama menunggu, harinya terhitung Menunggu di saldo, dan baru terpakai setelah disetujui.",
+        "tip": "Di HP, buka Cuti dari kartu cuti di Beranda, dari Lainnya, atau dari Pengajuan: ketuk Ajukan, lalu pilih Cuti.",
+        "link": "Buka Cuti"
+      }
+    },
+    "leave-balance": {
+      "title": "Memahami saldo cuti",
+      "summary": "Arti Tersedia, Hak, Terbawa, dan Menunggu, kapan hak cuti diberikan, dan kapan sisa cuti hangus.",
+      "keywords": "saldo cuti, sisa cuti, jatah cuti, hak cuti, hangus, terbawa, akrual, mutasi, kuota",
+      "body": {
+        "intro": "Kartu saldo di Cuti menampilkan hari yang tersedia per jenis cuti. Semua angka dihitung dari catatan mutasi, jadi bisa ditelusuri.",
+        "terms": "Tersedia adalah saldo dikurangi hari yang Menunggu. Hak adalah jatah tahun cuti ini, Terbawa sisa tahun cuti lalu, Terpakai cuti yang sudah lewat, dan Terjadwal cuti disetujui yang belum berjalan.",
+        "accrual": "Hak cuti diberikan otomatis sesuai aturan perusahaanmu: sekaligus di awal tahun cuti, tiap bulan, atau setiap masa kerja tertentu.",
+        "s1": "Buka Cuti.",
+        "s2": "Ketuk kartu saldo untuk membuka rinciannya.",
+        "s3": "Pilih tahun cuti, lalu periksa ringkasan dan daftar Mutasi.",
+        "note": "Sisa cuti yang dibawa ke tahun berikutnya bisa dibatasi dan bisa hangus pada tanggal tertentu. Sisa yang dibawa terpakai lebih dulu, dan kartu saldo memberi peringatan sebelum sisa cuti hangus.",
+        "tip": "Cuti bersama tidak memotong cuti tahunan. Kalau ada angka yang tidak sesuai, hubungi HR perusahaanmu."
+      }
+    },
+    "leave-cancel": {
+      "title": "Menarik atau membatalkan cuti",
+      "summary": "Tarik pengajuan yang masih menunggu, atau ajukan pembatalan cuti yang sudah disetujui.",
+      "keywords": "batal cuti, batalkan cuti, tarik pengajuan, pembatalan, tidak jadi cuti, kembalikan saldo",
+      "body": {
+        "pending": "Pengajuan masih Menunggu? Tarik sendiri pengajuannya, dan harinya langsung tersedia lagi.",
+        "p1": "Buka Cuti, lalu ketuk pengajuan yang ingin ditarik.",
+        "p2": "Ketuk Batalkan pengajuan, lalu konfirmasi.",
+        "approved": "Cuti sudah Disetujui? Ajukan pembatalan. Pembatalan juga perlu disetujui, lalu hari cutimu dikembalikan ke saldo.",
+        "a1": "Buka pengajuan cuti yang sudah disetujui.",
+        "a2": "Ketuk Ajukan pembatalan.",
+        "a3": "Tulis alasan, lalu ketuk Kirim.",
+        "note": "Pembatalan selalu untuk seluruh cuti, dan bisa diajukan sampai beberapa hari setelah cuti berakhir, sesuai batas perusahaanmu. Selama menunggu, kamu bisa menariknya dengan Tarik permintaan pembatalan."
+      }
+    },
+    "approvals-inbox": {
+      "title": "Menyetujui pengajuan",
+      "summary": "Setujui atau tolak cuti, pembatalan cuti, dan koreksi absensi dari Persetujuan.",
+      "keywords": "persetujuan, setujui, approve, tolak, reject, atasan, approval, setujui semua",
+      "body": {
+        "intro": "Persetujuan berisi pengajuan cuti, pembatalan cuti, dan koreksi absensi yang menunggu keputusanmu. Angka di tab menunjukkan jumlah yang menunggu.",
+        "s1": "Buka tab Persetujuan.",
+        "s2": "Di Menunggu, ketuk pengajuan untuk melihat rinciannya, misalnya sisa saldo setelah cuti.",
+        "s3": "Ketuk Setujui, tambahkan catatan kalau perlu, lalu konfirmasi.",
+        "s4": "Untuk menolak, ketuk Tolak, lalu tulis alasan penolakan, 5–500 karakter.",
+        "steps": "Pengajuan dengan beberapa langkah lanjut ke penyetuju berikutnya setelah kamu setujui. Keputusan yang sudah kamu ambil ada di Riwayat.",
+        "tip": "Di komputer, centang beberapa pengajuan di Menunggu, lalu klik Setujui untuk menyetujui sekaligus, paling banyak 50. Penolakan selalu satu per satu.",
+        "note": "Keputusan butuh koneksi internet. Kalau orang lain sudah memutuskan lebih dulu, {{appName}} menampilkan siapa dan kapan.",
+        "link": "Buka Persetujuan"
+      }
+    },
+    "team-attendance": {
+      "title": "Absensi tim",
+      "summary": "Lihat siapa yang hadir, terlambat, atau belum absen, termasuk di peta.",
+      "keywords": "absensi tim, kehadiran tim, bawahan, anak buah, siapa yang hadir, peta tim, pantau",
+      "body": {
+        "intro": "Absensi tim menampilkan kehadiran orang yang melapor kepadamu, per hari.",
+        "s1": "Buka tab Absensi, lalu pilih Tim.",
+        "s2": "Pilih tanggal. Bawaannya hari ini.",
+        "s3": "Pilih cakupan Langsung atau Semua bawahan.",
+        "s4": "Ketuk angka status, misalnya Terlambat, untuk menyaring daftar.",
+        "s5": "Pilih Peta untuk melihat absen terakhir hari ini di peta.",
+        "s6": "Ketuk nama seseorang untuk membuka absensinya per bulan.",
+        "note": "Orang yang sedang libur tidak dihitung tidak hadir. Saat kamu membuka detail hari atau peta seseorang, akses ke data lokasinya dicatat di log audit.",
+        "link": "Buka Absensi"
+      }
+    },
+    "team-leave": {
+      "title": "Kalender cuti tim",
+      "summary": "Lihat siapa yang cuti di timmu per hari, minggu, dan bulan.",
+      "keywords": "kalender cuti, cuti tim, jadwal cuti, siapa yang cuti, bawahan cuti, libur tim",
+      "body": {
+        "intro": "Kalender cuti tim menunjukkan siapa yang cuti di timmu, termasuk cuti yang masih menunggu persetujuan.",
+        "s1": "Buka Cuti, lalu pilih Tim.",
+        "s2": "Pilih Minggu atau Bulan.",
+        "s3": "Pilih cakupan Langsung atau Termasuk tidak langsung.",
+        "s4": "Ketuk satu hari untuk melihat siapa yang cuti.",
+        "s5": "Matikan Tampilkan yang menunggu untuk melihat cuti yang sudah disetujui saja.",
+        "s6": "Ketuk seseorang untuk melihat detail cutinya.",
+        "note": "Alasan dan lampiran hanya terlihat kalau kamu penyetuju pengajuan itu, atau HR.",
+        "tip": "Sebelum menyetujui cuti, cek kalender ini supaya tim tetap cukup orang."
+      }
+    },
+    "notifications": {
+      "title": "Notifikasi",
+      "summary": "Daftar notifikasi, email dan push, pengaturannya, dan push di iPhone.",
+      "keywords": "notifikasi, pemberitahuan, push, email, lonceng, pengingat, notif, tidak muncul",
+      "body": {
+        "intro": "Notifikasi memberi kabar tentang pengajuan, absensi, cuti, dan akunmu dari semua perusahaanmu. Semuanya tampil di {{appName}}, dan sebagian juga lewat email atau push.",
+        "s1": "Ketuk ikon lonceng di bagian atas.",
+        "s2": "Pilih Belum dibaca untuk melihat yang belum kamu buka.",
+        "s3": "Ketuk notifikasi untuk membuka halamannya. Notifikasi itu otomatis ditandai dibaca.",
+        "s4": "Ketuk Tandai semua dibaca untuk membersihkan daftar.",
+        "set1": "Buka Akun saya → Notifikasi.",
+        "set2": "Nyalakan atau matikan Email dan Push untuk setiap jenis notifikasi. Perubahan berlaku di semua perusahaan.",
+        "set3": "Di kartu Notifikasi push di perangkat ini, ketuk Aktifkan, lalu izinkan notifikasi.",
+        "set4": "Ketuk Kirim notifikasi uji untuk memastikan push sampai.",
+        "note": "Di iPhone dan iPad, push hanya berfungsi setelah {{appName}} ditambahkan ke Layar Utama, dengan iOS 16.4 atau lebih baru.",
+        "privacy": "Email dan push tidak memuat jenis cuti, alasan, atau saldo. Buka {{appName}} untuk melihat detailnya.",
+        "link": "Buka pengaturan notifikasi"
+      }
+    },
+    "account-profile": {
+      "title": "Akun saya",
+      "summary": "Foto, nama, telepon di direktori, bahasa, tampilan, dan perusahaan utama.",
+      "keywords": "akun, profil, foto profil, nomor telepon, direktori, bahasa, tema, mode gelap",
+      "body": {
+        "intro": "Profilmu sama di semua perusahaan tempat kamu bekerja. Ubah di Akun saya.",
+        "s1": "Buka menu akun, lalu pilih Akun saya.",
+        "s2": "Ketuk Tambah foto atau Ganti foto: PNG, JPEG, atau WebP, maksimal 2 MB.",
+        "s3": "Ubah nama lengkap atau nomor telepon, lalu ketuk Simpan.",
+        "s4": "Nyalakan Tampilkan nomor telepon di direktori kalau rekan kerja boleh melihat nomormu.",
+        "s5": "Pilih bahasa untuk {{appName}} dan email yang dikirim kepadamu.",
+        "s6": "Di Perangkat ini, pilih tampilan Terang, Gelap, atau Sistem. Pilihan ini hanya berlaku di perangkat ini.",
+        "c1": "Buka Akun saya → Perusahaan saya.",
+        "c2": "Pilih perusahaan, lalu Jadikan perusahaan utama. Perusahaan ini dibuka lebih dulu di perangkat baru.",
+        "note": "Email hanya bisa diubah oleh admin. Data kepegawaian, seperti jabatan dan departemen, diatur HR perusahaanmu.",
+        "link": "Buka Akun saya"
+      }
+    },
+    "password": {
+      "title": "Kata sandi",
+      "summary": "Ganti kata sandi, atau atur ulang lewat email kalau lupa.",
+      "keywords": "kata sandi, password, sandi, ganti password, lupa password, reset, atur ulang",
+      "body": {
+        "intro": "Kata sandi harus minimal 10 karakter, bukan kata sandi yang umum dipakai, dan tidak sama dengan emailmu.",
+        "s1": "Buka Akun saya → Kata sandi.",
+        "s2": "Isi kata sandi saat ini.",
+        "s3": "Isi kata sandi baru, lalu ulangi.",
+        "s4": "Ketuk Simpan. Kamu tetap masuk di perangkat ini, dan perangkat lain dikeluarkan.",
+        "forgot": "Lupa kata sandi? Kamu bisa mengatur ulang lewat email.",
+        "f1": "Di halaman masuk, ketuk Lupa kata sandi?",
+        "f2": "Masukkan email akunmu, lalu ketuk Kirim tautan.",
+        "f3": "Buka tautan di emailmu dalam 30 menit, lalu buat kata sandi baru.",
+        "f4": "Masuk lagi dengan kata sandi baru. Semua perangkat sudah dikeluarkan.",
+        "tip": "Email belum sampai? Periksa folder spam, atau minta tautan baru. Tautan lama tidak berlaku lagi setelah tautan baru dikirim.",
+        "note": "Kalau akunmu memakai verifikasi dua langkah, kamu tetap perlu memasukkan kode setelah mengatur ulang kata sandi.",
+        "link": "Ubah kata sandi"
+      }
+    },
+    "two-factor": {
+      "title": "Verifikasi dua langkah",
+      "summary": "Aplikasi autentikator, cara mengaktifkan, kode pemulihan, HP hilang, dan siapa yang wajib.",
+      "keywords": "2fa, two factor, autentikator, authenticator, kode otp, kode pemulihan, hp hilang, keamanan",
+      "body": {
+        "intro": "Verifikasi dua langkah meminta kode 6 digit dari aplikasi autentikator setiap kali kamu masuk, jadi kata sandi saja tidak cukup.",
+        "who": "Wajib untuk Super Admin Grup, Admin Perusahaan, dan Admin HR, yang diminta mengaturnya sebelum bisa melanjutkan. Pengguna lain boleh mengaktifkan dan mematikannya kapan saja.",
+        "s1": "Pasang aplikasi autentikator di HP-mu, misalnya Google Authenticator, Microsoft Authenticator, atau Authy.",
+        "s2": "Buka Akun saya → Keamanan, lalu ketuk Aktifkan. Masukkan kata sandimu kalau diminta.",
+        "s3": "Pindai kode QR dengan aplikasi autentikator. Kalau tidak bisa memindai, masukkan kuncinya secara manual.",
+        "s4": "Masukkan kode 6 digit dari aplikasi.",
+        "s5": "Simpan 10 kode pemulihan dengan Salin atau Unduh (.txt), centang Saya sudah menyimpan kode ini, lalu ketuk Selesai.",
+        "signin": "Setelah aktif, perangkat lain dikeluarkan, dan kamu selalu menerima email saat pengaturan ini berubah. Saat masuk, isi email dan kata sandi, lalu kode 6 digit dari aplikasi autentikatormu.",
+        "lost": "HP hilang? Ketuk Pakai kode pemulihan di halaman masuk. Setiap kode hanya bisa dipakai sekali. Kalau kode pemulihan juga hilang, minta Super Admin Grup mereset verifikasi dua langkahmu.",
+        "tip": "Kode pemulihan tinggal sedikit? Buat ulang di Akun saya → Keamanan. Kode lama langsung tidak berlaku."
+      }
+    },
+    "sessions": {
+      "title": "Perangkat dan sesi",
+      "summary": "Lihat perangkat tempat akunmu masuk, lalu keluarkan yang tidak kamu kenali.",
+      "keywords": "sesi, perangkat, device, keluar, logout, keluarkan perangkat, akun dibobol",
+      "body": {
+        "intro": "Perangkat & sesi menampilkan setiap perangkat tempat akunmu sedang masuk, dengan browser, sistem, alamat IP, dan waktu aktif terakhir.",
+        "s1": "Buka Akun saya → Perangkat & sesi.",
+        "s2": "Periksa daftarnya. Perangkat yang sedang kamu pakai ditandai Perangkat ini.",
+        "s3": "Ketuk Keluar di perangkat yang tidak kamu kenali, lalu konfirmasi.",
+        "s4": "Untuk mengeluarkan semua perangkat lain sekaligus, ketuk Keluar dari semua perangkat lain.",
+        "note": "Ada perangkat asing? Keluarkan perangkat itu, lalu segera ganti kata sandimu.",
+        "expiry": "Sesi berakhir sendiri setelah 30 hari tidak dipakai, dan paling lama setelah 90 hari. Setelah itu, kamu perlu masuk lagi.",
+        "link": "Buka Perangkat & sesi"
+      }
+    },
+    "privacy": {
+      "title": "Data pribadimu",
+      "summary": "Data apa yang disimpan, siapa yang bisa melihatnya, dan cara meminta salinan atau koreksi.",
+      "keywords": "privasi, data pribadi, kebijakan privasi, uu pdp, lokasi, salinan data, hapus data",
+      "body": {
+        "intro": "{{appName}} menyimpan data yang dibutuhkan untuk pekerjaanmu: profil akun, data kepegawaian, absensi, cuti, dan persetujuan. Penjelasan lengkapnya ada di halaman Kebijakan privasi.",
+        "location": "Lokasimu hanya dicatat saat absen, tidak dilacak di antara waktu absen. Koordinatnya dihapus setelah masa simpan yang diatur perusahaan, tapi status kehadiran harian tetap disimpan.",
+        "who": "Absensimu dilihat olehmu, atasanmu, dan HR. Cutimu dilihat olehmu, penyetujumu, dan HR. Rekan kerja hanya melihat profil direktorimu, termasuk nomor telepon kalau kamu tampilkan.",
+        "s1": "Buka Kebijakan privasi dari Bantuan, Akun saya, atau halaman masuk.",
+        "s2": "Perbaiki profilmu sendiri di Akun saya. Untuk data kepegawaian, hubungi HR.",
+        "s3": "Untuk meminta salinan datamu atau perubahan lain, hubungi kontak di Kebijakan privasi atau HR perusahaanmu.",
+        "note": "Persetujuan hanya diminta untuk lokasi saat absen, dan di browser untuk notifikasi push."
+      }
+    },
+    "feedback": {
+      "title": "Kirim masukan",
+      "summary": "Laporkan masalah, bagikan ide, lampirkan tangkapan layar, dan pantau di Masukan saya.",
+      "keywords": "masukan, saran, kritik, lapor, bug, error, pertanyaan, tangkapan layar, screenshot",
+      "body": {
+        "intro": "Ketemu masalah atau punya ide? Kirim masukan langsung dari {{appName}}. Tim kami membaca setiap masukan.",
+        "s1": "Buka Bantuan, lalu ketuk Kirim masukan.",
+        "s2": "Pilih jenis masukan: Bug, Saran, atau Pertanyaan.",
+        "s3": "Tulis pesanmu, 10–2.000 karakter. Ceritakan apa yang kamu lakukan dan apa yang terjadi.",
+        "s4": "Kalau perlu, ambil tangkapan layar dengan tombol di HP-mu, lalu pilih di sini: PNG, JPEG, atau WebP, maksimal 5 MB.",
+        "s5": "Ketuk Kirim.",
+        "context": "Halaman, versi aplikasi, perangkat, dan ukuran layar ikut terkirim otomatis, jadi kamu tidak perlu menjelaskannya. Rinciannya ada di Info yang ikut terkirim.",
+        "note": "Tangkapan layar bisa memuat data pribadi, jadi pastikan hanya yang perlu terlihat. Masukan butuh koneksi internet dan tidak disimpan saat offline.",
+        "tip": "Kamu juga bisa mengirim masukan dari Apakah ini membantu? di setiap artikel. Status masukanmu (Baru, Ditinjau, atau Selesai) ada di Masukan saya.",
+        "link": "Buka Masukan saya"
+      }
+    },
+    "admin-employees": {
+      "title": "Mengelola karyawan",
+      "summary": "Tambah, ubah, dan akhiri kepegawaian, atau impor banyak pegawai sekaligus.",
+      "keywords": "karyawan, pegawai, data pegawai, impor pegawai, excel, resign, keluar, atasan",
+      "body": {
+        "intro": "Pegawai berisi data kepegawaian di perusahaan ini. Satu orang punya satu akun di grup, jadi email yang sudah terdaftar langsung ditautkan ke akun tersebut.",
+        "s1": "Buka Pegawai, lalu ketuk Tambah pegawai.",
+        "s2": "Isi email, nama lengkap, nomor pegawai, status kepegawaian, dan tanggal bergabung.",
+        "s3": "Atur penempatan: departemen, atasan langsung, lokasi kerja, dan jabatan.",
+        "s4": "Ketuk Simpan, lalu kirim undangan supaya pegawai bisa masuk.",
+        "e1": "Buka data pegawai, lalu ketuk Ubah untuk memperbarui datanya.",
+        "e2": "Ketuk Akhiri kepegawaian, lalu pilih hari kerja terakhir dan alasannya.",
+        "ended": "Setelah hari kerja terakhir, pegawai kehilangan akses ke perusahaan ini, tapi akunnya tidak dinonaktifkan dan riwayatnya tetap tersimpan. Bawahan langsungnya perlu atasan baru.",
+        "i1": "Di Pegawai, ketuk Impor pegawai.",
+        "i2": "Unduh templat, isi satu baris per pegawai, lalu unggah berkas XLSX atau CSV, maksimal 1.000 baris.",
+        "i3": "Periksa baris yang bermasalah. Centang Kirim undangan ke akun baru kalau perlu, lalu konfirmasi impor.",
+        "tip": "Setelah pegawai pernah masuk, nama, telepon, dan fotonya dikelola sendiri oleh pegawai di Akun saya."
+      }
+    },
+    "admin-invitations": {
+      "title": "Mengundang karyawan",
+      "summary": "Kirim undangan, pahami status akun, dan kirim ulang undangan yang kedaluwarsa.",
+      "keywords": "undangan, undang, aktivasi, akun belum aktif, kirim ulang, kedaluwarsa, invite",
+      "body": {
+        "intro": "Pegawai baru belum bisa masuk sampai ia mengaktifkan akun lewat undangan. Undangan berisi tautan untuk membuat kata sandi, berlaku 7 hari.",
+        "s1": "Buka data pegawai di Pegawai.",
+        "s2": "Di kartu Akses aplikasi, ketuk Kirim undangan.",
+        "s3": "Untuk banyak pegawai, pilih mereka di daftar Pegawai, lalu ketuk Undang.",
+        "statuses": "Status akun: Belum diundang, Undangan terkirim, Aktif, Kedaluwarsa, dan Nonaktif. Orang yang sudah punya akun cukup diberi tahu lewat email bahwa ia ditambahkan ke perusahaan ini.",
+        "r1": "Undangan kedaluwarsa atau belum diterima? Ketuk Kirim ulang. Tautan sebelumnya tidak berlaku lagi.",
+        "r2": "Ketuk Batalkan undangan kalau undangan terkirim ke orang yang salah.",
+        "note": "Satu orang paling banyak menerima 5 undangan per hari. Akun yang dinonaktifkan Super Admin Grup tidak bisa diundang."
+      }
+    },
+    "admin-organization": {
+      "title": "Struktur organisasi",
+      "summary": "Atur lokasi kerja, departemen, jabatan, dan level untuk perusahaanmu.",
+      "keywords": "struktur organisasi, lokasi kerja, kantor, radius, departemen, divisi, jabatan, golongan",
+      "body": {
+        "intro": "Struktur organisasi dipakai di data pegawai, absensi, dan alur persetujuan. Atur lebih dulu sebelum menambahkan pegawai.",
+        "s1": "Buka Lokasi kerja, lalu ketuk Tambah lokasi.",
+        "s2": "Tentukan titik di peta, atau ketuk Gunakan lokasi saya saat ini, lalu atur radiusnya.",
+        "s3": "Buka Departemen untuk menyusun departemen, subdepartemen, dan kepala departemennya.",
+        "s4": "Buka Jabatan dan level untuk menambahkan jabatan, dan level kalau perusahaanmu memakai golongan.",
+        "locations": "Absen di dalam radius lokasi kerja tercatat di lokasi itu. Di luar semua lokasi, jarak ke lokasi terdekat dicatat, dan absen bisa ditandai Di luar lokasi sesuai Kebijakan absensi.",
+        "note": "Data yang sudah dipakai tidak dihapus, tapi diarsipkan. Departemen atau jabatan yang masih dipakai pegawai aktif belum bisa diarsipkan.",
+        "tip": "Hari kerja, zona waktu, dan bahasa bawaan perusahaan diatur di Pengaturan perusahaan."
+      }
+    },
+    "admin-schedules": {
+      "title": "Jadwal, hari libur, kebijakan absensi",
+      "summary": "Buat jadwal kerja dan tetapkan ke pegawai, atur libur perusahaan, dan kebijakan absensi.",
+      "keywords": "jadwal kerja, shift, jam kerja, fleksibel, libur perusahaan, cuti bersama, toleransi",
+      "body": {
+        "intro": "Jadwal kerja, hari libur, dan kebijakan absensi menentukan kapan pegawai diharapkan masuk dan bagaimana absennya dinilai.",
+        "s1": "Buka Jadwal kerja, lalu ketuk Tambah jadwal.",
+        "s2": "Pilih jenis Tetap (jam masuk dan pulang sama) atau Fleksibel (jumlah jam per hari), lalu atur hari kerja, istirahat, dan toleransi.",
+        "s3": "Buka jadwalnya, ketuk Tetapkan ke pegawai, lalu pilih pegawai dan tanggal mulai berlaku.",
+        "h1": "Buka Hari libur untuk melihat libur nasional dan cuti bersama dari grup.",
+        "h2": "Ketuk Tambah libur perusahaan untuk libur khusus perusahaanmu.",
+        "h3": "Kalau perusahaan tetap bekerja pada hari libur grup, matikan Diliburkan di tanggal itu, lalu ketuk Tetap bekerja.",
+        "p1": "Buka Kebijakan absensi.",
+        "p2": "Atur bagian Lokasi, Waktu, Offline, Koreksi, Privasi, dan Perhitungan, lalu ketuk Simpan.",
+        "tip": "Pegawai tanpa jadwal lain memakai jadwal default. Jadikan jadwal yang paling umum sebagai default.",
+        "note": "Perubahan kebijakan berlaku mulai absen berikutnya. Jadwal yang ditetapkan mundur, atau hari libur lampau yang diubah, menghitung ulang absensi hari-hari itu."
+      }
+    },
+    "admin-attendance": {
+      "title": "Laporan dan koreksi absensi",
+      "summary": "Laporan dan ekspor, absen pulang oleh HR, koreksi oleh HR, dan hitung ulang absensi.",
+      "keywords": "laporan absensi, rekap, ekspor, excel, csv, koreksi hr, absen pulang, hitung ulang",
+      "body": {
+        "intro": "HR melihat absensi seluruh perusahaan di Laporan, memperbaiki absen yang salah atau terlewat, dan menghitung ulang status harian.",
+        "s1": "Buka tab Absensi, lalu pilih Laporan.",
+        "s2": "Pilih tampilan Rekap, Harian, atau Kejadian.",
+        "s3": "Atur periode dan filter, misalnya departemen, lokasi kerja, atau pola kerja.",
+        "s4": "Ketuk Ekspor, lalu pilih Excel (XLSX) atau CSV.",
+        "limits": "Rekap paling lama 3 bulan. Tampilan Harian dan Kejadian paling lama 31 hari.",
+        "f1": "Buka hari seorang pegawai dari Tim atau dari laporan Harian.",
+        "f2": "Di hari Tidak lengkap, ketuk Catat absen pulang, lalu isi jam pulang dan alasan, minimal 10 karakter.",
+        "f3": "Untuk perbaikan lain, ketuk Koreksi absensi, pilih perubahannya, dan isi Catatan HR, minimal 10 karakter.",
+        "f4": "Lihat semua koreksi yang diajukan pegawai di Absensi → Koreksi.",
+        "hr": "Koreksi oleh HR langsung diterapkan tanpa persetujuan, dan pegawai diberi tahu. Absen asli tetap tersimpan dan tampil dicoret.",
+        "r1": "Buka Kebijakan absensi, lalu ketuk Hitung ulang absensi.",
+        "r2": "Pilih rentang tanggal dan pegawai, lalu ketuk Hitung ulang."
+      }
+    },
+    "admin-approval-flows": {
+      "title": "Alur persetujuan",
+      "summary": "Atur langkah dan penyetuju setiap jenis pengajuan, coba alurnya, dan tugaskan ulang.",
+      "keywords": "alur persetujuan, approval flow, penyetuju, langkah, atasan langsung, workflow",
+      "body": {
+        "intro": "Alur persetujuan menentukan siapa yang menyetujui cuti, pembatalan cuti, dan koreksi absensi. Bawaannya satu langkah: atasan langsung.",
+        "s1": "Buka Alur persetujuan, lalu pilih jenis pengajuan.",
+        "s2": "Ketuk Tambah langkah, lalu pilih penyetuju: atasan langsung, atasan tingkat tertentu, peran, jabatan, atau orang tertentu.",
+        "s3": "Atur urutan langkahnya, paling banyak 5 langkah.",
+        "s4": "Di Coba alur, pilih pegawai untuk melihat siapa yang akan menyetujui pengajuannya.",
+        "s5": "Ketuk Simpan.",
+        "rules": "Setiap langkah menyetujui secara berurutan, dan satu penolakan mengakhiri pengajuan. Langkah tanpa penyetuju dialihkan ke Admin HR, lalu ke Admin Perusahaan. Pengaju tidak pernah menyetujui pengajuannya sendiri.",
+        "note": "Perubahan alur hanya berlaku untuk pengajuan baru. Pengajuan yang sedang berjalan tetap memakai alur lama.",
+        "tip": "Penyetuju sedang cuti atau sudah pindah? Buka pengajuannya di Persetujuan, lalu ketuk Tugaskan ulang."
+      }
+    },
+    "admin-leave": {
+      "title": "Mengelola cuti",
+      "summary": "Jenis dan aturan cuti, saldo dan penyesuaian, hak massal, saldo awal, dan rekonsiliasi.",
+      "keywords": "pengaturan cuti, jenis cuti, saldo awal, sesuaikan saldo, hak massal, rekonsiliasi",
+      "body": {
+        "intro": "Pengaturan cuti berisi jenis cuti dan aturannya. Kelola di Cuti dipakai untuk saldo, pengajuan, dan mutasi semua pegawai.",
+        "s1": "Buka Pengaturan cuti, lalu atur Pengaturan umum: tahun cuti dan tanggal mulai pakai cuti.",
+        "s2": "Ketuk Tambah jenis cuti, lalu pilih Dari template atau Buat baru.",
+        "s3": "Atur saldo, sisa cuti, aturan pengajuan, lampiran, dan siapa yang berhak.",
+        "s4": "Periksa nilai bawaannya, lalu ketuk Tandai sudah diverifikasi.",
+        "note": "Tahun cuti dan tanggal mulai tidak bisa diubah setelah saldo cuti tercatat. Atur keduanya sebelum memberi saldo.",
+        "m1": "Buka Cuti, lalu pilih Kelola.",
+        "m2": "Ketuk Impor saldo awal untuk mencatat sisa cuti tiap pegawai per tanggal mulai.",
+        "m3": "Ketuk Beri hak cuti massal untuk memberi hak ke banyak pegawai sekaligus.",
+        "m4": "Buka seorang pegawai, lalu ketuk Sesuaikan saldo untuk menambah atau mengurangi saldonya dengan alasan.",
+        "m5": "Ketuk Catat cuti pegawai untuk cuti yang dicatat HR. Cuti ini langsung disetujui.",
+        "ledger": "Setiap perubahan saldo tercatat di Mutasi, dan pegawai diberi tahu. Rekonsiliasi berjalan tiap malam untuk memastikan setiap saldo cocok dengan mutasinya.",
+        "tip": "Mau memeriksa sekarang? Buka Rekonsiliasi saldo, lalu ketuk Jalankan sekarang."
+      }
+    },
+    "admin-access": {
+      "title": "Akses dan audit",
+      "summary": "Peran admin di perusahaan, log audit, dan verifikasi dua langkah untuk admin.",
+      "keywords": "akses, peran, role, admin perusahaan, admin hr, hak akses, log audit, riwayat",
+      "body": {
+        "intro": "Akses menentukan siapa memegang peran admin. Admin Perusahaan mengelola pengaturan, struktur, dan akses perusahaan. Admin HR mengelola karyawan, absensi, dan cuti.",
+        "s1": "Buka Akses, lalu ketuk Tambah peran.",
+        "s2": "Pilih anggota perusahaan.",
+        "s3": "Ketuk Tambahkan di peran Admin Perusahaan atau Admin HR.",
+        "s4": "Untuk mencabut peran, buka orangnya, lalu ketuk Cabut.",
+        "note": "Perusahaan harus punya setidaknya satu Admin Perusahaan, jadi admin terakhir tidak bisa dicabut.",
+        "a1": "Buka Log audit untuk melihat siapa mengubah apa, kapan, dan dari mana.",
+        "a2": "Atur rentang tanggal dan filternya. Bawaannya 30 hari terakhir, paling lama 1 tahun.",
+        "mfa": "Admin Perusahaan dan Admin HR wajib memakai verifikasi dua langkah. Setelah diberi peran, mereka diminta mengaturnya sebelum bisa melanjutkan."
+      }
+    },
+    "group-companies": {
+      "title": "Perusahaan dan admin",
+      "summary": "Buat dan arsipkan perusahaan, lalu tetapkan Admin Perusahaan-nya.",
+      "keywords": "perusahaan, anak perusahaan, tenant, arsipkan, admin perusahaan, kode perusahaan",
+      "body": {
+        "intro": "Super Admin Grup membuat perusahaan dan menetapkan Admin Perusahaan. Setelah itu, perusahaan mengatur dirinya sendiri.",
+        "s1": "Buka Kelola grup, lalu Perusahaan.",
+        "s2": "Ketuk Tambah perusahaan.",
+        "s3": "Isi kode, nama resmi, nama tampilan, perusahaan induk, dan zona waktu, lalu ketuk Simpan.",
+        "s4": "Buka perusahaannya, pilih Admin, lalu ketuk Tetapkan admin.",
+        "code": "Kode perusahaan, 2–10 huruf kapital atau angka yang diawali huruf, tidak bisa diubah setelah dibuat, karena dipakai di alamat halaman, email, dan ekspor.",
+        "archive": "Perusahaan tidak pernah dihapus. Arsipkan perusahaan yang tidak dipakai lagi: anggotanya tidak bisa membukanya, tapi datanya tetap tersimpan dan bisa diaktifkan kembali.",
+        "a1": "Buka perusahaannya, lalu ketuk Arsipkan.",
+        "a2": "Ketik kode perusahaan untuk mengonfirmasi.",
+        "tip": "Hanya pengguna yang sudah punya akun di grup yang bisa ditetapkan sebagai Admin Perusahaan."
+      }
+    },
+    "group-users": {
+      "title": "Pengguna grup",
+      "summary": "Cari akun, keluarkan sesi, nonaktifkan atau aktifkan akun, dan reset verifikasi dua langkah.",
+      "keywords": "pengguna, akun, user, nonaktifkan, blokir, keluarkan sesi, reset 2fa, hp hilang",
+      "body": {
+        "intro": "Pengguna berisi semua akun di grup, lengkap dengan status, perusahaan, dan sesi aktifnya.",
+        "s1": "Buka Kelola grup, lalu Pengguna.",
+        "s2": "Cari dengan nama atau email, lalu buka penggunanya.",
+        "s3": "Ketuk Keluarkan dari semua sesi kalau perangkatnya hilang atau dicurigai.",
+        "s4": "Ketuk Nonaktifkan akun untuk menghentikan akses masuk. Data kepegawaian, peran, dan riwayatnya tetap tersimpan.",
+        "s5": "Ketuk Aktifkan akun untuk mengizinkannya masuk lagi.",
+        "mfa": "Pengguna kehilangan HP dan kode pemulihannya? Di detailnya, pilih Reset 2FA dan tulis alasan, 5–500 karakter. Semua sesinya dikeluarkan, dan ia mengatur ulang verifikasi dua langkah saat masuk kalau perannya mewajibkan.",
+        "note": "Kamu tidak bisa menonaktifkan akunmu sendiri atau Super Admin Grup aktif yang terakhir, dan tidak bisa mereset verifikasi dua langkahmu sendiri. Simpan kode pemulihanmu baik-baik."
+      }
+    },
+    "group-holidays": {
+      "title": "Hari libur nasional",
+      "summary": "Isi kalender hari libur nasional dan cuti bersama untuk semua perusahaan.",
+      "keywords": "hari libur nasional, tanggal merah, cuti bersama, skb, kalender libur, libur, holiday",
+      "body": {
+        "intro": "Hari libur nasional dan cuti bersama diisi oleh Super Admin Grup dan berlaku di semua perusahaan. Isi tanggalnya setiap tahun sesuai SKB resmi.",
+        "s1": "Buka Kelola grup, lalu Hari libur nasional.",
+        "s2": "Pilih tahun kalender.",
+        "s3": "Ketuk Tambah hari libur.",
+        "s4": "Isi nama sesuai SKB, pilih jenis Nasional atau Cuti bersama, lalu satu tanggal atau rentang tanggal, paling lama 31 hari.",
+        "s5": "Ketuk Simpan.",
+        "effect": "Hari libur yang diliburkan perusahaan tidak dihitung sebagai hari kerja, baik untuk absensi maupun cuti. Cuti bersama tidak memotong cuti tahunan.",
+        "note": "Setiap perusahaan bisa memilih tetap bekerja pada hari libur tertentu, dan menambahkan libur perusahaannya sendiri.",
+        "tip": "Mengubah atau mengarsipkan hari libur yang sudah lewat menghitung ulang absensi tanggal itu di semua perusahaan."
+      }
+    },
+    "group-operations": {
+      "title": "Masukan dan status sistem",
+      "summary": "Tindak lanjuti masukan pengguna dan periksa kesehatan sistem.",
+      "keywords": "masukan, feedback, laporan bug, status sistem, server, antrean, worker, monitoring",
+      "body": {
+        "intro": "Kelola grup punya dua halaman untuk memantau {{appName}}: Masukan dan Status sistem. Di HP, buka keduanya dari Lainnya.",
+        "f1": "Buka Kelola grup, lalu Masukan. Angka di menu menunjukkan masukan baru.",
+        "f2": "Saring menurut status, jenis, perusahaan, atau tanggal. Bawaannya Terbuka: Baru dan Ditinjau.",
+        "f3": "Buka satu masukan untuk membaca pesan, tangkapan layar, dan info perangkatnya.",
+        "f4": "Ubah statusnya ke Ditinjau atau Selesai, tulis catatan internal kalau perlu, lalu simpan.",
+        "f5": "Ketuk Balas lewat email untuk membalas pengirimnya.",
+        "note": "Catatan internal tidak pernah terlihat oleh pengirim. Pengirim diberi tahu saat masukannya pertama kali ditandai Selesai.",
+        "st1": "Buka Kelola grup, lalu Status sistem.",
+        "st2": "Periksa status keseluruhan, layanan (database, Redis, penyimpanan, email), worker, antrean, dan tugas terjadwal.",
+        "st3": "Ketuk Periksa lagi untuk memperbarui. Halaman juga diperbarui tiap 30 detik.",
+        "states": "Ada layanan yang perlu dicek berarti penyimpanan, email, worker, antrean, atau tugas terjadwal butuh perhatian. Sistem sedang bermasalah berarti database atau Redis tidak terhubung."
+      }
+    }
+  }
+}

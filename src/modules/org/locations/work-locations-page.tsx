@@ -34,6 +34,7 @@ import {
 import { mediaQueries } from '@/lib/media'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { LocationFormDialog } from './location-form-dialog'
 
@@ -59,7 +60,7 @@ export function WorkLocationsPage(props: WorkLocationsPageProps) {
   if (!company || !can('org.work_location.read', company.id)) {
     return (
       <>
-        <PageHeader title={t('locations.title')} />
+        <PageHeader help={pageHelp.workLocations} title={t('locations.title')} />
         <NoAccessState />
       </>
     )
@@ -136,6 +137,7 @@ function WorkLocations({
   return (
     <>
       <PageHeader
+        help={pageHelp.workLocations}
         title={t('locations.title')}
         description={t('locations.description')}
         actions={isDesktop ? addButton : undefined}

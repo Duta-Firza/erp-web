@@ -34,6 +34,7 @@ import { Switch } from '@/components/ui/switch'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { cn } from '@/lib/utils'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { isDay, todayIn, useCompanyTimezone } from '@/modules/people/dates'
 import { RecomputeSheet } from './recompute-sheet'
@@ -57,7 +58,7 @@ export function AttendancePolicyPage() {
   if (!company || !can('attendance.policy.read', company.id)) {
     return (
       <>
-        <PageHeader title={t('policy.title')} />
+        <PageHeader help={pageHelp.attendancePolicy} title={t('policy.title')} />
         <NoAccessState />
       </>
     )
@@ -71,7 +72,11 @@ function PolicyLoader({ canUpdate }: { canUpdate: boolean }) {
   if (policy.data) return <PolicyForm policy={policy.data} canUpdate={canUpdate} />
   return (
     <>
-      <PageHeader title={t('policy.title')} description={t('policy.description')} />
+      <PageHeader
+        help={pageHelp.attendancePolicy}
+        title={t('policy.title')}
+        description={t('policy.description')}
+      />
       <QueryStates
         query={policy}
         loading={
@@ -377,6 +382,7 @@ function PolicyForm({ policy, canUpdate }: { policy: AttendancePolicy; canUpdate
   return (
     <>
       <PageHeader
+        help={pageHelp.attendancePolicy}
         title={t('policy.title')}
         description={t('policy.description')}
         actions={isDesktop ? saveButton : undefined}

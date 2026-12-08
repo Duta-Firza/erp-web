@@ -25,6 +25,10 @@ export const lazyLoaders: Record<LazyNamespace, Record<Language, () => Promise<J
     id: () => import('./locales/id/dev.json'),
     en: () => import('./locales/en/dev.json'),
   },
+  help: {
+    id: () => import('./locales/id/help.json'),
+    en: () => import('./locales/en/help.json'),
+  },
   privacy: {
     id: () => import('./locales/id/privacy.json'),
     en: () => import('./locales/en/privacy.json'),

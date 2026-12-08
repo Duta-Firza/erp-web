@@ -7,7 +7,7 @@ import {
   ShareIcon,
   SmartphoneIcon,
 } from 'lucide-react'
-import { useId, useState } from 'react'
+import { lazy, Suspense, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BiloIllustration } from '@/components/bilo/bilo-illustration'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
@@ -16,6 +16,8 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { promptSnoozed, snoozePrompt } from './push-device'
 import { type PushDeviceState, usePushDevice } from './use-push-device'
+
+const IosInstallSteps = lazy(() => import('@/modules/help/ios-install-steps'))
 
 /** Steps to install the app on iOS or iPadOS, where push needs the Home Screen (16.4+). */
 export function InstallGuideSheet({
@@ -27,7 +29,6 @@ export function InstallGuideSheet({
 }) {
   const { t } = useTranslation('platform')
   const { t: tc } = useTranslation()
-  const steps = ['step1', 'step2', 'step3', 'step4'] as const
   return (
     <ResponsiveDialog
       open={open}
@@ -40,21 +41,10 @@ export function InstallGuideSheet({
         </Button>
       }
     >
-      <ol className="grid gap-3">
-        {steps.map((step, index) => (
-          <li key={step} className="flex items-start gap-3 text-sm">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted font-semibold tabular-nums">
-              {index + 1}
-            </span>
-            <span className="pt-1 text-pretty">
-              {t(`notifications.installGuide.${step}`)}
-              {step === 'step1' && (
-                <ShareIcon className="ml-1 inline size-4 align-text-bottom" aria-hidden="true" />
-              )}
-            </span>
-          </li>
-        ))}
-      </ol>
+      {/* The steps are Bantuan's (OPS-06, `install-app`), so they live in one place. */}
+      <Suspense fallback={<Skeleton className="h-32 w-full" />}>
+        <IosInstallSteps />
+      </Suspense>
     </ResponsiveDialog>
   )
 }

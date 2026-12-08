@@ -3,6 +3,7 @@ import idAttendance from './locales/id/attendance.json'
 import type idBrand from './locales/id/brand.json'
 import idCommon from './locales/id/common.json'
 import type idDev from './locales/id/dev.json'
+import type idHelp from './locales/id/help.json'
 import idIam from './locales/id/iam.json'
 import idLeave from './locales/id/leave.json'
 import idOrg from './locales/id/org.json'
@@ -38,12 +39,13 @@ export type CoreNamespace = keyof (typeof resources)['id']
 export const coreNamespaces = Object.keys(resources.id) as CoreNamespace[]
 
 /** Namespaces that load with their pages: the route calls `loadNamespace` before it renders. */
-export const lazyNamespaces = ['brand', 'dev', 'privacy'] as const
+export const lazyNamespaces = ['brand', 'dev', 'help', 'privacy'] as const
 export type LazyNamespace = (typeof lazyNamespaces)[number]
 
 /** Every namespace's strings, for typed keys (i18next.d.ts). `id` is the source language. */
 export type AllResources = (typeof resources)['id'] & {
   brand: typeof idBrand
   dev: typeof idDev
+  help: typeof idHelp
   privacy: typeof idPrivacy
 }

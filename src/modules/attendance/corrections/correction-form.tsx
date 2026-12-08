@@ -34,6 +34,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { useOnlineStatus } from '@/lib/use-online-status'
 import { uuidv7 } from '@/lib/uuid'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { AttachmentField } from '@/modules/leave/requests/request-parts'
 import { todayIn, useCompanyTimezone } from '@/modules/people/dates'
 import { formatLongDay } from '../dates'
@@ -342,7 +343,11 @@ function SelfCorrectionForm({ search, onSearchChange }: CorrectionFormPageProps)
   const header = (
     <>
       <CorrectionBackLink date={date} />
-      <PageHeader title={t('corrections.newTitle')} description={t('corrections.newDescription')} />
+      <PageHeader
+        help={pageHelp.attendanceCorrection}
+        title={t('corrections.newTitle')}
+        description={t('corrections.newDescription')}
+      />
       {!online && <OfflineNotice />}
     </>
   )
@@ -535,6 +540,7 @@ function HrCorrectionForm({ employeeId, search, onSearchChange }: HrCorrectionFo
     <>
       <CorrectionBackLink date={date} employeeId={employeeId} name={name || undefined} />
       <PageHeader
+        help={pageHelp.attendanceCorrection}
         title={t('days.correction.hrOpen')}
         description={[
           name && t('corrections.hrDescription', { name }),

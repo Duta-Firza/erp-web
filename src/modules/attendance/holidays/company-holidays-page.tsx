@@ -36,6 +36,7 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { formatLongDay } from '../dates'
 import { type EditableHoliday, HolidayFormDialog } from './holiday-form-dialog'
@@ -66,7 +67,7 @@ export function CompanyHolidaysPage(props: CompanyHolidaysPageProps) {
   if (!company || !can('attendance.holiday.read', company.id)) {
     return (
       <>
-        <PageHeader title={t('holidays.title')} />
+        <PageHeader help={pageHelp.holidays} title={t('holidays.title')} />
         <NoAccessState />
       </>
     )
@@ -185,6 +186,7 @@ function CompanyHolidays({
   return (
     <>
       <PageHeader
+        help={pageHelp.holidays}
         title={t('holidays.title')}
         description={t('holidays.description')}
         actions={isDesktop ? addButton : undefined}

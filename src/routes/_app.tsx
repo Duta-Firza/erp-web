@@ -1,14 +1,12 @@
 import { createFileRoute, Outlet, redirect, useRouterState } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { navAreaOf, useActiveCompany } from '@/app/navigation'
+import { SignedInShell } from '@/app/signed-in-shell'
 import { BiloLoading } from '@/components/bilo/bilo-loading'
-import { AppShell } from '@/components/shell/app-shell'
 import { applyUserLanguage } from '@/i18n'
 import { loadSession, useMe } from '@/modules/iam/session'
 import { SessionErrorPage } from '@/modules/iam/session-error-page'
-import { UserMenu } from '@/modules/iam/user-menu'
 import { CompanySwitcher } from '@/modules/org/company-switcher'
-import { NotificationBell } from '@/modules/platform/notifications/notification-bell'
 import { usePushSync } from '@/modules/platform/notifications/use-push-sync'
 
 /**
@@ -57,15 +55,7 @@ function AppLayout() {
   const switcher = navAreaOf(pathname) === 'app' ? company : undefined
 
   return (
-    <AppShell
-      account={({ expanded }) => <UserMenu expanded={expanded} />}
-      topBarActions={
-        <>
-          <NotificationBell variant="topBar" />
-          <UserMenu variant="topBar" />
-        </>
-      }
-      headerActions={<NotificationBell variant="header" />}
+    <SignedInShell
       topBarIdentity={switcher && <CompanySwitcher company={switcher} variant="topBar" />}
       sidebarHeader={
         switcher &&
@@ -75,6 +65,6 @@ function AppLayout() {
       }
     >
       <Outlet />
-    </AppShell>
+    </SignedInShell>
   )
 }

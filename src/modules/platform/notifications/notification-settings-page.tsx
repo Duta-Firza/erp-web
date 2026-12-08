@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 import { formatDate, formatLocale } from '@/lib/format'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { DeviceIcon } from '@/modules/iam/sessions/session-device'
 import { AccountBackLink } from '@/modules/people/account/account-layout'
 import { relativeTime } from '@/modules/platform/audit/audit-range'
@@ -177,6 +178,7 @@ export function NotificationSettingsPage() {
     <>
       <AccountBackLink />
       <PageHeader
+        help={pageHelp.notificationSettings}
         title={t('notifications.settings.title')}
         description={t('notifications.settings.description')}
       />

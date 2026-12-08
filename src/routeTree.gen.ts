@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as ActivateRouteImport } from './routes/activate'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as HelpRouteRouteImport } from './routes/help/route'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -21,6 +22,8 @@ import { Route as AppCompanyRouteRouteImport } from './routes/_app/$company/rout
 import { Route as AppAccountRouteRouteImport } from './routes/_app/account/route'
 import { Route as AppGroupRouteRouteImport } from './routes/_app/group/route'
 import { Route as AppNotificationsRouteImport } from './routes/_app/notifications'
+import { Route as HelpIndexRouteImport } from './routes/help/index'
+import { Route as HelpArticleIdRouteImport } from './routes/help/$articleId'
 import { Route as AppCompanyIndexRouteImport } from './routes/_app/$company/index'
 import { Route as AppCompanyAttendanceRouteRouteImport } from './routes/_app/$company/attendance/route'
 import { Route as AppCompanyRequestsRouteImport } from './routes/_app/$company/requests'
@@ -109,6 +112,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HelpRouteRoute = HelpRouteRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -153,6 +161,16 @@ const AppNotificationsRoute = AppNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
   getParentRoute: () => AppRoute,
+} as any)
+const HelpIndexRoute = HelpIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HelpRouteRoute,
+} as any)
+const HelpArticleIdRoute = HelpArticleIdRouteImport.update({
+  id: '/$articleId',
+  path: '/$articleId',
+  getParentRoute: () => HelpRouteRoute,
 } as any)
 const AppCompanyIndexRoute = AppCompanyIndexRouteImport.update({
   id: '/',
@@ -566,6 +584,7 @@ const AppCompanyLeaveManageEmployeesEmployeeIdRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
+  '/help': typeof HelpRouteRouteWithChildren
   '/': typeof AppIndexRoute
   '/activate': typeof ActivateRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -577,6 +596,8 @@ export interface FileRoutesByFullPath {
   '/account': typeof AppAccountRouteRouteWithChildren
   '/group': typeof AppGroupRouteRouteWithChildren
   '/notifications': typeof AppNotificationsRoute
+  '/help/$articleId': typeof HelpArticleIdRoute
+  '/help/': typeof HelpIndexRoute
   '/$company/attendance': typeof AppCompanyAttendanceRouteRouteWithChildren
   '/$company/requests': typeof AppCompanyRequestsRoute
   '/$company/team': typeof AppCompanyTeamRoute
@@ -659,7 +680,9 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/two-factor-setup': typeof TwoFactorSetupRoute
   '/notifications': typeof AppNotificationsRoute
+  '/help/$articleId': typeof HelpArticleIdRoute
   '/': typeof AppIndexRoute
+  '/help': typeof HelpIndexRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
   '/$company/team': typeof AppCompanyTeamRoute
   '/account/companies': typeof AppAccountCompaniesRoute
@@ -733,6 +756,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/help': typeof HelpRouteRouteWithChildren
   '/_app': typeof AppRouteWithChildren
   '/activate': typeof ActivateRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -744,7 +768,9 @@ export interface FileRoutesById {
   '/_app/account': typeof AppAccountRouteRouteWithChildren
   '/_app/group': typeof AppGroupRouteRouteWithChildren
   '/_app/notifications': typeof AppNotificationsRoute
+  '/help/$articleId': typeof HelpArticleIdRoute
   '/_app/': typeof AppIndexRoute
+  '/help/': typeof HelpIndexRoute
   '/_app/$company/attendance': typeof AppCompanyAttendanceRouteRouteWithChildren
   '/_app/$company/requests': typeof AppCompanyRequestsRoute
   '/_app/$company/team': typeof AppCompanyTeamRoute
@@ -822,6 +848,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/help'
     | '/'
     | '/activate'
     | '/forgot-password'
@@ -833,6 +860,8 @@ export interface FileRouteTypes {
     | '/account'
     | '/group'
     | '/notifications'
+    | '/help/$articleId'
+    | '/help/'
     | '/$company/attendance'
     | '/$company/requests'
     | '/$company/team'
@@ -915,7 +944,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/two-factor-setup'
     | '/notifications'
+    | '/help/$articleId'
     | '/'
+    | '/help'
     | '/$company/requests'
     | '/$company/team'
     | '/account/companies'
@@ -988,6 +1019,7 @@ export interface FileRouteTypes {
     | '/$company/leave/manage/employees/$employeeId'
   id:
     | '__root__'
+    | '/help'
     | '/_app'
     | '/activate'
     | '/forgot-password'
@@ -999,7 +1031,9 @@ export interface FileRouteTypes {
     | '/_app/account'
     | '/_app/group'
     | '/_app/notifications'
+    | '/help/$articleId'
     | '/_app/'
+    | '/help/'
     | '/_app/$company/attendance'
     | '/_app/$company/requests'
     | '/_app/$company/team'
@@ -1076,6 +1110,7 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  HelpRouteRoute: typeof HelpRouteRouteWithChildren
   AppRoute: typeof AppRouteWithChildren
   ActivateRoute: typeof ActivateRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
@@ -1106,6 +1141,13 @@ declare module '@tanstack/react-router' {
       path: '/forgot-password'
       fullPath: '/forgot-password'
       preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -1170,6 +1212,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/notifications'
       preLoaderRoute: typeof AppNotificationsRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/help/': {
+      id: '/help/'
+      path: '/'
+      fullPath: '/help/'
+      preLoaderRoute: typeof HelpIndexRouteImport
+      parentRoute: typeof HelpRouteRoute
+    }
+    '/help/$articleId': {
+      id: '/help/$articleId'
+      path: '/$articleId'
+      fullPath: '/help/$articleId'
+      preLoaderRoute: typeof HelpArticleIdRouteImport
+      parentRoute: typeof HelpRouteRoute
     }
     '/_app/$company/': {
       id: '/_app/$company/'
@@ -1685,6 +1741,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface HelpRouteRouteChildren {
+  HelpArticleIdRoute: typeof HelpArticleIdRoute
+  HelpIndexRoute: typeof HelpIndexRoute
+}
+
+const HelpRouteRouteChildren: HelpRouteRouteChildren = {
+  HelpArticleIdRoute: HelpArticleIdRoute,
+  HelpIndexRoute: HelpIndexRoute,
+}
+
+const HelpRouteRouteWithChildren = HelpRouteRoute._addFileChildren(
+  HelpRouteRouteChildren,
+)
+
 interface AppCompanyAttendanceRouteRouteChildren {
   AppCompanyAttendanceCorrectionsRoute: typeof AppCompanyAttendanceCorrectionsRoute
   AppCompanyAttendanceReportsRoute: typeof AppCompanyAttendanceReportsRoute
@@ -1923,6 +1993,7 @@ const AppRouteChildren: AppRouteChildren = {
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  HelpRouteRoute: HelpRouteRouteWithChildren,
   AppRoute: AppRouteWithChildren,
   ActivateRoute: ActivateRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,

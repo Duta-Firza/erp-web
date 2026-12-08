@@ -29,6 +29,7 @@ import {
 } from '@/components/ui/table'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { formatLongDay } from '../dates'
 import { type EditableHoliday, HolidayFormDialog } from './holiday-form-dialog'
@@ -57,7 +58,7 @@ export function GroupHolidaysPage(props: GroupHolidaysPageProps) {
   if (!can('attendance.national_holiday.manage')) {
     return (
       <>
-        <PageHeader title={t('holidays.groupTitle')} />
+        <PageHeader help={pageHelp.groupHolidays} title={t('holidays.groupTitle')} />
         <NoAccessState />
       </>
     )
@@ -126,6 +127,7 @@ function GroupHolidays({ search, onSearchChange }: GroupHolidaysPageProps) {
   return (
     <>
       <PageHeader
+        help={pageHelp.groupHolidays}
         title={t('holidays.groupTitle')}
         description={t('holidays.groupDescription')}
         actions={isDesktop ? addButton : undefined}

@@ -32,6 +32,7 @@ import { mediaQueries } from '@/lib/media'
 import { refetchOnImageError } from '@/lib/presigned-image'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { CompanyFormDialog } from './company-form-dialog'
 
@@ -113,7 +114,7 @@ export function CompaniesPage({ search, onSearchChange }: CompaniesPageProps) {
   if (!can('org.company.read')) {
     return (
       <>
-        <PageHeader title={t('companies.title')} />
+        <PageHeader help={pageHelp.groupCompanies} title={t('companies.title')} />
         <NoAccessState />
       </>
     )
@@ -131,6 +132,7 @@ export function CompaniesPage({ search, onSearchChange }: CompaniesPageProps) {
   return (
     <>
       <PageHeader
+        help={pageHelp.groupCompanies}
         title={t('companies.title')}
         description={t('companies.description')}
         actions={isDesktop ? addButton : undefined}

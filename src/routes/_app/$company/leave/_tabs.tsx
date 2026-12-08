@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/page-header'
 import { SubNav, type SubNavItem } from '@/components/sub-nav'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { NewLeaveButton } from '@/modules/leave/my/my-leave-page'
 import { useShowsLeaveTeam } from '@/modules/leave/team/team-calendar-page'
@@ -65,6 +66,7 @@ function LeaveLayout() {
   return (
     <>
       <PageHeader
+        help={onMine ? pageHelp.leave : onManage ? pageHelp.manageLeave : pageHelp.teamLeave}
         title={t('area.title')}
         description={
           onMine

@@ -32,6 +32,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { DepartmentFormDialog, type DepartmentFormMode } from './department-form-dialog'
 import { DepartmentTree } from './department-tree'
@@ -58,7 +59,7 @@ export function DepartmentsPage(props: DepartmentsPageProps) {
   if (!company || !can('org.department.read', company.id)) {
     return (
       <>
-        <PageHeader title={t('departments.title')} />
+        <PageHeader help={pageHelp.departments} title={t('departments.title')} />
         <NoAccessState />
       </>
     )
@@ -133,6 +134,7 @@ function Departments({
   return (
     <>
       <PageHeader
+        help={pageHelp.departments}
         title={t('departments.title')}
         description={t('departments.description')}
         actions={isDesktop ? addButton : undefined}

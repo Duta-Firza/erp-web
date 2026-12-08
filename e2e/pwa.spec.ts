@@ -65,6 +65,37 @@ test.describe('offline app shell', () => {
 
     await context.setOffline(false)
   })
+
+  test('opens Bantuan, its articles and its search offline, after a reload (OPS-06)', async ({
+    page,
+    context,
+  }) => {
+    await page.goto('/help')
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready
+    })
+    await page.reload()
+    await expect
+      .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
+      .toBe(true)
+
+    // No API at all: the guides come from the precache, without the session.
+    await context.setOffline(true)
+    await context.unrouteAll({ behavior: 'ignoreErrors' })
+
+    await page.reload()
+    await expect(page.getByRole('heading', { level: 1, name: 'Bantuan' })).toBeVisible()
+    await page.getByRole('searchbox', { name: 'Cari bantuan' }).fill('offline')
+    await page.getByRole('link').filter({ hasText: 'Absen saat offline' }).first().click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Absen saat offline' })).toBeVisible()
+
+    await page.goto('/help/install-app')
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Pasang aplikasi BILO' }),
+    ).toBeVisible()
+
+    await context.setOffline(false)
+  })
 })
 
 test.describe('web push', () => {

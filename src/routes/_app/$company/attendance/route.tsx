@@ -1,9 +1,10 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet, useMatchRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { useActiveCompany } from '@/app/navigation'
 import { PageHeader } from '@/components/page-header'
 import { SubNav, type SubNavItem } from '@/components/sub-nav'
 import { useShowsTeam } from '@/modules/attendance/team/team-attendance-page'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 
 /**
@@ -23,6 +24,14 @@ function AttendanceLayout() {
   const can = useCan()
   const readsReports = Boolean(active && can('attendance.report.read', active.id))
   const readsRecords = Boolean(active && can('attendance.record.read', active.id))
+  const matchRoute = useMatchRoute()
+  // The "?" follows the tab (OPS-06): mine, the team, or HR's reports and corrections.
+  const help = matchRoute({ to: '/$company/attendance/team', params: { company }, fuzzy: true })
+    ? pageHelp.teamAttendance
+    : matchRoute({ to: '/$company/attendance/reports', params: { company }, fuzzy: true }) ||
+        matchRoute({ to: '/$company/attendance/corrections', params: { company }, fuzzy: true })
+      ? pageHelp.attendanceReports
+      : pageHelp.myAttendance
   const items: SubNavItem[] = [
     {
       id: 'mine',
@@ -66,6 +75,7 @@ function AttendanceLayout() {
   return (
     <>
       <PageHeader
+        help={help}
         title={t('pages.attendance.title')}
         description={t(
           showsTeam ? 'pages.attendance.descriptionTeam' : 'pages.attendance.description',

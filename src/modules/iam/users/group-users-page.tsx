@@ -27,6 +27,7 @@ import {
 import { mediaQueries } from '@/lib/media'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { relativeTime } from '@/modules/platform/audit/audit-range'
 import { useCan } from '../permissions'
 import { GroupUserDetail, UserStatusBadge } from './group-user-detail'
@@ -66,7 +67,7 @@ export function GroupUsersPage(props: GroupUsersPageProps) {
   if (!can('iam.user.read')) {
     return (
       <>
-        <PageHeader title={t('groupUsers.title')} />
+        <PageHeader help={pageHelp.groupUsers} title={t('groupUsers.title')} />
         <NoAccessState />
       </>
     )
@@ -272,7 +273,11 @@ function GroupUsers({ search, onSearchChange }: GroupUsersPageProps) {
 
   return (
     <>
-      <PageHeader title={t('groupUsers.title')} description={t('groupUsers.description')} />
+      <PageHeader
+        help={pageHelp.groupUsers}
+        title={t('groupUsers.title')}
+        description={t('groupUsers.description')}
+      />
       <div className="mb-4 grid gap-3">
         <div className="flex items-end gap-2 lg:gap-6">
           <div className="grid min-w-0 flex-1 gap-2 lg:max-w-sm">

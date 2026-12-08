@@ -61,6 +61,7 @@ import { mediaQueries } from '@/lib/media'
 import { refetchOnImageError } from '@/lib/presigned-image'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { InviteResultDialog } from '@/modules/iam/invitations/invite-result-dialog'
 import { useCan } from '@/modules/iam/permissions'
 import { buildTree, flattenTree } from '@/modules/org/departments/tree'
@@ -104,7 +105,7 @@ export function EmployeesPage(props: EmployeesPageProps) {
   if (!company || !can('people.employee.read', company.id)) {
     return (
       <>
-        <PageHeader title={t('list.title')} />
+        <PageHeader help={pageHelp.people} title={t('list.title')} />
         <NoAccessState />
       </>
     )
@@ -369,6 +370,7 @@ function Employees({
   return (
     <>
       <PageHeader
+        help={pageHelp.people}
         title={t('list.title')}
         description={t('list.description')}
         actions={

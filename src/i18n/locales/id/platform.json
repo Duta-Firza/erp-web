@@ -233,11 +233,7 @@
     },
     "installGuide": {
       "title": "Pasang {{appName}} di Layar Utama",
-      "description": "Notifikasi push di iPhone dan iPad memerlukan iOS 16.4 atau lebih baru.",
-      "step1": "Ketuk tombol Bagikan di Safari.",
-      "step2": "Pilih \"Tambahkan ke Layar Utama\".",
-      "step3": "Buka {{appName}} dari Layar Utama.",
-      "step4": "Buka Akun saya → Notifikasi, lalu ketuk \"Aktifkan\"."
+      "description": "Notifikasi push di iPhone dan iPad memerlukan iOS 16.4 atau lebih baru."
     },
     "emptyDescription": "Kabar tentang pengajuan, absensi, dan cutimu akan muncul di sini."
   }

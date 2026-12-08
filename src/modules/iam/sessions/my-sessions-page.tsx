@@ -21,6 +21,7 @@ import { StatusBadge } from '@/components/status-badge'
 import { StickyActionBar } from '@/components/sticky-action-bar'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { AccountBackLink } from '@/modules/people/account/account-layout'
 import { DeviceIcon, deviceLabel, sessionDescription, signedInAt } from './session-device'
 
@@ -70,7 +71,11 @@ export function MySessionsPage() {
   return (
     <>
       <AccountBackLink />
-      <PageHeader title={t('sessions.title')} description={t('sessions.description')} />
+      <PageHeader
+        help={pageHelp.sessions}
+        title={t('sessions.title')}
+        description={t('sessions.description')}
+      />
       <QueryStates
         query={sessions}
         loading={

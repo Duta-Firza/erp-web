@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ArrowLeftIcon, Building2Icon, LogOutIcon } from 'lucide-react'
+import { ArrowLeftIcon, Building2Icon, CircleHelpIcon, LogOutIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { navAreaOf } from '@/app/navigation'
@@ -116,6 +116,12 @@ export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProp
               </Link>
             </DropdownMenuItem>
           ))}
+          <DropdownMenuItem asChild>
+            <Link to="/help">
+              <CircleHelpIcon aria-hidden="true" />
+              {tc('nav.items.help')}
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirmOpen(true)}>
             <LogOutIcon aria-hidden="true" />
             {t('logout.action')}

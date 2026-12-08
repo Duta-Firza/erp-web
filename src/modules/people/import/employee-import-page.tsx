@@ -61,6 +61,7 @@ import {
 import { saveBlob } from '@/lib/download'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { UploadProgress } from '@/modules/platform/files/upload-progress'
 import { acceptOf, formatMegabytes, uploadRules } from '@/modules/platform/files/upload-rules'
@@ -89,7 +90,7 @@ export function EmployeeImportPage({ importId, onImportChange }: EmployeeImportP
   if (!company || !can('people.employee.manage', company.id)) {
     return (
       <>
-        <PageHeader title={t('import.title')} />
+        <PageHeader help={pageHelp.peopleImport} title={t('import.title')} />
         <NoAccessState />
       </>
     )
@@ -103,7 +104,11 @@ export function EmployeeImportPage({ importId, onImportChange }: EmployeeImportP
           {t('import.back')}
         </Link>
       </Button>
-      <PageHeader title={t('import.title')} description={t('import.description')} />
+      <PageHeader
+        help={pageHelp.peopleImport}
+        title={t('import.title')}
+        description={t('import.description')}
+      />
       {importId ? (
         <ImportRun
           key={importId}

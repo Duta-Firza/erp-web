@@ -47,6 +47,7 @@ import {
 import { useFormat } from '@/lib/format'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from './permissions'
 import { useMe } from './session'
 import { UserSearchDialog } from './user-search-dialog'
@@ -79,7 +80,7 @@ export function CompanyAccessPage({ search, onSearchChange }: CompanyAccessPageP
   if (!company || !can('iam.role_assignment.read', company.id)) {
     return (
       <>
-        <PageHeader title={t('companyAccess.title')} />
+        <PageHeader help={pageHelp.companyAccess} title={t('companyAccess.title')} />
         <NoAccessState />
       </>
     )
@@ -128,6 +129,7 @@ function CompanyAccess({
   return (
     <>
       <PageHeader
+        help={pageHelp.companyAccess}
         title={t('companyAccess.title')}
         description={t('companyAccess.description')}
         actions={isDesktop ? addButton : undefined}

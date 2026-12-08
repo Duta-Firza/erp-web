@@ -7,6 +7,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin, type ProxyOptions } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { APP_DESCRIPTION, APP_FULL_NAME, APP_NAME } from './src/app/brand.ts'
+import { previewSecurityHeaders } from './src/app/security-headers.ts'
 
 const DEFAULT_API_PROXY_TARGET = 'http://localhost:3000'
 
@@ -138,6 +139,9 @@ export default defineConfig(({ mode }) => {
       port: 4173,
       strictPort: true,
       proxy: apiProxy,
+      // The production security headers and CSP (OPS-05), so the e2e suite runs under them. The dev
+      // server has none: its React refresh preamble is an inline script.
+      headers: previewSecurityHeaders(),
     },
     test: {
       environment: 'jsdom',

@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = 4173
+// E2E_PORT runs a second suite next to one already serving on 4173 (several worktrees on one machine).
+const PORT = Number(process.env.E2E_PORT ?? 4173)
 const baseURL = `http://localhost:${PORT}`
 const isCI = Boolean(process.env.CI)
 

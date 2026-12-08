@@ -45,12 +45,12 @@ does this; `pnpm dev` always has it).
 |---|---|
 | `pnpm dev` | Dev server on port 5173 (strict), with the `/api` proxy |
 | `pnpm build` | Typecheck, then production build into `dist/` (includes the service worker) |
-| `pnpm preview` | Serves `dist/` on port 4173, with the same `/api` proxy |
+| `pnpm preview` | Serves `dist/` on port 4173, with the same `/api` proxy and the production security headers and CSP (OPS-05) |
 | `pnpm lint` | Biome lint and format check (`pnpm lint:fix` applies safe fixes) |
 | `pnpm format` | Biome format, writing changes |
 | `pnpm typecheck` | `tsc -b` over the app, tests and config projects |
 | `pnpm test` | Unit and component tests (Vitest, jsdom, MSW) |
-| `pnpm test:e2e` | Builds, serves the build and runs Playwright at 360, 768 and 1280 px |
+| `pnpm test:e2e` | Builds, serves the build and runs Playwright at 360, 768 and 1280 px (`E2E_PORT` serves on another port than 4173) |
 | `pnpm gen:api` | Takes `openapi.json` from `../erp-api` at `origin/main` into `openapi/openapi.json` and regenerates `src/api/generated/` |
 | `pnpm gen:api:check` | Regenerates from the committed spec and fails if `src/api/generated/` changes (CI) |
 | `pnpm gen:pwa-assets` | Regenerates the PWA icons in `public/` from `public/favicon.svg` |
@@ -94,6 +94,21 @@ e2e/              # Playwright specs; routes.ts lists every route for the respon
   mock API (`e2e/support/api.ts`) that answers `/api/...` with data typed by the generated client,
   signed in as the Group Super Admin by default. Change it per test (`api.signOut()`, `api.me = …`,
   `api.on('GET', '/api/v1/…', handler)`).
+
+## Security headers and CSP
+
+Production gets its security headers and Content-Security-Policy from Caddy (the superproject's
+`infra/caddy/security.caddy`, OPS-05). `src/app/security-headers.ts` holds the same policy, and
+`vite preview` sends it, so the e2e suite runs under it. A shared fixture in `e2e/support/test.ts`
+fails a test on any `securitypolicyviolation` event.
+
+- Scripts are strict (`script-src 'self'`): no inline scripts, no `eval` or `new Function`. zod runs
+  in jitless mode for that reason (`src/lib/zod-config.ts`, imported first in `main.tsx`).
+- Styles allow `'unsafe-inline'`, because sonner and the Radix dialogs insert `<style>` elements.
+- Images may come from `data:`, `blob:`, the map tiles and the object storage. `fetch` may reach the
+  same origin, the object storage and, with a DSN, Sentry's ingest host.
+- A new external origin needs both files changed together, and a test.
+- The dev server sends no CSP: its React refresh preamble is an inline script.
 
 ## API client
 

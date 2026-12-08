@@ -8,6 +8,7 @@ import type {
   AuditLogEntry,
   AuditLogList,
   Branding,
+  ClientConfig,
   Company,
   CompanyAdmin,
   CompanyAdminList,
@@ -40,6 +41,7 @@ import type {
   RecomputeAttendanceDaysRequest,
   SubmitAttendanceCorrection,
   SubmitLeaveRequest,
+  SystemStatus,
   UpdateCompanyRequest,
   UpdateCompanySettingsRequest,
   UpdateGroupSettingsRequest,
@@ -69,6 +71,7 @@ import { andiAccount, dewiAccount, employeeFixtures } from '../../src/test/fixtu
 import type { CalendarLeave } from '../../src/test/fixtures/leave-mine'
 import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/positions'
 import { employeeScheduleFixtures, scheduleFixtures } from '../../src/test/fixtures/schedules'
+import { systemStatusFixture } from '../../src/test/fixtures/system-status'
 import { workLocationFixtures } from '../../src/test/fixtures/work-locations'
 import { type MockEmail, registerAccount } from './mock-account'
 import { type MockApproval, registerApprovals } from './mock-approvals'
@@ -383,6 +386,10 @@ export class MockApi {
   readonly mfaResets: { userId: string; reason: string }[] = []
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
+  /** The browser's error tracking config (OPS-04): no DSN, so no Sentry code loads. */
+  clientConfig: ClientConfig = { environment: 'test', sentry: null }
+  /** "Status sistem" (OPS-04). */
+  systemStatus: SystemStatus = systemStatusFixture('ok')
   /** Every request the page sent to the API, in order. */
   readonly requests: { method: string; path: string; search: string; body: unknown }[] = []
   private readonly handlers: RegisteredHandler[] = []
@@ -400,6 +407,14 @@ export class MockApi {
       rina.mfa = { enabled: true, required: true, setupRequired: false }
     }
     this.on('GET', '/api/health', () => ({ json: { status: 'ok' } }))
+    this.on('GET', '/api/v1/client-config', () => ({
+      json: this.clientConfig satisfies ClientConfig,
+    }))
+    this.on('GET', '/api/v1/group/system-status', () =>
+      this.requireGroup('platform.system_status.read', () => ({
+        json: this.systemStatus satisfies SystemStatus,
+      })),
+    )
     this.on('GET', '/api/v1/me', () =>
       this.me ? { json: this.me satisfies MeResponse } : problemResponse(401, 'UNAUTHENTICATED'),
     )

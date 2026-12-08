@@ -4,6 +4,7 @@ import { navAreaOf, useActiveCompany } from '@/app/navigation'
 import { SignedInShell } from '@/app/signed-in-shell'
 import { BiloLoading } from '@/components/bilo/bilo-loading'
 import { applyUserLanguage } from '@/i18n'
+import { setMonitoringUser } from '@/lib/monitoring'
 import { loadSession, useMe } from '@/modules/iam/session'
 import { SessionErrorPage } from '@/modules/iam/session-error-page'
 import { CompanySwitcher } from '@/modules/org/company-switcher'
@@ -49,6 +50,9 @@ function AppLayout() {
   useEffect(() => {
     void applyUserLanguage(locale)
   }, [locale])
+  // Error reports carry the user as `{ id }` only (OPS-04).
+  const userId = me?.user.id
+  useEffect(() => setMonitoringUser(userId ?? null), [userId])
   // Keeps this device's push subscription in step with the server (PLT-04), once a day.
   usePushSync(Boolean(me))
   // Inside a company, the company switcher takes the place of the app name (ORG-03).

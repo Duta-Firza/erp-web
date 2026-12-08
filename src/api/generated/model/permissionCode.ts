@@ -61,4 +61,7 @@ export const PermissionCode = {
   peopleemployeemanage: 'people.employee.manage',
   peopleemployeeread: 'people.employee.read',
   platformaudit_logread: 'platform.audit_log.read',
+  platformfeedbackmanage: 'platform.feedback.manage',
+  platformfeedbackread: 'platform.feedback.read',
+  platformsystem_statusread: 'platform.system_status.read',
 } as const;

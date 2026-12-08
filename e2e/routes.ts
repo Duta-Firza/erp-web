@@ -1,6 +1,7 @@
 import { employeeIds } from '../src/test/fixtures/employees'
 import { leaveTypeIds } from '../src/test/fixtures/leave'
 import { dewiOnLeave, sitiHalfDay } from '../src/test/fixtures/leave-mine'
+import { systemStatusFixture } from '../src/test/fixtures/system-status'
 import type { MockApi } from './support/api'
 import { DEWI_CORRECTION_ID, recentWorkday, seedDewiCorrection } from './support/mock-corrections'
 import { jakartaToday } from './support/mock-days'
@@ -430,6 +431,16 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'group-holidays', path: '/group/holidays', heading: 'Hari libur nasional' },
   { name: 'group-audit', path: '/group/audit', heading: 'Log audit grup' },
   { name: 'group-settings', path: '/group/settings', heading: 'Pengaturan grup' },
+  // OPS-04: "Status sistem", healthy and degraded.
+  { name: 'group-system', path: '/group/system', heading: 'Status sistem' },
+  {
+    name: 'group-system-degraded',
+    path: '/group/system',
+    heading: 'Status sistem',
+    setup: (api) => {
+      api.systemStatus = systemStatusFixture('degraded')
+    },
+  },
   { name: 'group-more', path: '/group/more', heading: 'Lainnya' },
   // Development showcase; enabled in the e2e build (VITE_ENABLE_SHOWCASE=true).
   { name: 'dev-components', path: '/dev/components', heading: 'Galeri komponen' },

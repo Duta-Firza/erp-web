@@ -55,6 +55,8 @@ export type ServiceWorkerMessage =
   | { type: 'erp:push-received' }
   /** A notification was clicked while this window was open: go to its link. */
   | { type: 'erp:navigate'; url: string }
+  /** The service worker hit an error: the window reports it (OPS-04), as the worker has no SDK. */
+  | { type: 'erp:sw-error'; message: string; stack?: string }
 
 /** The app icon in notifications, and the small monochrome badge on Android. */
 export const NOTIFICATION_ICON = '/pwa-192x192.png'
@@ -155,9 +157,27 @@ export function pickWindow<T extends AppWindow>(
 }
 
 /** Whether a message from the worker is one the app handles. */
+/** The message that carries a service worker error to the open windows (OPS-04). */
+export function swErrorMessage(error: unknown): ServiceWorkerMessage {
+  if (error instanceof Error) {
+    return {
+      type: 'erp:sw-error',
+      message: `${error.name}: ${error.message}`,
+      ...(error.stack && { stack: error.stack }),
+    }
+  }
+  return { type: 'erp:sw-error', message: String(error) }
+}
+
 export function isServiceWorkerMessage(data: unknown): data is ServiceWorkerMessage {
   if (!isRecord(data)) return false
   if (data.type === 'erp:push-received') return true
+  if (data.type === 'erp:sw-error') {
+    return (
+      typeof data.message === 'string' &&
+      (data.stack === undefined || typeof data.stack === 'string')
+    )
+  }
   return data.type === 'erp:navigate' && typeof data.url === 'string'
 }
 

@@ -48,7 +48,8 @@
       "approvalFlows": "Alur persetujuan",
       "leaveSettings": "Pengaturan cuti",
       "groupMore": "Lainnya",
-      "help": "Bantuan"
+      "help": "Bantuan",
+      "groupSystem": "Status sistem"
     }
   },
   "accountArea": {

@@ -54,6 +54,7 @@ const limits: Record<FilePurpose, { types: FileMimeType[]; maxBytes: number }> =
     types: ['application/pdf', 'image/png', 'image/jpeg'],
     maxBytes: 10 * MB,
   },
+  feedback_attachment: { types: ['image/png', 'image/jpeg', 'image/webp'], maxBytes: 5 * MB },
 }
 
 /** Whether the first bytes match the declared type, like the API's magic-number check. */

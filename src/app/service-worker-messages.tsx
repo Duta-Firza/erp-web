@@ -1,5 +1,6 @@
 import { useRouter } from '@tanstack/react-router'
 import { useEffect } from 'react'
+import { reportError, serviceWorkerError } from '@/lib/monitoring'
 import { safeRedirect } from '@/lib/safe-redirect'
 import { isServiceWorkerMessage } from '@/sw/push'
 
@@ -33,6 +34,12 @@ export function ServiceWorkerMessages() {
       if (!isServiceWorkerMessage(data)) return
       if (data.type === 'erp:navigate') {
         void router.navigate({ href: safeRedirect(data.url) })
+        return
+      }
+      if (data.type === 'erp:sw-error') {
+        reportError(serviceWorkerError(data.message, data.stack), {
+          tags: { source: 'service-worker' },
+        })
         return
       }
       for (const listener of pushListeners) listener()

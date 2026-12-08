@@ -1,6 +1,7 @@
 import { useParams, useRouterState } from '@tanstack/react-router'
 import type { LucideIcon } from 'lucide-react'
 import {
+  ActivityIcon,
   ArrowLeftIcon,
   BriefcaseIcon,
   Building2Icon,
@@ -64,6 +65,7 @@ export type NavItemId =
   | 'groupHolidays'
   | 'groupAudit'
   | 'groupSettings'
+  | 'groupSystem'
   | 'groupMore'
   | 'backToApp'
   | 'help'
@@ -100,6 +102,7 @@ type PlainPath =
   | '/group/holidays'
   | '/group/audit'
   | '/group/settings'
+  | '/group/system'
   | '/group/more'
   | '/help'
 
@@ -397,6 +400,15 @@ const groupNavDefinitions: readonly GroupNavDefinition[] = [
     icon: SettingsIcon,
     group: 'group',
     permission: 'org.group_settings.read',
+    desktopOnly: true,
+  },
+  // OPS-04: dependencies, queues and scheduled jobs, read-only.
+  {
+    id: 'groupSystem',
+    to: '/group/system',
+    icon: ActivityIcon,
+    group: 'group',
+    permission: 'platform.system_status.read',
     desktopOnly: true,
   },
   {

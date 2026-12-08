@@ -17,4 +17,5 @@ export const FilePurpose = {
   attachment: 'attachment',
   import: 'import',
   request_attachment: 'request_attachment',
+  feedback_attachment: 'feedback_attachment',
 } as const;

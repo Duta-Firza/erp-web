@@ -236,5 +236,142 @@
       "description": "Push notifications on iPhone and iPad need iOS 16.4 or later."
     },
     "emptyDescription": "News about your requests, attendance and leave shows up here."
+  },
+  "system": {
+    "title": "System status",
+    "description": "The health of {{appName}}'s services, queues and scheduled jobs.",
+    "checkAgain": "Check again",
+    "checking": "Checking…",
+    "checkedAgo": "Checked {{time}}",
+    "overall": {
+      "ok": "All systems are running normally.",
+      "degraded": "Some services need a look.",
+      "down": "The system has a problem."
+    },
+    "overallBadge": {
+      "ok": "Normal",
+      "degraded": "Needs a look",
+      "down": "Problem"
+    },
+    "services": {
+      "title": "Services",
+      "database": "Database",
+      "redis": "Redis",
+      "storage": "Storage",
+      "smtp": "Email (SMTP)"
+    },
+    "check": {
+      "up": "Connected",
+      "down": "Not connected",
+      "not_configured": "Not configured"
+    },
+    "latency": "{{ms}} ms",
+    "databaseDetail": "PostgreSQL {{version}} · migration {{migration}}",
+    "redisDetail": "Redis {{version}} · memory {{memory}} MB",
+    "smtpCheckedAt": "Checked by the worker {{time}}",
+    "unknown": "unknown",
+    "worker": {
+      "title": "Worker",
+      "up": "Running",
+      "late": "Late",
+      "down": "Not running",
+      "lastHeartbeat": "Last heartbeat {{time}}",
+      "noInstances": "No worker sent a heartbeat in the last 10 minutes.",
+      "instance": "Version {{version}} · running since {{time}}"
+    },
+    "queues": {
+      "title": "Queues",
+      "counts": "Waiting {{waiting}} · Active {{active}} · Delayed {{delayed}} · Failed {{failed}}",
+      "oldest": "Oldest waiting {{duration}}",
+      "columns": {
+        "queue": "Queue",
+        "waiting": "Waiting",
+        "active": "Active",
+        "delayed": "Delayed",
+        "failed": "Failed",
+        "oldest": "Oldest"
+      },
+      "failuresTitle": "Recent failures: {{queue}}",
+      "failuresDescription": "The last five failures, with their reasons masked.",
+      "noFailures": "No failures in this queue yet.",
+      "failure": "{{time}} · attempt {{attempts}}",
+      "showFailures": "See failures",
+      "names": {
+        "system": "System",
+        "email": "Email",
+        "notifications": "Notifications",
+        "storage": "File storage",
+        "iam": "Accounts and sessions",
+        "people": "People",
+        "people-imports": "Employee imports",
+        "attendance": "Attendance",
+        "attendance-days": "Daily attendance",
+        "attendance-geocode": "Clock-in addresses",
+        "approvals": "Approvals",
+        "leave": "Leave"
+      }
+    },
+    "jobs": {
+      "title": "Scheduled jobs",
+      "last": "Last: {{time}} · {{result}}",
+      "lastDuration": "Last: {{time}} · {{result}} · {{duration}}",
+      "never": "Never run yet",
+      "next": "Next: {{time}}",
+      "overdue": "Overdue",
+      "result": {
+        "running": "running",
+        "ok": "succeeded",
+        "failed": "failed"
+      },
+      "columns": {
+        "job": "Job",
+        "schedule": "Schedule",
+        "last": "Last run",
+        "next": "Next run",
+        "state": "State"
+      },
+      "onTime": "On time",
+      "names": {
+        "iam_sessions_purge": "Purge expired sessions",
+        "iam_tokens_purge": "Purge expired tokens",
+        "iam_invitations_expire": "Expire invitations",
+        "people_employments_close": "Close ended employments",
+        "people_import_cleanup": "Clean up employee imports",
+        "files_cleanup": "Clean up files",
+        "notifications_purge": "Purge old notifications",
+        "attendance_location_anonymize": "Anonymise old clock-in locations",
+        "attendance_geocode_sweep": "Fill in clock-in addresses",
+        "attendance_clockout_remind": "Clock-out reminder",
+        "day_tick": "Daily attendance",
+        "approvals_remind": "Approval reminders",
+        "approvals_assignees_verify": "Verify approvers",
+        "leave_accrual_tick": "Leave accrual",
+        "leave_expiry_warn": "Leave expiry warnings",
+        "leave_reconcile": "Leave balance reconciliation",
+        "leave_imports_cleanup": "Clean up balance imports",
+        "platform_feedback_purge": "Purge old feedback"
+      }
+    },
+    "versions": {
+      "title": "Versions and integrations",
+      "api": "API",
+      "worker": "Worker",
+      "web": "Web",
+      "environment": "Environment",
+      "node": "Node.js {{version}}",
+      "noRelease": "no release",
+      "errorTracking": "Error tracking",
+      "errorTrackingValue": "API {{api}} · Worker {{worker}} · Web {{web}}",
+      "webPush": "Push notifications",
+      "geocoder": "Geocoder",
+      "mfaEnforced": "Two-step verification required for admins",
+      "on": "on",
+      "off": "off",
+      "geocoders": {
+        "geoapify": "Geoapify",
+        "nominatim": "Nominatim",
+        "none": "None"
+      }
+    }
   }
 }

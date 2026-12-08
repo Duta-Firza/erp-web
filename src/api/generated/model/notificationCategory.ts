@@ -16,4 +16,5 @@ export const NotificationCategory = {
   attendance: 'attendance',
   leave: 'leave',
   account: 'account',
+  feedback: 'feedback',
 } as const;

@@ -34,6 +34,9 @@ import type {
   CreateCompanyRequest,
   CreateGroupHolidaysRequest,
   CreateGroupRoleAssignmentRequest,
+  FeedbackDetail,
+  FeedbackList,
+  FeedbackSummary,
   GroupRoleAssignment,
   GroupRoleAssignmentList,
   GroupSettings,
@@ -43,6 +46,7 @@ import type {
   HolidayList,
   ListCompaniesParams,
   ListCompanyAdminsParams,
+  ListFeedbackParams,
   ListGroupAuditLogsParams,
   ListGroupHolidaysParams,
   ListGroupRoleAssignmentsParams,
@@ -50,7 +54,9 @@ import type {
   MfaResetRequest,
   Problem,
   RevokedSessions,
+  SystemStatus,
   UpdateCompanyRequest,
+  UpdateFeedbackRequest,
   UpdateGroupHolidayRequest,
   UpdateGroupSettingsRequest,
   UserList
@@ -1101,6 +1107,428 @@ export const useUnarchiveCompany = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getUnarchiveCompanyMutationOptions(options), queryClient);
     }
+    export const getListFeedbackUrl = (params?: ListFeedbackParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/group/feedback?${stringifiedParams}` : `/api/v1/group/feedback`
+}
+
+/**
+ * Newest first. `status` defaults to `new,in_review` ("Terbuka"); filter by category, the company that was active, and a creation range of at most a year.
+ * @summary List feedback
+ */
+export const listFeedback = async (params?: ListFeedbackParams, options?: Parameters<typeof apiFetch>[1]): Promise<FeedbackList> => {
+
+  return apiFetch<FeedbackList>(getListFeedbackUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListFeedbackQueryKey = (params?: ListFeedbackParams,) => {
+    return [
+    `/api/v1/group/feedback`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListFeedbackQueryOptions = <TData = Awaited<ReturnType<typeof listFeedback>>, TError = ErrorType<Problem>>(params?: ListFeedbackParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFeedback>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListFeedbackQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listFeedback>>> = ({ signal }) => listFeedback(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listFeedback>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListFeedbackQueryResult = NonNullable<Awaited<ReturnType<typeof listFeedback>>>
+export type ListFeedbackQueryError = ErrorType<Problem>
+
+
+/**
+ * Newest first. `status` defaults to `new,in_review` ("Terbuka"); filter by category, the company that was active, and a creation range of at most a year.
+ * @summary List feedback
+ */
+export function useListFeedback<TData = Awaited<ReturnType<typeof listFeedback>>, TError = ErrorType<Problem>>(
+ params: undefined |  ListFeedbackParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFeedback>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listFeedback>>,
+          TError,
+          Awaited<ReturnType<typeof listFeedback>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first. `status` defaults to `new,in_review` ("Terbuka"); filter by category, the company that was active, and a creation range of at most a year.
+ * @summary List feedback
+ */
+export function useListFeedback<TData = Awaited<ReturnType<typeof listFeedback>>, TError = ErrorType<Problem>>(
+ params?: ListFeedbackParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFeedback>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listFeedback>>,
+          TError,
+          Awaited<ReturnType<typeof listFeedback>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first. `status` defaults to `new,in_review` ("Terbuka"); filter by category, the company that was active, and a creation range of at most a year.
+ * @summary List feedback
+ */
+export function useListFeedback<TData = Awaited<ReturnType<typeof listFeedback>>, TError = ErrorType<Problem>>(
+ params?: ListFeedbackParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFeedback>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Newest first. `status` defaults to `new,in_review` ("Terbuka"); filter by category, the company that was active, and a creation range of at most a year.
+ * @summary List feedback
+ */
+export function useListFeedback<TData = Awaited<ReturnType<typeof listFeedback>>, TError = ErrorType<Problem>>(
+ params?: ListFeedbackParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFeedback>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListFeedbackQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetFeedbackSummaryUrl = () => {
+
+
+
+
+  return `/api/v1/group/feedback/summary`
+}
+
+/**
+ * For the navigation count.
+ * @summary Count open feedback
+ */
+export const getFeedbackSummary = async ( options?: Parameters<typeof apiFetch>[1]): Promise<FeedbackSummary> => {
+
+  return apiFetch<FeedbackSummary>(getGetFeedbackSummaryUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetFeedbackSummaryQueryKey = () => {
+    return [
+    `/api/v1/group/feedback/summary`
+    ] as const;
+    }
+
+
+export const getGetFeedbackSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getFeedbackSummary>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFeedbackSummary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetFeedbackSummaryQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getFeedbackSummary>>> = ({ signal }) => getFeedbackSummary({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getFeedbackSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetFeedbackSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getFeedbackSummary>>>
+export type GetFeedbackSummaryQueryError = ErrorType<Problem>
+
+
+/**
+ * For the navigation count.
+ * @summary Count open feedback
+ */
+export function useGetFeedbackSummary<TData = Awaited<ReturnType<typeof getFeedbackSummary>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFeedbackSummary>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getFeedbackSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getFeedbackSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * For the navigation count.
+ * @summary Count open feedback
+ */
+export function useGetFeedbackSummary<TData = Awaited<ReturnType<typeof getFeedbackSummary>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFeedbackSummary>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getFeedbackSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getFeedbackSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * For the navigation count.
+ * @summary Count open feedback
+ */
+export function useGetFeedbackSummary<TData = Awaited<ReturnType<typeof getFeedbackSummary>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFeedbackSummary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * For the navigation count.
+ * @summary Count open feedback
+ */
+export function useGetFeedbackSummary<TData = Awaited<ReturnType<typeof getFeedbackSummary>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFeedbackSummary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetFeedbackSummaryQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetFeedbackUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/feedback/${id}`
+}
+
+/**
+ * The full message, the context, the reporter with their email, the internal note and the screenshot (a presigned URL valid for 5 minutes).
+ * @summary Get a feedback item
+ */
+export const getFeedback = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<FeedbackDetail> => {
+
+  return apiFetch<FeedbackDetail>(getGetFeedbackUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetFeedbackQueryKey = (id: string,) => {
+    return [
+    `/api/v1/group/feedback/${id}`
+    ] as const;
+    }
+
+
+export const getGetFeedbackQueryOptions = <TData = Awaited<ReturnType<typeof getFeedback>>, TError = ErrorType<Problem>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFeedback>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetFeedbackQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getFeedback>>> = ({ signal }) => getFeedback(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getFeedback>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetFeedbackQueryResult = NonNullable<Awaited<ReturnType<typeof getFeedback>>>
+export type GetFeedbackQueryError = ErrorType<Problem>
+
+
+/**
+ * The full message, the context, the reporter with their email, the internal note and the screenshot (a presigned URL valid for 5 minutes).
+ * @summary Get a feedback item
+ */
+export function useGetFeedback<TData = Awaited<ReturnType<typeof getFeedback>>, TError = ErrorType<Problem>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFeedback>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getFeedback>>,
+          TError,
+          Awaited<ReturnType<typeof getFeedback>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The full message, the context, the reporter with their email, the internal note and the screenshot (a presigned URL valid for 5 minutes).
+ * @summary Get a feedback item
+ */
+export function useGetFeedback<TData = Awaited<ReturnType<typeof getFeedback>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFeedback>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getFeedback>>,
+          TError,
+          Awaited<ReturnType<typeof getFeedback>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The full message, the context, the reporter with their email, the internal note and the screenshot (a presigned URL valid for 5 minutes).
+ * @summary Get a feedback item
+ */
+export function useGetFeedback<TData = Awaited<ReturnType<typeof getFeedback>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFeedback>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The full message, the context, the reporter with their email, the internal note and the screenshot (a presigned URL valid for 5 minutes).
+ * @summary Get a feedback item
+ */
+export function useGetFeedback<TData = Awaited<ReturnType<typeof getFeedback>>, TError = ErrorType<Problem>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFeedback>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetFeedbackQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getUpdateFeedbackUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/feedback/${id}`
+}
+
+/**
+ * The status (any status may follow any other) and the internal note (at most 2,000 characters; empty or null clears it). The first time an item becomes done, its reporter gets `feedback.resolved`.
+ * @summary Update a feedback item
+ */
+export const updateFeedback = async (id: string,
+    updateFeedbackRequest: UpdateFeedbackRequest, options?: Parameters<typeof apiFetch>[1]): Promise<FeedbackDetail> => {
+
+  return apiFetch<FeedbackDetail>(getUpdateFeedbackUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateFeedbackRequest)
+  }
+);}
+
+
+
+
+
+export const getUpdateFeedbackMutationKey = () => ['updateFeedback'] as const;
+
+export const getUpdateFeedbackMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateFeedback>>, TError,UpdateFeedbackMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateFeedback>>, TError,UpdateFeedbackMutationVariables, TContext> => {
+
+const mutationKey = getUpdateFeedbackMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateFeedback>>, UpdateFeedbackMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateFeedback(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateFeedbackMutationResult = NonNullable<Awaited<ReturnType<typeof updateFeedback>>>
+    export type UpdateFeedbackMutationBody = UpdateFeedbackRequest
+    export type UpdateFeedbackMutationError = ErrorType<Problem>
+    export type UpdateFeedbackMutationVariables = {id: string;data: UpdateFeedbackRequest}
+
+    /**
+ * The status (any status may follow any other) and the internal note (at most 2,000 characters; empty or null clears it). The first time an item becomes done, its reporter gets `feedback.resolved`.
+ * @summary Update a feedback item
+ */
+export const useUpdateFeedback = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateFeedback>>, TError,UpdateFeedbackMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateFeedback>>,
+        TError,
+        UpdateFeedbackMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateFeedbackMutationOptions(options), queryClient);
+    }
     export const getListGroupHolidaysUrl = (params?: ListGroupHolidaysParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -1938,7 +2366,120 @@ export const useUpdateGroupSettings = <TError = ErrorType<Problem>,
       > => {
       return useMutation(getUpdateGroupSettingsMutationOptions(options), queryClient);
     }
-    export const getListGroupUsersUrl = (params?: ListGroupUsersParams,) => {
+    export const getGetSystemStatusUrl = () => {
+
+
+
+
+  return `/api/v1/group/system-status`
+}
+
+/**
+ * The database, Redis, storage and SMTP, the worker, every queue and scheduled job, the versions and the integrations. Always 200: a failing dependency is reported as `down`. Each check times out after 2 seconds, and the result is cached for 10 seconds.
+ * @summary Get the system status
+ */
+export const getSystemStatus = async ( options?: Parameters<typeof apiFetch>[1]): Promise<SystemStatus> => {
+
+  return apiFetch<SystemStatus>(getGetSystemStatusUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSystemStatusQueryKey = () => {
+    return [
+    `/api/v1/group/system-status`
+    ] as const;
+    }
+
+
+export const getGetSystemStatusQueryOptions = <TData = Awaited<ReturnType<typeof getSystemStatus>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSystemStatus>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSystemStatusQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSystemStatus>>> = ({ signal }) => getSystemStatus({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSystemStatus>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetSystemStatusQueryResult = NonNullable<Awaited<ReturnType<typeof getSystemStatus>>>
+export type GetSystemStatusQueryError = ErrorType<Problem>
+
+
+/**
+ * The database, Redis, storage and SMTP, the worker, every queue and scheduled job, the versions and the integrations. Always 200: a failing dependency is reported as `down`. Each check times out after 2 seconds, and the result is cached for 10 seconds.
+ * @summary Get the system status
+ */
+export function useGetSystemStatus<TData = Awaited<ReturnType<typeof getSystemStatus>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSystemStatus>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSystemStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getSystemStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The database, Redis, storage and SMTP, the worker, every queue and scheduled job, the versions and the integrations. Always 200: a failing dependency is reported as `down`. Each check times out after 2 seconds, and the result is cached for 10 seconds.
+ * @summary Get the system status
+ */
+export function useGetSystemStatus<TData = Awaited<ReturnType<typeof getSystemStatus>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSystemStatus>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSystemStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getSystemStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The database, Redis, storage and SMTP, the worker, every queue and scheduled job, the versions and the integrations. Always 200: a failing dependency is reported as `down`. Each check times out after 2 seconds, and the result is cached for 10 seconds.
+ * @summary Get the system status
+ */
+export function useGetSystemStatus<TData = Awaited<ReturnType<typeof getSystemStatus>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSystemStatus>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The database, Redis, storage and SMTP, the worker, every queue and scheduled job, the versions and the integrations. Always 200: a failing dependency is reported as `down`. Each check times out after 2 seconds, and the result is cached for 10 seconds.
+ * @summary Get the system status
+ */
+export function useGetSystemStatus<TData = Awaited<ReturnType<typeof getSystemStatus>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSystemStatus>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetSystemStatusQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getListGroupUsersUrl = (params?: ListGroupUsersParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {

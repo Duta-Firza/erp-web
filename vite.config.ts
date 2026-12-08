@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import { execSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
@@ -56,6 +57,23 @@ function preloadLatinFont(): Plugin {
   }
 }
 
+/**
+ * The release of this build for error reports (OPS-04): `APP_RELEASE` (CI sets it from GITHUB_SHA),
+ * else the local git commit, else `dev`.
+ */
+function appRelease(fromEnv: string | undefined): string {
+  if (fromEnv) return `erp-web@${fromEnv.slice(0, 12)}`
+  try {
+    return `erp-web@${execSync('git rev-parse --short=12 HEAD', {
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+      .toString()
+      .trim()}`
+  } catch {
+    return 'erp-web@dev'
+  }
+}
+
 const { version } = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
 ) as {
@@ -75,6 +93,7 @@ export default defineConfig(({ mode }) => {
   return {
     define: {
       __APP_VERSION__: JSON.stringify(version),
+      __APP_RELEASE__: JSON.stringify(appRelease(env.APP_RELEASE)),
     },
     plugins: [
       // Must run before the React plugin.
@@ -128,7 +147,12 @@ export default defineConfig(({ mode }) => {
           // App shell precache.
           globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}'],
           // Inter: precache the Latin subsets only. Others load on demand if a page needs them.
-          globIgnores: ['**/inter-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
+          globIgnores: [
+            '**/inter-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2',
+            // The Sentry SDK loads only with a DSN (OPS-04), and reports cannot leave offline.
+            '**/sentry-*.js',
+            '**/monitoring-sentry-*.js',
+          ],
           // One classic script with no imports, like the worker generateSW built.
           rollupFormat: 'iife',
         },
@@ -142,6 +166,9 @@ export default defineConfig(({ mode }) => {
       // dist/.vite/manifest.json: the bundle budget (scripts/check-bundle-size.mjs) reads the entry's
       // static imports and the lazy chunks from it. It is neither served nor precached.
       manifest: true,
+      // Source maps for Sentry (OPS-04): written next to the build for the deploy to upload, never
+      // referenced from the files, served (Caddy answers 404 for *.map) or precached.
+      sourcemap: 'hidden',
       rolldownOptions: {
         output: {
           // Libraries change less often than app code: separate chunks stay cached (browser and
@@ -154,6 +181,8 @@ export default defineConfig(({ mode }) => {
                 priority: 30,
               },
               { name: 'tanstack', test: /node_modules[\\/]@tanstack[\\/]/, priority: 20 },
+              // Loaded only with a DSN (src/lib/monitoring.ts), and left out of the precache.
+              { name: 'sentry', test: /node_modules[\\/]@sentry[\\/]/, priority: 20 },
               { name: 'i18n', test: /node_modules[\\/](i18next|react-i18next)[\\/]/, priority: 10 },
               // The shell's UI libraries (OPS-07): the Radix primitives it uses, with their
               // dependencies, sonner and the class helpers. Icons and the primitives only some pages

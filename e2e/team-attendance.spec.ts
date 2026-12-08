@@ -83,7 +83,7 @@ test("opens Dewi's day from the team and returns to the same view", async ({ pag
 test('a manager cannot open someone outside the team', async ({ page, api }) => {
   api.me = api.accounts['dewi@example.test'] ?? null
   await page.goto('/df/attendance/team/01938000-0000-7000-8000-0000000040a1')
-  await expect(page.getByText('Pegawai ini tidak ada dalam cakupan Anda.')).toBeVisible()
+  await expect(page.getByText('Pegawai ini tidak ada dalam cakupanmu.')).toBeVisible()
 })
 
 test('an HR Admin uses the company scope with a department filter', async ({ page, api }) => {

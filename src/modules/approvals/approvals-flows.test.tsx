@@ -82,7 +82,7 @@ describe('approval flows', () => {
     await user.click(screen.getByRole('button', { name: 'Simpan' }))
     expect(
       await screen.findByText(
-        'Alur persetujuan disimpan. Pengajuan yang sedang berjalan tetap memakai alur lama.',
+        'Alur persetujuan sudah disimpan. Pengajuan yang sedang berjalan tetap memakai alur lama.',
       ),
     ).toBeVisible()
     expect(saved).toEqual([
@@ -175,7 +175,7 @@ describe('approval detail', () => {
     const sheet = await screen.findByRole('dialog', { name: 'Setujui pengajuan?' })
     await user.type(within(sheet).getByLabelText(/Catatan/), 'Selamat berlibur.')
     await user.click(within(sheet).getByRole('button', { name: 'Setujui' }))
-    expect(await screen.findByText('Pengajuan disetujui.')).toBeVisible()
+    expect(await screen.findByText('Pengajuan sudah disetujui.')).toBeVisible()
     expect(decisions).toEqual([{ step: 1, note: 'Selamat berlibur.' }])
   })
 

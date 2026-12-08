@@ -221,7 +221,7 @@ describe('My attendance', () => {
     expect(within(leave).getByText('Cuti tahunan')).toBeVisible()
     expect(
       within(leave).getByText(
-        'Anda absen pada hari cuti. Ajukan pembatalan cuti jika Anda bekerja.',
+        'Kamu absen pada hari cuti. Kalau kamu bekerja hari itu, ajukan pembatalan cuti.',
       ),
     ).toBeVisible()
     expect(within(leave).getByRole('link', { name: 'Lihat pengajuan cuti' })).toHaveAttribute(
@@ -236,7 +236,7 @@ describe('My attendance', () => {
     )
     renderRoute('/df/attendance')
     expect(
-      await screen.findByText('Anda belum terdaftar sebagai pegawai di perusahaan ini.'),
+      await screen.findByText('Kamu belum terdaftar sebagai pegawai di perusahaan ini.'),
     ).toBeVisible()
   })
 })

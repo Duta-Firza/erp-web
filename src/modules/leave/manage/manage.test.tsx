@@ -134,7 +134,7 @@ describe('HR leave administration (LEV-08)', () => {
 
     await screen.findByRole('table', { name: 'Saldo cuti pegawai' })
     await user.click(screen.getByRole('radio', { name: 'Pengajuan' }))
-    expect(await screen.findByText('Tidak ada pengajuan cuti pada periode ini.')).toBeVisible()
+    expect(await screen.findByText('Belum ada pengajuan cuti pada periode ini')).toBeVisible()
     const requests = asked.filter((call) => call.path === 'requests').at(-1)?.params
     expect(requests?.get('from')).toBe('2026-12-01')
     expect(requests?.get('to')).toBe('2026-12-31')
@@ -211,7 +211,7 @@ describe('HR leave administration (LEV-08)', () => {
       reasonCode: 'correction',
       note: 'Koreksi saldo awal yang salah.',
     })
-    expect(await screen.findByText('Saldo cuti Dewi Lestari diperbarui.')).toBeVisible()
+    expect(await screen.findByText('Saldo cuti Dewi Lestari sudah diperbarui.')).toBeVisible()
   })
 
   it('grants leave in bulk after a preview with the skip reasons', async () => {
@@ -285,6 +285,8 @@ describe('HR leave administration (LEV-08)', () => {
     expect(await screen.findByText('Nomor pegawai: Pegawai tidak ditemukan')).toBeVisible()
     await user.click(screen.getByRole('button', { name: 'Impor 2 baris' }))
     expect(await screen.findByText('2 saldo awal tercatat. 1 baris dilewati.')).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Impor selesai!' })).toBeVisible()
+    expect(document.querySelector('svg[data-pose="happy"]')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Unduh laporan kesalahan' })).toBeVisible()
   })
 
@@ -310,7 +312,7 @@ describe('HR leave administration (LEV-08)', () => {
     await user.type(within(sheet).getByLabelText(/Alasan pembatalan/), 'Salah input tanggal.')
     await user.click(within(sheet).getByRole('button', { name: 'Batalkan cuti' }))
     await waitFor(() => expect(cancels).toEqual([{ reason: 'Salah input tanggal.' }]))
-    expect(await screen.findByText('Cuti dibatalkan.')).toBeVisible()
+    expect(await screen.findByText('Cuti sudah dibatalkan.')).toBeVisible()
   })
 })
 

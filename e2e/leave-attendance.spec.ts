@@ -55,7 +55,7 @@ test("Dewi's approved leave shows on the Today card, in her calendar and the day
   await page.goto('/df')
   const card = page.getByRole('region', { name: 'Hari ini' })
   await expect(
-    card.getByText('Hari ini Anda cuti (Cuti tahunan). Absen tetap dicatat.'),
+    card.getByText('Hari ini kamu cuti (Cuti tahunan). Absen tetap dicatat.'),
   ).toBeVisible()
   // The clock stays available, as on holidays.
   await expect(card.getByRole('button', { name: 'Absen Masuk' })).toBeEnabled()

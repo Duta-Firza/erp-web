@@ -38,7 +38,7 @@ test('HR creates a flexible schedule, assigns two employees and sees it on the e
   await form.getByLabel('Jam kerja Jumat').fill('7,5')
   await expectNoHorizontalOverflow(page)
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Fleksibel Lapangan ditambahkan.')).toBeVisible()
+  await expect(page.getByText('Fleksibel Lapangan sudah ditambahkan.')).toBeVisible()
   const [created] = api
     .requestsTo('POST', '/api/v1/work-schedules')
     .map((entry) => entry.body as CreateWorkScheduleRequest)

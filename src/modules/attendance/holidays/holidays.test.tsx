@@ -92,7 +92,7 @@ describe('company holidays', () => {
     await user.type(within(form).getByLabelText(/Nama hari libur/), 'Libur Lebaran Pabrik')
     await user.click(within(form).getByRole('button', { name: 'Simpan' }))
     expect(
-      await screen.findByText('Libur Lebaran Pabrik ditambahkan untuk 3 tanggal.'),
+      await screen.findByText('Libur Lebaran Pabrik sudah ditambahkan untuk 3 tanggal.'),
     ).toBeVisible()
   })
 
@@ -140,7 +140,7 @@ describe('company holidays', () => {
     renderRoute(companyPath)
 
     expect(
-      await screen.findByText('Anda dapat melihat kalender ini, tetapi tidak dapat mengubahnya.'),
+      await screen.findByText('Kamu bisa melihat kalender ini, tapi tidak bisa mengubahnya.'),
     ).toBeVisible()
     await screen.findByRole('region', { name: `Desember ${FAKE_YEAR}` })
     expect(screen.queryByRole('switch')).not.toBeInTheDocument()
@@ -178,7 +178,7 @@ describe('group holidays', () => {
     await user.click(within(form).getByRole('button', { name: 'Simpan' }))
 
     expect(
-      await screen.findByText('Cuti Bersama Idulfitri ditambahkan untuk 5 tanggal.'),
+      await screen.findByText('Cuti Bersama Idulfitri sudah ditambahkan untuk 5 tanggal.'),
     ).toBeVisible()
     expect(api.groupCreates[0]).toEqual({
       name: 'Cuti Bersama Idulfitri',

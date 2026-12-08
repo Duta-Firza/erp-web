@@ -29,10 +29,12 @@ test('clocks in offline, then sends the event when back online', async ({ page, 
   await expect(card.getByRole('button', { name: 'Absen Masuk' })).toBeEnabled()
 
   await context.setOffline(true)
-  await expect(card.getByText('Anda sedang offline. Absen akan dikirim saat online.')).toBeVisible()
+  await expect(
+    card.getByText('Kamu sedang offline. Absenmu akan dikirim begitu online lagi.'),
+  ).toBeVisible()
   await card.getByRole('button', { name: 'Absen Masuk' }).click()
   await expect(
-    page.getByText('Absen disimpan di perangkat. Akan dikirim saat online.'),
+    page.getByText('Absenmu disimpan di perangkat dan akan dikirim begitu online lagi.'),
   ).toBeVisible()
   await expect(card.getByText('Menunggu dikirim')).toBeVisible()
   await expect(card.getByRole('button', { name: 'Absen Pulang' })).toBeVisible()
@@ -40,7 +42,7 @@ test('clocks in offline, then sends the event when back online', async ({ page, 
   expect(api.clockRequests).toHaveLength(0)
 
   await context.setOffline(false)
-  await expect(page.getByText('1 absen offline terkirim.')).toBeVisible()
+  await expect(page.getByText('1 absen offline sudah terkirim.')).toBeVisible()
   await expect(card.getByText('Menunggu dikirim')).toHaveCount(0)
   await expect(card.getByRole('list').getByText('Offline', { exact: true })).toBeVisible()
   const [sent] = api.clockRequests

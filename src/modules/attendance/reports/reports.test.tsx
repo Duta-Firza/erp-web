@@ -242,7 +242,7 @@ describe('attendance reports (ATT-10)', () => {
       time: '17:30',
       reason: 'Lupa absen pulang, dikonfirmasi atasan',
     })
-    expect(await screen.findByText('Absen pulang Dewi Lestari dicatat.')).toBeVisible()
+    expect(await screen.findByText('Absen pulang Dewi Lestari sudah dicatat.')).toBeVisible()
   })
 
   it('shows an invalid time from the API on the time field', async () => {

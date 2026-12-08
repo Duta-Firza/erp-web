@@ -4,7 +4,6 @@ import {
   CrosshairIcon,
   FilePenLineIcon,
   MapPinOffIcon,
-  SearchXIcon,
   WifiOffIcon,
 } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
@@ -93,7 +92,11 @@ function ReportList<T>({
       }
     >
       {items.length === 0 ? (
-        <EmptyState icon={SearchXIcon} title={t('reports.empty')} />
+        <EmptyState
+          illustration="search"
+          title={t('reports.empty')}
+          description={t('reports.emptyDescription')}
+        />
       ) : (
         <div className="grid grid-cols-1 gap-4">
           {children(items)}

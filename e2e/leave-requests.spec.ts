@@ -41,7 +41,7 @@ test('Dewi requests 3 days across a holiday and a weekend, and sees the days and
   await page.getByLabel('Alasan').fill('Liburan akhir tahun bersama keluarga.')
   await page.getByRole('button', { name: 'Kirim pengajuan' }).click()
   await expect(
-    page.getByText('Pengajuan cuti terkirim. Menunggu persetujuan Siti Rahma.'),
+    page.getByText('Sip! Pengajuan cuti berhasil dikirim. Menunggu persetujuan Siti Rahma.'),
   ).toBeVisible()
   await expect(page.getByRole('heading', { level: 1, name: 'Cuti tahunan' })).toBeVisible()
   await expect(page.getByText('Menunggu', { exact: true }).first()).toBeVisible()
@@ -108,8 +108,8 @@ test('Dewi withdraws a pending request', async ({ page }) => {
     .getByRole('alertdialog', { name: 'Batalkan pengajuan cuti?' })
     .getByRole('button', { name: 'Batalkan pengajuan' })
     .click()
-  await expect(page.getByText('Pengajuan cuti dibatalkan.')).toBeVisible()
-  await expect(page.getByText('Dibatalkan oleh Anda.')).toBeVisible()
+  await expect(page.getByText('Pengajuan cuti sudah dibatalkan.')).toBeVisible()
+  await expect(page.getByText('Dibatalkan olehmu.')).toBeVisible()
 })
 
 test('Dewi asks to cancel an approved leave', async ({ page }) => {
@@ -119,10 +119,10 @@ test('Dewi asks to cancel an approved leave', async ({ page }) => {
   await expectNoHorizontalOverflow(page)
   await page.getByRole('button', { name: 'Ajukan pembatalan' }).click()
   const sheet = page.getByRole('dialog', { name: 'Ajukan pembatalan cuti' })
-  await expect(sheet).toContainText('2 hari dikembalikan ke saldo bila disetujui.')
+  await expect(sheet).toContainText('2 hari dikembalikan ke saldo kalau disetujui.')
   await sheet.getByLabel(/Alasan/).fill('Rencana berubah.')
   await sheet.getByRole('button', { name: 'Kirim' }).click()
-  await expect(page.getByText('Permintaan pembatalan terkirim.')).toBeVisible()
+  await expect(page.getByText('Permintaan pembatalan sudah dikirim.')).toBeVisible()
   await expect(page.getByText('Pembatalan menunggu persetujuan')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tarik permintaan pembatalan' })).toBeVisible()
 })

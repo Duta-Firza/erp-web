@@ -88,7 +88,7 @@ describe('leave settings', () => {
     await user.clear(threshold)
     await user.type(threshold, '3')
     await user.click(screen.getByRole('button', { name: 'Simpan' }))
-    expect(await screen.findByText('Jenis cuti disimpan.')).toBeVisible()
+    expect(await screen.findByText('Jenis cuti sudah disimpan.')).toBeVisible()
     expect(policies).toEqual([{ attachmentRequiredFromDays: 3 }])
     expect(
       await screen.findByText('Lampiran wajib mulai 3 hari · boleh mundur 14 hari'),
@@ -128,13 +128,13 @@ describe('leave settings', () => {
     )
     const user = userEvent.setup()
     renderRoute('/df/settings/leave/general')
-    expect(await screen.findByText('Tidak dapat diubah karena saldo cuti sudah ada.')).toBeVisible()
+    expect(await screen.findByText('Tidak bisa diubah karena saldo cuti sudah ada.')).toBeVisible()
     expect(screen.getByText(/Cuti bersama tidak memotong cuti tahunan/)).toBeVisible()
     const warning = screen.getByLabelText(/Peringatan sisa cuti hangus/)
     await user.clear(warning)
     await user.type(warning, '14')
     await user.click(screen.getByRole('button', { name: 'Simpan' }))
-    expect(await screen.findByText('Pengaturan cuti disimpan.')).toBeVisible()
+    expect(await screen.findByText('Pengaturan cuti sudah disimpan.')).toBeVisible()
     expect(saved).toEqual([{ expiryWarningDays: 14 }])
     expect(within(document.body).getByRole('link', { name: 'Atur di Hari libur' })).toHaveAttribute(
       'href',

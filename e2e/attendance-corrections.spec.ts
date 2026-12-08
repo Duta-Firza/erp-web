@@ -46,7 +46,9 @@ test('Dewi asks to change a clock-in, Siti approves it, and the day shows the co
   await expectAccessible(page)
   await page.getByRole('button', { name: 'Kirim koreksi' }).click()
 
-  await expect(page.getByText('Koreksi dikirim. Menunggu persetujuan Siti Rahma.')).toBeVisible()
+  await expect(
+    page.getByText('Koreksi sudah dikirim. Menunggu persetujuan Siti Rahma.'),
+  ).toBeVisible()
   await expect(page.getByRole('heading', { level: 1, name: 'Koreksi absensi' })).toBeVisible()
   await expect(page.getByText('Menunggu', { exact: true }).first()).toBeVisible()
   await expect(page.getByText(/→ 07:30$/)).toBeVisible()
@@ -64,7 +66,7 @@ test('Dewi asks to change a clock-in, Siti approves it, and the day shows the co
     .getByRole('dialog', { name: 'Setujui pengajuan?' })
     .getByRole('button', { name: 'Setujui' })
     .click()
-  await expect(page.getByText('Pengajuan disetujui.')).toBeVisible()
+  await expect(page.getByText('Pengajuan sudah disetujui.')).toBeVisible()
 
   // Dewi sees the original clock-in struck through and the new one with its approver.
   api.me = api.accounts['dewi@example.test'] ?? null
@@ -94,7 +96,7 @@ test('a correction waiting for approval shows on the day, and Dewi withdraws it'
     .getByRole('alertdialog', { name: 'Batalkan pengajuan koreksi?' })
     .getByRole('button', { name: 'Batalkan pengajuan' })
     .click()
-  await expect(page.getByText('Pengajuan koreksi dibatalkan.')).toBeVisible()
+  await expect(page.getByText('Pengajuan koreksi sudah dibatalkan.')).toBeVisible()
   await expect(page.getByText('Dibatalkan', { exact: true }).first()).toBeVisible()
   await expect(page.getByRole('button', { name: 'Batalkan pengajuan' })).toHaveCount(0)
 })
@@ -141,7 +143,7 @@ test('Siti lists every correction and applies one directly as HR', async ({ page
   await expectNoHorizontalOverflow(page)
   await expectAccessible(page)
   await page.getByRole('button', { name: 'Disetujui' }).click()
-  await expect(page.getByText('Belum ada koreksi pada periode ini.')).toBeVisible()
+  await expect(page.getByText('Belum ketemu koreksi yang cocok')).toBeVisible()
 
   // Directly from Dewi's incomplete day in the team view: HR is not bound by the window.
   const { date } = latestIncompleteDay()

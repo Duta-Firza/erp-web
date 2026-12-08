@@ -11,9 +11,9 @@
     "addCompany": "Add company holiday",
     "addGroup": "Add holiday",
     "empty": "No holidays in {{year}} yet",
-    "emptyDescription": "National holidays from the group and company holidays appear here.",
-    "emptyGroupDescription": "Enter this year's official national holidays and collective leave from the decree.",
-    "readOnly": "You can view this calendar but not change it.",
+    "emptyDescription": "National holidays from the group and company holidays will show up here.",
+    "emptyGroupDescription": "Add this year's official national holidays and collective leave from the decree.",
+    "readOnly": "You can view this calendar, but you can't change it.",
     "types": {
       "national": "National",
       "collective_leave": "Collective leave",
@@ -80,8 +80,9 @@
     "description": "The working hours attendance uses to know when employees are expected.",
     "add": "Add schedule",
     "empty": "No work schedules yet",
+    "emptyDescription": "Work schedules tell attendance when employees are expected to start and finish. Create the first one.",
     "list": "Work schedules",
-    "readOnly": "You can view the work schedules but not change them.",
+    "readOnly": "You can view the work schedules, but you can't change them.",
     "showArchived": "Show archived",
     "detail": "Schedule details",
     "closeDetail": "Close schedule details",
@@ -109,7 +110,7 @@
     "restore": "Restore",
     "restored": "{{name}} restored.",
     "archiveTitle": "Archive {{name}}?",
-    "archiveDescription": "An archived schedule cannot be assigned. A schedule employees still use cannot be archived.",
+    "archiveDescription": "An archived schedule can't be assigned. A schedule employees still use can't be archived.",
     "assignAction": "Assign to employees",
     "detailTabs": "Schedule sections",
     "daysTab": "Working days",
@@ -218,8 +219,8 @@
     "title": "Attendance policy",
     "description": "Rules for location, accuracy, timing, offline clock events and keeping location data in this company.",
     "sectionNav": "Policy sections",
-    "readOnly": "You can view this policy but not change it.",
-    "saved": "Attendance policy saved. It applies to the next clock events.",
+    "readOnly": "You can view this policy, but you can't change it.",
+    "saved": "Attendance policy saved. It applies from the next clock event.",
     "sections": {
       "location": "Location",
       "time": "Timing",
@@ -262,8 +263,8 @@
     "retention": "Keep location data (days)",
     "retentionHint": "After this, coordinates, distance, address and device are removed from clock events. The daily attendance status is kept. 90–1825 days.",
     "retentionRange": "Enter a whole number from 90 to 1825.",
-    "retentionWarning": "Location data that has been anonymized cannot be restored.",
-    "retentionShorter": "A shorter period applies at the next nightly run. Location data that has been anonymized cannot be restored.",
+    "retentionWarning": "Anonymized location data can't be restored.",
+    "retentionShorter": "A shorter period applies at the next nightly run. Anonymized location data can't be restored.",
     "startDate": "Attendance starts on",
     "startDateHint": "From this date every employee gets a daily status, including Absent. Moving it earlier recomputes the days in between, at most 93 days back.",
     "startDateRequired": "Choose a date.",
@@ -286,7 +287,7 @@
   },
   "lowAccuracy": {
     "title": "Location accuracy ±{{meters}} m",
-    "description": "Your location is not accurate enough (the company limit is ±{{threshold}} m). You can try again or send anyway; the event is marked as low accuracy.",
+    "description": "Your location isn't accurate enough (the company limit is ±{{threshold}} m). You can try again or send anyway, but the event will be marked as low accuracy.",
     "tipOutside": "Move to an open space or near a window.",
     "tipGps": "Make sure your phone's GPS or location service is on with high accuracy.",
     "tipWait": "Wait a few seconds, then try again.",
@@ -298,8 +299,8 @@
     "open": "How to allow location",
     "close": "Done",
     "retry": "Try again",
-    "notSent": "Your company requires a location for clock events, so nothing was sent.",
-    "sentWithout": "Your company does not require a location, so the event was sent without one.",
+    "notSent": "Your company requires a location for clock events, so your clock event was not sent.",
+    "sentWithout": "Your company doesn't require a location, so your clock event was sent without one.",
     "reason": {
       "denied": "Location access for this app was denied. Allow location in your browser, then try again.",
       "timeout": "No location was found within 15 seconds. Move to an open space or near a window, then try again.",
@@ -323,7 +324,7 @@
   },
   "consent": {
     "title": "Before your first clock-in",
-    "description": "Please read how your location data is used.",
+    "description": "Here's how your location data is used.",
     "headings": {
       "what": "What is recorded",
       "why": "Why",
@@ -346,7 +347,7 @@
     "flaggedFallback": "needs review",
     "label": "Note",
     "counter": "{{count}}/{{max}} characters",
-    "requiredError": "Write a note first.",
+    "requiredError": "A note is required.",
     "cancel": "Cancel",
     "save": "Save note",
     "send": "Send clock event"
@@ -367,14 +368,14 @@
   "today": {
     "title": "Today",
     "serverTime": "Server time",
-    "offlineLoading": "You are offline. Today's attendance loads once the device is connected.",
+    "offlineLoading": "You're offline. Today's attendance loads once your device is connected again.",
     "schedule": "Schedule {{start}}–{{end}}",
     "flexibleSchedule": "Flexible schedule · {{hours}}",
     "holiday": "Holiday: {{name}}",
     "notWorkingDay": "Today is not a working day",
     "dayOffNotice": "Today is a day off. Clock events are still recorded.",
     "leave": {
-      "full": "You are on leave today ({{type}}). Clock events are still recorded.",
+      "full": "You're on leave today ({{type}}). Clock events are still recorded.",
       "halfStart": "Half-day leave ({{portion}}). Your working hours start at {{time}}.",
       "halfEnd": "Half-day leave ({{portion}}). Your working hours end at {{time}}.",
       "halfFlexible": "Half-day leave ({{portion}}). Your required working time is {{duration}}.",
@@ -383,7 +384,7 @@
     "notClockedIn": "Not clocked in yet",
     "clockedIn": "Clocked in at {{time}}",
     "clockedOut": "Clocked out at {{time}}",
-    "offline": "You are offline. You can clock in or out once the device is connected again.",
+    "offline": "You're offline. You can clock in or out once your device is connected again.",
     "addNote": "Add a note",
     "editNote": "Edit note",
     "pendingNote": "Note for the next clock event: {{note}}",
@@ -405,7 +406,7 @@
         "unsupported": "This browser does not support location."
       }
     },
-    "offlineQueue": "You are offline. Clock events are sent when you are online.",
+    "offlineQueue": "You're offline. Your clock events will be sent once you're back online.",
     "hrReason": "Reason: {{reason}}",
     "incomplete": "Attendance on {{date}} is incomplete: there is no clock-out. Contact HR.",
     "incompleteCorrect": "Attendance on {{date}} is incomplete: no clock-out. Request a correction.",
@@ -511,10 +512,12 @@
     "viewLabel": "View",
     "calendar": "Calendar",
     "list": "List",
-    "notAnEmployee": "You are not registered as an employee of this company yet.",
+    "notAnEmployee": "You're not registered as an employee of this company yet.",
+    "notAnEmployeeHint": "Contact your company's HR if you should already be registered.",
     "monthLabel": "Attendance month",
-    "offline": "You are offline. Showing the data loaded last.",
-    "emptyMonth": "No attendance data for this month.",
+    "offline": "You're offline. Showing the data loaded last.",
+    "emptyMonth": "No attendance this month yet",
+    "emptyMonthDescription": "Attendance days will show up here once they're recorded.",
     "leave": {
       "label": "Leave",
       "half": "½ leave",
@@ -525,7 +528,7 @@
         "second_half": "afternoon"
       },
       "viewRequest": "View leave request",
-      "clockedOnLeave": "You clocked in on a leave day. Ask to cancel the leave if you worked.",
+      "clockedOnLeave": "You clocked in on a leave day. If you worked that day, ask to cancel the leave.",
       "clockedOnLeaveOther": "Clock events were recorded on this leave day."
     },
     "correction": {
@@ -537,9 +540,9 @@
     }
   },
   "offline": {
-    "saved": "Clock event saved on this device. It is sent when you are online.",
-    "notAllowed": "Your company does not accept offline clock events. Connect the device and try again.",
-    "consentNeedsNetwork": "Your first clock-in needs a connection to accept the location notice. Connect the device and try again.",
+    "saved": "Clock event saved on this device. It will be sent once you're back online.",
+    "notAllowed": "Your company doesn't accept offline clock events. Connect your device to the internet and try again.",
+    "consentNeedsNetwork": "Your first clock-in needs an internet connection to accept the location notice. Connect your device and try again.",
     "pending": "Waiting to send",
     "sending": "Sending {{done}} of {{total}}…",
     "sent_one": "{{count}} offline clock event sent.",
@@ -557,7 +560,7 @@
     "corrections": "Corrections"
   },
   "team": {
-    "noTeam": "You have no reports and cannot see the company's attendance.",
+    "noTeam": "You don't have a team yet, and you don't have access to the company's attendance.",
     "dateLabel": "Date",
     "scope": "Scope",
     "scopes": {
@@ -583,8 +586,10 @@
     "listView": "List",
     "mapView": "Map",
     "list": "People in scope",
-    "empty": "Nobody is in this scope.",
-    "noMatches": "Nobody matches.",
+    "empty": "Nobody in this scope yet",
+    "emptyDescription": "People whose attendance you can see will show up here.",
+    "noMatches": "No matching people",
+    "noMatchesDescription": "Try a different keyword or change the filters.",
     "in": "In {{time}}",
     "out": "Out {{time}}",
     "columns": {
@@ -654,7 +659,8 @@
       "flag": "Flag: {{value}}",
       "voided": "Including voided"
     },
-    "empty": "No data for this period and these filters.",
+    "empty": "No matching data",
+    "emptyDescription": "Try a different period or change the filters.",
     "lists": {
       "recap": "Summary per employee",
       "daily": "Daily attendance",
@@ -798,7 +804,7 @@
     "submittedApproved": "Correction approved and applied.",
     "applied": "{{name}}'s attendance was corrected.",
     "offline": "Attendance corrections need an internet connection.",
-    "notAllowed": "This day can no longer be corrected. Contact HR if needed.",
+    "notAllowed": "This day can't be corrected anymore. Contact HR if you need to.",
     "pendingExists": "A correction for this day is already waiting for approval.",
     "errors": {
       "CORRECTION_DATE_OUT_OF_WINDOW": "This date is outside the correction window. The earliest date is {{date}}.",
@@ -842,12 +848,15 @@
       "withdrawDescription": "The correction for {{date}} will not be processed. You can send a new one.",
       "withdrawn": "Correction request withdrawn.",
       "approval": "Approval",
-      "notFound": "This correction does not exist or you may not see it."
+      "notFound": "This correction doesn't exist, or you don't have access to it."
     },
     "list": {
       "label": "Corrections",
       "description": "Every attendance correction in this company.",
-      "empty": "No corrections in this period.",
+      "empty": "No attendance corrections yet",
+      "emptyDescription": "Corrections requested by employees or applied by HR will show up here.",
+      "emptyFiltered": "No matching corrections",
+      "emptyFilteredDescription": "Try a different search or change the filters.",
       "search": "Search",
       "searchPlaceholder": "Name or employee number",
       "status": "Status",

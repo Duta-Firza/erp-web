@@ -18,7 +18,7 @@ test('an admin requires notes on flagged events and changes the flagged arrangem
   await expectNoHorizontalOverflow(page)
   await page.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText(/Kebijakan absensi disimpan/)).toBeVisible()
+  await expect(page.getByText(/Kebijakan absensi sudah disimpan/)).toBeVisible()
   const [saved] = api
     .requestsTo('PATCH', '/api/v1/attendance-policy')
     .map((entry) => entry.body as UpdateAttendancePolicyRequest)
@@ -37,10 +37,10 @@ test('no limit on early clock-in, and a shorter retention warns first', async ({
   await page.getByRole('switch', { name: 'Tanpa batas absen masuk lebih awal' }).click()
   await expect(page.getByLabel(/Absen masuk paling cepat/)).toHaveCount(0)
   await page.getByLabel(/Simpan data lokasi/).fill('180')
-  await expect(page.getByText(/Masa simpan lebih pendek/)).toBeVisible()
+  await expect(page.getByText(/Masa simpan yang lebih pendek/)).toBeVisible()
   await page.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText(/Kebijakan absensi disimpan/)).toBeVisible()
+  await expect(page.getByText(/Kebijakan absensi sudah disimpan/)).toBeVisible()
   const [saved] = api
     .requestsTo('PATCH', '/api/v1/attendance-policy')
     .map((entry) => entry.body as UpdateAttendancePolicyRequest)
@@ -52,7 +52,7 @@ test('the calculation section moves the start date and recomputes days', async (
   const section = page.getByRole('region', { name: 'Perhitungan' })
   await section.getByLabel('Mulai absensi').fill('2026-10-01')
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText(/Kebijakan absensi disimpan/)).toBeVisible()
+  await expect(page.getByText(/Kebijakan absensi sudah disimpan/)).toBeVisible()
   const [saved] = api
     .requestsTo('PATCH', '/api/v1/attendance-policy')
     .map((entry) => entry.body as UpdateAttendancePolicyRequest)

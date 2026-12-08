@@ -1,12 +1,6 @@
 import { keepPreviousData } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import {
-  ArrowLeftIcon,
-  CalendarXIcon,
-  ClipboardPenIcon,
-  FilePenLineIcon,
-  UserXIcon,
-} from 'lucide-react'
+import { ArrowLeftIcon, ClipboardPenIcon, FilePenLineIcon, UserXIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -116,7 +110,11 @@ export function TeamMemberPage({ employeeId, search, onSearchChange }: TeamMembe
           >
             {data &&
               (data.days.length === 0 ? (
-                <EmptyState icon={CalendarXIcon} title={t('days.emptyMonth')} />
+                <EmptyState
+                  illustration="empty"
+                  title={t('days.emptyMonth')}
+                  description={t('days.emptyMonthDescription')}
+                />
               ) : (
                 <MonthView
                   data={data}

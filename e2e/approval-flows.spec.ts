@@ -55,7 +55,7 @@ test('an HR Admin sets DF leave to "Atasan langsung → HR Admin" and tries it',
   await page.getByRole('button', { name: 'Simpan' }).click()
   await expect(
     page.getByText(
-      'Alur persetujuan disimpan. Pengajuan yang sedang berjalan tetap memakai alur lama.',
+      'Alur persetujuan sudah disimpan. Pengajuan yang sedang berjalan tetap memakai alur lama.',
     ),
   ).toBeVisible()
   expect(api.requestsTo('PUT', '/api/v1/approval-flows/leave_request')).toHaveLength(1)
@@ -93,7 +93,7 @@ test("Siti approves Dewi's leave with a note, and step 2 starts", async ({ page,
   const sheet = page.getByRole('dialog', { name: 'Setujui pengajuan?' })
   await sheet.getByLabel(/Catatan/).fill('Selamat berlibur.')
   await sheet.getByRole('button', { name: 'Setujui' }).click()
-  await expect(page.getByText('Pengajuan disetujui.')).toBeVisible()
+  await expect(page.getByText('Pengajuan sudah disetujui.')).toBeVisible()
   const history = page.getByRole('region', { name: 'Riwayat' })
   await expect(history.getByText('Disetujui oleh Siti Rahma (langkah 1)')).toBeVisible()
   await expect(history.getByText('Selamat berlibur.')).toBeVisible()
@@ -149,7 +149,7 @@ test('HR reassigns a waiting step to someone else', async ({ page, api }) => {
   await picker.getByRole('button', { name: 'Pilih', exact: true }).click()
   await sheet.getByLabel(/Alasan/).fill('Siti sedang cuti minggu ini.')
   await sheet.getByRole('button', { name: 'Tugaskan' }).click()
-  await expect(page.getByText('Pengajuan ditugaskan ulang.')).toBeVisible()
+  await expect(page.getByText('Pengajuan sudah ditugaskan ulang.')).toBeVisible()
   await expect(page.getByText('Langkah 1 ditugaskan ulang oleh Admin Grup')).toBeVisible()
   const body = api.requestsTo('POST', `/api/v1/approvals/${approvalIds.dewiLeave}/reassign`)[0]
     ?.body as { userIds: string[] }
@@ -165,6 +165,6 @@ test('Dewi withdraws her waiting request', async ({ page, api }) => {
     .getByRole('alertdialog', { name: 'Batalkan pengajuan ini?' })
     .getByRole('button', { name: 'Batalkan pengajuan' })
     .click()
-  await expect(page.getByText('Pengajuan dibatalkan.')).toBeVisible()
+  await expect(page.getByText('Pengajuan sudah dibatalkan.')).toBeVisible()
   await expect(page.getByText('Dibatalkan oleh Dewi Lestari')).toBeVisible()
 })

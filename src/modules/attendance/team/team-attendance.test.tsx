@@ -259,7 +259,7 @@ describe('team attendance', () => {
     fakeTeamApi()
     server.use(signedInAs(andiAccount))
     renderRoute(`/df/attendance/team/${employeeIds.andi}`)
-    expect(await screen.findByText('Pegawai ini tidak ada dalam cakupan Anda.')).toBeVisible()
+    expect(await screen.findByText('Pegawai ini tidak ada dalam cakupanmu.')).toBeVisible()
   })
 
   it('hides "Tim" for an employee without reports or company access', async () => {
@@ -276,7 +276,7 @@ describe('team attendance', () => {
       http.get('/api/v1/me/attendance/days', () => problemResponse(403, 'NOT_AN_EMPLOYEE')),
     )
     renderRoute('/df/attendance')
-    await screen.findByText('Anda belum terdaftar sebagai pegawai di perusahaan ini.')
+    await screen.findByText('Kamu belum terdaftar sebagai pegawai di perusahaan ini.')
     expect(screen.queryByRole('navigation', { name: 'Bagian absensi' })).not.toBeInTheDocument()
   })
 })

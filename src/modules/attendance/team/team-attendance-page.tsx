@@ -1,6 +1,6 @@
 import { keepPreviousData } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { ListIcon, MapIcon, SearchIcon, UsersIcon } from 'lucide-react'
+import { ListIcon, MapIcon, SearchIcon } from 'lucide-react'
 import { useEffect, useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -157,6 +157,7 @@ export function TeamAttendancePage({ search, onSearchChange }: TeamAttendancePag
   ]
   const code = company.code.toLowerCase()
   const people = data?.people ?? []
+  const filtered = Boolean(search.status || search.q || params.departmentId)
   const toggleStatus = (status: TeamFilter) =>
     onSearchChange({ ...search, status: search.status === status ? undefined : status })
 
@@ -172,9 +173,9 @@ export function TeamAttendancePage({ search, onSearchChange }: TeamAttendancePag
     >
       {!data || people.length === 0 ? (
         <EmptyState
-          icon={search.status || search.q ? SearchIcon : UsersIcon}
-          title={search.status || search.q ? t('team.noMatches') : t('team.empty')}
-          className="py-8"
+          illustration={filtered ? 'search' : 'empty'}
+          title={filtered ? t('team.noMatches') : t('team.empty')}
+          description={filtered ? t('team.noMatchesDescription') : t('team.emptyDescription')}
         />
       ) : isDesktop ? (
         <TeamTable

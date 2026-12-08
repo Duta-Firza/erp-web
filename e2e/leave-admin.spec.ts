@@ -71,7 +71,7 @@ test("Siti adjusts Dewi's balance from her page", async ({ page, api }) => {
   await expect(sheet.getByText('Saldo setelahnya: 11 hari')).toBeVisible()
   await expectAccessible(page)
   await sheet.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Saldo cuti Dewi Lestari diperbarui.')).toBeVisible()
+  await expect(page.getByText('Saldo cuti Dewi Lestari sudah diperbarui.')).toBeVisible()
   expect(api.leaveAdjustments.at(-1)?.body).toMatchObject({ days: 2, reasonCode: 'extra_grant' })
   await expect(page.getByRole('button', { name: /Cuti tahunan/ }).first()).toContainText(
     '9 hari tersedia',
@@ -101,7 +101,7 @@ test("Siti cancels Dewi's approved leave", async ({ page, api }) => {
   const sheet = page.getByRole('dialog', { name: 'Batalkan cuti ini?' })
   await sheet.getByLabel(/Alasan pembatalan/).fill('Tanggal dicatat salah.')
   await sheet.getByRole('button', { name: 'Batalkan cuti' }).click()
-  await expect(page.getByText('Cuti dibatalkan.')).toBeVisible()
+  await expect(page.getByText('Cuti sudah dibatalkan.')).toBeVisible()
   expect(api.leaveRequests[0]?.detail.status).toBe('cancelled')
 })
 
@@ -137,6 +137,6 @@ test('Siti records sick leave for Dewi, approved at once', async ({ page }) => {
   await page.getByLabel(/Catatan HR/).fill('Dilaporkan atasan lewat telepon.')
   await expectNoHorizontalOverflow(page)
   await page.getByRole('button', { name: 'Catat cuti' }).click()
-  await expect(page.getByText('Cuti Dewi Lestari tercatat.')).toBeVisible()
+  await expect(page.getByText('Cuti Dewi Lestari sudah tercatat.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 1, name: 'Sakit' })).toBeVisible()
 })

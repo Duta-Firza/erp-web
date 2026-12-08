@@ -35,7 +35,7 @@ describe('LocationHelpSheet', () => {
     )
     const sheet = screen.getByRole('dialog', { name: 'Izinkan akses lokasi' })
     expect(sheet).toHaveAccessibleDescription(/Akses lokasi untuk aplikasi ini ditolak/)
-    expect(screen.getByText(/absen belum dikirim/)).toBeVisible()
+    expect(screen.getByText(/absenmu belum dikirim/)).toBeVisible()
     expect(screen.getByRole('heading', { name: 'Android (Chrome)' })).toBeVisible()
     expect(screen.getByRole('heading', { name: 'iPhone (Safari)' })).toBeVisible()
     expect(screen.getAllByRole('listitem')).toHaveLength(8)
@@ -88,7 +88,7 @@ describe('NoteSheet', () => {
     )
     await user.click(screen.getByRole('button', { name: 'Kirim absen' }))
     expect(onSubmit).not.toHaveBeenCalled()
-    expect(screen.getByText('Tulis catatan terlebih dahulu.')).toBeVisible()
+    expect(screen.getByText('Catatan wajib diisi.')).toBeVisible()
 
     await user.type(screen.getByRole('textbox', { name: /^Catatan/ }), '  Kunjungan klien  ')
     await user.click(screen.getByRole('button', { name: 'Kirim absen' }))

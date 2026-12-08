@@ -1,6 +1,6 @@
 import { keepPreviousData } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { CalendarDaysIcon, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useListDepartments } from '@/api/generated/endpoints/departments/departments'
@@ -348,6 +348,7 @@ export function TeamCalendarPage({ search, onSearchChange }: TeamCalendarPagePro
             {view === 'week' ? (
               isTablet ? (
                 <WeekGrid
+                  filtered={Boolean(params.departmentId || params.leaveTypeId)}
                   dates={dates}
                   rows={weekRows(calendar.data, dates)}
                   holidays={holidays}
@@ -458,6 +459,8 @@ function DayStrip({ dates, byDate, holidays, selected, today, weekday, onSelect 
 }
 
 interface WeekGridProps {
+  /** A department or leave type is chosen: an empty week is a filter with no hits. */
+  filtered: boolean
   dates: readonly string[]
   rows: ReturnType<typeof weekRows>
   holidays: Map<string, string>
@@ -467,11 +470,23 @@ interface WeekGridProps {
 }
 
 /** From 768 px: one row per person off this week, seven day columns with coloured bars. */
-function WeekGrid({ dates, rows, holidays, today, weekday, onOpen }: WeekGridProps) {
+function WeekGrid({ filtered, dates, rows, holidays, today, weekday, onOpen }: WeekGridProps) {
   const { t, i18n } = useTranslation('leave')
   const language = i18n.resolvedLanguage ?? 'id'
   if (rows.length === 0) {
-    return <EmptyState icon={CalendarDaysIcon} title={t('team.empty')} className="py-8" />
+    return filtered ? (
+      <EmptyState
+        illustration="search"
+        title={t('team.emptyFiltered')}
+        description={t('team.emptyFilteredDescription')}
+      />
+    ) : (
+      <EmptyState
+        illustration="empty"
+        title={t('team.empty')}
+        description={t('team.emptyDescription')}
+      />
+    )
   }
   return (
     <div className="overflow-hidden rounded-xl border bg-card">

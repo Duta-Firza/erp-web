@@ -1,12 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import {
-  CircleAlertIcon,
-  CircleCheckIcon,
-  DownloadIcon,
-  FileUpIcon,
-  LoaderCircleIcon,
-} from 'lucide-react'
+import { CircleAlertIcon, DownloadIcon, FileUpIcon, LoaderCircleIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -26,6 +20,7 @@ import { isApiProblem } from '@/api/problem'
 import { problemMessage } from '@/api/problem-message'
 import { useCursorList } from '@/api/use-cursor-list'
 import { useActiveCompany } from '@/app/navigation'
+import { BiloSuccess } from '@/components/bilo/bilo-success'
 import { LoadMore } from '@/components/load-more'
 import { PageHeader } from '@/components/page-header'
 import { NoAccessState, QueryStates } from '@/components/query-states'
@@ -304,34 +299,35 @@ function ImportRun({ importId, onRestart }: { importId: string; onRestart: () =>
               </StickyActionBar>
             </div>
           ) : status === 'completed' ? (
-            <div className="grid gap-4">
-              <p className="flex items-start gap-2 rounded-lg bg-success/12 px-3 py-2.5 text-sm font-medium text-success">
-                <CircleCheckIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                {t('manage.import.done', {
-                  imported: item.importedRows,
-                  skipped: item.skippedRows + item.invalidRows,
-                })}
-              </p>
-              <div className="grid gap-2 sm:flex sm:flex-wrap">
-                {item.skippedRows + item.invalidRows > 0 && (
-                  <Button type="button" variant="outline" onClick={() => void errorReport()}>
-                    <DownloadIcon aria-hidden="true" />
-                    {t('manage.import.errorReport')}
+            <BiloSuccess
+              className="rounded-xl border"
+              title={t('manage.import.doneTitle')}
+              description={t('manage.import.done', {
+                imported: item.importedRows,
+                skipped: item.skippedRows + item.invalidRows,
+              })}
+              actions={
+                <>
+                  {item.skippedRows + item.invalidRows > 0 && (
+                    <Button type="button" variant="outline" onClick={() => void errorReport()}>
+                      <DownloadIcon aria-hidden="true" />
+                      {t('manage.import.errorReport')}
+                    </Button>
+                  )}
+                  <Button type="button" variant="outline" onClick={onRestart}>
+                    {t('manage.import.again')}
                   </Button>
-                )}
-                <Button type="button" variant="outline" onClick={onRestart}>
-                  {t('manage.import.again')}
-                </Button>
-                <Button asChild>
-                  <Link
-                    to="/$company/leave/manage"
-                    params={{ company: company?.code.toLowerCase() ?? '' }}
-                  >
-                    {t('manage.bulk.toManage')}
-                  </Link>
-                </Button>
-              </div>
-            </div>
+                  <Button asChild>
+                    <Link
+                      to="/$company/leave/manage"
+                      params={{ company: company?.code.toLowerCase() ?? '' }}
+                    >
+                      {t('manage.bulk.toManage')}
+                    </Link>
+                  </Button>
+                </>
+              }
+            />
           ) : (
             <div className="grid gap-4">
               <p

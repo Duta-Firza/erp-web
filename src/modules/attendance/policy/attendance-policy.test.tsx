@@ -55,7 +55,7 @@ describe('attendance policy', () => {
     expect(screen.getByRole('checkbox', { name: 'Lapangan' })).not.toBeChecked()
     expect(screen.getByLabelText(/Batas akurasi GPS/)).toHaveAccessibleDescription(/Akurasi rendah/)
     expect(screen.getByLabelText(/Absen masuk paling cepat/)).toHaveValue(120)
-    expect(screen.getByText(/tidak dapat dikembalikan/)).toBeVisible()
+    expect(screen.getByText(/tidak bisa dikembalikan/)).toBeVisible()
   })
 
   it('sets the correction window and a monthly correction limit (ATT-12)', async () => {
@@ -101,7 +101,7 @@ describe('attendance policy', () => {
       flaggedArrangements: ['office', 'hybrid'],
       clockInEarlyMinutes: null,
     })
-    expect(await screen.findByText(/Kebijakan absensi disimpan/)).toBeVisible()
+    expect(await screen.findByText(/Kebijakan absensi sudah disimpan/)).toBeVisible()
   })
 
   it('warns when the retention gets shorter and checks the ranges', async () => {
@@ -112,7 +112,7 @@ describe('attendance policy', () => {
     const retention = await screen.findByLabelText(/Simpan data lokasi/)
     await user.clear(retention)
     await user.type(retention, '30')
-    expect(screen.getByText(/Masa simpan lebih pendek/)).toBeVisible()
+    expect(screen.getByText(/Masa simpan yang lebih pendek/)).toBeVisible()
     await user.click(screen.getByRole('button', { name: 'Simpan' }))
     expect(await screen.findByText('Isi angka bulat 90–1825.')).toBeVisible()
     expect(api.updates).toHaveLength(0)
@@ -158,7 +158,7 @@ describe('attendance policy', () => {
     )
     renderRoute('/df/settings/attendance')
     expect(
-      await screen.findByText('Anda dapat melihat kebijakan ini, tetapi tidak dapat mengubahnya.'),
+      await screen.findByText('Kamu bisa melihat kebijakan ini, tapi tidak bisa mengubahnya.'),
     ).toBeVisible()
     expect(screen.getByRole('switch', { name: 'Wajib lokasi saat absen' })).toBeDisabled()
     expect(screen.queryByRole('button', { name: 'Simpan' })).not.toBeInTheDocument()

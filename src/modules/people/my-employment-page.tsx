@@ -1,4 +1,3 @@
-import { IdCardIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useGetMyEmployment } from '@/api/generated/endpoints/me/me'
 import { isApiProblem } from '@/api/problem'
@@ -21,7 +20,7 @@ export function MyEmploymentPage() {
       <PageHeader title={t('mine.title')} description={t('mine.description')} />
       {none ? (
         <EmptyState
-          icon={IdCardIcon}
+          illustration="empty"
           title={t('mine.none')}
           description={t('mine.noneDescription')}
         />

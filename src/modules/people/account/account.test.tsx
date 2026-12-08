@@ -135,7 +135,7 @@ describe('the account page', () => {
     await user.click(await screen.findByRole('button', { name: 'Hapus foto' }))
     await user.click(await screen.findByRole('button', { name: 'Hapus foto' }))
 
-    expect(await screen.findByText('Foto profil Anda telah dihapus.')).toBeVisible()
+    expect(await screen.findByText('Foto profilmu sudah dihapus.')).toBeVisible()
     expect(bodies).toEqual([{ avatarFileId: null }])
     expect(screen.getByRole('button', { name: 'Tambah foto' })).toBeVisible()
   })

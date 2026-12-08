@@ -46,7 +46,7 @@ test('a super admin uploads a company logo and sees it in the switcher', async (
     /^blob:/,
   )
   await expect(
-    logo.getByText('Perubahan logo tersimpan setelah Anda menekan Simpan.'),
+    logo.getByText('Perubahan logo tersimpan setelah kamu menekan Simpan.'),
   ).toBeVisible()
   await expectNoHorizontalOverflow(page)
 
@@ -64,7 +64,7 @@ test('a super admin uploads a company logo and sees it in the switcher', async (
   expect(api.requests.some((entry) => entry.path.endsWith('/complete'))).toBe(true)
 
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Perubahan disimpan.')).toBeVisible()
+  await expect(page.getByText('Perubahan sudah disimpan.')).toBeVisible()
   const patch = api.requestsTo('PATCH', `/api/v1/group/companies/${ids.df18}`).at(-1)?.body
   expect(patch).toEqual({ logoFileId: expect.stringMatching(/^01938000-/) })
 
@@ -82,7 +82,7 @@ test('the group logo shows on the login page', async ({ page, api }) => {
   await pickFile(page, logo, { ...png, name: 'grup.png' })
   await expect(logo.getByRole('img').locator('img')).toHaveAttribute('src', /^blob:/)
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Pengaturan grup disimpan.')).toBeVisible()
+  await expect(page.getByText('Sip, pengaturan grup sudah disimpan.')).toBeVisible()
   expect(api.groupSettings.logoUrl).toMatch(/\/erp\/shared\/group_logo\//)
 
   api.signOut()
@@ -123,7 +123,7 @@ test('an upload that cannot reach storage says so', async ({ page, api }) => {
   api.storageDown = true
   await pickFile(page, logo, png)
   await expect(logo.getByRole('alert')).toHaveText(
-    'Gambar tidak dapat diunggah. Periksa koneksi Anda, lalu coba lagi.',
+    'Gambar belum bisa diunggah. Periksa koneksi internetmu, lalu coba lagi.',
   )
 })
 
@@ -145,7 +145,7 @@ test('a logo can be removed', async ({ page, api }) => {
   await logo.getByRole('button', { name: 'Hapus' }).click()
   await expect(logo.getByRole('img').locator('img')).toHaveCount(0)
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Perubahan disimpan.')).toBeVisible()
+  await expect(page.getByText('Perubahan sudah disimpan.')).toBeVisible()
   expect(api.requestsTo('PATCH', `/api/v1/group/companies/${ids.df18}`).at(-1)?.body).toEqual({
     logoFileId: null,
   })

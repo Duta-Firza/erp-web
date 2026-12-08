@@ -37,7 +37,7 @@ test('a super admin renames the group and sees the new name on the login page', 
   await page.getByLabel(/^Zona waktu bawaan/).selectOption('Asia/Makassar')
   await page.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText('Pengaturan grup disimpan.')).toBeVisible()
+  await expect(page.getByText('Sip, pengaturan grup sudah disimpan.')).toBeVisible()
   const patches = api.requestsTo('PATCH', '/api/v1/group/settings')
   expect(patches.map((entry) => entry.body)).toEqual([
     { name: 'Duta Firza Holding', defaultTimezone: 'Asia/Makassar' },

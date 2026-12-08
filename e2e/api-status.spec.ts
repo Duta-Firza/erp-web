@@ -6,7 +6,7 @@ test('shows the server as connected when the health check succeeds', async ({ pa
   await page.goto('/df/more')
 
   await expect(page.getByText('Terhubung')).toBeVisible()
-  await expect(page.getByText('Layanan berjalan normal.')).toBeVisible()
+  await expect(page.getByText('Semua layanan berjalan normal.')).toBeVisible()
 })
 
 test('shows the server as unavailable, with the translated reason, on a problem response', async ({
@@ -32,7 +32,7 @@ test('shows the server as unavailable, with the translated reason, on a problem 
   // The query retries server errors twice (about 3 seconds) before giving up.
   await expect(page.getByText('Tidak terhubung')).toBeVisible({ timeout: 15_000 })
   await expect(
-    page.getByText('Layanan sedang tidak tersedia. Silakan coba lagi nanti.'),
+    page.getByText('Layanan sedang tidak tersedia. Datamu aman. Coba lagi beberapa saat lagi, ya.'),
   ).toBeVisible()
 })
 

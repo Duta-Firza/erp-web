@@ -66,7 +66,7 @@ describe('"Isi alamat dari pin" (ATT-05)', () => {
     await user.click(within(form).getByRole('button', { name: 'Isi alamat dari pin' }))
     expect(
       await within(form).findByText(
-        'Alamat tidak dapat dicari otomatis saat ini. Ketik alamatnya.',
+        'Alamat belum bisa dicari otomatis saat ini. Ketik alamatnya, ya.',
       ),
     ).toBeVisible()
   })

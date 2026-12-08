@@ -1,4 +1,4 @@
-import { Building2Icon, LogOutIcon } from 'lucide-react'
+import { LogOutIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { EmptyState } from '@/components/empty-state'
@@ -23,7 +23,7 @@ export function HomeChooser() {
       <>
         <PageHeader title={t('noCompany.title')} />
         <EmptyState
-          icon={Building2Icon}
+          illustration="empty"
           title={t('noCompany.title')}
           description={t('noCompany.description')}
           action={

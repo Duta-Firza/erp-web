@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
-import { ShieldCheckIcon, UserMinusIcon, UserPlusIcon } from 'lucide-react'
+import { UserMinusIcon, UserPlusIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -132,7 +132,11 @@ export function GroupAdminsPage() {
         }
       >
         {items.length === 0 ? (
-          <EmptyState icon={ShieldCheckIcon} title={t('groupAdmins.empty')} />
+          <EmptyState
+            illustration="empty"
+            title={t('groupAdmins.empty')}
+            description={t('groupAdmins.emptyDescription')}
+          />
         ) : (
           <div className="grid gap-4">
             {isDesktop ? (

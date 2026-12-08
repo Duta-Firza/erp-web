@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ContactIcon, SearchIcon } from 'lucide-react'
+import { SearchIcon } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useListDepartments } from '@/api/generated/endpoints/departments/departments'
@@ -216,8 +216,9 @@ function Directory({
     >
       {items.length === 0 ? (
         <EmptyState
-          icon={filtered ? SearchIcon : ContactIcon}
+          illustration={filtered ? 'search' : 'empty'}
           title={filtered ? t('directory.noResults') : t('directory.empty')}
+          description={filtered ? tc('states.searchHint') : undefined}
         />
       ) : (
         <div className="grid gap-4">

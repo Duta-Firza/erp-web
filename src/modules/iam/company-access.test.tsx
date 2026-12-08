@@ -39,7 +39,7 @@ describe('company access', () => {
         .getAllByRole('button')
         .map((row) => row.textContent),
     ).toEqual([
-      expect.stringContaining('Siti Rahma (Anda)Admin Perusahaan'),
+      expect.stringContaining('Siti Rahma (Kamu)Admin Perusahaan'),
       expect.stringContaining('Budi SantosoAdmin HR'),
     ])
     expect(api.companyIds).toContain(ids.df18)
@@ -78,12 +78,12 @@ describe('company access', () => {
     const confirm = await screen.findByRole('alertdialog', {
       name: 'Cabut peran Admin Perusahaan?',
     })
-    expect(confirm).toHaveTextContent('Anda tidak akan lagi memegang peran Admin Perusahaan')
+    expect(confirm).toHaveTextContent('Kamu tidak akan lagi memegang peran Admin Perusahaan')
     await user.click(within(confirm).getByRole('button', { name: 'Cabut' }))
 
     expect(
       await screen.findByText(
-        'Admin Perusahaan terakhir tidak dapat dicabut. Tambahkan admin lain terlebih dahulu.',
+        'Admin Perusahaan terakhir tidak bisa dicabut. Tambahkan admin lain lebih dulu.',
       ),
     ).toBeVisible()
   })
@@ -162,7 +162,7 @@ describe('company access', () => {
 
     const list = await screen.findByRole('list', { name: 'Orang dengan peran' })
     expect(
-      screen.getByText('Anda dapat melihat siapa memegang peran, tetapi tidak dapat mengubahnya.'),
+      screen.getByText('Kamu bisa melihat siapa memegang peran, tapi belum bisa mengubahnya.'),
     ).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Tambah peran' })).toBeNull()
     expect(within(list).queryAllByRole('button')).toEqual([])

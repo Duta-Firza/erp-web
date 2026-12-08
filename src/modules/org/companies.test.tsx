@@ -90,7 +90,7 @@ describe('companies list', () => {
     fakeCompaniesApi()
     renderRoute('/group/companies?q=zzz')
 
-    expect(await screen.findByText('Tidak ada perusahaan yang cocok.')).toBeVisible()
+    expect(await screen.findByText('Hmm, belum ketemu perusahaan yang cocok.')).toBeVisible()
   })
 
   it('shows the no-access state to a company admin', async () => {
@@ -117,7 +117,7 @@ describe('create company', () => {
     await user.type(within(dialog).getByLabelText(/^NPWP/), '01.234.567.8-901.111')
     await user.click(within(dialog).getByRole('button', { name: 'Simpan' }))
 
-    expect(await screen.findByText('DSAI ditambahkan.')).toBeVisible()
+    expect(await screen.findByText('Sip, DSAI sudah ditambahkan.')).toBeVisible()
     expect(api.creates).toEqual([
       {
         code: 'DSAI',
@@ -199,13 +199,13 @@ describe('company detail', () => {
     await user.click(screen.getByRole('button', { name: 'Tindakan lainnya' }))
     await user.click(await screen.findByRole('menuitem', { name: 'Ubah' }))
     const dialog = await screen.findByRole('dialog', { name: 'Ubah Duta Firza 18' })
-    expect(within(dialog).getByText('Kode tidak dapat diubah.')).toBeVisible()
+    expect(within(dialog).getByText('Kode tidak bisa diubah.')).toBeVisible()
     const displayName = within(dialog).getByLabelText(/^Nama tampilan/)
     await user.clear(displayName)
     await user.type(displayName, 'DF Delapan Belas')
     await user.click(within(dialog).getByRole('button', { name: 'Simpan' }))
 
-    expect(await screen.findByText('Perubahan disimpan.')).toBeVisible()
+    expect(await screen.findByText('Perubahan sudah disimpan.')).toBeVisible()
     expect(api.updates).toEqual([{ displayName: 'DF Delapan Belas' }])
     expect(await screen.findByRole('heading', { level: 1, name: 'DF Delapan Belas' })).toBeVisible()
   })
@@ -294,7 +294,7 @@ describe('company admins', () => {
 
     expect(await screen.findByText('Peran Admin Perusahaan dicabut dari Siti Rahma.')).toBeVisible()
     expect(api.removals).toEqual([ids.companyAdmin])
-    expect(await screen.findByText('Belum ada Admin Perusahaan.')).toBeVisible()
+    expect(await screen.findByText('Belum ada Admin Perusahaan')).toBeVisible()
   })
 
   it('switches tabs through the URL', async () => {

@@ -6,7 +6,7 @@
     "groupDescription": "The change history across every company and at group level.",
     "list": "Audit entries",
     "empty": "No entries for this range and these filters.",
-    "emptyDescription": "Change the date range or the filters.",
+    "emptyDescription": "Try another date range or other filters.",
     "summary": "{{actor}} {{action}} {{entity}}",
     "actorSystem": "System",
     "actorCli": "CLI",
@@ -40,7 +40,7 @@
       "title": "Entry details",
       "back": "Back to the log",
       "close": "Close details",
-      "notFound": "Entry not found.",
+      "notFound": "This entry wasn't found. It may be outside the selected range.",
       "actor": "Actor",
       "time": "Time",
       "timeZone": "Your timezone: {{zone}}",
@@ -138,8 +138,8 @@
     "typeNotAllowed": "Use a PNG, JPEG or WebP image.",
     "tooLarge": "The image can be at most {{size}}. Make it smaller, then try again.",
     "empty": "This file is empty. Choose another image.",
-    "contentMismatch": "The file’s content does not match its type. Save the image again as PNG, JPEG or WebP, then try again.",
-    "uploadFailed": "The image could not be uploaded. Check your connection, then try again."
+    "contentMismatch": "The file’s content doesn't match its type. Save the image again as PNG, JPEG or WebP, then try again.",
+    "uploadFailed": "The image couldn't be uploaded. Check your internet connection, then try again."
   },
   "notifications": {
     "bell": {
@@ -157,10 +157,10 @@
       "unread": "Unread"
     },
     "markAllRead": "Mark all as read",
-    "markedAllRead": "All notifications marked as read.",
+    "markedAllRead": "All set, every notification is marked as read.",
     "seeAll": "See all",
     "empty": "No notifications yet.",
-    "emptyUnread": "No unread notifications.",
+    "emptyUnread": "All caught up! You have no unread notifications.",
     "unread": "Unread",
     "categories": {
       "approvals": "Approvals",
@@ -172,7 +172,7 @@
     "settings": {
       "title": "Notifications",
       "description": "Choose which notifications are sent by email and push. Applies in every company.",
-      "alwaysInApp": "Always shown in the app",
+      "alwaysInApp": "Always shown in {{appName}}",
       "noInApp": "Not shown in the notification list",
       "email": "Email",
       "push": "Push",
@@ -198,12 +198,12 @@
     },
     "push": {
       "title": "Push notifications on this device",
-      "unavailable": "Push notifications are not available yet.",
-      "unsupported": "This browser does not support push notifications. You still get notifications in the app and by email.",
-      "iosInstall": "On iPhone and iPad, push notifications work only once the app is added to the Home Screen (iOS 16.4 or later).",
+      "unavailable": "Push notifications aren't available yet.",
+      "unsupported": "This browser doesn't support push notifications. You still get notifications in {{appName}} and by email.",
+      "iosInstall": "On iPhone and iPad, push notifications work only once {{appName}} is added to the Home Screen (iOS 16.4 or later).",
       "iosInstallAction": "How to install",
-      "denied": "Notifications are blocked for this app. Allow notifications in the browser settings, then reload the page.",
-      "off": "Turn them on so this device tells you about new requests, even when the app is closed.",
+      "denied": "Notifications are blocked for {{appName}}. Allow notifications in the browser settings, then reload the page.",
+      "off": "Turn them on so this device tells you about new requests, even when {{appName}} is closed.",
       "on": "On for this device.",
       "enable": "Turn on",
       "disable": "Turn off on this device",
@@ -212,7 +212,7 @@
       "enabled": "Push notifications are on for this device.",
       "disabled": "Push notifications are off for this device.",
       "notGranted": "Notification permission was not given.",
-      "failed": "Push notifications could not be turned on. Please try again.",
+      "failed": "Push notifications couldn't be turned on. Try again in a moment.",
       "devices": "Devices with push notifications",
       "devicesEmpty": "No devices have push notifications yet.",
       "thisDevice": "This device",
@@ -225,17 +225,18 @@
     },
     "prompt": {
       "title": "Turn on notifications",
-      "description": "Turn on notifications so you know when a new request arrives.",
+      "description": "Turn on notifications so you know right away when a new request arrives.",
       "enable": "Turn on",
       "later": "Not now"
     },
     "installGuide": {
-      "title": "Add the app to your Home Screen",
+      "title": "Add {{appName}} to your Home Screen",
       "description": "Push notifications on iPhone and iPad need iOS 16.4 or later.",
       "step1": "Tap the Share button in Safari.",
       "step2": "Choose \"Add to Home Screen\".",
-      "step3": "Open the app from the Home Screen.",
+      "step3": "Open {{appName}} from the Home Screen.",
       "step4": "Go to My account → Notifications and tap \"Turn on\"."
-    }
+    },
+    "emptyDescription": "News about your requests, attendance and leave shows up here."
   }
 }

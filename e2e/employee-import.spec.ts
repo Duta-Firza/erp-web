@@ -71,8 +71,8 @@ test('HR imports a file with one bad row, sees the error, imports the rest', asy
   await sheet.getByRole('button', { name: 'Impor 5 pegawai' }).click()
 
   // Step 4: the result and the error report.
-  await expect(page.getByRole('heading', { name: 'Impor selesai' })).toBeVisible()
-  await expect(page.getByText('5 pegawai ditambahkan.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Impor selesai!' })).toBeVisible()
+  await expect(page.getByText('5 pegawai berhasil ditambahkan.')).toBeVisible()
   await expect(page.getByText('1 baris dilewati.')).toBeVisible()
   const imported = [...api.imports.values()][0]
   expect(
@@ -109,7 +109,7 @@ test('a file with errors only cannot be confirmed, and the import can be cancell
   await pickFile(page, csv(`${SAMPLE.split('\n')[0]}\n${BAD_ROW}\n`))
   await expect(page.getByText('0 siap diimpor')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Impor 0 pegawai' })).toBeDisabled()
-  await expect(page.getByText(/tidak ada baris yang siap diimpor/)).toBeVisible()
+  await expect(page.getByText(/Belum ada baris yang siap diimpor/)).toBeVisible()
 
   await page.getByRole('button', { name: 'Batalkan impor' }).click()
   await page

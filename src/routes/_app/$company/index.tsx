@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { HouseIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useGetMyAttendanceToday } from '@/api/generated/endpoints/attendance/attendance'
+import { HomeGreeting } from '@/app/home-greeting'
 import { isEmployed, useActiveCompany } from '@/app/navigation'
 import { EmptyState } from '@/components/empty-state'
 import { PageHeader } from '@/components/page-header'
@@ -15,8 +16,9 @@ export const Route = createFileRoute('/_app/$company/')({
 })
 
 /**
- * Home: the Today card with the clock button (ATT-04) and the leave card (LEV-06) for employees
- * of the company, in the dashboard grid from 768 px; the rest of the dashboard is still to come.
+ * Home: BILO's greeting with one context line (BRD-01), then the Today card with the clock button
+ * (ATT-04) and the leave card (LEV-06) for employees of the company, in the dashboard grid from
+ * 768 px; the rest of the dashboard is still to come.
  */
 function HomePage() {
   const { t } = useTranslation()
@@ -37,7 +39,8 @@ function HomePage() {
   )
   return (
     <>
-      <PageHeader title={t('pages.home.title')} description={t('pages.home.description')} />
+      <PageHeader title={t('pages.home.title')} className="mb-4 md:mb-6" />
+      <HomeGreeting />
       {/* Push notifications (PLT-04): only while supported and still undecided on this device. */}
       <PushPromptCard className="mb-4" />
       {employee ? (

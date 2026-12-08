@@ -24,7 +24,7 @@ test('a company admin changes the work week and the timezone', async ({ page, ap
   await expect(save).toBeInViewport()
   await save.click()
 
-  await expect(page.getByText('Pengaturan perusahaan disimpan.')).toBeVisible()
+  await expect(page.getByText('Sip, pengaturan perusahaan sudah disimpan.')).toBeVisible()
   expect(api.requestsTo('PATCH', '/api/v1/company-settings').map((entry) => entry.body)).toEqual([
     { workWeek: [1, 2, 3, 4, 5, 6], timezone: 'Asia/Makassar' },
   ])
@@ -54,7 +54,7 @@ test('an HR admin reads the settings without changing them', async ({ page, api 
   await page.goto('/df/settings/general')
 
   await expect(
-    page.getByText('Anda dapat melihat pengaturan ini, tetapi tidak dapat mengubahnya.'),
+    page.getByText('Kamu bisa melihat pengaturan ini, tapi belum bisa mengubahnya.'),
   ).toBeVisible()
   await expect(page.getByRole('checkbox', { name: 'Senin' })).toBeDisabled()
   await expect(page.getByRole('button', { name: 'Simpan' })).toHaveCount(0)

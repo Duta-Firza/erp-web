@@ -50,7 +50,7 @@ test('a user changes their photo, name and language and sees them in the shell',
   await page.getByRole('button', { name: 'Tambah foto' }).click()
   await (await chooser).setFiles(png)
   await expect(page.getByRole('progressbar', { name: 'Mengunggah foto' })).toBeVisible()
-  await expect(page.getByText('Foto profil Anda telah diperbarui.')).toBeVisible()
+  await expect(page.getByText('Sip, foto profilmu sudah diperbarui.')).toBeVisible()
   const intent = api.requestsTo('POST', '/api/v1/files/uploads')[0]?.body
   expect(intent).toMatchObject({ purpose: 'avatar', fileName: 'saya.png', mimeType: 'image/png' })
   const fileId = [...api.files.keys()][0]
@@ -72,7 +72,7 @@ test('a user changes their photo, name and language and sees them in the shell',
   await page.getByLabel(/^Nama lengkap/).fill('Admin Grup Utama')
   if (viewportWidth(page) < 768) await expect(save).toBeInViewport()
   await save.click()
-  await expect(page.getByText('Profil Anda telah disimpan.')).toBeVisible()
+  await expect(page.getByText('Berhasil! Profilmu sudah tersimpan.')).toBeVisible()
   expect(api.requestsTo('PATCH', '/api/v1/me').at(-1)?.body).toEqual({
     fullName: 'Admin Grup Utama',
   })
@@ -106,7 +106,7 @@ test('the email is read-only and the phone is checked', async ({ page, api }) =>
   await page.getByRole('textbox', { name: 'Nomor telepon' }).fill('0812 3456 7890')
   await page.getByRole('switch', { name: 'Tampilkan nomor telepon di direktori' }).click()
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Profil Anda telah disimpan.')).toBeVisible()
+  await expect(page.getByText('Berhasil! Profilmu sudah tersimpan.')).toBeVisible()
   await expect(page.getByRole('textbox', { name: 'Nomor telepon' })).toHaveValue('+6281234567890')
   expect(api.requestsTo('PATCH', '/api/v1/me').at(-1)?.body).toEqual({
     phone: '0812 3456 7890',
@@ -141,7 +141,7 @@ test('removing the photo asks first and returns to the initials', async ({ page,
   await page.getByRole('button', { name: 'Hapus foto' }).click()
   const confirm = page.getByRole('alertdialog', { name: 'Hapus foto profil?' })
   await confirm.getByRole('button', { name: 'Hapus foto' }).click()
-  await expect(page.getByText('Foto profil Anda telah dihapus.')).toBeVisible()
+  await expect(page.getByText('Foto profilmu sudah dihapus.')).toBeVisible()
   expect(api.requestsTo('PATCH', '/api/v1/me').at(-1)?.body).toEqual({ avatarFileId: null })
   await expect(page.getByRole('img', { name: 'Admin Grup' })).toHaveText('AG')
   await expect(page.getByRole('button', { name: 'Tambah foto' })).toBeVisible()

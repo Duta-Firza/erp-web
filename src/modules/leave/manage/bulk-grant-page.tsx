@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { CircleCheckIcon, UsersIcon } from 'lucide-react'
+import { UsersIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -18,6 +18,7 @@ import type {
 } from '@/api/generated/model'
 import { problemMessage } from '@/api/problem-message'
 import { useActiveCompany } from '@/app/navigation'
+import { BiloSuccess } from '@/components/bilo/bilo-success'
 import { ConfirmSheet } from '@/components/confirm-sheet'
 import { EmptyState } from '@/components/empty-state'
 import { FormField } from '@/components/form-field'
@@ -411,25 +412,30 @@ export function BulkGrantPage() {
         )}
 
         {step === 3 && result && (
-          <div className="grid gap-4">
-            <p className="flex items-start gap-2 rounded-lg bg-success/12 px-3 py-2.5 text-sm font-medium text-success">
-              <CircleCheckIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              {t('manage.bulk.done', { granted: result.granted, skipped: result.skipped })}
-            </p>
-            <div className="grid gap-2 sm:flex">
-              <Button type="button" variant="outline" onClick={restart}>
-                {t('manage.bulk.again')}
-              </Button>
-              <Button asChild>
-                <Link
-                  to="/$company/leave/manage"
-                  params={{ company: company?.code.toLowerCase() ?? '' }}
-                >
-                  {t('manage.bulk.toManage')}
-                </Link>
-              </Button>
-            </div>
-          </div>
+          // A result moment (BRD-01), like the opening-balance import's.
+          <BiloSuccess
+            className="rounded-xl border"
+            title={t('manage.bulk.doneTitle')}
+            description={t('manage.bulk.done', {
+              granted: result.granted,
+              skipped: result.skipped,
+            })}
+            actions={
+              <>
+                <Button type="button" variant="outline" onClick={restart}>
+                  {t('manage.bulk.again')}
+                </Button>
+                <Button asChild>
+                  <Link
+                    to="/$company/leave/manage"
+                    params={{ company: company?.code.toLowerCase() ?? '' }}
+                  >
+                    {t('manage.bulk.toManage')}
+                  </Link>
+                </Button>
+              </>
+            }
+          />
         )}
         {types.isPending && <Skeleton className="h-40 w-full rounded-xl" aria-busy="true" />}
       </div>

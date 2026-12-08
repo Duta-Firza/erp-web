@@ -50,7 +50,7 @@ describe('group settings', () => {
     await user.selectOptions(screen.getByLabelText(/^Zona waktu bawaan/), 'Asia/Makassar')
     await user.click(save)
 
-    expect(await screen.findByText('Pengaturan grup disimpan.')).toBeVisible()
+    expect(await screen.findByText('Sip, pengaturan grup sudah disimpan.')).toBeVisible()
     expect(api.patches).toEqual([{ name: 'Duta Firza Holding', defaultTimezone: 'Asia/Makassar' }])
     await waitFor(() => expect(save).toBeDisabled())
   })
@@ -90,7 +90,7 @@ describe('group settings', () => {
     await user.type(name, ' Baru')
     await user.click(screen.getByRole('button', { name: 'Simpan' }))
 
-    expect(await screen.findByText('Isian ini belum benar. Periksa kembali.')).toBeVisible()
+    expect(await screen.findByText('Isian ini belum sesuai. Periksa lagi, ya.')).toBeVisible()
     expect(name).toHaveAttribute('aria-invalid', 'true')
   })
 
@@ -100,7 +100,7 @@ describe('group settings', () => {
 
     expect(await screen.findByLabelText(/^Nama grup/)).toBeDisabled()
     expect(
-      screen.getByText('Anda dapat melihat pengaturan ini, tetapi tidak dapat mengubahnya.'),
+      screen.getByText('Kamu bisa melihat pengaturan ini, tapi belum bisa mengubahnya.'),
     ).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Simpan' })).toBeNull()
   })

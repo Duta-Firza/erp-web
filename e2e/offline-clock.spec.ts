@@ -92,7 +92,9 @@ test('signing out with queued events warns first, then clears them', async ({
   await page.goto('/df/more')
   await page.getByRole('main').getByRole('button', { name: 'Keluar' }).click()
   const warning = page.getByRole('alertdialog', { name: '1 absen belum terkirim' })
-  await expect(warning).toContainText('Jika Anda keluar, absen ini dihapus dari perangkat ini.')
+  await expect(warning).toContainText(
+    'Kalau kamu keluar sekarang, absen ini akan terhapus dari perangkat ini.',
+  )
   await expectNoHorizontalOverflow(page)
   await warning.getByRole('button', { name: 'Tetap keluar' }).click()
   await expect(page).toHaveURL(/\/login/)

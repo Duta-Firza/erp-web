@@ -1,11 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import {
-  ArrowLeftIcon,
-  CalendarClockIcon,
-  PencilIcon,
-  UserMinusIcon,
-  UserXIcon,
-} from 'lucide-react'
+import { ArrowLeftIcon, CalendarClockIcon, PencilIcon, UserMinusIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -93,7 +87,7 @@ export function EmployeeDetailPage({ employeeId, tab, onTabChange }: EmployeeDet
       {notFound ? (
         <>
           <PageHeader title={t('detail.notFound')} />
-          <EmptyState icon={UserXIcon} title={t('detail.notFound')} />
+          <EmptyState illustration="search" title={t('detail.notFound')} />
         </>
       ) : (
         <QueryStates

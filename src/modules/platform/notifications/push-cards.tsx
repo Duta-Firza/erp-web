@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { BiloIllustration } from '@/components/bilo/bilo-illustration'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -175,9 +176,8 @@ export function PushPromptCard({ className }: { className?: string }) {
     <Card role="region" aria-labelledby={titleId} className={className}>
       <CardContent className="grid gap-3">
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <BellRingIcon className="size-5" aria-hidden="true" />
-          </span>
+          {/* BILO holds the bell (BRD-01): the prompt is a reminder, not an alert. */}
+          <BiloIllustration pose="notification" size="xs" />
           <div className="min-w-0 space-y-1">
             <h2 id={titleId} className="text-base font-semibold">
               {t('notifications.prompt.title')}

@@ -59,7 +59,7 @@ describe('group admins', () => {
     fakeGroupAdminsApi([admin, second])
     renderRoute('/group/admins')
 
-    expect(await screen.findByText('Admin Grup (Anda)')).toBeVisible()
+    expect(await screen.findByText('Admin Grup (Kamu)')).toBeVisible()
     expect(screen.getByText('Siti Rahma')).toBeVisible()
     expect(screen.getByText(/siti@example.test · Sejak/)).toBeVisible()
   })
@@ -68,7 +68,7 @@ describe('group admins', () => {
     const api = fakeGroupAdminsApi([admin])
     const user = userEvent.setup()
     renderRoute('/group/admins')
-    await screen.findByText('Admin Grup (Anda)')
+    await screen.findByText('Admin Grup (Kamu)')
 
     await user.click(screen.getByRole('button', { name: 'Tambah admin' }))
     const dialog = await screen.findByRole('dialog', { name: 'Tambah Super Admin Grup' })
@@ -87,7 +87,7 @@ describe('group admins', () => {
     fakeGroupAdminsApi([admin])
     const user = userEvent.setup()
     renderRoute('/group/admins')
-    await screen.findByText('Admin Grup (Anda)')
+    await screen.findByText('Admin Grup (Kamu)')
 
     await user.click(screen.getByRole('button', { name: 'Tambah admin' }))
     const dialog = await screen.findByRole('dialog')
@@ -107,7 +107,7 @@ describe('group admins', () => {
     const confirm = await screen.findByRole('alertdialog', {
       name: 'Cabut peran Super Admin Grup?',
     })
-    expect(confirm).toHaveTextContent('Siti Rahma tidak akan dapat lagi mengelola grup')
+    expect(confirm).toHaveTextContent('Siti Rahma tidak akan bisa lagi mengelola grup')
     await user.click(within(confirm).getByRole('button', { name: 'Cabut peran' }))
 
     expect(await screen.findByText('Peran Super Admin Grup dicabut dari Siti Rahma.')).toBeVisible()
@@ -118,10 +118,10 @@ describe('group admins', () => {
   it('does not offer to remove the last super admin', async () => {
     fakeGroupAdminsApi([admin])
     renderRoute('/group/admins')
-    await screen.findByText('Admin Grup (Anda)')
+    await screen.findByText('Admin Grup (Kamu)')
 
     expect(screen.queryByRole('button', { name: /Cabut peran/ })).toBeNull()
-    expect(screen.getByText(/admin terakhir tidak dapat dicabut/)).toBeVisible()
+    expect(screen.getByText(/admin terakhir tidak bisa dicabut/)).toBeVisible()
   })
 
   it('explains LAST_SUPER_ADMIN when the API refuses a removal', async () => {
@@ -142,7 +142,7 @@ describe('group admins', () => {
 
     expect(
       await screen.findByText(
-        'Super Admin Grup terakhir tidak dapat dicabut. Tambahkan admin lain terlebih dahulu.',
+        'Super Admin Grup terakhir tidak bisa dicabut. Tambahkan admin lain lebih dulu.',
       ),
     ).toBeVisible()
   })
@@ -179,7 +179,9 @@ describe('group admins', () => {
     renderRoute('/group/admins')
 
     expect(
-      await screen.findByText('Terjadi kesalahan pada server. Silakan coba lagi nanti.'),
+      await screen.findByText(
+        'Ups, ada kendala di server. Datamu aman. Coba lagi beberapa saat lagi, ya.',
+      ),
     ).toBeVisible()
     expect(screen.getByRole('button', { name: 'Coba lagi' })).toBeVisible()
   })

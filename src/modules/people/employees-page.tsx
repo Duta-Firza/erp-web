@@ -7,7 +7,6 @@ import {
   MailIcon,
   SearchIcon,
   UserPlusIcon,
-  UsersIcon,
 } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -460,9 +459,9 @@ function Employees({
       >
         {items.length === 0 ? (
           <EmptyState
-            icon={filtered ? SearchIcon : UsersIcon}
+            illustration={filtered ? 'search' : 'empty'}
             title={filtered ? t('list.noResults') : t('list.empty')}
-            description={filtered ? undefined : t('list.emptyDescription')}
+            description={filtered ? tc('states.searchHint') : t('list.emptyDescription')}
             action={!filtered && isDesktop ? addButton || undefined : undefined}
           />
         ) : (

@@ -76,10 +76,10 @@
       "dialogDescription": "On phones this shows as a bottom sheet. On wide screens, as a dialog.",
       "openConfirm": "Cancel request",
       "confirmTitle": "Cancel this request?",
-      "confirmDescription": "A cancelled request cannot be restored.",
+      "confirmDescription": "A cancelled request can't be restored.",
       "confirmAction": "Yes, cancel it",
       "toast": "Show a notification",
-      "toastMessage": "The request was submitted."
+      "toastMessage": "Done! The request was submitted."
     },
     "topBar": {
       "detailTitle": "Request details"

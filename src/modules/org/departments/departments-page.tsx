@@ -3,7 +3,6 @@ import {
   ArchiveIcon,
   ArchiveRestoreIcon,
   FolderPlusIcon,
-  FolderTreeIcon,
   PencilIcon,
   PlusIcon,
   TriangleAlertIcon,
@@ -181,7 +180,7 @@ function Departments({
       >
         {shown.length === 0 ? (
           <EmptyState
-            icon={FolderTreeIcon}
+            illustration="empty"
             title={t('departments.empty')}
             description={t('departments.emptyDescription')}
             action={

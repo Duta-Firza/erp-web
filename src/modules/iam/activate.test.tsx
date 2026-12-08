@@ -55,7 +55,7 @@ describe('activate page', () => {
     const { router } = renderRoute('/activate#token=good')
 
     expect(await screen.findByLabelText(/^Email/)).toHaveValue('budi@example.test')
-    expect(screen.getByText(/Anda diundang ke Duta Firza 18\./)).toBeVisible()
+    expect(screen.getByText(/Kamu diundang ke Duta Firza 18\./)).toBeVisible()
     expect(api.checks).toEqual(['good'])
 
     await user.type(screen.getByLabelText(/^Kata sandi baru/), PASSWORD)

@@ -33,7 +33,7 @@ test('a person with two companies makes one the main company, which a new device
   await expect(page).toHaveURL('/account/companies')
   await expect(page.getByRole('heading', { level: 1, name: 'Perusahaan saya' })).toBeVisible()
 
-  const list = page.getByRole('list', { name: 'Perusahaan Anda' })
+  const list = page.getByRole('list', { name: 'Perusahaanmu' })
   await expect(list.getByRole('listitem')).toHaveCount(2)
   const df = list.getByRole('listitem').filter({ hasText: 'Duta Firza' }).first()
   await expect(df.getByRole('heading', { name: 'Duta Firza' })).toBeVisible()
@@ -46,7 +46,7 @@ test('a person with two companies makes one the main company, which a new device
 
   await df18.getByRole('button', { name: 'Tindakan untuk Duta Firza 18' }).click()
   await page.getByRole('menuitem', { name: 'Jadikan perusahaan utama' }).click()
-  await expect(page.getByText('Duta Firza 18 sekarang perusahaan utama Anda.')).toBeVisible()
+  await expect(page.getByText('Sip, Duta Firza 18 sekarang perusahaan utamamu.')).toBeVisible()
   await expect(df18.getByText('Utama', { exact: true })).toBeVisible()
   expect(api.requestsTo('PUT', '/api/v1/me/default-company')[0]?.body).toEqual({
     companyId: ids.df18,
@@ -107,15 +107,15 @@ test('a company that can no longer be opened cannot become the main one', async 
   await page.goto('/account/companies')
   await page.getByRole('button', { name: 'Tindakan untuk Duta Firza 18' }).click()
   await page.getByRole('menuitem', { name: 'Jadikan perusahaan utama' }).click()
-  await expect(page.getByText('Anda tidak dapat membuka perusahaan ini.')).toBeVisible()
+  await expect(page.getByText('Kamu tidak bisa membuka perusahaan ini.')).toBeVisible()
 })
 
 test('a group admin sees every company, without an employment', async ({ page }) => {
   await page.goto('/account/companies')
-  const list = page.getByRole('list', { name: 'Perusahaan Anda' })
+  const list = page.getByRole('list', { name: 'Perusahaanmu' })
   await expect(list.getByRole('listitem')).toHaveCount(3)
   await expect(
-    list.getByText('Anda dapat membuka perusahaan ini sebagai admin grup.').first(),
+    list.getByText('Kamu bisa membuka perusahaan ini sebagai admin grup.').first(),
   ).toBeVisible()
   if (viewportWidth(page) >= 1024) {
     await expect(

@@ -1,12 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import {
-  Building2Icon,
-  ChevronDownIcon,
-  EllipsisVerticalIcon,
-  StarIcon,
-  StarOffIcon,
-} from 'lucide-react'
+import { ChevronDownIcon, EllipsisVerticalIcon, StarIcon, StarOffIcon } from 'lucide-react'
 import { type ReactNode, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -68,7 +62,7 @@ export function MyCompaniesPage() {
       >
         {items.length === 0 ? (
           <EmptyState
-            icon={Building2Icon}
+            illustration="empty"
             title={t('myCompanies.empty')}
             description={t('myCompanies.emptyDescription')}
           />

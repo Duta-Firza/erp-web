@@ -251,9 +251,9 @@ function PositionsList({
       <QueryStates query={positions} loading={<ListSkeleton />}>
         {items.length === 0 ? (
           <EmptyState
-            icon={search.q ? SearchIcon : BriefcaseIcon}
+            illustration={search.q ? 'search' : 'empty'}
             title={search.q ? t('positions.noResults') : t('positions.empty')}
-            description={search.q ? undefined : t('positions.emptyDescription')}
+            description={search.q ? tc('states.searchHint') : t('positions.emptyDescription')}
             action={
               !search.q && canManage && isDesktop ? (
                 <Button type="button" onClick={onAdd}>
@@ -394,7 +394,7 @@ function LevelsList({ includeArchived, canManage, isDesktop, onOpen, onAdd }: Le
     <QueryStates query={levels} loading={<ListSkeleton />}>
       {items.length === 0 ? (
         <EmptyState
-          icon={LayersIcon}
+          illustration="empty"
           title={t('jobLevels.empty')}
           description={t('jobLevels.emptyDescription')}
           action={

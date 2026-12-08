@@ -1,5 +1,4 @@
 import { Link } from '@tanstack/react-router'
-import { SearchXIcon, ShieldXIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { EmptyState } from '@/components/empty-state'
 import { PageHeader } from '@/components/page-header'
@@ -21,7 +20,8 @@ export function CompanyUnavailable({ code, reason }: CompanyUnavailableProps) {
     <>
       <PageHeader title={title} />
       <EmptyState
-        icon={reason === 'not-found' ? SearchXIcon : ShieldXIcon}
+        illustration={reason === 'not-found' ? 'search' : 'security'}
+        illustrationSize={reason === 'not-found' ? 'md' : 'sm'}
         title={title}
         description={
           reason === 'not-found'

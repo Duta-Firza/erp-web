@@ -58,7 +58,7 @@ describe('state components with BILO', () => {
 
   it('keeps the error copy and the retry button', () => {
     renderWithProviders(<ErrorState onRetry={() => {}} />)
-    expect(screen.getByRole('alert')).toHaveTextContent('Terjadi kesalahan')
+    expect(screen.getByRole('alert')).toHaveTextContent('Ups, ada kendala')
     expect(screen.getByRole('button', { name: 'Coba lagi' })).toBeVisible()
   })
 

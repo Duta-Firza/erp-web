@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { CalendarCheckIcon, InfoIcon, UserXIcon, WifiOffIcon } from 'lucide-react'
+import { CalendarCheckIcon, InfoIcon, WifiOffIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -100,7 +100,14 @@ export function MyLeavePage() {
   const notEmployee = isApiProblem(balances.error) && balances.error.code === 'NOT_AN_EMPLOYEE'
 
   if (notEmployee) {
-    return <EmptyState icon={UserXIcon} title={t('request.notEmployee')} />
+    return (
+      <EmptyState
+        illustration="thinking"
+        illustrationSize="sm"
+        title={t('request.notEmployee')}
+        description={t('request.notEmployeeHint')}
+      />
+    )
   }
 
   return (

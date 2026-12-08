@@ -1,5 +1,4 @@
 import { Link } from '@tanstack/react-router'
-import { UsersIcon } from 'lucide-react'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGetMyTeam } from '@/api/generated/endpoints/me/me'
@@ -91,7 +90,7 @@ function Team({ company, all, onAllChange }: TeamPageProps & { company: MeCompan
       >
         {members.length === 0 ? (
           <EmptyState
-            icon={UsersIcon}
+            illustration="empty"
             title={t('team.empty')}
             description={t('team.emptyDescription')}
           />

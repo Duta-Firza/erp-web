@@ -1,5 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router'
-import { Building2Icon, PlusIcon, SearchIcon } from 'lucide-react'
+import { PlusIcon, SearchIcon } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getListCompaniesQueryKey, listCompanies } from '@/api/generated/endpoints/group/group'
@@ -236,13 +236,13 @@ export function CompaniesPage({ search, onSearchChange }: CompaniesPageProps) {
         {items.length === 0 ? (
           filtered ? (
             <EmptyState
-              icon={SearchIcon}
+              illustration="search"
               title={t('companies.noResults')}
               description={t('companies.noResultsDescription')}
             />
           ) : (
             <EmptyState
-              icon={Building2Icon}
+              illustration="empty"
               title={t('companies.empty')}
               description={t('companies.emptyDescription')}
               action={addButton}

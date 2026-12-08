@@ -108,7 +108,7 @@ describe('ErrorState', () => {
     const onRetry = vi.fn()
     renderWithProviders(<ErrorState onRetry={onRetry} />)
 
-    expect(screen.getByRole('alert')).toHaveTextContent('Terjadi kesalahan')
+    expect(screen.getByRole('alert')).toHaveTextContent('Ups, ada kendala')
     await user.click(screen.getByRole('button', { name: 'Coba lagi' }))
     expect(onRetry).toHaveBeenCalledOnce()
   })
@@ -118,18 +118,18 @@ describe('OfflineBanner', () => {
   it('appears when the browser goes offline and disappears when it is back', () => {
     const onLine = vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(true)
     renderWithProviders(<OfflineBanner />)
-    expect(screen.queryByText(/Anda sedang offline/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Kamu sedang offline/)).not.toBeInTheDocument()
 
     onLine.mockReturnValue(false)
     act(() => {
       window.dispatchEvent(new Event('offline'))
     })
-    expect(screen.getByRole('status')).toHaveTextContent('Anda sedang offline')
+    expect(screen.getByRole('status')).toHaveTextContent('Kamu sedang offline')
 
     onLine.mockReturnValue(true)
     act(() => {
       window.dispatchEvent(new Event('online'))
     })
-    expect(screen.queryByText(/Anda sedang offline/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Kamu sedang offline/)).not.toBeInTheDocument()
   })
 })

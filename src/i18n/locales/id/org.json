@@ -8,7 +8,7 @@
     },
     "sectionNav": "Bagian pengaturan",
     "name": "Nama grup",
-    "nameHint": "Tampil di halaman masuk dan di seluruh aplikasi.",
+    "nameHint": "Tampil di halaman masuk dan di seluruh {{appName}}.",
     "nameRequired": "Masukkan nama grup.",
     "nameLength": "Nama grup harus 2–100 karakter.",
     "logo": "Logo",
@@ -16,8 +16,8 @@
     "defaultTimezoneHint": "Dipakai untuk perusahaan baru. Perusahaan yang sudah ada tidak berubah.",
     "defaultLocale": "Bahasa bawaan",
     "defaultLocaleHint": "Bahasa halaman masuk dan pengguna baru.",
-    "saved": "Pengaturan grup disimpan.",
-    "readOnly": "Anda dapat melihat pengaturan ini, tetapi tidak dapat mengubahnya."
+    "saved": "Sip, pengaturan grup sudah disimpan.",
+    "readOnly": "Kamu bisa melihat pengaturan ini, tapi belum bisa mengubahnya."
   },
   "companies": {
     "title": "Perusahaan",
@@ -28,10 +28,10 @@
     "status": "Status",
     "statusChip": "Status: {{status}}",
     "list": "Daftar perusahaan",
-    "empty": "Belum ada perusahaan.",
-    "emptyDescription": "Tambahkan perusahaan pertama agar dapat mulai memakai ERP.",
-    "noResults": "Tidak ada perusahaan yang cocok.",
-    "noResultsDescription": "Ubah kata kunci atau filter pencarian.",
+    "empty": "Belum ada perusahaan",
+    "emptyDescription": "Yuk, tambahkan perusahaan pertama supaya grup bisa mulai memakai {{appName}}.",
+    "noResults": "Hmm, belum ketemu perusahaan yang cocok.",
+    "noResultsDescription": "Coba kata kunci atau filter lain, yuk.",
     "parentArchived": "{{name}} (diarsipkan)",
     "columns": {
       "code": "Kode",
@@ -46,12 +46,12 @@
       "createTitle": "Tambah perusahaan",
       "editTitle": "Ubah {{name}}",
       "code": "Kode",
-      "codeHint": "2–10 huruf kapital atau angka, diawali huruf. Tampil di alamat (misalnya /df18) dan tidak dapat diubah setelah dibuat.",
-      "codeFixed": "Kode tidak dapat diubah.",
+      "codeHint": "2–10 huruf kapital atau angka, diawali huruf. Tampil di alamat (misalnya /df18) dan tidak bisa diubah setelah dibuat.",
+      "codeFixed": "Kode tidak bisa diubah.",
       "legalName": "Nama resmi",
       "legalNameHint": "Contoh: PT Duta Firza Mulia",
       "displayName": "Nama tampilan",
-      "displayNameHint": "Nama singkat yang tampil di aplikasi.",
+      "displayNameHint": "Nama singkat yang tampil di {{appName}}.",
       "parent": "Perusahaan induk",
       "parentNone": "Tidak ada",
       "parentHint": "Hanya untuk tampilan dan pengelompokan.",
@@ -68,10 +68,10 @@
       "brandColorInvalid": "Gunakan format #RRGGBB, misalnya #16A34A.",
       "taxIdInvalid": "NPWP harus 15 atau 16 digit.",
       "addressLength": "Alamat paling banyak 500 karakter.",
-      "created": "{{name}} ditambahkan.",
-      "saved": "Perubahan disimpan.",
+      "created": "Sip, {{name}} sudah ditambahkan.",
+      "saved": "Perubahan sudah disimpan.",
       "logo": "Logo",
-      "logoLater": "Logo dapat diunggah setelah perusahaan dibuat."
+      "logoLater": "Logo bisa diunggah setelah perusahaan dibuat."
     },
     "detail": {
       "profile": "Profil",
@@ -82,21 +82,21 @@
       "createdAt": "Dibuat",
       "updatedAt": "Terakhir diubah",
       "archivedAt": "Diarsipkan",
-      "archivedNotice": "Perusahaan ini diarsipkan. Anggotanya tidak dapat membukanya, tetapi datanya tetap tersimpan.",
+      "archivedNotice": "Perusahaan ini diarsipkan. Anggotanya tidak bisa membukanya, tapi datanya tetap tersimpan.",
       "notFound": "Perusahaan tidak ditemukan.",
-      "notFoundDescription": "Perusahaan ini tidak ada atau sudah dihapus dari daftar."
+      "notFoundDescription": "Perusahaan ini tidak ada atau sudah dihapus dari daftar. Coba cek lagi dari daftar perusahaan."
     },
     "archive": {
       "action": "Arsipkan",
       "title": "Arsipkan {{name}}?",
-      "description": "Anggota perusahaan tidak akan dapat membukanya, dan perusahaan ini hilang dari pemilih perusahaan. Data tetap tersimpan, dan Anda dapat mengaktifkannya kembali.",
+      "description": "Anggota perusahaan tidak akan bisa membukanya, dan perusahaan ini hilang dari pemilih perusahaan. Datanya tetap tersimpan, dan kamu bisa mengaktifkannya lagi.",
       "confirmLabel": "Ketik kode perusahaan ({{code}}) untuk mengonfirmasi",
       "done": "{{name}} diarsipkan."
     },
     "unarchive": {
       "action": "Aktifkan kembali",
       "title": "Aktifkan kembali {{name}}?",
-      "description": "Anggota perusahaan dapat membukanya lagi.",
+      "description": "Anggota perusahaan bisa membukanya lagi.",
       "done": "{{name}} aktif kembali."
     },
     "admins": {
@@ -106,13 +106,13 @@
       "assignDescription": "Pilih pengguna yang akan mengelola {{name}}.",
       "alreadyAdmin": "Sudah admin",
       "assigned": "{{user}} sekarang Admin Perusahaan {{company}}.",
-      "empty": "Belum ada Admin Perusahaan.",
-      "emptyDescription": "Tetapkan admin agar perusahaan dapat mengelola dirinya sendiri.",
+      "empty": "Belum ada Admin Perusahaan",
+      "emptyDescription": "Tetapkan admin supaya perusahaan ini bisa mengelola dirinya sendiri.",
       "remove": "Cabut",
       "removeLabel": "Cabut peran Admin Perusahaan dari {{name}}",
       "removeTitle": "Cabut peran Admin Perusahaan?",
-      "removeDescription": "{{user}} tidak akan dapat lagi mengelola {{company}}.",
-      "removeLastWarning": "{{user}} adalah Admin Perusahaan terakhir. Setelah dicabut, {{company}} tidak memiliki Admin Perusahaan sampai Anda menetapkan yang baru.",
+      "removeDescription": "{{user}} tidak akan bisa lagi mengelola {{company}}.",
+      "removeLastWarning": "{{user}} adalah Admin Perusahaan terakhir. Setelah dicabut, {{company}} tidak punya Admin Perusahaan sampai kamu menetapkan yang baru.",
       "removed": "Peran Admin Perusahaan dicabut dari {{user}}."
     }
   },
@@ -120,27 +120,27 @@
     "label": "Ganti perusahaan",
     "current": "Perusahaan aktif",
     "title": "Ganti perusahaan",
-    "list": "Perusahaan Anda"
+    "list": "Perusahaanmu"
   },
   "picker": {
     "title": "Pilih perusahaan",
-    "description": "Anda memiliki akses ke beberapa perusahaan. Pilih yang ingin Anda buka."
+    "description": "Kamu punya akses ke beberapa perusahaan. Pilih yang ingin kamu buka."
   },
   "noCompany": {
     "title": "Belum ada perusahaan",
-    "description": "Akun Anda belum terhubung ke perusahaan mana pun. Hubungi administrator perusahaan Anda."
+    "description": "Akunmu belum terhubung ke perusahaan mana pun. Hubungi admin atau HR perusahaanmu supaya kamu ditambahkan, ya."
   },
   "unavailable": {
     "notFoundTitle": "Perusahaan tidak ditemukan",
-    "notFoundDescription": "Tidak ada perusahaan dengan kode {{code}}.",
+    "notFoundDescription": "Tidak ada perusahaan dengan kode {{code}}. Coba pilih dari daftar perusahaanmu.",
     "noAccessTitle": "Tidak ada akses ke perusahaan ini",
-    "noAccessDescription": "Anda tidak memiliki akses ke perusahaan dengan kode {{code}}, atau perusahaan itu tidak ada.",
+    "noAccessDescription": "Kamu belum punya akses ke perusahaan dengan kode {{code}}, atau perusahaan itu tidak ada.",
     "switch": "Ganti perusahaan"
   },
-  "archivedBanner": "Perusahaan ini diarsipkan. Hanya Super Admin Grup yang dapat membukanya.",
+  "archivedBanner": "Perusahaan ini diarsipkan. Hanya Super Admin Grup yang bisa membukanya.",
   "myCompany": {
     "title": "Profil perusahaan",
-    "description": "Profil resmi perusahaan ini. Hanya Super Admin Grup yang dapat mengubahnya."
+    "description": "Profil resmi perusahaan ini. Hanya Super Admin Grup yang bisa mengubahnya."
   },
   "companySettings": {
     "title": "Pengaturan perusahaan",
@@ -156,13 +156,13 @@
     "timezoneHint": "Perubahan hanya berlaku untuk perhitungan berikutnya. Data yang sudah tercatat tidak berubah.",
     "defaultLocale": "Bahasa bawaan",
     "defaultLocaleHint": "Dipakai untuk akun baru di perusahaan ini. Pengguna yang sudah ada tetap memakai bahasa pilihannya.",
-    "saved": "Pengaturan perusahaan disimpan.",
-    "readOnly": "Anda dapat melihat pengaturan ini, tetapi tidak dapat mengubahnya."
+    "saved": "Sip, pengaturan perusahaan sudah disimpan.",
+    "readOnly": "Kamu bisa melihat pengaturan ini, tapi belum bisa mengubahnya."
   },
   "locations": {
     "title": "Lokasi kerja",
     "description": "Kantor dan lokasi proyek, dengan titik peta dan radius untuk absensi.",
-    "readOnly": "Anda dapat melihat lokasi kerja, tetapi tidak dapat mengubahnya.",
+    "readOnly": "Kamu bisa melihat lokasi kerja, tapi belum bisa mengubahnya.",
     "add": "Tambah lokasi",
     "search": "Cari lokasi",
     "searchPlaceholder": "Nama, kode, atau alamat",
@@ -172,8 +172,8 @@
     "list": "Daftar lokasi kerja",
     "overviewMap": "Peta semua lokasi kerja",
     "empty": "Belum ada lokasi kerja",
-    "emptyDescription": "Tambahkan kantor atau lokasi proyek agar absensi dapat mengenali tempat kehadiran.",
-    "noResults": "Tidak ada lokasi yang cocok.",
+    "emptyDescription": "Yuk, tambahkan kantor atau lokasi proyek pertama supaya absensi bisa mengenali tempat kehadiran.",
+    "noResults": "Hmm, belum ketemu lokasi yang cocok.",
     "radiusValue": "{{meters}} m",
     "archivedBadge": "Diarsipkan",
     "view": "Lihat",
@@ -182,7 +182,7 @@
     "archive": "Arsipkan",
     "restore": "Pulihkan",
     "archiveTitle": "Arsipkan {{name}}?",
-    "archiveDescription": "Lokasi ini tidak lagi muncul di pilihan dan tidak dipakai untuk mencocokkan absensi. Data yang sudah tercatat tetap menyimpannya, dan Anda dapat memulihkannya kapan saja.",
+    "archiveDescription": "Lokasi ini tidak lagi muncul di pilihan dan tidak dipakai untuk mencocokkan absensi. Data yang sudah tercatat tetap menyimpannya, dan kamu bisa memulihkannya kapan saja.",
     "archived": "{{name}} diarsipkan.",
     "restored": "{{name}} dipulihkan.",
     "columns": {
@@ -205,9 +205,9 @@
       "accuracyLow": "Akurasi lebih besar dari radius: periksa titik di peta.",
       "positionErrors": {
         "unsupported": "Perangkat ini tidak mendukung penentuan lokasi.",
-        "denied": "Izin lokasi ditolak. Izinkan akses lokasi di pengaturan browser, atau isi koordinat secara manual.",
-        "unavailable": "Lokasi perangkat tidak dapat ditentukan. Coba lagi di tempat terbuka, atau isi koordinat secara manual.",
-        "timeout": "Penentuan lokasi terlalu lama. Silakan coba lagi."
+        "denied": "Izin lokasi ditolak. Izinkan akses lokasi di pengaturan peramban, atau isi koordinat secara manual.",
+        "unavailable": "Lokasi perangkat belum bisa ditentukan. Coba lagi di tempat terbuka, atau isi koordinat secara manual.",
+        "timeout": "Penentuan lokasi terlalu lama. Coba lagi, ya."
       },
       "latitude": "Lintang (latitude)",
       "longitude": "Bujur (longitude)",
@@ -226,18 +226,18 @@
       "addressLength": "Alamat paling banyak 500 karakter.",
       "timezone": "Zona waktu",
       "timezoneHint": "Menentukan tanggal lokal absensi di lokasi ini.",
-      "created": "{{name}} ditambahkan.",
-      "saved": "Perubahan {{name}} disimpan.",
+      "created": "Sip, {{name}} sudah ditambahkan.",
+      "saved": "Perubahan {{name}} sudah disimpan.",
       "codeInvalid": "Gunakan 2–20 huruf kapital, angka, atau tanda hubung.",
       "fillAddress": "Isi alamat dari pin",
-      "noAddressFound": "Tidak ada alamat yang ditemukan untuk titik ini. Ketik alamatnya.",
-      "geocodingUnavailable": "Alamat tidak dapat dicari otomatis saat ini. Ketik alamatnya."
+      "noAddressFound": "Belum ada alamat yang ditemukan untuk titik ini. Ketik alamatnya, ya.",
+      "geocodingUnavailable": "Alamat belum bisa dicari otomatis saat ini. Ketik alamatnya, ya."
     }
   },
   "departments": {
     "title": "Departemen",
     "description": "Struktur departemen perusahaan ini.",
-    "readOnly": "Anda dapat melihat struktur departemen, tetapi tidak dapat mengubahnya.",
+    "readOnly": "Kamu bisa melihat struktur departemen, tapi belum bisa mengubahnya.",
     "add": "Tambah departemen",
     "addChild": "Tambah subdepartemen",
     "edit": "Ubah atau pindahkan",
@@ -256,17 +256,17 @@
     "childCount_other": "{{count}} subdepartemen",
     "selectHint": "Pilih departemen untuk melihat detail dan tindakannya.",
     "empty": "Belum ada departemen",
-    "emptyDescription": "Buat departemen utama terlebih dahulu, lalu tambahkan subdepartemen di bawahnya.",
+    "emptyDescription": "Yuk, buat departemen utama dulu, lalu tambahkan subdepartemen di bawahnya.",
     "archivedBadge": "Diarsipkan",
     "parentLabel": "Induk",
     "childrenLabel": "Subdepartemen aktif",
     "archive": "Arsipkan",
     "restore": "Pulihkan",
     "archiveTitle": "Arsipkan {{name}}?",
-    "archiveDescription": "Departemen yang diarsipkan tidak muncul lagi di pilihan. Kodenya tetap tercatat, dan Anda dapat memulihkannya kapan saja.",
+    "archiveDescription": "Departemen yang diarsipkan tidak muncul lagi di pilihan. Kodenya tetap tercatat, dan kamu bisa memulihkannya kapan saja.",
     "archived": "{{name}} diarsipkan.",
     "restored": "{{name}} dipulihkan.",
-    "inUse": "Departemen ini belum dapat diarsipkan karena masih memiliki {{children}} dan {{employees}}. Pindahkan mereka ke departemen lain terlebih dahulu.",
+    "inUse": "Departemen ini belum bisa diarsipkan karena masih punya {{children}} dan {{employees}}. Pindahkan mereka ke departemen lain lebih dulu.",
     "inUseChildren_one": "{{count}} subdepartemen aktif",
     "inUseChildren_other": "{{count}} subdepartemen aktif",
     "inUseEmployees_one": "{{count}} pegawai aktif",
@@ -278,13 +278,13 @@
       "name": "Nama departemen",
       "nameLength": "Nama departemen harus 2–100 karakter.",
       "code": "Kode",
-      "codeHint": "2–20 huruf kapital, angka, atau tanda hubung. Kode tidak dapat dipakai ulang, termasuk oleh departemen yang diarsipkan.",
+      "codeHint": "2–20 huruf kapital, angka, atau tanda hubung. Kode tidak bisa dipakai ulang, termasuk oleh departemen yang diarsipkan.",
       "codeInvalid": "Gunakan 2–20 huruf kapital, angka, atau tanda hubung.",
       "parent": "Induk departemen",
       "parentNone": "Tidak ada (departemen utama)",
       "parentMoveHint": "Ganti induk untuk memindahkan departemen ini beserta subdepartemennya.",
-      "created": "{{name}} ditambahkan.",
-      "saved": "Perubahan {{name}} disimpan.",
+      "created": "Sip, {{name}} sudah ditambahkan.",
+      "saved": "Perubahan {{name}} sudah disimpan.",
       "head": "Kepala departemen",
       "headHint": "Opsional dan hanya sebagai informasi. Pegawai aktif perusahaan ini."
     },
@@ -294,7 +294,7 @@
   "masterData": {
     "required": "Wajib diisi.",
     "code": "Kode",
-    "codeHint": "2–20 huruf kapital, angka, atau tanda hubung. Kode tidak dapat dipakai ulang, termasuk oleh data yang diarsipkan.",
+    "codeHint": "2–20 huruf kapital, angka, atau tanda hubung. Kode tidak bisa dipakai ulang, termasuk oleh data yang diarsipkan.",
     "codeInvalid": "Gunakan 2–20 huruf kapital, angka, atau tanda hubung.",
     "status": "Status",
     "statusActive": "Aktif",
@@ -306,8 +306,8 @@
     "archiveTitle": "Arsipkan {{name}}?",
     "archived": "{{name}} diarsipkan.",
     "restored": "{{name}} dipulihkan.",
-    "created": "{{name}} ditambahkan.",
-    "saved": "Perubahan {{name}} disimpan.",
+    "created": "Sip, {{name}} sudah ditambahkan.",
+    "saved": "Perubahan {{name}} sudah disimpan.",
     "actions": "Tindakan",
     "view": "Lihat",
     "viewLabel": "Lihat {{name}}",
@@ -316,7 +316,7 @@
   "positions": {
     "title": "Jabatan dan level",
     "description": "Nama jabatan dan tingkat senioritas untuk data pegawai.",
-    "readOnly": "Anda dapat melihat jabatan dan level, tetapi tidak dapat mengubahnya.",
+    "readOnly": "Kamu bisa melihat jabatan dan level, tapi belum bisa mengubahnya.",
     "view": "Tampilan",
     "tabPositions": "Jabatan",
     "tabLevels": "Level",
@@ -325,16 +325,16 @@
     "searchPlaceholder": "Nama jabatan atau kode",
     "list": "Daftar jabatan",
     "empty": "Belum ada jabatan",
-    "emptyDescription": "Tambahkan jabatan yang dipakai di perusahaan ini, misalnya Manajer HR atau Staf Gudang.",
-    "noResults": "Tidak ada jabatan yang cocok.",
+    "emptyDescription": "Yuk, tambahkan jabatan yang dipakai di perusahaan ini, misalnya Manajer HR atau Staf Gudang.",
+    "noResults": "Hmm, belum ketemu jabatan yang cocok.",
     "columns": {
       "title": "Jabatan",
       "department": "Departemen",
       "jobLevel": "Level"
     },
-    "archiveDescription": "Jabatan yang diarsipkan tidak muncul lagi di pilihan. Riwayat pegawai tetap menyimpannya, dan Anda dapat memulihkannya kapan saja.",
-    "inUse_one": "Jabatan ini masih dipegang {{count}} pegawai aktif. Akhiri atau ganti jabatan mereka terlebih dahulu.",
-    "inUse_other": "Jabatan ini masih dipegang {{count}} pegawai aktif. Akhiri atau ganti jabatan mereka terlebih dahulu.",
+    "archiveDescription": "Jabatan yang diarsipkan tidak muncul lagi di pilihan. Riwayat pegawai tetap menyimpannya, dan kamu bisa memulihkannya kapan saja.",
+    "inUse_one": "Jabatan ini masih dipegang {{count}} pegawai aktif. Akhiri atau ganti jabatan mereka lebih dulu.",
+    "inUse_other": "Jabatan ini masih dipegang {{count}} pegawai aktif. Akhiri atau ganti jabatan mereka lebih dulu.",
     "form": {
       "createTitle": "Tambah jabatan",
       "editTitle": "Ubah {{name}}",
@@ -352,16 +352,16 @@
     "add": "Tambah level",
     "list": "Daftar level",
     "empty": "Belum ada level",
-    "emptyDescription": "Level bersifat opsional. Tambahkan jika perusahaan memakai golongan atau tingkat senioritas.",
+    "emptyDescription": "Level itu opsional. Tambahkan kalau perusahaan memakai golongan atau tingkat senioritas.",
     "rankValue": "Peringkat {{rank}}",
     "option": "{{name}} (peringkat {{rank}})",
     "columns": {
       "rank": "Peringkat",
       "name": "Nama level"
     },
-    "archiveDescription": "Level yang diarsipkan tidak muncul lagi di pilihan, dan Anda dapat memulihkannya kapan saja.",
-    "inUse_one": "Masih ada {{count}} pegawai aktif dengan jabatan di level ini. Ganti jabatan mereka terlebih dahulu.",
-    "inUse_other": "Masih ada {{count}} pegawai aktif dengan jabatan di level ini. Ganti jabatan mereka terlebih dahulu.",
+    "archiveDescription": "Level yang diarsipkan tidak muncul lagi di pilihan, dan kamu bisa memulihkannya kapan saja.",
+    "inUse_one": "Masih ada {{count}} pegawai aktif dengan jabatan di level ini. Ganti jabatan mereka lebih dulu.",
+    "inUse_other": "Masih ada {{count}} pegawai aktif dengan jabatan di level ini. Ganti jabatan mereka lebih dulu.",
     "form": {
       "createTitle": "Tambah level",
       "editTitle": "Ubah {{name}}",

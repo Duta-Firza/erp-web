@@ -51,8 +51,8 @@ test('the bell counts unread notifications, and "Tandai semua dibaca" clears the
   await expect(list.getByRole('listitem')).toHaveCount(2)
 
   await page.getByRole('button', { name: 'Tandai semua dibaca' }).click()
-  await expect(page.getByText('Semua notifikasi ditandai sudah dibaca.')).toBeVisible()
-  await expect(page.getByText('Tidak ada notifikasi yang belum dibaca.')).toBeVisible()
+  await expect(page.getByText('Sip, semua notifikasi sudah ditandai dibaca.')).toBeVisible()
+  await expect(page.getByText('Semua beres! Tidak ada notifikasi yang belum dibaca.')).toBeVisible()
   const bell = isPhone(page)
     ? page.getByRole('link', { name: 'Notifikasi', exact: true })
     : page.getByRole('button', { name: 'Notifikasi', exact: true })
@@ -84,11 +84,11 @@ test('notification settings save each switch at once', async ({ page, api }) => 
   await expectNoHorizontalOverflow(page)
 
   const email = page.getByRole('switch', {
-    name: 'Email untuk Pengajuan baru menunggu persetujuan Anda',
+    name: 'Email untuk Pengajuan baru menunggu persetujuanmu',
   })
   await expect(email).toBeChecked()
   await email.click()
-  await expect(page.getByText('Pengaturan notifikasi disimpan.')).toBeVisible()
+  await expect(page.getByText('Pengaturan notifikasi sudah disimpan.')).toBeVisible()
   await expect(email).not.toBeChecked()
   const state = api.notificationStates.get(meFixtures.superAdmin.user.id)
   expect(state?.preferences.find((item) => item.type === 'approval.requested')?.email.value).toBe(
@@ -169,9 +169,9 @@ test.describe('push on this device', () => {
     await mockPush(page, { permission: 'default' })
     await page.goto('/account/notifications')
     const card = pushCard(page)
-    await expect(card).toContainText('Aktifkan agar perangkat ini memberi tahu Anda')
+    await expect(card).toContainText('Aktifkan supaya perangkat ini memberi tahu kamu')
     await card.getByRole('button', { name: 'Aktifkan' }).click()
-    await expect(page.getByText('Notifikasi push aktif di perangkat ini.')).toBeVisible()
+    await expect(page.getByText('Sip, notifikasi push aktif di perangkat ini.')).toBeVisible()
     await expect(card).toContainText('Aktif di perangkat ini.')
     expect(api.requestsTo('PUT', '/api/v1/me/push-subscriptions')).toHaveLength(1)
 
@@ -182,7 +182,7 @@ test.describe('push on this device', () => {
     await expectNoHorizontalOverflow(page)
 
     await card.getByRole('button', { name: 'Kirim notifikasi uji' }).click()
-    await expect(page.getByText('Notifikasi uji dikirim ke perangkat ini.')).toBeVisible()
+    await expect(page.getByText('Notifikasi uji sudah dikirim ke perangkat ini.')).toBeVisible()
 
     await card.getByRole('button', { name: 'Nonaktifkan di perangkat ini' }).click()
     await expect(page.getByText('Notifikasi push dinonaktifkan di perangkat ini.')).toBeVisible()
@@ -192,7 +192,7 @@ test.describe('push on this device', () => {
   test('explains a blocked permission', async ({ page }) => {
     await mockPush(page, { permission: 'denied' })
     await page.goto('/account/notifications')
-    await expect(pushCard(page)).toContainText('Notifikasi diblokir untuk aplikasi ini.')
+    await expect(pushCard(page)).toContainText('Notifikasi diblokir untuk BILO.')
   })
 
   test('says when the browser has no Web Push', async ({ page }) => {
@@ -205,9 +205,9 @@ test.describe('push on this device', () => {
     await mockPush(page, { ios: true })
     await page.goto('/account/notifications')
     const card = pushCard(page)
-    await expect(card).toContainText('setelah aplikasi ditambahkan ke Layar Utama')
+    await expect(card).toContainText('setelah BILO ditambahkan ke Layar Utama')
     await card.getByRole('button', { name: 'Cara memasang' }).click()
-    const guide = page.getByRole('dialog', { name: 'Pasang aplikasi di Layar Utama' })
+    const guide = page.getByRole('dialog', { name: 'Pasang BILO di Layar Utama' })
     await expect(guide).toContainText('Tambahkan ke Layar Utama')
     await expectNoHorizontalOverflow(page)
   })
@@ -246,7 +246,7 @@ test.describe('push on this device', () => {
     await page.goto('/df')
     const prompt = page.getByRole('region', { name: 'Aktifkan notifikasi' })
     await expect(prompt).toContainText(
-      'Aktifkan notifikasi agar Anda tahu saat ada pengajuan baru.',
+      'Aktifkan notifikasi supaya kamu langsung tahu saat ada pengajuan baru.',
     )
     await expectNoHorizontalOverflow(page)
     await prompt.getByRole('button', { name: 'Nanti saja' }).click()

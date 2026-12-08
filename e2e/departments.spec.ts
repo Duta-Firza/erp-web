@@ -39,7 +39,7 @@ test('builds a three-level branch and moves it', async ({ page, api }) => {
   await form.getByLabel(/^Nama departemen/).fill('Teknologi Informasi')
   await form.getByLabel(/^Kode/).fill('it')
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Teknologi Informasi ditambahkan.')).toBeVisible()
+  await expect(page.getByText('Sip, Teknologi Informasi sudah ditambahkan.')).toBeVisible()
 
   await openDepartment(page, 'Teknologi Informasi')
   await detail(page, 'Teknologi Informasi')
@@ -50,7 +50,7 @@ test('builds a three-level branch and moves it', async ({ page, api }) => {
   await form.getByLabel(/^Nama departemen/).fill('Infrastruktur')
   await form.getByLabel(/^Kode/).fill('IT-INF')
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Infrastruktur ditambahkan.')).toBeVisible()
+  await expect(page.getByText('Sip, Infrastruktur sudah ditambahkan.')).toBeVisible()
 
   await openDepartment(page, 'Infrastruktur')
   await detail(page, 'Infrastruktur').getByRole('button', { name: 'Tambah subdepartemen' }).click()
@@ -58,7 +58,7 @@ test('builds a three-level branch and moves it', async ({ page, api }) => {
   await form.getByLabel(/^Nama departemen/).fill('Jaringan')
   await form.getByLabel(/^Kode/).fill('IT-NET')
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Jaringan ditambahkan.')).toBeVisible()
+  await expect(page.getByText('Sip, Jaringan sudah ditambahkan.')).toBeVisible()
 
   const network = api.departments.get(ids.df)?.find((department) => department.code === 'IT-NET')
   const infra = api.departments.get(ids.df)?.find((department) => department.code === 'IT-INF')
@@ -72,7 +72,7 @@ test('builds a three-level branch and moves it', async ({ page, api }) => {
   await expect(form.getByRole('option', { name: /Jaringan/ })).toHaveCount(0)
   await form.getByLabel(/^Induk departemen/).selectOption({ label: 'Keuangan (FIN)' })
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Perubahan Infrastruktur disimpan.')).toBeVisible()
+  await expect(page.getByText('Perubahan Infrastruktur sudah disimpan.')).toBeVisible()
   expect(
     api.requestsTo('PATCH', `/api/v1/departments/${infra?.id}`).map((entry) => entry.body),
   ).toEqual([{ parentId: departmentIds.finance }])
@@ -125,7 +125,7 @@ test('a move under its own sub-department is explained', async ({ page, api }) =
 
   await expect(
     form.getByText(
-      'Departemen tidak dapat dipindahkan ke bawah dirinya sendiri atau ke bawah subdepartemennya.',
+      'Departemen tidak bisa dipindahkan ke bawah dirinya sendiri atau ke bawah subdepartemennya.',
     ),
   ).toBeVisible()
 })
@@ -139,7 +139,7 @@ test('archiving a department in use explains what to move first', async ({ page,
   await page.getByRole('alertdialog').getByRole('button', { name: 'Arsipkan' }).click()
 
   await expect(detail(page, 'Keuangan').getByRole('alert')).toHaveText(
-    'Departemen ini belum dapat diarsipkan karena masih memiliki 1 subdepartemen aktif dan 3 pegawai aktif. Pindahkan mereka ke departemen lain terlebih dahulu.',
+    'Departemen ini belum bisa diarsipkan karena masih punya 1 subdepartemen aktif dan 3 pegawai aktif. Pindahkan mereka ke departemen lain lebih dulu.',
   )
 })
 
@@ -161,7 +161,7 @@ test('HR admins read the tree; others see no access', async ({ page, api }) => {
   api.me = meFixtures.companyAdmin
   await page.goto('/df/settings/departments')
   await expect(
-    page.getByText('Anda dapat melihat struktur departemen, tetapi tidak dapat mengubahnya.'),
+    page.getByText('Kamu bisa melihat struktur departemen, tapi belum bisa mengubahnya.'),
   ).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tambah departemen' })).toHaveCount(0)
   await openDepartment(page, 'Keuangan')

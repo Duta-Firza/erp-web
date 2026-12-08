@@ -1,5 +1,4 @@
 import type { QueryKey } from '@tanstack/react-query'
-import { HistoryIcon } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AuditLogEntry, AuditLogList } from '@/api/generated/model'
@@ -174,7 +173,7 @@ export function AuditLogPage({ scope, allowed, search, onSearchChange }: AuditLo
     >
       {items.length === 0 ? (
         <EmptyState
-          icon={HistoryIcon}
+          illustration="search"
           title={t('audit.empty')}
           description={t('audit.emptyDescription')}
         />

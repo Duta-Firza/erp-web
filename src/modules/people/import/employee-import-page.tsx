@@ -35,6 +35,7 @@ import { isApiProblem } from '@/api/problem'
 import { problemMessage } from '@/api/problem-message'
 import { useCursorList } from '@/api/use-cursor-list'
 import { useActiveCompany } from '@/app/navigation'
+import { BiloSuccess } from '@/components/bilo/bilo-success'
 import { ConfirmSheet } from '@/components/confirm-sheet'
 import { EmptyState } from '@/components/empty-state'
 import { List } from '@/components/list'
@@ -677,49 +678,49 @@ function Result({
 
   return (
     <Card className="max-w-2xl">
-      <CardContent className="grid gap-4">
-        <div className="flex items-start gap-3">
-          <CircleCheckIcon className="mt-0.5 size-6 shrink-0 text-success" aria-hidden="true" />
-          <div className="grid gap-1">
-            <h2 className="text-lg font-semibold">{t('import.resultTitle')}</h2>
-            <p>{t('import.resultCreated', { count: item.createdRows })}</p>
-            {notImported > 0 && (
-              <p className="text-muted-foreground">
-                {t('import.resultSkipped', { count: notImported })}
+      <CardContent>
+        {/* A result moment (BRD-01): BILO celebrates above what was created and skipped. */}
+        <BiloSuccess
+          className="px-0 py-2"
+          title={t('import.resultTitle')}
+          description={
+            <div className="grid justify-items-center gap-1">
+              <p className="text-base text-foreground">
+                {t('import.resultCreated', { count: item.createdRows })}
               </p>
-            )}
-            {item.sendInvitations && item.invitedRows > 0 && (
-              <p className="text-muted-foreground">
-                {t('import.resultInvited', { count: item.invitedRows })}
-              </p>
-            )}
-          </div>
-        </div>
-        {notImported > 0 && (
-          <div className="grid gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full sm:w-fit"
-              disabled={downloading}
-              onClick={() => void downloadReport()}
-            >
-              <DownloadIcon aria-hidden="true" />
-              {t('import.errorReport')}
-            </Button>
-            <p className="text-sm text-muted-foreground">{t('import.errorReportHint')}</p>
-          </div>
-        )}
-        <div className="grid gap-2 sm:flex sm:flex-wrap">
-          <Button asChild>
-            <Link to="/$company/people" params={{ company: code }}>
-              {t('import.toEmployees')}
-            </Link>
-          </Button>
-          <Button type="button" variant="outline" onClick={onRestart}>
-            {t('import.again')}
-          </Button>
-        </div>
+              {notImported > 0 && <p>{t('import.resultSkipped', { count: notImported })}</p>}
+              {item.sendInvitations && item.invitedRows > 0 && (
+                <p>{t('import.resultInvited', { count: item.invitedRows })}</p>
+              )}
+              {notImported > 0 && (
+                <div className="mt-3 grid justify-items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={downloading}
+                    onClick={() => void downloadReport()}
+                  >
+                    <DownloadIcon aria-hidden="true" />
+                    {t('import.errorReport')}
+                  </Button>
+                  <p>{t('import.errorReportHint')}</p>
+                </div>
+              )}
+            </div>
+          }
+          actions={
+            <>
+              <Button asChild>
+                <Link to="/$company/people" params={{ company: code }}>
+                  {t('import.toEmployees')}
+                </Link>
+              </Button>
+              <Button type="button" variant="outline" onClick={onRestart}>
+                {t('import.again')}
+              </Button>
+            </>
+          }
+        />
       </CardContent>
     </Card>
   )

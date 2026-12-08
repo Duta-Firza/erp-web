@@ -21,7 +21,7 @@ test('a super admin edits a company and finds the change in the group audit log'
   const form = page.getByRole('dialog', { name: 'Ubah Duta Firza 18' })
   await form.getByLabel(/^Nama tampilan/).fill('DF Delapan Belas')
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Perubahan disimpan.')).toBeVisible()
+  await expect(page.getByText('Perubahan sudah disimpan.')).toBeVisible()
 
   await page.goto('/group/audit')
   await expect(page.getByRole('heading', { level: 1, name: 'Log audit grup' })).toBeVisible()
@@ -37,7 +37,7 @@ test('a super admin edits a company and finds the change in the group audit log'
   await expect(changes.getByText('Nama tampilan')).toBeVisible()
   await expect(changes.getByText('Duta Firza 18', { exact: true })).toBeVisible()
   await expect(changes.getByText('DF Delapan Belas', { exact: true })).toBeVisible()
-  await expect(page.getByText(/Zona waktu Anda: Asia\/Jakarta/)).toBeVisible()
+  await expect(page.getByText(/Zona waktumu: Asia\/Jakarta/)).toBeVisible()
 })
 
 test('a Company Admin reads the company audit log and opens an entry', async ({ page, api }) => {

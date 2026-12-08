@@ -1,12 +1,6 @@
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
-import {
-  ArrowLeftIcon,
-  CircleAlertIcon,
-  ClockAlertIcon,
-  UserXIcon,
-  WifiOffIcon,
-} from 'lucide-react'
+import { ArrowLeftIcon, CircleAlertIcon, ClockAlertIcon, WifiOffIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -357,7 +351,8 @@ function SelfCorrectionForm({ search, onSearchChange }: CorrectionFormPageProps)
       <>
         {header}
         <EmptyState
-          icon={UserXIcon}
+          illustration="thinking"
+          illustrationSize="sm"
           title={t('days.notAnEmployee')}
           description={t('days.notAnEmployeeHint')}
         />

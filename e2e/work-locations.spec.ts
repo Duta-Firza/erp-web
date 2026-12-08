@@ -48,7 +48,7 @@ test('a company admin adds a location by tapping the map', async ({ page, api })
   await form.getByLabel(/^Kode/).fill('bdg-01')
   await form.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText('Kantor Cabang Bandung ditambahkan.')).toBeVisible()
+  await expect(page.getByText('Sip, Kantor Cabang Bandung sudah ditambahkan.')).toBeVisible()
   const [created] = api
     .requestsTo('POST', '/api/v1/work-locations')
     .map((entry) => entry.body as CreateWorkLocationRequest)
@@ -133,7 +133,7 @@ test('an HR admin sees the locations read-only', async ({ page, api }) => {
   await page.goto('/df/settings/locations')
 
   await expect(
-    page.getByText('Anda dapat melihat lokasi kerja, tetapi tidak dapat mengubahnya.'),
+    page.getByText('Kamu bisa melihat lokasi kerja, tapi belum bisa mengubahnya.'),
   ).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tambah lokasi' })).toHaveCount(0)
   if (isDesktop(page)) {
@@ -197,7 +197,7 @@ test('fills the address from the pin, or asks to type it', async ({ page, api })
   api.geocodingAvailable = false
   await fill.click()
   await expect(
-    form.getByText('Alamat tidak dapat dicari otomatis saat ini. Ketik alamatnya.'),
+    form.getByText('Alamat belum bisa dicari otomatis saat ini. Ketik alamatnya, ya.'),
   ).toBeVisible()
   await expectNoHorizontalOverflow(page)
 })

@@ -21,7 +21,7 @@ describe('ServerStatusItem', () => {
 
     expect(screen.getByText('Memeriksa…')).toBeInTheDocument()
     expect(await screen.findByText('Terhubung')).toBeInTheDocument()
-    expect(screen.getByText('Layanan berjalan normal.')).toBeInTheDocument()
+    expect(screen.getByText('Semua layanan berjalan normal.')).toBeInTheDocument()
   })
 
   it('shows "Tidak terhubung" with the translated problem message when the API fails', async () => {
@@ -46,7 +46,9 @@ describe('ServerStatusItem', () => {
 
     expect(await screen.findByText('Tidak terhubung')).toBeInTheDocument()
     expect(
-      screen.getByText('Layanan sedang tidak tersedia. Silakan coba lagi nanti.'),
+      screen.getByText(
+        'Layanan sedang tidak tersedia. Datamu aman. Coba lagi beberapa saat lagi, ya.',
+      ),
     ).toBeInTheDocument()
   })
 
@@ -56,7 +58,7 @@ describe('ServerStatusItem', () => {
 
     expect(await screen.findByText('Tidak terhubung')).toBeInTheDocument()
     expect(
-      screen.getByText('Server tidak dapat dihubungi. Periksa koneksi Anda, lalu coba lagi.'),
+      screen.getByText('Server belum bisa dihubungi. Periksa koneksi internetmu, lalu coba lagi.'),
     ).toBeInTheDocument()
   })
 })

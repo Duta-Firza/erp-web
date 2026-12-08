@@ -20,9 +20,11 @@ import type {
   CreateAttendanceEventRequest,
   CreateCompanyRequest,
   CreateCompanyRoleAssignmentRequest,
+  CreateFeedbackRequest,
   CreateGroupRoleAssignmentRequest,
   Department,
   Employee,
+  FeedbackDetail,
   GroupRoleAssignment,
   GroupRoleAssignmentList,
   GroupSettings,
@@ -68,6 +70,7 @@ import { dewiLeaveApproval } from '../../src/test/fixtures/approvals'
 import type { DayCorrections } from '../../src/test/fixtures/attendance-days'
 import { departmentFixtures } from '../../src/test/fixtures/departments'
 import { andiAccount, dewiAccount, employeeFixtures } from '../../src/test/fixtures/employees'
+import { feedbackFixtures } from '../../src/test/fixtures/feedback'
 import type { CalendarLeave } from '../../src/test/fixtures/leave-mine'
 import { jobLevelFixtures, positionFixtures } from '../../src/test/fixtures/positions'
 import { employeeScheduleFixtures, scheduleFixtures } from '../../src/test/fixtures/schedules'
@@ -82,6 +85,7 @@ import { registerDays } from './mock-days'
 import { registerDepartments } from './mock-departments'
 import { registerDirectory } from './mock-directory'
 import { registerEmployees } from './mock-employees'
+import { registerFeedback } from './mock-feedback'
 import { type MockFile, type MockUpload, registerFiles, registerStorage } from './mock-files'
 import { defaultHolidays, registerHolidays } from './mock-holidays'
 import { type MockImport, registerImports } from './mock-imports'
@@ -388,6 +392,10 @@ export class MockApi {
   outbox: MockEmail[] = []
   /** The browser's error tracking config (OPS-04): no DSN, so no Sentry code loads. */
   clientConfig: ClientConfig = { environment: 'test', sentry: null }
+  /** Feedback (OPS-06), newest first, the bodies "Kirim masukan" sent, and the rate limit. */
+  feedback: FeedbackDetail[] = feedbackFixtures()
+  readonly feedbackRequests: CreateFeedbackRequest[] = []
+  feedbackRateLimited = false
   /** "Status sistem" (OPS-04). */
   systemStatus: SystemStatus = systemStatusFixture('ok')
   /** Every request the page sent to the API, in order. */
@@ -497,6 +505,7 @@ export class MockApi {
     registerCorrections(this)
     registerMyLeave(this)
     registerLeaveAdmin(this)
+    registerFeedback(this)
     registerMfaLogin(this)
     registerMfaSettings(this)
   }

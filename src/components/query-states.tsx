@@ -99,6 +99,7 @@ export function QueryStates({ query, loading, children, noAccess, compact }: Que
     }
     return (
       <ErrorState
+        error={query.error}
         description={problemMessage(t, query.error)}
         onRetry={() => void query.refetch()}
         compact={compact}

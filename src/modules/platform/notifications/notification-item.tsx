@@ -6,6 +6,7 @@ import {
   ClipboardListIcon,
   ClockIcon,
   ListChecksIcon,
+  MessageSquareTextIcon,
   ShieldAlertIcon,
   TreePalmIcon,
   UserRoundIcon,
@@ -29,6 +30,8 @@ const categoryIcons: Record<string, LucideIcon> = {
   attendance: ClockIcon,
   leave: TreePalmIcon,
   account: UserRoundIcon,
+  // OPS-06: new feedback (Group Super Admins) and "your feedback was handled".
+  feedback: MessageSquareTextIcon,
 }
 
 /** Types with an icon of their own, instead of their category's. */

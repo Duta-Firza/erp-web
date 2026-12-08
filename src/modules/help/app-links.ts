@@ -18,6 +18,7 @@ const plainPaths = {
   password: '/account/password',
   sessions: '/account/sessions',
   notificationSettings: '/account/notifications',
+  myFeedback: '/help/feedback',
   groupCompanies: '/group/companies',
   groupUsers: '/group/users',
   groupHolidays: '/group/holidays',

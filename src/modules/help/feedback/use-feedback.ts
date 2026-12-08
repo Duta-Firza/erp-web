@@ -1,7 +1,8 @@
 import { createContext, useContext } from 'react'
+import type { FeedbackCategory } from '@/api/generated/model'
 import type { HelpArticleId } from '../content/types'
 
-export type FeedbackCategory = 'bug' | 'suggestion' | 'question'
+export type { FeedbackCategory }
 
 /** What "Kirim masukan" opens with (OPS-06). Everything else is captured when it is sent. */
 export interface FeedbackRequest {

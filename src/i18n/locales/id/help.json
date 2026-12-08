@@ -730,5 +730,77 @@
         "states": "Ada layanan yang perlu dicek berarti penyimpanan, email, worker, antrean, atau tugas terjadwal butuh perhatian. Sistem sedang bermasalah berarti database atau Redis tidak terhubung."
       }
     }
+  },
+  "inbox": {
+    "title": "Masukan",
+    "description": "Laporan bug, saran, dan pertanyaan dari pengguna {{appName}}.",
+    "counts": {
+      "new": "Baru {{count}}",
+      "inReview": "Ditinjau {{count}}"
+    },
+    "filters": {
+      "title": "Filter masukan",
+      "status": "Status",
+      "category": "Jenis",
+      "company": "Perusahaan",
+      "from": "Dari tanggal",
+      "to": "Sampai tanggal",
+      "allCategories": "Semua jenis",
+      "allCompanies": "Semua perusahaan",
+      "statuses": {
+        "open": "Terbuka",
+        "new": "Baru",
+        "in_review": "Ditinjau",
+        "done": "Selesai",
+        "all": "Semua"
+      }
+    },
+    "emptyTitle": "Belum ada masukan",
+    "empty": "Belum ada masukan yang cocok dengan filter ini.",
+    "columns": {
+      "time": "Waktu",
+      "category": "Jenis",
+      "message": "Pesan",
+      "reporter": "Pelapor",
+      "company": "Perusahaan",
+      "status": "Status"
+    },
+    "hasScreenshot": "Ada tangkapan layar",
+    "noCompany": "Tanpa perusahaan",
+    "back": "Masukan",
+    "detail": {
+      "title": "Detail masukan",
+      "message": "Pesan",
+      "screenshot": "Tangkapan layar",
+      "openScreenshot": "Buka tangkapan layar ukuran penuh",
+      "context": "Info yang ikut terkirim",
+      "reporter": "Pelapor",
+      "reply": "Balas lewat email",
+      "status": "Status",
+      "note": "Catatan internal",
+      "noteHint": "Hanya terlihat oleh admin grup, tidak pernah oleh pelapor.",
+      "noteTooLong": "Catatan maksimal 2.000 karakter.",
+      "save": "Simpan",
+      "saved": "Berhasil! Masukan sudah tersimpan.",
+      "changed": "Status diubah {{time}} oleh {{name}}",
+      "sentAt": "Dikirim {{time}}",
+      "notFound": "Masukan ini tidak ada atau sudah dihapus.",
+      "readOnly": "Kamu bisa melihat masukan ini, tapi belum punya akses untuk mengubahnya."
+    },
+    "context": {
+      "route": "Halaman",
+      "app": "Versi aplikasi",
+      "device": "Perangkat",
+      "viewport": "Ukuran layar",
+      "displayMode": "Cara membuka",
+      "language": "Bahasa",
+      "timezone": "Zona waktu",
+      "online": "Koneksi",
+      "onlineYes": "Online",
+      "onlineNo": "Offline",
+      "requestId": "ID permintaan",
+      "errorEventId": "ID error",
+      "company": "Perusahaan aktif"
+    }
   }
 }

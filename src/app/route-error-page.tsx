@@ -15,6 +15,7 @@ export function RouteErrorPage({ error, reset }: ErrorComponentProps) {
   useEffect(() => reportError(error, { tags: { source: 'route' } }), [error])
   return (
     <ErrorState
+      error={error}
       description={problemMessage(t, error)}
       onRetry={() => {
         reset()

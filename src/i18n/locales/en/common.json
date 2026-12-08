@@ -49,7 +49,8 @@
       "leaveSettings": "Leave settings",
       "groupMore": "More",
       "help": "Help",
-      "groupSystem": "System status"
+      "groupSystem": "System status",
+      "groupFeedback": "Feedback"
     }
   },
   "accountArea": {
@@ -498,5 +499,9 @@
   "help": {
     "pageButton": "Help for this page",
     "description": "Guides to using {{appName}}, also offline"
+  },
+  "feedback": {
+    "send": "Send feedback",
+    "report": "Report a problem"
   }
 }

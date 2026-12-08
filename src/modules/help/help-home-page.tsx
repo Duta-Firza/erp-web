@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ChevronRightIcon, SearchIcon } from 'lucide-react'
+import { ChevronRightIcon, InboxIcon, MessageSquarePlusIcon, SearchIcon } from 'lucide-react'
 import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BiloIllustration } from '@/components/bilo/bilo-illustration'
@@ -15,6 +15,7 @@ import { articleKey } from './article-view'
 import { audiencesOf } from './audiences'
 import { articlesOfTopic, helpTopics, topicsFor } from './content'
 import type { HelpTopic } from './content/types'
+import { useFeedback } from './feedback/use-feedback'
 import { MIN_QUERY_LENGTH, searchHelp } from './help-search'
 import { useHelpIndex } from './use-help-index'
 
@@ -164,6 +165,7 @@ function HelpOverview() {
         </div>
       </section>
 
+      <FeedbackLinks />
       <AboutLinks />
     </>
   )
@@ -232,6 +234,36 @@ function InstallCard() {
       </span>
       <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
     </Link>
+  )
+}
+
+/** "Kirim masukan" and "Masukan saya" (OPS-06). */
+function FeedbackLinks() {
+  const { t } = useTranslation('help')
+  const feedback = useFeedback()
+  const headingId = useId()
+  return (
+    <section aria-labelledby={headingId} className="grid gap-3">
+      <h2 id={headingId} className="text-lg font-semibold">
+        {t('home.more')}
+      </h2>
+      <List>
+        {feedback.available && (
+          <ListItem
+            leading={<MessageSquarePlusIcon />}
+            title={t('home.feedback.title')}
+            description={t('home.feedback.description')}
+            onClick={() => feedback.open()}
+          />
+        )}
+        <ListItem
+          leading={<InboxIcon />}
+          title={t('home.myFeedback.title')}
+          description={t('home.myFeedback.description')}
+          to="/help/feedback"
+        />
+      </List>
+    </section>
   )
 }
 

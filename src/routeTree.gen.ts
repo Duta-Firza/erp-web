@@ -24,6 +24,7 @@ import { Route as AppGroupRouteRouteImport } from './routes/_app/group/route'
 import { Route as AppNotificationsRouteImport } from './routes/_app/notifications'
 import { Route as HelpIndexRouteImport } from './routes/help/index'
 import { Route as HelpArticleIdRouteImport } from './routes/help/$articleId'
+import { Route as HelpFeedbackRouteImport } from './routes/help/feedback'
 import { Route as AppCompanyIndexRouteImport } from './routes/_app/$company/index'
 import { Route as AppCompanyAttendanceRouteRouteImport } from './routes/_app/$company/attendance/route'
 import { Route as AppCompanyRequestsRouteImport } from './routes/_app/$company/requests'
@@ -68,6 +69,8 @@ import { Route as AppAccountSecurityIndexRouteImport } from './routes/_app/accou
 import { Route as AppAccountSecuritySetupRouteImport } from './routes/_app/account/security/setup'
 import { Route as AppGroupCompaniesIndexRouteImport } from './routes/_app/group/companies/index'
 import { Route as AppGroupCompaniesCompanyIdRouteImport } from './routes/_app/group/companies/$companyId'
+import { Route as AppGroupFeedbackIndexRouteImport } from './routes/_app/group/feedback/index'
+import { Route as AppGroupFeedbackFeedbackIdRouteImport } from './routes/_app/group/feedback/$feedbackId'
 import { Route as AppGroupUsersIndexRouteImport } from './routes/_app/group/users/index'
 import { Route as AppGroupUsersUserIdRouteImport } from './routes/_app/group/users/$userId'
 import { Route as AppCompanyApprovalsInboxIndexRouteImport } from './routes/_app/$company/approvals/_inbox/index'
@@ -171,6 +174,11 @@ const HelpIndexRoute = HelpIndexRouteImport.update({
 const HelpArticleIdRoute = HelpArticleIdRouteImport.update({
   id: '/$articleId',
   path: '/$articleId',
+  getParentRoute: () => HelpRouteRoute,
+} as any)
+const HelpFeedbackRoute = HelpFeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
   getParentRoute: () => HelpRouteRoute,
 } as any)
 const AppCompanyIndexRoute = AppCompanyIndexRouteImport.update({
@@ -411,6 +419,17 @@ const AppGroupCompaniesCompanyIdRoute =
     path: '/companies/$companyId',
     getParentRoute: () => AppGroupRouteRoute,
   } as any)
+const AppGroupFeedbackIndexRoute = AppGroupFeedbackIndexRouteImport.update({
+  id: '/feedback/',
+  path: '/feedback/',
+  getParentRoute: () => AppGroupRouteRoute,
+} as any)
+const AppGroupFeedbackFeedbackIdRoute =
+  AppGroupFeedbackFeedbackIdRouteImport.update({
+    id: '/feedback/$feedbackId',
+    path: '/feedback/$feedbackId',
+    getParentRoute: () => AppGroupRouteRoute,
+  } as any)
 const AppGroupUsersIndexRoute = AppGroupUsersIndexRouteImport.update({
   id: '/users/',
   path: '/users/',
@@ -603,6 +622,7 @@ export interface FileRoutesByFullPath {
   '/group': typeof AppGroupRouteRouteWithChildren
   '/notifications': typeof AppNotificationsRoute
   '/help/$articleId': typeof HelpArticleIdRoute
+  '/help/feedback': typeof HelpFeedbackRoute
   '/help/': typeof HelpIndexRoute
   '/$company/attendance': typeof AppCompanyAttendanceRouteRouteWithChildren
   '/$company/requests': typeof AppCompanyRequestsRoute
@@ -642,6 +662,7 @@ export interface FileRoutesByFullPath {
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/account/security/setup': typeof AppAccountSecuritySetupRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
+  '/group/feedback/$feedbackId': typeof AppGroupFeedbackFeedbackIdRoute
   '/group/users/$userId': typeof AppGroupUsersUserIdRoute
   '/$company/attendance/': typeof AppCompanyAttendanceIndexRoute
   '/$company/directory/': typeof AppCompanyDirectoryIndexRoute
@@ -649,6 +670,7 @@ export interface FileRoutesByFullPath {
   '/$company/people/': typeof AppCompanyPeopleIndexRoute
   '/account/security/': typeof AppAccountSecurityIndexRoute
   '/group/companies/': typeof AppGroupCompaniesIndexRoute
+  '/group/feedback/': typeof AppGroupFeedbackIndexRoute
   '/group/users/': typeof AppGroupUsersIndexRoute
   '/$company/approvals/all': typeof AppCompanyApprovalsInboxAllRoute
   '/$company/approvals/history': typeof AppCompanyApprovalsInboxHistoryRoute
@@ -688,6 +710,7 @@ export interface FileRoutesByTo {
   '/two-factor-setup': typeof TwoFactorSetupRoute
   '/notifications': typeof AppNotificationsRoute
   '/help/$articleId': typeof HelpArticleIdRoute
+  '/help/feedback': typeof HelpFeedbackRoute
   '/': typeof AppIndexRoute
   '/help': typeof HelpIndexRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
@@ -725,6 +748,7 @@ export interface FileRoutesByTo {
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/account/security/setup': typeof AppAccountSecuritySetupRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
+  '/group/feedback/$feedbackId': typeof AppGroupFeedbackFeedbackIdRoute
   '/group/users/$userId': typeof AppGroupUsersUserIdRoute
   '/$company/attendance': typeof AppCompanyAttendanceIndexRoute
   '/$company/directory': typeof AppCompanyDirectoryIndexRoute
@@ -732,6 +756,7 @@ export interface FileRoutesByTo {
   '/$company/people': typeof AppCompanyPeopleIndexRoute
   '/account/security': typeof AppAccountSecurityIndexRoute
   '/group/companies': typeof AppGroupCompaniesIndexRoute
+  '/group/feedback': typeof AppGroupFeedbackIndexRoute
   '/group/users': typeof AppGroupUsersIndexRoute
   '/$company/approvals/all': typeof AppCompanyApprovalsInboxAllRoute
   '/$company/approvals/history': typeof AppCompanyApprovalsInboxHistoryRoute
@@ -777,6 +802,7 @@ export interface FileRoutesById {
   '/_app/group': typeof AppGroupRouteRouteWithChildren
   '/_app/notifications': typeof AppNotificationsRoute
   '/help/$articleId': typeof HelpArticleIdRoute
+  '/help/feedback': typeof HelpFeedbackRoute
   '/_app/': typeof AppIndexRoute
   '/help/': typeof HelpIndexRoute
   '/_app/$company/attendance': typeof AppCompanyAttendanceRouteRouteWithChildren
@@ -817,6 +843,7 @@ export interface FileRoutesById {
   '/_app/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
   '/_app/account/security/setup': typeof AppAccountSecuritySetupRoute
   '/_app/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
+  '/_app/group/feedback/$feedbackId': typeof AppGroupFeedbackFeedbackIdRoute
   '/_app/group/users/$userId': typeof AppGroupUsersUserIdRoute
   '/_app/$company/attendance/': typeof AppCompanyAttendanceIndexRoute
   '/_app/$company/directory/': typeof AppCompanyDirectoryIndexRoute
@@ -824,6 +851,7 @@ export interface FileRoutesById {
   '/_app/$company/people/': typeof AppCompanyPeopleIndexRoute
   '/_app/account/security/': typeof AppAccountSecurityIndexRoute
   '/_app/group/companies/': typeof AppGroupCompaniesIndexRoute
+  '/_app/group/feedback/': typeof AppGroupFeedbackIndexRoute
   '/_app/group/users/': typeof AppGroupUsersIndexRoute
   '/_app/$company/approvals/_inbox/all': typeof AppCompanyApprovalsInboxAllRoute
   '/_app/$company/approvals/_inbox/history': typeof AppCompanyApprovalsInboxHistoryRoute
@@ -870,6 +898,7 @@ export interface FileRouteTypes {
     | '/group'
     | '/notifications'
     | '/help/$articleId'
+    | '/help/feedback'
     | '/help/'
     | '/$company/attendance'
     | '/$company/requests'
@@ -909,6 +938,7 @@ export interface FileRouteTypes {
     | '/$company/settings/positions'
     | '/account/security/setup'
     | '/group/companies/$companyId'
+    | '/group/feedback/$feedbackId'
     | '/group/users/$userId'
     | '/$company/attendance/'
     | '/$company/directory/'
@@ -916,6 +946,7 @@ export interface FileRouteTypes {
     | '/$company/people/'
     | '/account/security/'
     | '/group/companies/'
+    | '/group/feedback/'
     | '/group/users/'
     | '/$company/approvals/all'
     | '/$company/approvals/history'
@@ -955,6 +986,7 @@ export interface FileRouteTypes {
     | '/two-factor-setup'
     | '/notifications'
     | '/help/$articleId'
+    | '/help/feedback'
     | '/'
     | '/help'
     | '/$company/requests'
@@ -992,6 +1024,7 @@ export interface FileRouteTypes {
     | '/$company/settings/positions'
     | '/account/security/setup'
     | '/group/companies/$companyId'
+    | '/group/feedback/$feedbackId'
     | '/group/users/$userId'
     | '/$company/attendance'
     | '/$company/directory'
@@ -999,6 +1032,7 @@ export interface FileRouteTypes {
     | '/$company/people'
     | '/account/security'
     | '/group/companies'
+    | '/group/feedback'
     | '/group/users'
     | '/$company/approvals/all'
     | '/$company/approvals/history'
@@ -1043,6 +1077,7 @@ export interface FileRouteTypes {
     | '/_app/group'
     | '/_app/notifications'
     | '/help/$articleId'
+    | '/help/feedback'
     | '/_app/'
     | '/help/'
     | '/_app/$company/attendance'
@@ -1083,6 +1118,7 @@ export interface FileRouteTypes {
     | '/_app/$company/settings/positions'
     | '/_app/account/security/setup'
     | '/_app/group/companies/$companyId'
+    | '/_app/group/feedback/$feedbackId'
     | '/_app/group/users/$userId'
     | '/_app/$company/attendance/'
     | '/_app/$company/directory/'
@@ -1090,6 +1126,7 @@ export interface FileRouteTypes {
     | '/_app/$company/people/'
     | '/_app/account/security/'
     | '/_app/group/companies/'
+    | '/_app/group/feedback/'
     | '/_app/group/users/'
     | '/_app/$company/approvals/_inbox/all'
     | '/_app/$company/approvals/_inbox/history'
@@ -1237,6 +1274,13 @@ declare module '@tanstack/react-router' {
       path: '/$articleId'
       fullPath: '/help/$articleId'
       preLoaderRoute: typeof HelpArticleIdRouteImport
+      parentRoute: typeof HelpRouteRoute
+    }
+    '/help/feedback': {
+      id: '/help/feedback'
+      path: '/feedback'
+      fullPath: '/help/feedback'
+      preLoaderRoute: typeof HelpFeedbackRouteImport
       parentRoute: typeof HelpRouteRoute
     }
     '/_app/$company/': {
@@ -1547,6 +1591,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGroupCompaniesCompanyIdRouteImport
       parentRoute: typeof AppGroupRouteRoute
     }
+    '/_app/group/feedback/': {
+      id: '/_app/group/feedback/'
+      path: '/feedback'
+      fullPath: '/group/feedback/'
+      preLoaderRoute: typeof AppGroupFeedbackIndexRouteImport
+      parentRoute: typeof AppGroupRouteRoute
+    }
+    '/_app/group/feedback/$feedbackId': {
+      id: '/_app/group/feedback/$feedbackId'
+      path: '/feedback/$feedbackId'
+      fullPath: '/group/feedback/$feedbackId'
+      preLoaderRoute: typeof AppGroupFeedbackFeedbackIdRouteImport
+      parentRoute: typeof AppGroupRouteRoute
+    }
     '/_app/group/users/': {
       id: '/_app/group/users/'
       path: '/users'
@@ -1762,11 +1820,13 @@ declare module '@tanstack/react-router' {
 
 interface HelpRouteRouteChildren {
   HelpArticleIdRoute: typeof HelpArticleIdRoute
+  HelpFeedbackRoute: typeof HelpFeedbackRoute
   HelpIndexRoute: typeof HelpIndexRoute
 }
 
 const HelpRouteRouteChildren: HelpRouteRouteChildren = {
   HelpArticleIdRoute: HelpArticleIdRoute,
+  HelpFeedbackRoute: HelpFeedbackRoute,
   HelpIndexRoute: HelpIndexRoute,
 }
 
@@ -1968,8 +2028,10 @@ interface AppGroupRouteRouteChildren {
   AppGroupSystemRoute: typeof AppGroupSystemRoute
   AppGroupIndexRoute: typeof AppGroupIndexRoute
   AppGroupCompaniesCompanyIdRoute: typeof AppGroupCompaniesCompanyIdRoute
+  AppGroupFeedbackFeedbackIdRoute: typeof AppGroupFeedbackFeedbackIdRoute
   AppGroupUsersUserIdRoute: typeof AppGroupUsersUserIdRoute
   AppGroupCompaniesIndexRoute: typeof AppGroupCompaniesIndexRoute
+  AppGroupFeedbackIndexRoute: typeof AppGroupFeedbackIndexRoute
   AppGroupUsersIndexRoute: typeof AppGroupUsersIndexRoute
 }
 
@@ -1982,8 +2044,10 @@ const AppGroupRouteRouteChildren: AppGroupRouteRouteChildren = {
   AppGroupSystemRoute: AppGroupSystemRoute,
   AppGroupIndexRoute: AppGroupIndexRoute,
   AppGroupCompaniesCompanyIdRoute: AppGroupCompaniesCompanyIdRoute,
+  AppGroupFeedbackFeedbackIdRoute: AppGroupFeedbackFeedbackIdRoute,
   AppGroupUsersUserIdRoute: AppGroupUsersUserIdRoute,
   AppGroupCompaniesIndexRoute: AppGroupCompaniesIndexRoute,
+  AppGroupFeedbackIndexRoute: AppGroupFeedbackIndexRoute,
   AppGroupUsersIndexRoute: AppGroupUsersIndexRoute,
 }
 

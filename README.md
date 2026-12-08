@@ -271,6 +271,14 @@ The in-app guides live in `src/modules/help/`, as typed data with strings in the
   summary > body, at most 20 results.
 - **Routes:** `/help` and `/help/$articleId` sit outside `_app`. Offline (`onlineManager`), their guard
   skips the session check, so Bantuan opens from the precache even after a reload.
+- **Kirim masukan:** `FeedbackProvider` (root layout) mounts the form once; `useFeedback().open({
+  category, requestId, errorEventId, articleId })` opens it from Bantuan, the user menu, an article
+  ("Apakah ini membantu?") and "Laporkan masalah" on every `ErrorState` (signed in only). The form and
+  its strings load on first use. `feedback-context.ts` builds the context (the path only, never the
+  query or fragment; the active company only when the user can open it). The screenshot uses the
+  PLT-02 upload with `feedback_attachment`. "Masukan saya" is `/help/feedback`; the Group Super
+  Admins' inbox is `/group/feedback` with the detail at `/group/feedback/$feedbackId` (strings in the
+  `help` namespace, loaded by the routes).
 - **Install guide:** `install-app` holds the platform steps. PLT-04's `InstallGuideSheet` renders its
   iPhone tab (`ios-install-steps.tsx`). `src/lib/install-prompt.ts` keeps the browser's
   `beforeinstallprompt` from start-up for "Pasang sekarang".

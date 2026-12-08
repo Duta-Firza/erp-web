@@ -1,4 +1,5 @@
 import { employeeIds } from '../src/test/fixtures/employees'
+import { feedbackIds } from '../src/test/fixtures/feedback'
 import { leaveTypeIds } from '../src/test/fixtures/leave'
 import { dewiOnLeave, sitiHalfDay } from '../src/test/fixtures/leave-mine'
 import { systemStatusFixture } from '../src/test/fixtures/system-status'
@@ -296,6 +297,13 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'help-install', path: '/help/install-app', heading: 'Pasang aplikasi BILO' },
   { name: 'help-not-found', path: '/help/no-such-article', heading: 'Artikel tidak ditemukan' },
   {
+    name: 'help-my-feedback',
+    path: '/help/feedback',
+    heading: 'Masukan saya',
+    persona: 'dewi@example.test',
+  },
+  { name: 'help-my-feedback-empty', path: '/help/feedback', heading: 'Masukan saya' },
+  {
     name: 'notifications-unread',
     path: '/notifications?filter=unread',
     heading: 'Notifikasi',
@@ -431,6 +439,13 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'group-holidays', path: '/group/holidays', heading: 'Hari libur nasional' },
   { name: 'group-audit', path: '/group/audit', heading: 'Log audit grup' },
   { name: 'group-settings', path: '/group/settings', heading: 'Pengaturan grup' },
+  // OPS-06: the feedback inbox and an item.
+  { name: 'group-feedback', path: '/group/feedback', heading: 'Masukan' },
+  {
+    name: 'group-feedback-detail',
+    path: `/group/feedback/${feedbackIds.dewiBug}`,
+    heading: 'Detail masukan',
+  },
   // OPS-04: "Status sistem", healthy and degraded.
   { name: 'group-system', path: '/group/system', heading: 'Status sistem' },
   {

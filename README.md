@@ -235,6 +235,26 @@ The rules live in the superproject's `docs/03-design/`. In this repo:
 - **Gallery**: `/dev/components` shows every component and `/dev/brand` is the brand guideline page.
   Both are linked from the More page when enabled.
 
+## Error reporting (OPS-04)
+
+`src/lib/monitoring.ts` reports unexpected errors to Sentry (ADR 0015), and only when the API's public
+`GET /api/v1/client-config` returns a browser DSN. Only then does it load `@sentry/react`, with a
+dynamic `import()` (`monitoring-sentry.ts`). Builds and environments without a DSN, including
+development, e2e and Lighthouse, load no Sentry code, and the SDK chunk is left out of the precache.
+- **What is reported:** uncaught errors and unhandled rejections, React's root handlers, the route
+  error pages (`RouteErrorPage`, `SessionErrorPage`) and service worker errors. The worker posts
+  `erp:sw-error` to an open window, which reports it with `source: service-worker`. API problems below
+  500, the 5xx the API reported itself, offline failures and aborted requests are not reported. A
+  missing chunk after a deploy is a warning. Errors raised before the SDK loads wait in a buffer (at
+  most 20).
+- **Privacy:** `monitoring-scrub.ts` matches erp-api's scrubber. URLs lose their query and fragment,
+  the route ID (`/_app/$company/attendance/`) replaces the URL, the user is `{ id }` only, emails,
+  phones, coordinates and tokens are masked, only allowlisted tags stay, and console and DOM
+  breadcrumbs are dropped. Never put names or user text into an error message.
+- **Release:** `__APP_RELEASE__` is `erp-web@<git SHA>`, from `APP_RELEASE` (CI sets it from
+  `GITHUB_SHA`), else `git rev-parse`, else `dev`. The build writes hidden source maps for the deploy
+  to upload (OPS-01). They are never referenced, served or precached.
+
 ## Bantuan (OPS-06)
 
 The in-app guides live in `src/modules/help/`, as typed data with strings in the lazy `help` namespace

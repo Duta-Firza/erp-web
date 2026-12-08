@@ -8,6 +8,7 @@ import {
   parsePushPayload,
   pickWindow,
   safeAppPath,
+  swErrorMessage,
 } from './push'
 
 const origin = 'https://erp.example.test'
@@ -145,5 +146,19 @@ describe('isServiceWorkerMessage', () => {
     expect(isServiceWorkerMessage({ type: 'erp:navigate' })).toBe(false)
     expect(isServiceWorkerMessage({ type: 'SKIP_WAITING' })).toBe(false)
     expect(isServiceWorkerMessage('erp:push-received')).toBe(false)
+  })
+})
+
+describe('swErrorMessage (OPS-04)', () => {
+  it('carries the error to the open windows as a valid message', () => {
+    const error = new TypeError('showNotification failed')
+    const message = swErrorMessage(error)
+    expect(message).toMatchObject({
+      type: 'erp:sw-error',
+      message: 'TypeError: showNotification failed',
+    })
+    expect(isServiceWorkerMessage(message)).toBe(true)
+    expect(swErrorMessage('plain')).toEqual({ type: 'erp:sw-error', message: 'plain' })
+    expect(isServiceWorkerMessage({ type: 'erp:sw-error', message: 1 })).toBe(false)
   })
 })

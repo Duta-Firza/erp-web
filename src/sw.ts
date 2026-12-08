@@ -21,6 +21,7 @@ import {
   pickWindow,
   type ServiceWorkerMessage,
   subscriptionParts,
+  swErrorMessage,
   workerPaths,
 } from './sw/push'
 
@@ -52,6 +53,15 @@ function send(target: Client, message: ServiceWorkerMessage): void {
   if (isServiceWorkerMessage(message)) target.postMessage(message)
 }
 
+/**
+ * The worker has no Sentry SDK (it would grow sw.js): its errors go to the open app windows, which
+ * report them with `source: service-worker` (OPS-04). With no window open, the error is lost.
+ */
+async function reportToWindows(error: unknown): Promise<void> {
+  const message = swErrorMessage(error)
+  for (const window of await appWindows()) send(window, message)
+}
+
 function readPushData(event: PushEvent): unknown {
   try {
     return event.data?.json()
@@ -71,7 +81,7 @@ self.addEventListener('push', (event) => {
       // A plain badge on the app icon; the app sets the real count while it runs. After the
       // notification: it needs the notification permission anyway.
       await self.navigator.setAppBadge?.().catch(() => undefined)
-    })(),
+    })().catch(reportToWindows),
   )
 })
 
@@ -97,7 +107,7 @@ self.addEventListener('notificationclick', (event) => {
       await window.focus()
       // The app's router navigates without reloading the page (src/app/service-worker-messages.tsx).
       send(window, { type: 'erp:navigate', url })
-    })(),
+    })().catch(reportToWindows),
   )
 })
 
@@ -139,5 +149,5 @@ async function resubscribe(change: PushSubscriptionChange): Promise<void> {
 
 self.addEventListener('pushsubscriptionchange', (event) => {
   const change = event as PushSubscriptionChange
-  change.waitUntil(resubscribe(change).catch(() => undefined))
+  change.waitUntil(resubscribe(change).catch(reportToWindows))
 })

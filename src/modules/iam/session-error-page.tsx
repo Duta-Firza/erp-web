@@ -1,8 +1,10 @@
 import { type ErrorComponentProps, useRouter } from '@tanstack/react-router'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { problemMessage } from '@/api/problem-message'
 import { BrandMark } from '@/components/brand-mark'
 import { ErrorState } from '@/components/error-state'
+import { reportError } from '@/lib/monitoring'
 import { useDocumentTitle } from '@/lib/use-document-title'
 
 /**
@@ -14,6 +16,8 @@ export function SessionErrorPage({ error }: ErrorComponentProps) {
   const { t: tc } = useTranslation()
   const router = useRouter()
   useDocumentTitle(t('session.loadErrorTitle'))
+  // Offline and API problems below 500 are not reported (src/lib/monitoring.ts).
+  useEffect(() => reportError(error, { tags: { source: 'route' } }), [error])
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-background px-page pt-(--safe-top) pb-(--safe-bottom)">

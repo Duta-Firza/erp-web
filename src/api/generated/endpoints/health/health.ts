@@ -22,7 +22,9 @@ import type {
   HealthResponse,
   Problem,
   ReadinessProblem,
-  ReadinessResponse
+  ReadinessResponse,
+  WorkerDownProblem,
+  WorkerHealth
 } from '../../model';
 
 import { apiFetch } from '../../../client';
@@ -263,6 +265,119 @@ export function useGetHealthReady<TData = Awaited<ReturnType<typeof getHealthRea
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetHealthReadyQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetWorkerHealthUrl = () => {
+
+
+
+
+  return `/api/health/worker`
+}
+
+/**
+ * Returns 200 when a worker wrote its heartbeat to Redis in the last 90 seconds (OPS-04), for the external uptime monitor. Not part of readiness: the API serves requests without the worker.
+ * @summary Worker probe
+ */
+export const getWorkerHealth = async ( options?: Parameters<typeof apiFetch>[1]): Promise<WorkerHealth> => {
+
+  return apiFetch<WorkerHealth>(getGetWorkerHealthUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetWorkerHealthQueryKey = () => {
+    return [
+    `/api/health/worker`
+    ] as const;
+    }
+
+
+export const getGetWorkerHealthQueryOptions = <TData = Awaited<ReturnType<typeof getWorkerHealth>>, TError = ErrorType<WorkerDownProblem | Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkerHealth>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetWorkerHealthQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getWorkerHealth>>> = ({ signal }) => getWorkerHealth({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkerHealth>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetWorkerHealthQueryResult = NonNullable<Awaited<ReturnType<typeof getWorkerHealth>>>
+export type GetWorkerHealthQueryError = ErrorType<WorkerDownProblem | Problem>
+
+
+/**
+ * Returns 200 when a worker wrote its heartbeat to Redis in the last 90 seconds (OPS-04), for the external uptime monitor. Not part of readiness: the API serves requests without the worker.
+ * @summary Worker probe
+ */
+export function useGetWorkerHealth<TData = Awaited<ReturnType<typeof getWorkerHealth>>, TError = ErrorType<WorkerDownProblem | Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkerHealth>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWorkerHealth>>,
+          TError,
+          Awaited<ReturnType<typeof getWorkerHealth>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns 200 when a worker wrote its heartbeat to Redis in the last 90 seconds (OPS-04), for the external uptime monitor. Not part of readiness: the API serves requests without the worker.
+ * @summary Worker probe
+ */
+export function useGetWorkerHealth<TData = Awaited<ReturnType<typeof getWorkerHealth>>, TError = ErrorType<WorkerDownProblem | Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkerHealth>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWorkerHealth>>,
+          TError,
+          Awaited<ReturnType<typeof getWorkerHealth>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns 200 when a worker wrote its heartbeat to Redis in the last 90 seconds (OPS-04), for the external uptime monitor. Not part of readiness: the API serves requests without the worker.
+ * @summary Worker probe
+ */
+export function useGetWorkerHealth<TData = Awaited<ReturnType<typeof getWorkerHealth>>, TError = ErrorType<WorkerDownProblem | Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkerHealth>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns 200 when a worker wrote its heartbeat to Redis in the last 90 seconds (OPS-04), for the external uptime monitor. Not part of readiness: the API serves requests without the worker.
+ * @summary Worker probe
+ */
+export function useGetWorkerHealth<TData = Awaited<ReturnType<typeof getWorkerHealth>>, TError = ErrorType<WorkerDownProblem | Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkerHealth>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetWorkerHealthQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

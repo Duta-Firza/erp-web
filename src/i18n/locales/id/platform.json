@@ -236,5 +236,142 @@
       "description": "Notifikasi push di iPhone dan iPad memerlukan iOS 16.4 atau lebih baru."
     },
     "emptyDescription": "Kabar tentang pengajuan, absensi, dan cutimu akan muncul di sini."
+  },
+  "system": {
+    "title": "Status sistem",
+    "description": "Kesehatan layanan, antrean, dan tugas terjadwal {{appName}}.",
+    "checkAgain": "Periksa lagi",
+    "checking": "Memeriksa…",
+    "checkedAgo": "Diperiksa {{time}}",
+    "overall": {
+      "ok": "Semua sistem berjalan normal.",
+      "degraded": "Ada layanan yang perlu dicek.",
+      "down": "Sistem sedang bermasalah."
+    },
+    "overallBadge": {
+      "ok": "Normal",
+      "degraded": "Perlu dicek",
+      "down": "Bermasalah"
+    },
+    "services": {
+      "title": "Layanan",
+      "database": "Database",
+      "redis": "Redis",
+      "storage": "Penyimpanan",
+      "smtp": "Email (SMTP)"
+    },
+    "check": {
+      "up": "Terhubung",
+      "down": "Tidak terhubung",
+      "not_configured": "Belum diatur"
+    },
+    "latency": "{{ms}} ms",
+    "databaseDetail": "PostgreSQL {{version}} · migrasi {{migration}}",
+    "redisDetail": "Redis {{version}} · memori {{memory}} MB",
+    "smtpCheckedAt": "Dicek worker {{time}}",
+    "unknown": "tidak diketahui",
+    "worker": {
+      "title": "Worker",
+      "up": "Aktif",
+      "late": "Terlambat",
+      "down": "Tidak aktif",
+      "lastHeartbeat": "Detak terakhir {{time}}",
+      "noInstances": "Tidak ada worker yang mengirim detak dalam 10 menit terakhir.",
+      "instance": "Versi {{version}} · berjalan sejak {{time}}"
+    },
+    "queues": {
+      "title": "Antrean",
+      "counts": "Menunggu {{waiting}} · Aktif {{active}} · Tertunda {{delayed}} · Gagal {{failed}}",
+      "oldest": "Tertua menunggu {{duration}}",
+      "columns": {
+        "queue": "Antrean",
+        "waiting": "Menunggu",
+        "active": "Aktif",
+        "delayed": "Tertunda",
+        "failed": "Gagal",
+        "oldest": "Tertua"
+      },
+      "failuresTitle": "Kegagalan terakhir: {{queue}}",
+      "failuresDescription": "Lima kegagalan terakhir, dengan alasan yang sudah disamarkan.",
+      "noFailures": "Belum ada kegagalan di antrean ini.",
+      "failure": "{{time}} · percobaan {{attempts}}",
+      "showFailures": "Lihat kegagalan",
+      "names": {
+        "system": "Sistem",
+        "email": "Email",
+        "notifications": "Notifikasi",
+        "storage": "Penyimpanan file",
+        "iam": "Akun dan sesi",
+        "people": "Kepegawaian",
+        "people-imports": "Impor karyawan",
+        "attendance": "Absensi",
+        "attendance-days": "Rekap harian absensi",
+        "attendance-geocode": "Alamat lokasi absen",
+        "approvals": "Persetujuan",
+        "leave": "Cuti"
+      }
+    },
+    "jobs": {
+      "title": "Tugas terjadwal",
+      "last": "Terakhir: {{time}} · {{result}}",
+      "lastDuration": "Terakhir: {{time}} · {{result}} · {{duration}}",
+      "never": "Belum pernah berjalan",
+      "next": "Berikutnya: {{time}}",
+      "overdue": "Terlambat",
+      "result": {
+        "running": "sedang berjalan",
+        "ok": "berhasil",
+        "failed": "gagal"
+      },
+      "columns": {
+        "job": "Tugas",
+        "schedule": "Jadwal",
+        "last": "Terakhir",
+        "next": "Berikutnya",
+        "state": "Keadaan"
+      },
+      "onTime": "Tepat waktu",
+      "names": {
+        "iam_sessions_purge": "Hapus sesi kedaluwarsa",
+        "iam_tokens_purge": "Hapus token kedaluwarsa",
+        "iam_invitations_expire": "Akhiri undangan kedaluwarsa",
+        "people_employments_close": "Tutup masa kerja yang berakhir",
+        "people_import_cleanup": "Bersihkan impor karyawan",
+        "files_cleanup": "Bersihkan file",
+        "notifications_purge": "Hapus notifikasi lama",
+        "attendance_location_anonymize": "Samarkan lokasi absen lama",
+        "attendance_geocode_sweep": "Lengkapi alamat lokasi absen",
+        "attendance_clockout_remind": "Pengingat absen pulang",
+        "day_tick": "Rekap harian absensi",
+        "approvals_remind": "Pengingat persetujuan",
+        "approvals_assignees_verify": "Periksa penyetuju",
+        "leave_accrual_tick": "Akrual cuti",
+        "leave_expiry_warn": "Peringatan cuti kedaluwarsa",
+        "leave_reconcile": "Rekonsiliasi saldo cuti",
+        "leave_imports_cleanup": "Bersihkan impor saldo cuti",
+        "platform_feedback_purge": "Hapus masukan lama"
+      }
+    },
+    "versions": {
+      "title": "Versi dan integrasi",
+      "api": "API",
+      "worker": "Worker",
+      "web": "Web",
+      "environment": "Lingkungan",
+      "node": "Node.js {{version}}",
+      "noRelease": "tanpa rilis",
+      "errorTracking": "Pelacakan error",
+      "errorTrackingValue": "API {{api}} · Worker {{worker}} · Web {{web}}",
+      "webPush": "Notifikasi push",
+      "geocoder": "Geocoder",
+      "mfaEnforced": "Wajib verifikasi dua langkah untuk admin",
+      "on": "aktif",
+      "off": "nonaktif",
+      "geocoders": {
+        "geoapify": "Geoapify",
+        "nominatim": "Nominatim",
+        "none": "Tidak ada"
+      }
+    }
   }
 }

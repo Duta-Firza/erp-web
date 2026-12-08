@@ -30,6 +30,8 @@ export const uploadRules: Record<FilePurpose, UploadRule> = {
     types: ['application/pdf', 'image/png', 'image/jpeg'],
     maxBytes: 10 * MB,
   },
+  // OPS-06: a feedback screenshot, a group file of the reporter.
+  [FilePurpose.feedback_attachment]: { types: IMAGES, maxBytes: 5 * MB },
 }
 
 /** Types by file extension, for browsers that report a wrong or empty type. */

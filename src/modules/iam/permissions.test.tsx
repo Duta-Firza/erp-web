@@ -70,6 +70,7 @@ describe('role-aware navigation', () => {
       'groupHolidays',
       'groupAudit',
       'groupSettings',
+      'groupSystem',
       'backToApp',
       'help',
       'groupMore',

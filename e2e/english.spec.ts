@@ -8,8 +8,16 @@ import { expect, test } from './support/test'
 
 /** Words in the page text that look like a raw i18n key (`today.showMap`), not like an email. */
 async function rawKeys(page: Page): Promise<string[]> {
-  // biome-ignore lint/performance/useDomNodeTextContent: the rendered text, with block elements apart
-  const text = await page.locator('body').innerText()
+  // The rendered text, with block elements apart. Technical IDs in <code> (job and queue names,
+  // releases) are not UI strings.
+  const text = await page.evaluate(() => {
+    const codes = [...document.body.querySelectorAll('code')]
+    for (const code of codes) code.style.display = 'none'
+    // biome-ignore lint/performance/useDomNodeTextContent: innerText keeps block elements apart
+    const visible = document.body.innerText
+    for (const code of codes) code.style.removeProperty('display')
+    return visible
+  })
   return text
     .split(/\s+/)
     .map((word) => word.replace(/^[("'“]+|[)"'”.,:;!?]+$/g, ''))

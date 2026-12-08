@@ -49,6 +49,8 @@ jobs:
         run: pnpm build
         env:
           VITE_ENABLE_SHOWCASE: "true"
+          # The release error reports carry (OPS-04): erp-web@<git SHA>.
+          APP_RELEASE: ${{ github.sha }}
 
       - name: Check the bundle size budget
         run: pnpm check:bundle

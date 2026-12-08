@@ -1,6 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query'
 import { createRouter, type RouterHistory } from '@tanstack/react-router'
 import { routeTree } from '@/routeTree.gen'
+import { RouteErrorPage } from './route-error-page'
 
 interface CreateAppRouterOptions {
   queryClient: QueryClient
@@ -17,6 +18,7 @@ export function createAppRouter({ queryClient, history }: CreateAppRouterOptions
     // TanStack Query owns caching, so the router always asks it.
     defaultPreloadStaleTime: 0,
     scrollRestoration: true,
+    defaultErrorComponent: RouteErrorPage,
   })
 }
 

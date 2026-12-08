@@ -13,6 +13,7 @@ import { followSuggestedLanguage } from '@/i18n'
 import { refetchOnImageError } from '@/lib/presigned-image'
 import { useDocumentTitle } from '@/lib/use-document-title'
 import { cn } from '@/lib/utils'
+import { PrivacyLink } from '@/modules/privacy/privacy-link'
 
 /** The group's logo (or initials) and name, from the public branding endpoint (ORG-01, PLT-02). */
 export function GroupBranding() {
@@ -72,7 +73,8 @@ interface PublicPageProps {
  * The frame of the pages used without a session (IAM-01 to IAM-03): sign in, forgot and reset
  * password, activate. Mobile: full screen, branding on top, the content, and the language switch
  * at the bottom; the page scrolls, so forms stay usable with the keyboard open. From 768px: a
- * centred card on a neutral background, and from 1024px BILO's hero beside it.
+ * centred card on a neutral background, and from 1024px BILO's hero beside it. The footer links
+ * to "Kebijakan privasi" (OPS-05), readable before signing in.
  */
 export function PublicPage({ title, description, hero, children }: PublicPageProps) {
   useDocumentTitle(title)
@@ -99,8 +101,9 @@ export function PublicPage({ title, description, hero, children }: PublicPagePro
             {description && <p className="text-sm text-muted-foreground">{description}</p>}
           </div>
           {children}
-          <div className="mt-auto pt-10 md:mt-8 md:pt-0">
+          <div className="mt-auto grid gap-2 pt-10 md:mt-8 md:pt-0">
             <LanguageSwitcher />
+            <PrivacyLink className="justify-self-center" />
           </div>
         </main>
       </div>

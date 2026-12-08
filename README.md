@@ -83,6 +83,10 @@ e2e/              # Playwright specs; routes.ts lists every route for the respon
   friendly professional (BRD-02, the superproject's `docs/03-design/voice-and-tone.md`): the
   Indonesian UI says "kamu" and "-mu", never "Anda", in short, simple sentences. Keys are typed, and a
   test fails when `id` and `en` have different keys.
+- **Lazy namespaces.** Long texts that one page needs (today `privacy`, "Kebijakan privasi" of OPS-05)
+  are not in the bundled resources: `src/i18n/lazy-namespaces.ts` imports the active language's file
+  with the page and adds it with `addResourceBundle`, and `useLazyNamespace` tells the page when it is
+  ready. Their keys are typed like the others.
 - **Product name.** It lives in `src/app/brand.ts` only (`APP_NAME`, `APP_FULL_NAME`). Strings use the
   i18n default variables `{{appName}}` and `{{appFullName}}`; the manifest, `index.html` and the push
   fallback title read the file directly.
@@ -146,6 +150,8 @@ Sessions are an `HttpOnly` cookie set by the API (IAM-01, ADR 0005); the web app
 - A `401 UNAUTHENTICATED` from any other call of a signed-in user raises the session-expired signal
   (`src/app/query-client.ts`): the cache is cleared, a toast explains why, and the login page opens
   with a redirect back.
+- `/privacy` ("Kebijakan privasi", OPS-05) is public, like the sign-in pages, and outside any company.
+  The public pages' footer, "Akun saya" and the location notice link to it.
 - Sign-out is in the More page and in the user menu at the bottom of the rail or sidebar, behind a
   ConfirmSheet.
 - Forms use react-hook-form with zod schemas for client-side validation. API types still come only

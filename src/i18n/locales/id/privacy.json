@@ -1,0 +1,228 @@
+{
+  "description": "Data apa yang disimpan {{appName}}, untuk apa, berapa lama, siapa yang bisa melihatnya, dan apa saja hakmu.",
+  "version": "Versi {{version}} · Berlaku sejak {{date}}",
+  "contents": "Daftar isi",
+  "sections": {
+    "whoWeAre": {
+      "title": "Siapa kami",
+      "intro": "{{appFullName}} adalah aplikasi kerja yang dipakai perusahaan-perusahaan di Duta Firza Group untuk absensi, cuti, dan administrasi karyawan.",
+      "controller": "Setiap perusahaan bertanggung jawab atas data karyawannya sendiri. Duta Firza Group mengelola platform {{appName}} untuk semua perusahaan itu.",
+      "law": "Kebijakan ini menjelaskan data apa yang disimpan, untuk apa, berapa lama, siapa yang bisa melihatnya, dan apa saja hakmu, sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)."
+    },
+    "data": {
+      "title": "Data yang kami kumpulkan",
+      "account": {
+        "term": "Akun",
+        "text": "Nama, email, nomor telepon, foto profil, dan pilihan bahasa."
+      },
+      "authentication": {
+        "term": "Keamanan akun",
+        "text": "Kata sandi (disimpan sebagai hash, jadi tidak bisa dibaca), sesi masuk beserta alamat IP dan jenis perangkatnya, serta data verifikasi dua langkah (kunci rahasia yang dienkripsi dan kode pemulihan yang disimpan sebagai hash)."
+      },
+      "employment": {
+        "term": "Kepegawaian",
+        "text": "Nomor karyawan, jenis karyawan, departemen, jabatan, atasan, lokasi kerja, serta tanggal mulai dan berakhirnya kerja."
+      },
+      "attendance": {
+        "term": "Absensi",
+        "text": "Jam absen, status, dan catatan. Hanya saat absen masuk dan absen pulang: lokasi (koordinat, akurasi, dan alamat) dan jenis perangkat. Lokasimu tidak dilacak di antara waktu absen."
+      },
+      "leave": {
+        "term": "Cuti dan persetujuan",
+        "text": "Pengajuan, alasan, lampiran, saldo cuti, dan keputusan pemberi persetujuan."
+      },
+      "notifications": {
+        "term": "Notifikasi",
+        "text": "Isi dan tautan notifikasi, serta alamat langganan push perangkatmu kalau kamu menyalakan notifikasi push."
+      },
+      "feedback": {
+        "term": "Masukan",
+        "text": "Pesan, tangkapan layar kalau kamu melampirkannya, serta detail perangkat dan versi aplikasi."
+      },
+      "technical": {
+        "term": "Catatan teknis",
+        "text": "Log audit (siapa mengubah apa, dan kapan), log operasional, dan laporan error tanpa nama atau email."
+      }
+    },
+    "purposes": {
+      "title": "Untuk apa",
+      "intro": "Kami memakai datamu untuk:",
+      "signIn": "membuatmu bisa masuk dan menjaga akunmu tetap aman;",
+      "attendance": "mencatat kehadiran dan jam kerja, lalu mencocokkannya dengan lokasi kerja perusahaan;",
+      "administration": "mengurus cuti, persetujuan, dan administrasi kepegawaian;",
+      "inform": "mengirim informasi yang perlu kamu ketahui, lewat notifikasi dan email;",
+      "security": "menjaga keamanan, menelusuri perubahan data, dan memperbaiki error;",
+      "improve": "memperbaiki {{appName}} berdasarkan masukan yang kamu kirim."
+    },
+    "legalBasis": {
+      "title": "Dasar pemrosesan",
+      "intro": "Kami memproses data pribadimu berdasarkan:",
+      "contract": {
+        "term": "Perjanjian kerja",
+        "text": "Data akun, kepegawaian, absensi, dan cuti dibutuhkan untuk menjalankan hubungan kerjamu dengan perusahaan."
+      },
+      "legalObligation": {
+        "term": "Kewajiban hukum",
+        "text": "Perusahaan wajib mencatat kehadiran, cuti, dan data kepegawaian sesuai peraturan ketenagakerjaan."
+      },
+      "legitimateInterest": {
+        "term": "Kepentingan yang sah",
+        "text": "Keamanan akun, log audit, log operasional, laporan error, dan masukan."
+      },
+      "consent": {
+        "term": "Persetujuanmu",
+        "text": "Lokasi saat absen, lewat informasi lokasi yang kamu setujui sebelum absen pertama, dan notifikasi push, lewat izin browser."
+      },
+      "health": "Jenis cuti dan lampirannya bisa memuat informasi kesehatan, yang termasuk data pribadi spesifik menurut UU PDP. Data ini hanya bisa dilihat olehmu, pemberi persetujuan, dan HR, dan tidak pernah dikirim lewat email atau notifikasi push."
+    },
+    "retention": {
+      "title": "Berapa lama disimpan",
+      "account": {
+        "term": "Akun",
+        "text": "Selama akunmu ada. Akun yang dinonaktifkan tetap disimpan. Penghapusan dilakukan lewat prosedur khusus (lihat Hakmu)."
+      },
+      "sessions": {
+        "term": "Sesi masuk",
+        "text": "Sampai 30 hari setelah sesi berakhir."
+      },
+      "twoFactor": {
+        "term": "Verifikasi dua langkah",
+        "text": "Sampai kamu menonaktifkannya."
+      },
+      "location": {
+        "term": "Lokasi absen",
+        "text": "Sesuai pengaturan perusahaanmu (bawaannya 365 hari), lalu dianonimkan. Jam absen dan status harian disimpan bersama data kepegawaianmu."
+      },
+      "employment": {
+        "term": "Kepegawaian, cuti, dan persetujuan",
+        "text": "Selama hubungan kerja, ditambah masa simpan yang diwajibkan peraturan."
+      },
+      "notifications": {
+        "term": "Notifikasi",
+        "text": "180 hari."
+      },
+      "feedback": {
+        "term": "Masukan",
+        "text": "12 bulan setelah selesai ditangani."
+      },
+      "files": {
+        "term": "File",
+        "text": "File impor disimpan 30 hari. File yang dihapus dihapus permanen setelah 30 hari."
+      },
+      "logs": {
+        "term": "Log operasional dan laporan error",
+        "text": "30 hari."
+      },
+      "audit": {
+        "term": "Log audit",
+        "text": "Untuk saat ini disimpan tanpa batas waktu. Batasnya sedang ditinjau."
+      },
+      "backups": {
+        "term": "Cadangan",
+        "text": "Hingga 6 bulan."
+      }
+    },
+    "access": {
+      "title": "Siapa yang bisa melihat",
+      "you": {
+        "term": "Kamu sendiri",
+        "text": "Data akunmu, absensi, cuti, dan sesi masukmu."
+      },
+      "colleagues": {
+        "term": "Rekan kerja",
+        "text": "Data di direktori: nama, foto, jabatan, dan departemen. Nomor teleponmu hanya tampil kalau kamu mengizinkannya."
+      },
+      "managers": {
+        "term": "Atasanmu",
+        "text": "Absensi dan cuti timnya, sebatas yang dibutuhkan untuk persetujuan dan memantau tim."
+      },
+      "hr": {
+        "term": "HR dan admin perusahaanmu",
+        "text": "Data kepegawaian, absensi, dan cuti di perusahaan mereka. Admin perusahaan juga bisa melihat log audit perusahaannya."
+      },
+      "groupAdmins": {
+        "term": "Super Admin grup",
+        "text": "Mengelola akun dan perusahaan di seluruh grup. Saat mereka membuka perusahaan yang bukan tempatnya bekerja, aksesnya dicatat di log audit."
+      },
+      "operator": {
+        "term": "Operator sistem",
+        "text": "Log operasional dan laporan error, untuk menjaga {{appName}} tetap berjalan."
+      }
+    },
+    "thirdParties": {
+      "title": "Pihak ketiga dan transfer ke luar negeri",
+      "intro": "Kami tidak menjual data pribadimu. Beberapa layanan pihak ketiga membantu menjalankan {{appName}}:",
+      "sentry": {
+        "term": "Sentry (pelacakan error)",
+        "text": "Laporan error yang sudah dibersihkan dari nama, email, nomor telepon, dan lokasi, dengan ID pengguna acak. Diproses di Uni Eropa."
+      },
+      "geoapify": {
+        "term": "Geoapify (alamat dari koordinat)",
+        "text": "Koordinat absen di luar lokasi kerja, dibulatkan sekitar 11 meter, tanpa nama atau identitasmu. Diproses di Jerman."
+      },
+      "email": {
+        "term": "Penyedia email",
+        "text": "Nama dan alamat emailmu, untuk mengirim email akun dan notifikasi. Email tidak memuat alasan, jenis cuti, atau saldo."
+      },
+      "push": {
+        "term": "Layanan push browser (Google, Mozilla, Apple, Microsoft)",
+        "text": "Alamat langganan perangkatmu dan isi notifikasi yang dienkripsi."
+      },
+      "maps": {
+        "term": "OpenStreetMap",
+        "text": "Saat kamu melihat peta, server petanya menerima alamat IP-mu dan area peta yang dilihat."
+      },
+      "hosting": {
+        "term": "Penyedia server, penyimpanan file, dan cadangan",
+        "text": "Menyimpan seluruh data sebagai tempat penyimpanan, dengan kontrak dan enkripsi."
+      },
+      "transfers": "Sebagian layanan ini memproses data di luar Indonesia. Sesuai Pasal 56 UU PDP, transfer itu dilakukan ke negara dengan tingkat pelindungan yang setara atau lebih tinggi, atau dengan perjanjian pemrosesan data yang mengikat."
+    },
+    "rights": {
+      "title": "Hakmu dan cara mengajukannya",
+      "intro": "Sesuai UU PDP, kamu berhak:",
+      "information": {
+        "term": "Mendapat informasi",
+        "text": "Halaman ini menjelaskan bagaimana datamu diproses."
+      },
+      "copy": {
+        "term": "Mengakses dan mendapat salinan datamu",
+        "text": "Ajukan permintaan, lalu kamu menerima salinan data pribadimu dalam bentuk file."
+      },
+      "rectification": {
+        "term": "Memperbaiki data yang salah",
+        "text": "Ubah profilmu di Akun saya, atau minta HR memperbaiki data kepegawaianmu."
+      },
+      "withdrawConsent": {
+        "term": "Menarik persetujuan lokasi",
+        "text": "Berhenti memakai absen dengan GPS. HR akan mencatat kehadiranmu dengan cara lain."
+      },
+      "deletion": {
+        "term": "Meminta penghapusan",
+        "text": "Setelah hubungan kerja berakhir, akunmu bisa dianonimkan, dengan tetap memperhatikan kewajiban perusahaan menyimpan catatan kepegawaian."
+      },
+      "objection": {
+        "term": "Mengajukan keberatan atau pembatasan",
+        "text": "Setiap permintaan dipertimbangkan dan dicatat."
+      },
+      "howTo": "Ajukan permintaanmu ke tim HR perusahaanmu (lihat Kontak). Kami memastikan permintaan itu benar dari kamu dengan mencocokkannya dengan email akunmu, mencatat setiap permintaan, dan menjawabnya dalam batas waktu yang ditetapkan UU PDP."
+    },
+    "security": {
+      "title": "Keamanan",
+      "passwords": "Kata sandi disimpan sebagai hash argon2id, jadi tidak bisa dibaca siapa pun.",
+      "twoFactor": "Verifikasi dua langkah wajib untuk admin, dan bisa kamu nyalakan sendiri di Akun saya, bagian Keamanan.",
+      "isolation": "Data setiap perusahaan dipisahkan di database, jadi perusahaan lain tidak bisa melihatnya.",
+      "audit": "Semua koneksi memakai HTTPS, dan setiap perubahan data dicatat di log audit.",
+      "scrubbing": "Laporan error dan log dibersihkan dari data pribadi.",
+      "breach": "Kalau terjadi kebocoran data pribadi, kami memberi tahu kamu dan lembaga pelindungan data secara tertulis paling lambat 3 × 24 jam, termasuk data apa yang terdampak, kapan dan bagaimana kejadiannya, serta langkah penanganannya."
+    },
+    "contact": {
+      "title": "Kontak",
+      "text": "Ada pertanyaan tentang data pribadimu, atau mau mengajukan permintaan? Hubungi tim HR perusahaanmu. Alamat email khusus privasi akan dicantumkan di sini begitu tersedia."
+    },
+    "changes": {
+      "title": "Perubahan kebijakan",
+      "text": "Kebijakan ini bisa berubah, misalnya karena ada fitur baru atau peraturan yang berubah. Versi dan tanggal berlakunya selalu tercantum di bagian atas halaman ini."
+    }
+  }
+}

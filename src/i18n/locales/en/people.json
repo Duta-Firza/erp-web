@@ -235,6 +235,7 @@
     "appearance": "This device",
     "themeHint": "The appearance is saved on this device only.",
     "more": "Other settings",
+    "privacy": "Privacy",
     "photo": {
       "label": "Profile photo",
       "add": "Add photo",

@@ -1,5 +1,5 @@
 import { keepPreviousData } from '@tanstack/react-query'
-import { UserXIcon, WifiOffIcon } from 'lucide-react'
+import { WifiOffIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -52,7 +52,8 @@ export function MyAttendancePage({ search, onSearchChange }: MyAttendancePagePro
   if (isApiProblem(month.error) && month.error.code === 'NOT_AN_EMPLOYEE') {
     return (
       <EmptyState
-        icon={UserXIcon}
+        illustration="thinking"
+        illustrationSize="sm"
         title={t('days.notAnEmployee')}
         description={t('days.notAnEmployeeHint')}
       />

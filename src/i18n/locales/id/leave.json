@@ -324,7 +324,8 @@
       "LEAVE_BALANCE_INSUFFICIENT": "Saldo tahun cuti {{year}} tidak cukup: tersedia {{available}} hari, diajukan {{requested}} hari.",
       "LEAVE_OVERLAP": "Sebagian tanggal sudah dipakai pengajuan cuti lain.",
       "unknown": "Pengajuan ini belum bisa dikirim. Periksa lagi isiannya, lalu coba lagi."
-    }
+    },
+    "notEmployeeHint": "Hubungi HR perusahaanmu kalau kamu seharusnya sudah terdaftar."
   },
   "detail": {
     "back": "Cuti",
@@ -719,7 +720,8 @@
       "again": "Beri hak lagi",
       "toManage": "Kembali ke Kelola",
       "tooMany": "Paling banyak 1.000 pegawai sekali beri.",
-      "none": "Tidak ada pegawai yang akan diberi hak."
+      "none": "Tidak ada pegawai yang akan diberi hak.",
+      "doneTitle": "Sip, hak cuti sudah diberikan!"
     },
     "import": {
       "title": "Impor saldo awal",

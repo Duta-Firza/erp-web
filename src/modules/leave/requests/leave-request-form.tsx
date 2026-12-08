@@ -6,7 +6,6 @@ import {
   ChevronDownIcon,
   CircleAlertIcon,
   TriangleAlertIcon,
-  UserXIcon,
   WifiOffIcon,
 } from 'lucide-react'
 import { type ReactNode, useId, useMemo, useState } from 'react'
@@ -534,7 +533,12 @@ export function NewLeaveRequestPage({ typeId }: { typeId?: string }) {
       <>
         <LeaveBackLink />
         <PageHeader title={t('request.newTitle')} />
-        <EmptyState icon={UserXIcon} title={t('request.notEmployee')} />
+        <EmptyState
+          illustration="thinking"
+          illustrationSize="sm"
+          title={t('request.notEmployee')}
+          description={t('request.notEmployeeHint')}
+        />
       </>
     )
   }

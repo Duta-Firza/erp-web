@@ -11,7 +11,6 @@ import {
   Clipboard,
   Confetti,
   GroundShadow,
-  Hand,
   Head,
   Lightbulb,
   MagnifyingGlass,
@@ -64,6 +63,8 @@ interface FigureProps {
   sitting?: boolean
   /** Head tilt in degrees. */
   tilt?: number
+  /** The head sinks a little into the shoulders (apologetic). */
+  slump?: boolean
   blink?: boolean
   /** A gentle up-and-down bob (loading only). */
   bob?: boolean
@@ -86,6 +87,7 @@ function Figure({
   expression,
   sitting = false,
   tilt,
+  slump,
   blink,
   bob,
   behind,
@@ -97,7 +99,7 @@ function Figure({
 }: FigureProps) {
   return (
     <>
-      {sitting ? <GroundShadow cy={233} rx={66} /> : <GroundShadow />}
+      {sitting ? <GroundShadow cy={234} rx={54} /> : <GroundShadow />}
       {behind}
       <g className={bob ? 'motion-safe:animate-bilo-bob' : undefined}>
         <g transform={sitting ? 'translate(0 10)' : undefined}>
@@ -107,7 +109,9 @@ function Figure({
           <Torso shadows={bodyShadows} />
           {sitting && <SittingLegs />}
           {front}
-          <Head expression={expression} tilt={tilt} blink={blink} />
+          <g transform={slump ? 'translate(0 3)' : undefined}>
+            <Head expression={expression} tilt={tilt} blink={blink} />
+          </g>
           {over}
         </g>
         {props}
@@ -124,8 +128,8 @@ function RestingArm({ side }: { side: -1 | 1 }) {
 
 /** Arms resting on the knees, in front of the body (sitting). */
 const lapArms = {
-  left: { from: LEFT, via: [68, 168] as Point, to: [84, 181] as Point },
-  right: { from: RIGHT, via: [172, 168] as Point, to: [156, 181] as Point },
+  left: { from: LEFT, elbow: [77, 164] as Point, to: [86, 172] as Point },
+  right: { from: RIGHT, elbow: [163, 164] as Point, to: [154, 172] as Point },
 }
 
 function LapArms() {
@@ -147,7 +151,9 @@ function LapShadows() {
 }
 
 const wave = { from: LEFT, via: [60, 150] as Point, to: [46, 124] as Point }
-const chin = { from: RIGHT, elbow: [172, 184] as Point, to: [135, 151] as Point }
+/** The elbow bends in front of the belly and the forearm rises to the face. */
+const chin = { from: RIGHT, elbow: [147, 184] as Point, to: [130, 153] as Point }
+const lens = { from: RIGHT, elbow: [150, 186] as Point, to: [146, 136] as Point }
 const mug = { from: RIGHT, elbow: [175, 182] as Point, to: [171, 157] as Point }
 const clipboard = { from: RIGHT, via: [166, 170] as Point, to: [168, 184] as Point }
 
@@ -227,7 +233,8 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
       <Figure
         expression="apologetic"
         sitting
-        tilt={-5}
+        slump
+        tilt={-7}
         bodyShadows={<LapShadows />}
         front={<LapArms />}
         over={<SweatDrop x={180} y={50} />}
@@ -262,7 +269,7 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
         tilt={-6}
         back={<RestingArm side={-1} />}
         bodyShadows={<ArmShadow {...chin} />}
-        over={<Arm side={1} {...chin} />}
+        over={<Arm side={1} {...chin} hand="fist" />}
         props={<QuestionBubble x={206} y={40} />}
       />
     ),
@@ -326,20 +333,19 @@ export const poseDefinitions: Record<BiloPose, PoseDefinition> = {
       <Figure
         expression="curious"
         back={<RestingArm side={-1} />}
-        front={<Arm side={1} from={RIGHT} elbow={[182, 164]} to={[171, 126]} hand="none" />}
+        bodyShadows={<ArmShadow {...lens} />}
         over={
-          <>
-            <g transform="translate(141 86) rotate(-37) scale(1.05)">
+          <Arm side={1} {...lens} hand="grip">
+            <g transform="translate(140 86) rotate(-6) scale(1.05)">
               <MagnifyingGlass
                 lens={
-                  <g transform="rotate(37)">
+                  <g transform="rotate(6)">
                     <BigEye />
                   </g>
                 }
               />
             </g>
-            <Hand at={[171, 126]} angle={143} kind="grip" side={1} />
-          </>
+          </Arm>
         }
       />
     ),

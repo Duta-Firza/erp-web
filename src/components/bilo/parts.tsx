@@ -257,14 +257,14 @@ function FaceShapes({ expression, glow, blink }: FaceShapesProps) {
   )
 }
 
-/** The face glows on the visor: white shapes over a cyan glow (blurred at high detail). */
+/** The face glows on the visor: crisp white shapes over a faint, tight cyan glow. */
 function Face({ expression, blink }: { expression: BiloExpression; blink?: boolean }) {
   const { filter } = useBiloDetail()
   const soft = filter('glow')
   return (
     <g strokeLinecap="round" strokeLinejoin="round" transform="translate(2 0)">
-      <g stroke={C.cyanLight} fill={C.cyanLight} opacity={soft ? 0.85 : 0.32} filter={soft}>
-        <FaceShapes expression={expression} glow={soft ? 2 : 3.4} blink={blink} />
+      <g stroke={C.cyanLight} fill={C.cyanLight} opacity={soft ? 0.55 : 0.18} filter={soft}>
+        <FaceShapes expression={expression} glow={soft ? 1.2 : 2.2} blink={blink} />
       </g>
       <g stroke={C.white} fill={C.white}>
         <FaceShapes expression={expression} glow={0} blink={blink} />
@@ -337,7 +337,7 @@ export function Head({ expression, tilt = 0, blink, neck = true }: HeadProps) {
         fill={paint('recess')}
       />
       <path d={VISOR} fill={paint('visor')} />
-      <ellipse cx="122" cy="93" rx="38" ry="22" fill={paint('glow')} opacity="0.55" />
+      <ellipse cx="122" cy="94" rx="34" ry="19" fill={paint('glow')} opacity="0.3" />
       <Face expression={expression} blink={blink} />
       <path
         d="M79 76C86 61 104 55.5 128 55.5C110 59.5 94 65 84.5 79Z"
@@ -373,21 +373,28 @@ const SHORTS =
 const LETTER_B =
   'M-11-14H1.5C8.5-14 12.5-10.6 12.5-5.6C12.5-2.6 10.9-.5 8.4.5C11.9 1.5 14.5 4.3 14.5 8C14.5 11.8 11.3 14 4 14H-11C-12.6 14-13.5 13-13.5 11.5V-11.5C-13.5-13-12.6-14-11-14ZM-5.5-8.5V-2.6H.8C3.9-2.6 5.6-3.8 5.6-5.6C5.6-7.4 3.9-8.5.8-8.5ZM-5.5 2.6V8.6H1.8C5.4 8.6 7.4 7.4 7.4 5.6C7.4 3.8 5.4 2.6 1.8 2.6Z'
 
-/** The navy shorts, with occlusion under the hem of the body. */
+/** The navy shorts, flowing into the body through soft occlusion under its hem. */
 export function Shorts() {
   const paint = useBiloPaint()
   return (
     <g>
       <path d={SHORTS} fill={paint('navyBall')} />
-      <path d={SHORTS} fill="none" stroke={paint('rim')} strokeWidth="2.4" />
       <path
-        d="M120 195.5V202"
-        stroke="#06143A"
-        strokeWidth="1.6"
+        d="M155.4 184C156.6 193 153 203.5 141.5 205.4"
+        fill="none"
+        stroke={BOUNCE}
+        strokeWidth="1.8"
         strokeLinecap="round"
-        opacity="0.7"
+        opacity="0.55"
       />
-      <ellipse cx="120" cy="196" rx="38" ry="5" fill={paint('shade')} />
+      <path
+        d="M120 197V202.5"
+        stroke="#06143A"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
+      <ellipse cx="120" cy="196" rx="44" ry="9" fill={paint('shade')} />
     </g>
   )
 }
@@ -413,7 +420,7 @@ export function Torso({ shadows }: TorsoProps) {
         <ellipse cx="116" cy="129" rx="44" ry="11" fill={paint('shine')} />
         <ellipse cx="162" cy="178" rx="34" ry="42" fill={paint('shade')} />
         <path d={TORSO} fill="none" stroke={paint('rim')} strokeWidth="5" />
-        <ellipse cx="120" cy="197" rx="46" ry="8" fill={paint('shade')} />
+        <ellipse cx="120" cy="198" rx="50" ry="13" fill={paint('shade')} />
         <g filter={filter('soft')}>
           {detail === 'high' ? (
             <path d={HELMET} transform="translate(3 13)" fill={SHADOW} opacity="0.3" />
@@ -515,57 +522,81 @@ export function StandingLegs() {
   )
 }
 
+/** A shoe seen from the front while sitting: the rounded white upper and toe, a thin navy sole. */
+function FrontShoe({ cx }: { cx: number }) {
+  const paint = useBiloPaint()
+  const x = (dx: number) => cx + dx
+  return (
+    <g>
+      <path
+        d={`M${x(-16)} 219.5C${x(-16)} 210.5 ${x(-9)} 206 ${cx} 206C${x(9)} 206 ${x(16)} 210.5 ${x(16)} 219.5C${x(16)} 221.6 ${x(14.8)} 222.8 ${x(13)} 222.8H${x(-13)}C${x(-14.8)} 222.8 ${x(-16)} 221.6 ${x(-16)} 219.5Z`}
+        fill={paint('plastic')}
+      />
+      <path
+        d={`M${x(-16)} 220C${x(-16)} 223.2 ${x(-13.6)} 225.6 ${x(-10.6)} 225.6H${x(10.6)}C${x(13.6)} 225.6 ${x(16)} 223.2 ${x(16)} 220C${x(10)} 222.8 ${x(-10)} 222.8 ${x(-16)} 220Z`}
+        fill={paint('navyBall')}
+      />
+      <path
+        d={`M${x(-14.4)} 220.9C${x(-9)} 223.2 ${x(9)} 223.2 ${x(14.4)} 220.9`}
+        fill="none"
+        stroke="#6F92D2"
+        strokeWidth="1"
+        opacity="0.75"
+      />
+      <ellipse cx={x(-4.5)} cy="212" rx="7.2" ry="3.8" fill={paint('shine')} />
+      <ellipse
+        cx={x(-6.4)}
+        cy="210.8"
+        rx="3"
+        ry="1.3"
+        transform={`rotate(-18 ${x(-6.4)} 210.8)`}
+        fill={C.white}
+      />
+      <path
+        d={`M${x(14.4)} 211.5C${x(15.6)} 214.5 ${x(15.9)} 217 ${x(15.2)} 219.4`}
+        fill="none"
+        stroke={BOUNCE}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+    </g>
+  )
+}
+
 /**
- * Sitting: the thighs come towards the viewer, the knees read as volumes, and the soles face the
- * viewer with some depth. Drawn in BILO's frame (the sitting figure is lowered by 10), in front of
- * the hips.
+ * Sitting: the thighs come towards the viewer, so the knees read as round navy volumes either side;
+ * short white lower legs drop to shoes seen from the front. Drawn in BILO's frame (the sitting
+ * figure is lowered by 10), in front of the hips.
  */
 export function SittingLegs() {
   const paint = useBiloPaint()
   return (
     <g>
       {([-1, 1] as const).map((side) => {
-        const x = (value: number) => 120 + side * value
-        const thigh = tube([x(10), 194], [x(22), 197], [x(30), 197], 18, 18, 5)
-        const shin = tube([x(31), 199], [x(34), 204], [x(36), 208], 15, 14, 4)
-        const shoe = x(37)
-        const sole = shoe + side * 0.6
+        const knee = 120 + side * 29
+        const shin = tube(
+          [knee, 196],
+          [knee + side * 1.5, 203],
+          [knee + side * 2.5, 210],
+          15,
+          14,
+          4,
+        )
         return (
           <g key={side}>
-            <path d={thigh.outline} fill="#143477" />
+            <path d={shin.outline} fill={paint('plastic')} />
             <path
-              d={thigh.along(-0.24)}
+              d={shin.along(0.42)}
               fill="none"
-              stroke="#5077C0"
-              strokeWidth="3.4"
+              stroke={BOUNCE}
+              strokeWidth="1.2"
               strokeLinecap="round"
-              opacity="0.7"
+              opacity="0.6"
             />
-            <path d={shin.outline} fill="#10296A" />
-            <circle cx={x(31)} cy="196" r="10.5" fill={paint('navyBall')} />
-            <ellipse cx={x(31) - 3.6} cy="191.5" rx="3.6" ry="2.2" fill={C.white} opacity="0.4" />
-            {/* The shoe from the front and below: the white upper, the sole's edge, the sole. */}
-            <ellipse cx={shoe} cy="212" rx="14" ry="15" fill={paint('plastic')} />
-            <g transform={`rotate(${side * -10} ${shoe} 213)`}>
-              <ellipse cx={sole + 1.3} cy="214.6" rx="9.8" ry="11.8" fill="#06143A" />
-              <ellipse cx={sole} cy="213.4" rx="9.8" ry="11.8" fill={paint('navyBall')} />
-              <path
-                d={`M${sole - 8.8} 209A9.8 11.8 0 0 1 ${sole - 1.6} 201.8`}
-                fill="none"
-                stroke={C.white}
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                opacity="0.6"
-              />
-              <path
-                d={`M${sole - 5} 206.5Q${sole} 208.6 ${sole + 5} 206.5M${sole - 6} 210.5Q${sole} 212.8 ${sole + 6} 210.5M${sole - 7.6} 216.6Q${sole} 214.4 ${sole + 7.6} 216.6`}
-                fill="none"
-                stroke="#7F9BD0"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                opacity="0.85"
-              />
-            </g>
+            <ellipse cx={knee} cy="190" rx="15.5" ry="13" fill={paint('navyBall')} />
+            <ellipse cx={knee - 5.5} cy="184" rx="4.6" ry="2.5" fill={C.white} opacity="0.38" />
+            <FrontShoe cx={knee + side * 2.5} />
           </g>
         )
       })}
@@ -588,7 +619,7 @@ export function GroundShadow({ cy = 227, rx = 58 }: { cy?: number; rx?: number }
 // Arms and hands
 // ---------------------------------------------------------------------------------------------
 
-export type HandKind = 'mitten' | 'open' | 'grip' | 'none'
+export type HandKind = 'mitten' | 'fist' | 'open' | 'grip' | 'none'
 
 /** Rotates a point given in the hand's frame (+y along the arm) into the canvas. */
 function placer(origin: Point, angle: number) {
@@ -614,91 +645,97 @@ interface HandProps {
 }
 
 /**
- * A rounded mitten. Shapes are placed with the arm's angle but shaded in canvas space, so the
- * light stays on the upper left whatever the pose.
+ * A rounded mitten with a visible thumb. Shapes are placed with the arm's angle but shaded in canvas
+ * space, so the light stays on the upper left whatever the pose.
  */
 export function Hand({ at, angle, kind, side, children }: HandProps) {
   const paint = useBiloPaint()
   const p = placer(at, angle)
   const thumb = -side
   if (kind === 'none') return <>{children}</>
+  const path = (points: Point[]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join('')
+  const thumbShape = (x: number, y: number, rx: number, ry: number, turn: number) => {
+    const [cx, cy] = p(x, y)
+    return (
+      <ellipse
+        cx={cx}
+        cy={cy}
+        rx={rx}
+        ry={ry}
+        transform={`rotate(${angle + turn} ${cx} ${cy})`}
+        fill={paint('plastic')}
+        stroke="#B3C1D4"
+        strokeWidth="0.8"
+      />
+    )
+  }
+  const glint = ([cx, cy]: Point, radius: number) => (
+    <ellipse
+      cx={cx - radius * 0.38}
+      cy={cy - radius * 0.42}
+      rx={radius * 0.3}
+      ry={radius * 0.19}
+      fill={C.white}
+    />
+  )
   if (kind === 'open') {
-    const palm = p(0, 10.5)
-    const thumbAt = p(thumb * 11, 5.5)
-    const groove = (x: number) => {
-      const [a, b] = [p(x, 16.5), p(x, 21.4)]
-      return `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`
-    }
+    const palm = p(0, 11)
     return (
       <g>
-        <ellipse
-          cx={thumbAt[0]}
-          cy={thumbAt[1]}
-          rx="4.8"
-          ry="7.6"
-          transform={`rotate(${angle + thumb * -38} ${thumbAt[0]} ${thumbAt[1]})`}
-          fill={paint('plastic')}
-        />
-        <circle cx={palm[0]} cy={palm[1]} r="12.6" fill={paint('plastic')} />
+        <circle cx={palm[0]} cy={palm[1]} r="12.8" fill={paint('plastic')} />
+        {thumbShape(thumb * 11.6, 5.6, 5, 7.6, thumb * -38)}
         <path
-          d={`${groove(-5)}${groove(0)}${groove(5)}`}
+          d={`${path([p(-5, 17), p(-5, 22)])}${path([p(0, 18), p(0, 23.4)])}${path([p(5, 17), p(5, 22)])}`}
           stroke="#A3B3C9"
           strokeWidth="1.6"
           strokeLinecap="round"
         />
-        <ellipse cx={palm[0] - 4} cy={palm[1] - 4.5} rx="3.4" ry="2.2" fill={C.white} />
+        {glint(palm, 12.8)}
       </g>
     )
   }
   if (kind === 'grip') {
-    const palm = p(0, 7.5)
-    const fingers = p(0, 10)
-    const [g1, g2, g3, g4] = [p(-3.2, 6.2), p(-3.2, 13.6), p(3.2, 6.2), p(3.2, 13.6)]
+    const palm = p(0, 8)
+    const fingers = p(0, 10.5)
     return (
       <g>
-        <circle cx={palm[0]} cy={palm[1]} r="10" fill={paint('plastic')} />
+        <circle cx={palm[0]} cy={palm[1]} r="11" fill={paint('plastic')} />
         {children}
-        {/* The fingers wrap around the prop, in front of it. */}
+        {/* The fingers wrap around the prop, in front of it; the thumb closes over them. */}
         <rect
-          x={fingers[0] - 9.5}
-          y={fingers[1] - 5.2}
-          width="19"
-          height="10.4"
-          rx="5.2"
+          x={fingers[0] - 11}
+          y={fingers[1] - 5.8}
+          width="22"
+          height="11.6"
+          rx="5.8"
           transform={`rotate(${angle} ${fingers[0]} ${fingers[1]})`}
           fill={paint('plastic')}
         />
         <path
-          d={`M${g1[0]} ${g1[1]}L${g2[0]} ${g2[1]}M${g3[0]} ${g3[1]}L${g4[0]} ${g4[1]}`}
+          d={`${path([p(-3.8, 6.4), p(-3.8, 14.6)])}${path([p(1.2, 6.2), p(1.2, 14.8)])}`}
           stroke="#A3B3C9"
           strokeWidth="1.3"
           strokeLinecap="round"
         />
+        {thumbShape(thumb * 8.6, 5.4, 4.6, 6.6, thumb * -18)}
+        {glint(fingers, 11)}
       </g>
     )
   }
-  const palm = p(0, 8.5)
-  const thumbAt = p(thumb * 8, 3.5)
-  const [c1, c2] = [p(thumb * 4.2, 2.2), p(thumb * 5.4, 9)]
+  const palm = p(0, 9)
   return (
     <g>
-      <ellipse
-        cx={thumbAt[0]}
-        cy={thumbAt[1]}
-        rx="4.2"
-        ry="6"
-        transform={`rotate(${angle + thumb * -24} ${thumbAt[0]} ${thumbAt[1]})`}
-        fill={paint('plastic')}
-      />
-      <circle cx={palm[0]} cy={palm[1]} r="10.2" fill={paint('plastic')} />
-      <path
-        d={`M${c1[0]} ${c1[1]}Q${p(thumb * 6.6, 5)[0]} ${p(thumb * 6.6, 5)[1]} ${c2[0]} ${c2[1]}`}
-        fill="none"
-        stroke="#A3B3C9"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <ellipse cx={palm[0] - 3.6} cy={palm[1] - 4} rx="3" ry="2" fill={C.white} />
+      <circle cx={palm[0]} cy={palm[1]} r="11.2" fill={paint('plastic')} />
+      {kind === 'fist' && (
+        <path
+          d={`${path([p(-5, 15.5), p(-4, 19)])}${path([p(0, 16.5), p(0, 20)])}${path([p(5, 15.5), p(4, 19)])}`}
+          stroke="#A3B3C9"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+      )}
+      {thumbShape(thumb * 9.4, 4.8, 4.8, 6.8, thumb * -24)}
+      {glint(palm, 11.2)}
     </g>
   )
 }
@@ -780,14 +817,13 @@ function Sleeve({ shape }: { shape: Tube }) {
   )
 }
 
-/** A soft cyan sleeve out of a round shoulder joint, with a cuff and a mitten. */
+/** A soft cyan sleeve under a rounded shoulder volume, with a cuff and a mitten. */
 export function Arm({ from, via, elbow, to, side, hand = 'mitten', children }: ArmProps) {
   const paint = useBiloPaint()
   const parts = segments({ from, via, elbow, to })
   const last = parts[parts.length - 1] as Tube
   return (
     <g>
-      <circle cx={from[0]} cy={from[1]} r="9.6" fill={paint('cyanBall')} />
       <Sleeve shape={parts[0] as Tube} />
       {elbow && (
         <>
@@ -795,6 +831,15 @@ export function Arm({ from, via, elbow, to, side, hand = 'mitten', children }: A
           <Sleeve shape={last} />
         </>
       )}
+      {/* The shoulder: a round volume over the top of the sleeve, tucked against the body. */}
+      <ellipse
+        cx={from[0] + side * 1.5}
+        cy={from[1] + 0.5}
+        rx="11.2"
+        ry="11.8"
+        fill={paint('cyanBall')}
+      />
+      <ellipse cx={from[0] - side * 5} cy={from[1] + 5} rx="6" ry="11" fill={paint('shade')} />
       <ellipse
         cx={to[0]}
         cy={to[1]}

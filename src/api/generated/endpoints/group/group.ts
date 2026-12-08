@@ -47,6 +47,7 @@ import type {
   ListGroupHolidaysParams,
   ListGroupRoleAssignmentsParams,
   ListGroupUsersParams,
+  MfaResetRequest,
   Problem,
   RevokedSessions,
   UpdateCompanyRequest,
@@ -1953,7 +1954,7 @@ export const useUpdateGroupSettings = <TError = ErrorType<Problem>,
 }
 
 /**
- * By name or email, ordered by name, with the account status and last login. Used to pick a Company Admin and to manage accounts.
+ * By name or email, ordered by name, with the account status, last login and 2FA state (OPS-05; `mfa=required_missing` lists the admins who still have to set it up). Used to pick a Company Admin and to manage accounts.
  * @summary Search users across the group
  */
 export const listGroupUsers = async (params?: ListGroupUsersParams, options?: Parameters<typeof apiFetch>[1]): Promise<UserList> => {
@@ -2001,7 +2002,7 @@ export type ListGroupUsersQueryError = ErrorType<Problem>
 
 
 /**
- * By name or email, ordered by name, with the account status and last login. Used to pick a Company Admin and to manage accounts.
+ * By name or email, ordered by name, with the account status, last login and 2FA state (OPS-05; `mfa=required_missing` lists the admins who still have to set it up). Used to pick a Company Admin and to manage accounts.
  * @summary Search users across the group
  */
 export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
@@ -2015,7 +2016,7 @@ export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUse
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * By name or email, ordered by name, with the account status and last login. Used to pick a Company Admin and to manage accounts.
+ * By name or email, ordered by name, with the account status, last login and 2FA state (OPS-05; `mfa=required_missing` lists the admins who still have to set it up). Used to pick a Company Admin and to manage accounts.
  * @summary Search users across the group
  */
 export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
@@ -2029,7 +2030,7 @@ export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUse
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * By name or email, ordered by name, with the account status and last login. Used to pick a Company Admin and to manage accounts.
+ * By name or email, ordered by name, with the account status, last login and 2FA state (OPS-05; `mfa=required_missing` lists the admins who still have to set it up). Used to pick a Company Admin and to manage accounts.
  * @summary Search users across the group
  */
 export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
@@ -2037,7 +2038,7 @@ export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUse
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * By name or email, ordered by name, with the account status and last login. Used to pick a Company Admin and to manage accounts.
+ * By name or email, ordered by name, with the account status, last login and 2FA state (OPS-05; `mfa=required_missing` lists the admins who still have to set it up). Used to pick a Company Admin and to manage accounts.
  * @summary Search users across the group
  */
 export function useListGroupUsers<TData = Awaited<ReturnType<typeof listGroupUsers>>, TError = ErrorType<Problem>>(
@@ -2066,7 +2067,7 @@ export const getGetGroupUserUrl = (id: string,) => {
 }
 
 /**
- * Status, last login, companies with roles and employment, and active sessions.
+ * Status, last login, companies with roles and employment, active sessions, and the 2FA state (OPS-05).
  * @summary Get a user
  */
 export const getGroupUser = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<GroupUserDetail> => {
@@ -2114,7 +2115,7 @@ export type GetGroupUserQueryError = ErrorType<Problem>
 
 
 /**
- * Status, last login, companies with roles and employment, and active sessions.
+ * Status, last login, companies with roles and employment, active sessions, and the 2FA state (OPS-05).
  * @summary Get a user
  */
 export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>, TError = ErrorType<Problem>>(
@@ -2128,7 +2129,7 @@ export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Status, last login, companies with roles and employment, and active sessions.
+ * Status, last login, companies with roles and employment, active sessions, and the 2FA state (OPS-05).
  * @summary Get a user
  */
 export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>, TError = ErrorType<Problem>>(
@@ -2142,7 +2143,7 @@ export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Status, last login, companies with roles and employment, and active sessions.
+ * Status, last login, companies with roles and employment, active sessions, and the 2FA state (OPS-05).
  * @summary Get a user
  */
 export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>, TError = ErrorType<Problem>>(
@@ -2150,7 +2151,7 @@ export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Status, last login, companies with roles and employment, and active sessions.
+ * Status, last login, companies with roles and employment, active sessions, and the 2FA state (OPS-05).
  * @summary Get a user
  */
 export function useGetGroupUser<TData = Awaited<ReturnType<typeof getGroupUser>>, TError = ErrorType<Problem>>(
@@ -2319,6 +2320,82 @@ export const useEnableGroupUser = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getEnableGroupUserMutationOptions(options), queryClient);
+    }
+    export const getResetGroupUserMfaUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/group/users/${id}/mfa/reset`
+}
+
+/**
+ * For a user who lost their phone and their recovery codes (OPS-05): deletes their secret and recovery codes, signs them out everywhere, audits the reason and notifies them. A user whose role requires 2FA sets it up again at the next sign-in. Never for your own account.
+ * @summary Reset a user's two-step verification
+ */
+export const resetGroupUserMfa = async (id: string,
+    mfaResetRequest: MfaResetRequest, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+
+  return apiFetch<void>(getResetGroupUserMfaUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(mfaResetRequest)
+  }
+);}
+
+
+
+
+
+export const getResetGroupUserMfaMutationKey = () => ['resetGroupUserMfa'] as const;
+
+export const getResetGroupUserMfaMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetGroupUserMfa>>, TError,ResetGroupUserMfaMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof resetGroupUserMfa>>, TError,ResetGroupUserMfaMutationVariables, TContext> => {
+
+const mutationKey = getResetGroupUserMfaMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resetGroupUserMfa>>, ResetGroupUserMfaMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  resetGroupUserMfa(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ResetGroupUserMfaMutationResult = NonNullable<Awaited<ReturnType<typeof resetGroupUserMfa>>>
+    export type ResetGroupUserMfaMutationBody = MfaResetRequest
+    export type ResetGroupUserMfaMutationError = ErrorType<Problem>
+    export type ResetGroupUserMfaMutationVariables = {id: string;data: MfaResetRequest}
+
+    /**
+ * For a user who lost their phone and their recovery codes (OPS-05): deletes their secret and recovery codes, signs them out everywhere, audits the reason and notifies them. A user whose role requires 2FA sets it up again at the next sign-in. Never for your own account.
+ * @summary Reset a user's two-step verification
+ */
+export const useResetGroupUserMfa = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetGroupUserMfa>>, TError,ResetGroupUserMfaMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof resetGroupUserMfa>>,
+        TError,
+        ResetGroupUserMfaMutationVariables,
+        TContext
+      > => {
+      return useMutation(getResetGroupUserMfaMutationOptions(options), queryClient);
     }
     export const getRevokeGroupUserSessionsUrl = (id: string,) => {
 

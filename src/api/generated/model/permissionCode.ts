@@ -33,6 +33,7 @@ export const PermissionCode = {
   iamrole_assignmentread: 'iam.role_assignment.read',
   iamusermanage: 'iam.user.manage',
   iamuserread: 'iam.user.read',
+  iamuser_mfareset: 'iam.user_mfa.reset',
   leavebalanceadjust: 'leave.balance.adjust',
   leavebalanceread: 'leave.balance.read',
   leaverecordread: 'leave.record.read',

@@ -31,6 +31,19 @@ export async function loadSession(queryClient: QueryClient): Promise<MeResponse 
   }
 }
 
+/**
+ * Like `loadSession`, but always asks the API (OPS-05): for the 2FA setup guard, where a cached
+ * `/me` that still says "setup required" (or no longer does) would send the user the wrong way.
+ */
+export async function fetchFreshSession(queryClient: QueryClient): Promise<MeResponse | null> {
+  try {
+    return await queryClient.fetchQuery({ ...meQueryOptions(), staleTime: 0 })
+  } catch (error) {
+    if (isUnauthenticated(error)) return null
+    throw error
+  }
+}
+
 /** The signed-in user inside the app. `undefined` only while the cache is being reset. */
 export function useMe(): MeResponse | undefined {
   return useQuery(meQueryOptions()).data

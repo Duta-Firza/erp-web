@@ -13,6 +13,7 @@ import {
   type GroupSettings,
   type GroupUser,
   type MeCompany,
+  type MeMfa,
   type MeResponse,
   PermissionCode,
   type Problem,
@@ -126,6 +127,11 @@ export const employeePermissions: PermissionCode[] = [
   'attendance.correction.create',
 ]
 
+/** 2FA on, and this session passed it (OPS-05): the default for admin personas. */
+export const mfaVerified = { enabled: true, required: true, setupRequired: false } satisfies MeMfa
+/** No 2FA, and none required (OPS-05). */
+export const mfaOff = { enabled: false, required: false, setupRequired: false } satisfies MeMfa
+
 /** Every permission in the catalog (IAM-05), as the API lists it for a Group Super Admin. */
 export const allPermissions: PermissionCode[] = Object.values(PermissionCode)
 
@@ -164,6 +170,7 @@ export const meFixtures = {
       showPhoneInDirectory: false,
     },
     defaultCompanyId: null,
+    mfa: mfaVerified,
     groupRoles: ['group_super_admin'],
     groupPermissions: allPermissions,
     companies: [
@@ -184,6 +191,7 @@ export const meFixtures = {
       showPhoneInDirectory: false,
     },
     defaultCompanyId: null,
+    mfa: mfaVerified,
     groupRoles: [],
     groupPermissions: [],
     companies: [
@@ -221,6 +229,7 @@ export const meFixtures = {
       showPhoneInDirectory: false,
     },
     defaultCompanyId: null,
+    mfa: mfaOff,
     groupRoles: [],
     groupPermissions: [],
     companies: [
@@ -239,6 +248,7 @@ export const meFixtures = {
       showPhoneInDirectory: false,
     },
     defaultCompanyId: null,
+    mfa: mfaOff,
     groupRoles: [],
     groupPermissions: [],
     companies: [],
@@ -282,6 +292,7 @@ export const userFixtures = {
     fullName: 'Admin Grup',
     status: 'active',
     lastLoginAt: '2026-12-02T01:00:00Z',
+    mfa: 'enabled',
   },
   companyAdmin: {
     id: ids.companyAdmin,
@@ -289,6 +300,7 @@ export const userFixtures = {
     fullName: 'Siti Rahma',
     status: 'active',
     lastLoginAt: '2026-12-02T01:00:00Z',
+    mfa: 'enabled',
   },
   employee: {
     id: ids.employee,
@@ -296,6 +308,7 @@ export const userFixtures = {
     fullName: 'Budi Santoso',
     status: 'active',
     lastLoginAt: '2026-12-02T01:00:00Z',
+    mfa: 'off',
   },
   member: {
     id: ids.member,
@@ -303,6 +316,7 @@ export const userFixtures = {
     fullName: 'Rina Wulandari',
     status: 'active',
     lastLoginAt: '2026-12-02T01:00:00Z',
+    mfa: 'off',
   },
 } satisfies Record<string, GroupUser>
 

@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { Link, useRouter } from '@tanstack/react-router'
 import { CircleAlertIcon, CircleCheckIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -29,13 +29,21 @@ type Step =
  */
 export function LoginPage({ onSignedIn, notice }: LoginPageProps) {
   const { t } = useTranslation('iam')
+  const router = useRouter()
   const [step, setStep] = useState<Step>({ kind: 'password', email: '', expired: false })
 
   const onVerified = async ({ recoveryCodesRemaining }: MfaVerifyResponse) => {
     if (recoveryCodesRemaining !== null) {
       const used = t('mfa.login.recoveryUsed', { count: recoveryCodesRemaining })
       if (recoveryCodesRemaining <= RECOVERY_CODES_LOW) {
-        toast.warning(used, { description: t('mfa.login.recoveryLow'), duration: 15_000 })
+        toast.warning(used, {
+          description: t('mfa.login.recoveryLow'),
+          duration: 15_000,
+          action: {
+            label: t('mfa.login.regenerate'),
+            onClick: () => void router.navigate({ to: '/account/security' }),
+          },
+        })
       } else {
         toast.info(used)
       }

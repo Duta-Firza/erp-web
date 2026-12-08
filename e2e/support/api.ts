@@ -90,7 +90,14 @@ import {
   type MockLeaveRequest,
   registerLeaveRequests,
 } from './mock-leave-requests'
-import { type MockMfaLogin, registerMfaLogin, startMfaChallenge } from './mock-mfa'
+import {
+  type MockMfaLogin,
+  type MockMyMfa,
+  mfaSetupGuard,
+  registerMfaLogin,
+  registerMfaSettings,
+  startMfaChallenge,
+} from './mock-mfa'
 import { registerMyLeave } from './mock-my-leave'
 import { type MockNotificationState, registerNotifications } from './mock-notifications'
 import { registerPositions } from './mock-positions'
@@ -366,6 +373,14 @@ export class MockApi {
   mfaChallenge: { email: string; attempts: number } | null = null
   /** The second factor is locked (`429 TOO_MANY_ATTEMPTS`). */
   mfaLocked = false
+  /** Each user's own 2FA once a spec reads or changes it, by user ID (OPS-05). */
+  myMfa = new Map<string, MockMyMfa>()
+  /** The session signed in more than 10 minutes ago: 2FA changes need the password. */
+  mfaReauthRequired = false
+  /** How many 2FA setups were started (each makes a new secret). */
+  mfaSetupStarts = 0
+  /** 2FA resets by a Group Super Admin, oldest first. */
+  readonly mfaResets: { userId: string; reason: string }[] = []
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -376,11 +391,13 @@ export class MockApi {
     // Rina holds HR Admin in DF18 in the role store above: her /me says so too.
     const rina = this.accounts[userFixtures.member.email]
     const rinaDf18 = rina?.companies.find((company) => company.id === ids.df18)
-    if (rinaDf18) {
+    if (rina && rinaDf18) {
       // She also works there: the implicit employee role stays.
       rinaDf18.roles = ['hr_admin', 'employee']
       rinaDf18.permissions = [...new Set([...hrAdminPermissions, ...employeePermissions])]
       rinaDf18.canApprove = true
+      // HR Admin requires 2FA (OPS-05); like every default persona, her session passed it.
+      rina.mfa = { enabled: true, required: true, setupRequired: false }
     }
     this.on('GET', '/api/health', () => ({ json: { status: 'ok' } }))
     this.on('GET', '/api/v1/me', () =>
@@ -466,6 +483,7 @@ export class MockApi {
     registerMyLeave(this)
     registerLeaveAdmin(this)
     registerMfaLogin(this)
+    registerMfaSettings(this)
   }
 
   /**
@@ -1022,7 +1040,9 @@ export class MockApi {
     this.requests.push({ method, path: url.pathname, search: url.search, body })
 
     let response: MockResponse = problemResponse(404, 'NOT_FOUND')
-    for (const entry of this.handlers) {
+    // OPS-05: a session that must set up 2FA reaches only the setup allowlist.
+    const restricted = mfaSetupGuard(this, method, url.pathname)
+    for (const entry of restricted ? [] : this.handlers) {
       if (entry.method !== method) continue
       const match = entry.pattern.exec(url.pathname)
       if (!match) continue
@@ -1032,6 +1052,7 @@ export class MockApi {
       response = await entry.handler({ request, url, params, body })
       break
     }
+    if (restricted) response = restricted
 
     const status = response.status ?? 200
     const isProblem = status >= 400

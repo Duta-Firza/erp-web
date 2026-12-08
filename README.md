@@ -97,7 +97,10 @@ e2e/              # Playwright specs; routes.ts lists every route for the respon
 - **E2E without an API.** Import `test` and `expect` from `e2e/support/test.ts`: every test gets a
   mock API (`e2e/support/api.ts`) that answers `/api/...` with data typed by the generated client,
   signed in as the Group Super Admin by default. Change it per test (`api.signOut()`, `api.me = …`,
-  `api.on('GET', '/api/v1/…', handler)`).
+  `api.on('GET', '/api/v1/…', handler)`). Its admin personas have 2FA on and verified; an account
+  signs in with a second factor only when the test adds it to `api.mfaLogins` (`MOCK_TOTP_CODE`
+  confirms, `e2e/support/mock-mfa.ts`), and a `/me` with `mfa.setupRequired` restricts every other
+  endpoint, as the API does.
 
 ## Security headers and CSP
 
@@ -152,6 +155,17 @@ Sessions are an `HttpOnly` cookie set by the API (IAM-01, ADR 0005); the web app
   with a redirect back.
 - `/privacy` ("Kebijakan privasi", OPS-05) is public, like the sign-in pages, and outside any company.
   The public pages' footer, "Akun saya" and the location notice link to it.
+- **Two-factor authentication** (OPS-05, ADR 0016). With 2FA on, `POST /auth/login` answers
+  `mfa_required` and the login page shows "Verifikasi dua langkah" (`src/modules/iam/mfa/`): a code
+  from the authenticator app or a recovery code, sent to `POST /auth/mfa/verify` with the `erp_mfa`
+  challenge cookie. An account whose roles require 2FA and that has none is restricted: `/me` says
+  `mfa.setupRequired` and every other call answers `403 MFA_SETUP_REQUIRED`. The `_app` guard and the
+  fetch wrapper (through `MfaSetupRedirect`) then open `/two-factor-setup?redirect=…`, outside the
+  shell, which reads `/me` fresh. "Akun saya → Keamanan" (`/account/security`, setup at
+  `/account/security/setup`) turns it on, makes new recovery codes and turns it off when allowed;
+  the Group Super Admin resets another user's 2FA from the group user detail. Recovery codes live in
+  memory only, and "Unduh (.txt)" builds the file in the browser. The QR code is an SVG data URL
+  from the API: the web draws nothing.
 - Sign-out is in the More page and in the user menu at the bottom of the rail or sidebar, behind a
   ConfirmSheet.
 - Forms use react-hook-form with zod schemas for client-side validation. API types still come only
@@ -202,7 +216,9 @@ The rules live in the superproject's `docs/03-design/`. In this repo:
   grouped sidebar on desktop. Navigation items are in `src/app/navigation.ts`.
 - **Components** (`src/components/`): PageHeader, List/ListItem, StatCard, StatusBadge, FormField,
   StickyActionBar, ResponsiveDialog, ConfirmSheet, EmptyState, ErrorState, OfflineBanner,
-  SegmentedControl, and the shadcn primitives in `ui/`.
+  SegmentedControl, OtpInput, RecoveryCodeList, QrCodeImage (OPS-05), and the shadcn primitives in
+  `ui/`. `PasswordConfirmSheet` (`src/modules/iam/mfa/`) confirms sensitive account changes with the
+  password when the sign-in is not recent.
 - **BILO** (`src/components/bilo/`, BRD-01, ADR 0014): the mascot drawn as SVG from shared parts and a
   typed pose registry. Use `<BiloIllustration pose="empty" size="md" />` (decorative unless it gets a
   `title`), or the components that carry it: `EmptyState` (`illustration`), `ErrorState`,

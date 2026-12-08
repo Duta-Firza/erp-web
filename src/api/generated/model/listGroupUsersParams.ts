@@ -3,6 +3,7 @@
  * Regenerate with `pnpm gen:api`.
  * BILO by Duta Firza API 1.0.0
  */
+import type { GroupUserMfaState } from './groupUserMfaState';
 import type { UserStatus } from './userStatus';
 
 export type ListGroupUsersParams = {
@@ -12,6 +13,8 @@ export type ListGroupUsersParams = {
    */
   query?: string;
   status?: UserStatus;
+  /** Only users in this 2FA state; required_missing lists the admins to chase. */
+  mfa?: GroupUserMfaState;
   /**
    * Page size, 1 to 100.
    * @minimum 1

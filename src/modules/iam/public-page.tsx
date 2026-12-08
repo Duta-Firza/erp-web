@@ -66,6 +66,8 @@ interface PublicPageProps {
    * the greeting; below that, BILO is small above the title and the form stays above the fold.
    */
   hero?: BiloHeroContent
+  /** A wider card from 768px (at most 560px), for the 2FA setup (OPS-05). */
+  wide?: boolean
   children: ReactNode
 }
 
@@ -76,7 +78,7 @@ interface PublicPageProps {
  * centred card on a neutral background, and from 1024px BILO's hero beside it. The footer links
  * to "Kebijakan privasi" (OPS-05), readable before signing in.
  */
-export function PublicPage({ title, description, hero, children }: PublicPageProps) {
+export function PublicPage({ title, description, hero, wide = false, children }: PublicPageProps) {
   useDocumentTitle(title)
 
   return (
@@ -84,7 +86,12 @@ export function PublicPage({ title, description, hero, children }: PublicPagePro
       <OfflineBanner />
       <div className="flex flex-1 flex-col pt-(--safe-top) pb-(--safe-bottom) md:items-center md:justify-center md:py-12 lg:flex-row lg:gap-16 lg:px-page">
         {hero && <BiloHero {...hero} className="hidden lg:flex" />}
-        <main className="flex w-full flex-1 flex-col px-page pt-10 pb-6 md:max-w-md md:flex-none md:rounded-2xl md:bg-card md:p-8 md:shadow-sm md:ring-1 md:ring-foreground/10">
+        <main
+          className={cn(
+            'flex w-full flex-1 flex-col px-page pt-10 pb-6 md:flex-none md:rounded-2xl md:bg-card md:p-8 md:shadow-sm md:ring-1 md:ring-foreground/10',
+            wide ? 'md:max-w-140' : 'md:max-w-md',
+          )}
+        >
           <GroupBranding />
           {hero && (
             // Below 1024px BILO is a companion beside the greeting, not a second logo.

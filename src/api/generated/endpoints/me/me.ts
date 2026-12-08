@@ -28,9 +28,14 @@ import type {
   GetMyTeamParams,
   MeResponse,
   MeUser,
+  MfaConfirmRequest,
+  MfaReauthRequest,
+  MfaSetup,
   MyCompanyList,
+  MyMfa,
   MySessionList,
   Problem,
+  RecoveryCodes,
   RevokedSessions,
   SetDefaultCompanyRequest,
   TeamList,
@@ -89,7 +94,7 @@ export const getGetMeUrl = () => {
 }
 
 /**
- * Profile, group roles and permissions, and the companies the user can open. Display only: the API enforces every permission itself.
+ * Profile, group roles and permissions, the companies the user can open, and the 2FA state (OPS-05). Display only: the API enforces every permission itself. Allowed for a session that must set up 2FA first.
  * @summary The signed-in user
  */
 export const getMe = async ( options?: Parameters<typeof apiFetch>[1]): Promise<MeResponse> => {
@@ -137,7 +142,7 @@ export type GetMeQueryError = ErrorType<Problem>
 
 
 /**
- * Profile, group roles and permissions, and the companies the user can open. Display only: the API enforces every permission itself.
+ * Profile, group roles and permissions, the companies the user can open, and the 2FA state (OPS-05). Display only: the API enforces every permission itself. Allowed for a session that must set up 2FA first.
  * @summary The signed-in user
  */
 export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<Problem>>(
@@ -151,7 +156,7 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Err
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Profile, group roles and permissions, and the companies the user can open. Display only: the API enforces every permission itself.
+ * Profile, group roles and permissions, the companies the user can open, and the 2FA state (OPS-05). Display only: the API enforces every permission itself. Allowed for a session that must set up 2FA first.
  * @summary The signed-in user
  */
 export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<Problem>>(
@@ -165,7 +170,7 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Err
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Profile, group roles and permissions, and the companies the user can open. Display only: the API enforces every permission itself.
+ * Profile, group roles and permissions, the companies the user can open, and the 2FA state (OPS-05). Display only: the API enforces every permission itself. Allowed for a session that must set up 2FA first.
  * @summary The signed-in user
  */
 export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<Problem>>(
@@ -173,7 +178,7 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Err
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Profile, group roles and permissions, and the companies the user can open. Display only: the API enforces every permission itself.
+ * Profile, group roles and permissions, the companies the user can open, and the 2FA state (OPS-05). Display only: the API enforces every permission itself. Allowed for a session that must set up 2FA first.
  * @summary The signed-in user
  */
 export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<Problem>>(
@@ -569,7 +574,420 @@ export function useGetMyEmployment<TData = Awaited<ReturnType<typeof getMyEmploy
 
 
 
-export const getChangeMyPasswordUrl = () => {
+export const getGetMyMfaUrl = () => {
+
+
+
+
+  return `/api/v1/me/mfa`
+}
+
+/**
+ * Whether 2FA is on, since when, whether a role requires it, the recovery codes left, and whether 2FA changes need the password now (OPS-05). Allowed for a session that must set up 2FA first.
+ * @summary My two-step verification
+ */
+export const getMyMfa = async ( options?: Parameters<typeof apiFetch>[1]): Promise<MyMfa> => {
+
+  return apiFetch<MyMfa>(getGetMyMfaUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyMfaQueryKey = () => {
+    return [
+    `/api/v1/me/mfa`
+    ] as const;
+    }
+
+
+export const getGetMyMfaQueryOptions = <TData = Awaited<ReturnType<typeof getMyMfa>>, TError = ErrorType<Problem>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMfa>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyMfaQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyMfa>>> = ({ signal }) => getMyMfa({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyMfa>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyMfaQueryResult = NonNullable<Awaited<ReturnType<typeof getMyMfa>>>
+export type GetMyMfaQueryError = ErrorType<Problem>
+
+
+/**
+ * Whether 2FA is on, since when, whether a role requires it, the recovery codes left, and whether 2FA changes need the password now (OPS-05). Allowed for a session that must set up 2FA first.
+ * @summary My two-step verification
+ */
+export function useGetMyMfa<TData = Awaited<ReturnType<typeof getMyMfa>>, TError = ErrorType<Problem>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMfa>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyMfa>>,
+          TError,
+          Awaited<ReturnType<typeof getMyMfa>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Whether 2FA is on, since when, whether a role requires it, the recovery codes left, and whether 2FA changes need the password now (OPS-05). Allowed for a session that must set up 2FA first.
+ * @summary My two-step verification
+ */
+export function useGetMyMfa<TData = Awaited<ReturnType<typeof getMyMfa>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMfa>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyMfa>>,
+          TError,
+          Awaited<ReturnType<typeof getMyMfa>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Whether 2FA is on, since when, whether a role requires it, the recovery codes left, and whether 2FA changes need the password now (OPS-05). Allowed for a session that must set up 2FA first.
+ * @summary My two-step verification
+ */
+export function useGetMyMfa<TData = Awaited<ReturnType<typeof getMyMfa>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMfa>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Whether 2FA is on, since when, whether a role requires it, the recovery codes left, and whether 2FA changes need the password now (OPS-05). Allowed for a session that must set up 2FA first.
+ * @summary My two-step verification
+ */
+export function useGetMyMfa<TData = Awaited<ReturnType<typeof getMyMfa>>, TError = ErrorType<Problem>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMfa>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyMfaQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getDisableMyMfaUrl = () => {
+
+
+
+
+  return `/api/v1/me/mfa/disable`
+}
+
+/**
+ * Deletes the secret and the recovery codes; sessions stay. Refused while a role requires 2FA. Needs the password unless the session signed in less than 10 minutes ago.
+ * @summary Turn two-step verification off
+ */
+export const disableMyMfa = async (mfaReauthRequest: MfaReauthRequest, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+
+  return apiFetch<void>(getDisableMyMfaUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(mfaReauthRequest)
+  }
+);}
+
+
+
+
+
+export const getDisableMyMfaMutationKey = () => ['disableMyMfa'] as const;
+
+export const getDisableMyMfaMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disableMyMfa>>, TError,DisableMyMfaMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof disableMyMfa>>, TError,DisableMyMfaMutationVariables, TContext> => {
+
+const mutationKey = getDisableMyMfaMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof disableMyMfa>>, DisableMyMfaMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  disableMyMfa(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DisableMyMfaMutationResult = NonNullable<Awaited<ReturnType<typeof disableMyMfa>>>
+    export type DisableMyMfaMutationBody = MfaReauthRequest
+    export type DisableMyMfaMutationError = ErrorType<Problem>
+    export type DisableMyMfaMutationVariables = {data: MfaReauthRequest}
+
+    /**
+ * Deletes the secret and the recovery codes; sessions stay. Refused while a role requires 2FA. Needs the password unless the session signed in less than 10 minutes ago.
+ * @summary Turn two-step verification off
+ */
+export const useDisableMyMfa = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disableMyMfa>>, TError,DisableMyMfaMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof disableMyMfa>>,
+        TError,
+        DisableMyMfaMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDisableMyMfaMutationOptions(options), queryClient);
+    }
+    export const getRegenerateMyRecoveryCodesUrl = () => {
+
+
+
+
+  return `/api/v1/me/mfa/recovery-codes`
+}
+
+/**
+ * Replaces the recovery codes with ten new ones, returned once; the old ones stop working. Needs the password unless the session signed in less than 10 minutes ago.
+ * @summary Create new recovery codes
+ */
+export const regenerateMyRecoveryCodes = async (mfaReauthRequest: MfaReauthRequest, options?: Parameters<typeof apiFetch>[1]): Promise<RecoveryCodes> => {
+
+  return apiFetch<RecoveryCodes>(getRegenerateMyRecoveryCodesUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(mfaReauthRequest)
+  }
+);}
+
+
+
+
+
+export const getRegenerateMyRecoveryCodesMutationKey = () => ['regenerateMyRecoveryCodes'] as const;
+
+export const getRegenerateMyRecoveryCodesMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof regenerateMyRecoveryCodes>>, TError,RegenerateMyRecoveryCodesMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof regenerateMyRecoveryCodes>>, TError,RegenerateMyRecoveryCodesMutationVariables, TContext> => {
+
+const mutationKey = getRegenerateMyRecoveryCodesMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof regenerateMyRecoveryCodes>>, RegenerateMyRecoveryCodesMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  regenerateMyRecoveryCodes(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RegenerateMyRecoveryCodesMutationResult = NonNullable<Awaited<ReturnType<typeof regenerateMyRecoveryCodes>>>
+    export type RegenerateMyRecoveryCodesMutationBody = MfaReauthRequest
+    export type RegenerateMyRecoveryCodesMutationError = ErrorType<Problem>
+    export type RegenerateMyRecoveryCodesMutationVariables = {data: MfaReauthRequest}
+
+    /**
+ * Replaces the recovery codes with ten new ones, returned once; the old ones stop working. Needs the password unless the session signed in less than 10 minutes ago.
+ * @summary Create new recovery codes
+ */
+export const useRegenerateMyRecoveryCodes = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof regenerateMyRecoveryCodes>>, TError,RegenerateMyRecoveryCodesMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof regenerateMyRecoveryCodes>>,
+        TError,
+        RegenerateMyRecoveryCodesMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRegenerateMyRecoveryCodesMutationOptions(options), queryClient);
+    }
+    export const getConfirmMfaSetupUrl = () => {
+
+
+
+
+  return `/api/v1/me/mfa/totp/confirm`
+}
+
+/**
+ * Checks a code of the new secret. 2FA becomes active, this session counts as verified, every other session of the user is signed out, and ten recovery codes are returned, once (earlier ones stop working). Five wrong codes or 15 minutes end the setup.
+ * @summary Confirm the setup
+ */
+export const confirmMfaSetup = async (mfaConfirmRequest: MfaConfirmRequest, options?: Parameters<typeof apiFetch>[1]): Promise<RecoveryCodes> => {
+
+  return apiFetch<RecoveryCodes>(getConfirmMfaSetupUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(mfaConfirmRequest)
+  }
+);}
+
+
+
+
+
+export const getConfirmMfaSetupMutationKey = () => ['confirmMfaSetup'] as const;
+
+export const getConfirmMfaSetupMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmMfaSetup>>, TError,ConfirmMfaSetupMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof confirmMfaSetup>>, TError,ConfirmMfaSetupMutationVariables, TContext> => {
+
+const mutationKey = getConfirmMfaSetupMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof confirmMfaSetup>>, ConfirmMfaSetupMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  confirmMfaSetup(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConfirmMfaSetupMutationResult = NonNullable<Awaited<ReturnType<typeof confirmMfaSetup>>>
+    export type ConfirmMfaSetupMutationBody = MfaConfirmRequest
+    export type ConfirmMfaSetupMutationError = ErrorType<Problem>
+    export type ConfirmMfaSetupMutationVariables = {data: MfaConfirmRequest}
+
+    /**
+ * Checks a code of the new secret. 2FA becomes active, this session counts as verified, every other session of the user is signed out, and ten recovery codes are returned, once (earlier ones stop working). Five wrong codes or 15 minutes end the setup.
+ * @summary Confirm the setup
+ */
+export const useConfirmMfaSetup = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmMfaSetup>>, TError,ConfirmMfaSetupMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof confirmMfaSetup>>,
+        TError,
+        ConfirmMfaSetupMutationVariables,
+        TContext
+      > => {
+      return useMutation(getConfirmMfaSetupMutationOptions(options), queryClient);
+    }
+    export const getStartMfaSetupUrl = () => {
+
+
+
+
+  return `/api/v1/me/mfa/totp/setup`
+}
+
+/**
+ * Starts (or restarts) a setup with a new secret, valid for 15 minutes: the key, the otpauth URI and its QR code, shown only here. Needs the password unless the session signed in less than 10 minutes ago. At most 10 per hour. Allowed for a session that must set up 2FA first.
+ * @summary Start setting up two-step verification
+ */
+export const startMfaSetup = async (mfaReauthRequest: MfaReauthRequest, options?: Parameters<typeof apiFetch>[1]): Promise<MfaSetup> => {
+
+  return apiFetch<MfaSetup>(getStartMfaSetupUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(mfaReauthRequest)
+  }
+);}
+
+
+
+
+
+export const getStartMfaSetupMutationKey = () => ['startMfaSetup'] as const;
+
+export const getStartMfaSetupMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startMfaSetup>>, TError,StartMfaSetupMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof startMfaSetup>>, TError,StartMfaSetupMutationVariables, TContext> => {
+
+const mutationKey = getStartMfaSetupMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof startMfaSetup>>, StartMfaSetupMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  startMfaSetup(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type StartMfaSetupMutationResult = NonNullable<Awaited<ReturnType<typeof startMfaSetup>>>
+    export type StartMfaSetupMutationBody = MfaReauthRequest
+    export type StartMfaSetupMutationError = ErrorType<Problem>
+    export type StartMfaSetupMutationVariables = {data: MfaReauthRequest}
+
+    /**
+ * Starts (or restarts) a setup with a new secret, valid for 15 minutes: the key, the otpauth URI and its QR code, shown only here. Needs the password unless the session signed in less than 10 minutes ago. At most 10 per hour. Allowed for a session that must set up 2FA first.
+ * @summary Start setting up two-step verification
+ */
+export const useStartMfaSetup = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startMfaSetup>>, TError,StartMfaSetupMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof startMfaSetup>>,
+        TError,
+        StartMfaSetupMutationVariables,
+        TContext
+      > => {
+      return useMutation(getStartMfaSetupMutationOptions(options), queryClient);
+    }
+    export const getChangeMyPasswordUrl = () => {
 
 
 

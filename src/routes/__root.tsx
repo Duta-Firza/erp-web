@@ -4,6 +4,7 @@ import { NotFoundPage } from '@/app/not-found-page'
 import type { RouterContext } from '@/app/router-context'
 import { ServiceWorkerMessages } from '@/app/service-worker-messages'
 import { AppShell } from '@/components/shell/app-shell'
+import { MfaSetupRedirect } from '@/modules/iam/mfa/mfa-setup-redirect'
 import { SessionExpiryHandler } from '@/modules/iam/session-expiry-handler'
 import { UserMenu } from '@/modules/iam/user-menu'
 
@@ -24,6 +25,7 @@ function RootLayout() {
   return (
     <>
       <SessionExpiryHandler />
+      <MfaSetupRedirect />
       <ServiceWorkerMessages />
       <Outlet />
       <Devtools />

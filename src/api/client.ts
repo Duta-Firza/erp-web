@@ -1,5 +1,6 @@
 import { currentLanguage } from '@/i18n'
 import { uuidv7 } from '@/lib/uuid'
+import { notifyMfaSetupRequired } from '@/modules/iam/session-events'
 import type { Problem } from './generated/model'
 import { ApiProblem, clientProblemCodes, isProblemDocument, parseRetryAfter } from './problem'
 
@@ -11,7 +12,8 @@ import { ApiProblem, clientProblemCodes, isProblemDocument, parseRetryAfter } fr
  *   exists, `X-Company-Id`;
  * - sends and parses JSON;
  * - throws every failure as an `ApiProblem` carrying the RFC 9457 problem document. Aborts (React
- *   Query cancelling a request) are rethrown unchanged.
+ *   Query cancelling a request) are rethrown unchanged;
+ * - raises the "set up 2FA first" signal on `403 MFA_SETUP_REQUIRED` (OPS-05).
  */
 
 type CompanyIdProvider = () => string | undefined
@@ -97,7 +99,11 @@ async function send(
 async function problemOf(response: Response, target: URL, requestId: string): Promise<ApiProblem> {
   const body = await readBody(response)
   const retryAfter = parseRetryAfter(response.headers.get('Retry-After'))
-  if (isProblemDocument(body)) return new ApiProblem(body, body, retryAfter)
+  if (isProblemDocument(body)) {
+    // OPS-05: the account must set up 2FA before anything else; the app opens the setup page.
+    if (body.code === 'MFA_SETUP_REQUIRED') notifyMfaSetupRequired()
+    return new ApiProblem(body, body, retryAfter)
+  }
   return new ApiProblem(
     syntheticProblem(
       clientProblemCodes.unexpectedResponse,

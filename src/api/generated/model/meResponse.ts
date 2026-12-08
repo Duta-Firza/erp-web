@@ -4,6 +4,7 @@
  * BILO by Duta Firza API 1.0.0
  */
 import type { MeCompany } from './meCompany';
+import type { MeMfa } from './meMfa';
 import type { MeUser } from './meUser';
 import type { PermissionCode } from './permissionCode';
 import type { RoleCode } from './roleCode';
@@ -23,5 +24,6 @@ export interface MeResponse {
   groupPermissions: PermissionCode[];
   /** Group role codes. */
   groupRoles: RoleCode[];
+  mfa: MeMfa;
   user: MeUser;
 }

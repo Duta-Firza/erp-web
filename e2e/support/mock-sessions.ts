@@ -105,8 +105,18 @@ export function registerSessions(api: MockApi): void {
         },
       ]
     })
+    const { mfa, ...listed } = user
+    const isGroupAdmin = api.groupAdmins.some((admin) => admin.user.id === user.id)
+    const activeAdmins = api.groupAdmins.filter((admin) => admin.user.status === 'active')
     return {
-      ...user,
+      ...listed,
+      mfa: {
+        enabled: mfa === 'enabled',
+        required: mfa === 'required_missing' || isGroupAdmin || Boolean(account?.mfa.required),
+        enabledAt: mfa === 'enabled' ? '2026-12-01T03:00:00Z' : null,
+        viewerIsLastSuperAdmin:
+          activeAdmins.length === 1 && activeAdmins[0]?.user.id === api.me?.user.id,
+      },
       avatarUrl: account?.user.avatarUrl ?? null,
       phone: account?.user.phone ?? null,
       locale: account?.user.locale ?? 'id',
@@ -133,12 +143,15 @@ export function registerSessions(api: MockApi): void {
     api.requireGroup('iam.user.read', () => {
       const query = (url.searchParams.get('query') ?? '').toLowerCase()
       const status = url.searchParams.get('status')
+      const mfa = url.searchParams.get('mfa')
       const data = api.users
         .filter(
           (user) =>
             (user.fullName.toLowerCase().includes(query) ||
               user.email.toLowerCase().includes(query)) &&
-            (!status || user.status === status),
+            (!status || user.status === status) &&
+            // OPS-05: `?mfa=required_missing`.
+            (!mfa || user.mfa === mfa),
         )
         .sort((a, b) => a.fullName.localeCompare(b.fullName))
       return { json: { data, nextCursor: null } satisfies UserList }

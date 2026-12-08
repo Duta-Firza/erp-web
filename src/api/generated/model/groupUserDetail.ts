@@ -4,6 +4,7 @@
  * BILO by Duta Firza API 1.0.0
  */
 import type { GroupUserCompany } from './groupUserCompany';
+import type { GroupUserMfa } from './groupUserMfa';
 import type { Locale } from './locale';
 import type { RoleCode } from './roleCode';
 import type { UserSession } from './userSession';
@@ -33,6 +34,7 @@ export interface GroupUserDetail {
      */
   lastLoginAt: string | null;
   locale: Locale;
+  mfa: GroupUserMfa;
   /** @nullable */
   phone: string | null;
   /** Active sessions, by last activity, newest first. */

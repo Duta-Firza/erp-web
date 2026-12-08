@@ -70,6 +70,17 @@ export const appRoutes: readonly AppRoute[] = [
     signedOut: true,
     noShell: true,
   },
+  // OPS-05: the forced 2FA setup, for an admin whose session has not passed 2FA.
+  {
+    name: 'two-factor-setup',
+    path: '/two-factor-setup',
+    heading: 'Amankan akunmu dengan verifikasi dua langkah',
+    noShell: true,
+    setup: (api) => {
+      if (api.me)
+        api.me = { ...api.me, mfa: { enabled: false, required: true, setupRequired: true } }
+    },
+  },
   // The default persona (Group Super Admin) has several companies: `/` is the company picker.
   { name: 'company-picker', path: '/', heading: 'Pilih perusahaan' },
   { name: 'home', path: '/df', heading: 'Beranda' },
@@ -263,6 +274,14 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'more', path: '/df/more', heading: 'Lainnya' },
   { name: 'account', path: '/account', heading: 'Akun saya' },
   { name: 'change-password', path: '/account/password', heading: 'Ubah kata sandi' },
+  // OPS-05: 2FA on (the Group Super Admin), and the voluntary setup of an employee without it.
+  { name: 'account-security', path: '/account/security', heading: 'Keamanan' },
+  {
+    name: 'account-security-setup',
+    path: '/account/security/setup',
+    heading: 'Aktifkan verifikasi dua langkah',
+    persona: 'dewi@example.test',
+  },
   { name: 'my-sessions', path: '/account/sessions', heading: 'Perangkat & sesi' },
   { name: 'my-companies', path: '/account/companies', heading: 'Perusahaan saya' },
   { name: 'notification-settings', path: '/account/notifications', heading: 'Notifikasi' },

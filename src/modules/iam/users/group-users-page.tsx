@@ -30,10 +30,13 @@ import { useMediaQuery } from '@/lib/use-media-query'
 import { relativeTime } from '@/modules/platform/audit/audit-range'
 import { useCan } from '../permissions'
 import { GroupUserDetail, UserStatusBadge } from './group-user-detail'
+import { MfaStateBadge } from './group-user-mfa'
 
 export interface GroupUsersSearch {
   q?: string
   status?: UserStatus
+  /** OPS-05: only the users whose roles require 2FA and who have not set it up. */
+  mfa?: 'required_missing'
   /** The user open in the desktop side panel. */
   user?: string
 }
@@ -45,6 +48,12 @@ interface GroupUsersPageProps {
 
 const PAGE_SIZE = 30
 type StatusFilter = UserStatus | 'all'
+type MfaFilter = 'required_missing' | 'all'
+
+interface Filters {
+  status: StatusFilter
+  mfa: MfaFilter
+}
 
 /**
  * Group users (IAM-04): every account of the group, searchable by name or email and filterable by
@@ -75,7 +84,8 @@ function GroupUsers({ search, onSearchChange }: GroupUsersPageProps) {
   const debouncedText = useDebouncedValue(text.trim())
   const [filterOpen, setFilterOpen] = useState(false)
   const status: StatusFilter = search.status ?? 'all'
-  const [draft, setDraft] = useState<StatusFilter>(status)
+  const mfa: MfaFilter = search.mfa ?? 'all'
+  const [draft, setDraft] = useState<Filters>({ status, mfa })
 
   useEffect(() => {
     if ((search.q ?? '') !== debouncedText) {
@@ -83,15 +93,23 @@ function GroupUsers({ search, onSearchChange }: GroupUsersPageProps) {
     }
   }, [debouncedText, search, onSearchChange])
 
-  const params = { query: search.q, status: search.status, limit: PAGE_SIZE }
+  const params = { query: search.q, status: search.status, mfa: search.mfa, limit: PAGE_SIZE }
   const users = useCursorList({
     queryKey: getListGroupUsersQueryKey(params),
     fetchPage: (cursor, signal) => listGroupUsers({ ...params, cursor }, { signal }),
   })
   const items = users.items ?? []
-  const filtered = Boolean(search.q || search.status)
-  const applyStatus = (next: StatusFilter) =>
-    onSearchChange({ ...search, status: next === 'all' ? undefined : next, user: undefined })
+  const filtered = Boolean(search.q || search.status || search.mfa)
+  const applyFilters = (next: Partial<Filters>) => {
+    const merged = { status, mfa, ...next }
+    onSearchChange({
+      ...search,
+      status: merged.status === 'all' ? undefined : merged.status,
+      mfa: merged.mfa === 'all' ? undefined : merged.mfa,
+      user: undefined,
+    })
+  }
+  const applyStatus = (next: StatusFilter) => applyFilters({ status: next })
   const statusLabel = (value: StatusFilter) =>
     value === 'all' ? tc('filters.all') : t(`groupUsers.status.${value}`)
   const statusControl = (value: StatusFilter, onChange: (next: StatusFilter) => void) => (
@@ -105,15 +123,37 @@ function GroupUsers({ search, onSearchChange }: GroupUsersPageProps) {
       }))}
     />
   )
-  const chips: FilterChip[] = search.status
-    ? [
-        {
-          id: 'status',
-          label: t('groupUsers.statusChip', { value: statusLabel(search.status) }),
-          onRemove: () => applyStatus('all'),
-        },
-      ]
-    : []
+  const mfaControl = (value: MfaFilter, onChange: (next: MfaFilter) => void) => (
+    <SegmentedControl
+      label={t('groupUsers.mfa.filter')}
+      value={value}
+      onValueChange={onChange}
+      options={(['all', 'required_missing'] as const).map((option) => ({
+        value: option,
+        label: option === 'all' ? tc('filters.all') : t('groupUsers.mfa.filterChip'),
+      }))}
+    />
+  )
+  const chips: FilterChip[] = [
+    ...(search.status
+      ? [
+          {
+            id: 'status',
+            label: t('groupUsers.statusChip', { value: statusLabel(search.status) }),
+            onRemove: () => applyStatus('all'),
+          },
+        ]
+      : []),
+    ...(search.mfa
+      ? [
+          {
+            id: 'mfa',
+            label: `${t('groupUsers.mfa.filter')}: ${t('groupUsers.mfa.filterChip')}`,
+            onRemove: () => applyFilters({ mfa: 'all' }),
+          },
+        ]
+      : []),
+  ]
   const lastLogin = (user: GroupUser) =>
     user.lastLoginAt
       ? t('groupUsers.lastLoginAgo', { time: relativeTime(user.lastLoginAt, language) })
@@ -145,6 +185,7 @@ function GroupUsers({ search, onSearchChange }: GroupUsersPageProps) {
                   <TableRow>
                     <TableHead className="px-4">{t('groupUsers.columns.name')}</TableHead>
                     <TableHead className="w-32">{t('groupUsers.columns.status')}</TableHead>
+                    <TableHead className="w-48">{t('groupUsers.mfa.column')}</TableHead>
                     <TableHead className="w-44 px-4">{t('groupUsers.columns.lastLogin')}</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -178,6 +219,9 @@ function GroupUsers({ search, onSearchChange }: GroupUsersPageProps) {
                       <TableCell>
                         <UserStatusBadge status={user.status} />
                       </TableCell>
+                      <TableCell>
+                        <MfaStateBadge state={user.mfa} />
+                      </TableCell>
                       <TableCell className="truncate px-4 text-sm text-muted-foreground">
                         {/* The column says "Terakhir masuk": the time alone is enough. */}
                         {user.lastLoginAt
@@ -200,6 +244,7 @@ function GroupUsers({ search, onSearchChange }: GroupUsersPageProps) {
                   meta={
                     <>
                       <UserStatusBadge status={user.status} />
+                      {user.mfa === 'required_missing' && <MfaStateBadge state={user.mfa} />}
                       <span className="text-xs text-muted-foreground">{lastLogin(user)}</span>
                     </>
                   }
@@ -252,22 +297,28 @@ function GroupUsers({ search, onSearchChange }: GroupUsersPageProps) {
             </div>
           </div>
           {isDesktop ? (
-            statusControl(status, applyStatus)
+            <>
+              {statusControl(status, applyStatus)}
+              {mfaControl(mfa, (next) => applyFilters({ mfa: next }))}
+            </>
           ) : (
             <FilterSheet
               open={filterOpen}
               onOpenChange={(open) => {
-                if (open) setDraft(status)
+                if (open) setDraft({ status, mfa })
                 setFilterOpen(open)
               }}
               activeCount={chips.length}
               onApply={() => {
-                applyStatus(draft)
+                applyFilters(draft)
                 setFilterOpen(false)
               }}
-              onReset={() => setDraft('all')}
+              onReset={() => setDraft({ status: 'all', mfa: 'all' })}
             >
-              {statusControl(draft, setDraft)}
+              <div className="grid gap-5">
+                {statusControl(draft.status, (next) => setDraft({ ...draft, status: next }))}
+                {mfaControl(draft.mfa, (next) => setDraft({ ...draft, mfa: next }))}
+              </div>
             </FilterSheet>
           )}
         </div>

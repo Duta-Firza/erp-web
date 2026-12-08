@@ -13,13 +13,22 @@ import { usePushSync } from '@/modules/platform/notifications/use-push-sync'
 
 /**
  * Pathless layout for the signed-in app. The guard (IAM-01) loads `/me` and sends visitors without
- * a session to `/login?redirect=<where they were going>`. When `/me` cannot be loaded for another
+ * a session to `/login?redirect=<where they were going>`, and accounts that must set up 2FA first
+ * to `/two-factor-setup` (OPS-05). When `/me` cannot be loaded for another
  * reason (offline, server error), the error page offers a retry instead.
  */
 export const Route = createFileRoute('/_app')({
   beforeLoad: async ({ context, location }) => {
     const me = await loadSession(context.queryClient)
     if (!me) throw redirect({ to: '/login', search: { redirect: location.href }, replace: true })
+    // OPS-05: an account that requires 2FA and has none sets it up before anything else.
+    if (me.mfa.setupRequired) {
+      throw redirect({
+        to: '/two-factor-setup',
+        search: { redirect: location.href },
+        replace: true,
+      })
+    }
     // Before the first paint of the app, so it never flashes in the device's language.
     applyUserLanguage(me.user.locale)
     return { me }

@@ -10,7 +10,7 @@ import type {
   MeResponse,
 } from '../../api/generated/model'
 import { departmentIds } from './departments'
-import { employeePermissions, ids } from './index'
+import { employeePermissions, ids, mfaOff } from './index'
 import { positionIds } from './positions'
 import { workLocationIds } from './work-locations'
 
@@ -40,6 +40,7 @@ export const andiAccount: MeResponse = {
     showPhoneInDirectory: false,
   },
   defaultCompanyId: null,
+  mfa: mfaOff,
   groupRoles: [],
   groupPermissions: [],
   companies: [
@@ -70,6 +71,7 @@ export const dewiAccount: MeResponse = {
     showPhoneInDirectory: false,
   },
   defaultCompanyId: null,
+  mfa: mfaOff,
   groupRoles: [],
   groupPermissions: [],
   companies: [

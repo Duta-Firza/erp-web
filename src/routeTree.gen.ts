@@ -15,6 +15,7 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TwoFactorSetupRouteImport } from './routes/two-factor-setup'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppCompanyRouteRouteImport } from './routes/_app/$company/route'
 import { Route as AppAccountRouteRouteImport } from './routes/_app/account/route'
@@ -59,6 +60,8 @@ import { Route as AppCompanySettingsGeneralRouteImport } from './routes/_app/$co
 import { Route as AppCompanySettingsHolidaysRouteImport } from './routes/_app/$company/settings/holidays'
 import { Route as AppCompanySettingsLocationsRouteImport } from './routes/_app/$company/settings/locations'
 import { Route as AppCompanySettingsPositionsRouteImport } from './routes/_app/$company/settings/positions'
+import { Route as AppAccountSecurityIndexRouteImport } from './routes/_app/account/security/index'
+import { Route as AppAccountSecuritySetupRouteImport } from './routes/_app/account/security/setup'
 import { Route as AppGroupCompaniesIndexRouteImport } from './routes/_app/group/companies/index'
 import { Route as AppGroupCompaniesCompanyIdRouteImport } from './routes/_app/group/companies/$companyId'
 import { Route as AppGroupUsersIndexRouteImport } from './routes/_app/group/users/index'
@@ -119,6 +122,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TwoFactorSetupRoute = TwoFactorSetupRouteImport.update({
+  id: '/two-factor-setup',
+  path: '/two-factor-setup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -358,6 +366,16 @@ const AppCompanySettingsPositionsRoute =
     path: '/settings/positions',
     getParentRoute: () => AppCompanyRouteRoute,
   } as any)
+const AppAccountSecurityIndexRoute = AppAccountSecurityIndexRouteImport.update({
+  id: '/security/',
+  path: '/security/',
+  getParentRoute: () => AppAccountRouteRoute,
+} as any)
+const AppAccountSecuritySetupRoute = AppAccountSecuritySetupRouteImport.update({
+  id: '/security/setup',
+  path: '/security/setup',
+  getParentRoute: () => AppAccountRouteRoute,
+} as any)
 const AppGroupCompaniesIndexRoute = AppGroupCompaniesIndexRouteImport.update({
   id: '/companies/',
   path: '/companies/',
@@ -554,6 +572,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/two-factor-setup': typeof TwoFactorSetupRoute
   '/$company': typeof AppCompanyRouteRouteWithChildren
   '/account': typeof AppAccountRouteRouteWithChildren
   '/group': typeof AppGroupRouteRouteWithChildren
@@ -593,12 +612,14 @@ export interface FileRoutesByFullPath {
   '/$company/settings/holidays': typeof AppCompanySettingsHolidaysRoute
   '/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
+  '/account/security/setup': typeof AppAccountSecuritySetupRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/group/users/$userId': typeof AppGroupUsersUserIdRoute
   '/$company/attendance/': typeof AppCompanyAttendanceIndexRoute
   '/$company/directory/': typeof AppCompanyDirectoryIndexRoute
   '/$company/more/': typeof AppCompanyMoreIndexRoute
   '/$company/people/': typeof AppCompanyPeopleIndexRoute
+  '/account/security/': typeof AppAccountSecurityIndexRoute
   '/group/companies/': typeof AppGroupCompaniesIndexRoute
   '/group/users/': typeof AppGroupUsersIndexRoute
   '/$company/approvals/all': typeof AppCompanyApprovalsInboxAllRoute
@@ -636,6 +657,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/two-factor-setup': typeof TwoFactorSetupRoute
   '/notifications': typeof AppNotificationsRoute
   '/': typeof AppIndexRoute
   '/$company/requests': typeof AppCompanyRequestsRoute
@@ -670,12 +692,14 @@ export interface FileRoutesByTo {
   '/$company/settings/holidays': typeof AppCompanySettingsHolidaysRoute
   '/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
+  '/account/security/setup': typeof AppAccountSecuritySetupRoute
   '/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/group/users/$userId': typeof AppGroupUsersUserIdRoute
   '/$company/attendance': typeof AppCompanyAttendanceIndexRoute
   '/$company/directory': typeof AppCompanyDirectoryIndexRoute
   '/$company/more': typeof AppCompanyMoreIndexRoute
   '/$company/people': typeof AppCompanyPeopleIndexRoute
+  '/account/security': typeof AppAccountSecurityIndexRoute
   '/group/companies': typeof AppGroupCompaniesIndexRoute
   '/group/users': typeof AppGroupUsersIndexRoute
   '/$company/approvals/all': typeof AppCompanyApprovalsInboxAllRoute
@@ -715,6 +739,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/two-factor-setup': typeof TwoFactorSetupRoute
   '/_app/$company': typeof AppCompanyRouteRouteWithChildren
   '/_app/account': typeof AppAccountRouteRouteWithChildren
   '/_app/group': typeof AppGroupRouteRouteWithChildren
@@ -755,12 +780,14 @@ export interface FileRoutesById {
   '/_app/$company/settings/holidays': typeof AppCompanySettingsHolidaysRoute
   '/_app/$company/settings/locations': typeof AppCompanySettingsLocationsRoute
   '/_app/$company/settings/positions': typeof AppCompanySettingsPositionsRoute
+  '/_app/account/security/setup': typeof AppAccountSecuritySetupRoute
   '/_app/group/companies/$companyId': typeof AppGroupCompaniesCompanyIdRoute
   '/_app/group/users/$userId': typeof AppGroupUsersUserIdRoute
   '/_app/$company/attendance/': typeof AppCompanyAttendanceIndexRoute
   '/_app/$company/directory/': typeof AppCompanyDirectoryIndexRoute
   '/_app/$company/more/': typeof AppCompanyMoreIndexRoute
   '/_app/$company/people/': typeof AppCompanyPeopleIndexRoute
+  '/_app/account/security/': typeof AppAccountSecurityIndexRoute
   '/_app/group/companies/': typeof AppGroupCompaniesIndexRoute
   '/_app/group/users/': typeof AppGroupUsersIndexRoute
   '/_app/$company/approvals/_inbox/all': typeof AppCompanyApprovalsInboxAllRoute
@@ -801,6 +828,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/privacy'
     | '/reset-password'
+    | '/two-factor-setup'
     | '/$company'
     | '/account'
     | '/group'
@@ -840,12 +868,14 @@ export interface FileRouteTypes {
     | '/$company/settings/holidays'
     | '/$company/settings/locations'
     | '/$company/settings/positions'
+    | '/account/security/setup'
     | '/group/companies/$companyId'
     | '/group/users/$userId'
     | '/$company/attendance/'
     | '/$company/directory/'
     | '/$company/more/'
     | '/$company/people/'
+    | '/account/security/'
     | '/group/companies/'
     | '/group/users/'
     | '/$company/approvals/all'
@@ -883,6 +913,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/privacy'
     | '/reset-password'
+    | '/two-factor-setup'
     | '/notifications'
     | '/'
     | '/$company/requests'
@@ -917,12 +948,14 @@ export interface FileRouteTypes {
     | '/$company/settings/holidays'
     | '/$company/settings/locations'
     | '/$company/settings/positions'
+    | '/account/security/setup'
     | '/group/companies/$companyId'
     | '/group/users/$userId'
     | '/$company/attendance'
     | '/$company/directory'
     | '/$company/more'
     | '/$company/people'
+    | '/account/security'
     | '/group/companies'
     | '/group/users'
     | '/$company/approvals/all'
@@ -961,6 +994,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/privacy'
     | '/reset-password'
+    | '/two-factor-setup'
     | '/_app/$company'
     | '/_app/account'
     | '/_app/group'
@@ -1001,12 +1035,14 @@ export interface FileRouteTypes {
     | '/_app/$company/settings/holidays'
     | '/_app/$company/settings/locations'
     | '/_app/$company/settings/positions'
+    | '/_app/account/security/setup'
     | '/_app/group/companies/$companyId'
     | '/_app/group/users/$userId'
     | '/_app/$company/attendance/'
     | '/_app/$company/directory/'
     | '/_app/$company/more/'
     | '/_app/$company/people/'
+    | '/_app/account/security/'
     | '/_app/group/companies/'
     | '/_app/group/users/'
     | '/_app/$company/approvals/_inbox/all'
@@ -1046,6 +1082,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  TwoFactorSetupRoute: typeof TwoFactorSetupRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1090,6 +1127,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/two-factor-setup': {
+      id: '/two-factor-setup'
+      path: '/two-factor-setup'
+      fullPath: '/two-factor-setup'
+      preLoaderRoute: typeof TwoFactorSetupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/': {
@@ -1399,6 +1443,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/$company/settings/positions'
       preLoaderRoute: typeof AppCompanySettingsPositionsRouteImport
       parentRoute: typeof AppCompanyRouteRoute
+    }
+    '/_app/account/security/': {
+      id: '/_app/account/security/'
+      path: '/security'
+      fullPath: '/account/security/'
+      preLoaderRoute: typeof AppAccountSecurityIndexRouteImport
+      parentRoute: typeof AppAccountRouteRoute
+    }
+    '/_app/account/security/setup': {
+      id: '/_app/account/security/setup'
+      path: '/security/setup'
+      fullPath: '/account/security/setup'
+      preLoaderRoute: typeof AppAccountSecuritySetupRouteImport
+      parentRoute: typeof AppAccountRouteRoute
     }
     '/_app/group/companies/': {
       id: '/_app/group/companies/'
@@ -1794,6 +1852,8 @@ interface AppAccountRouteRouteChildren {
   AppAccountPasswordRoute: typeof AppAccountPasswordRoute
   AppAccountSessionsRoute: typeof AppAccountSessionsRoute
   AppAccountIndexRoute: typeof AppAccountIndexRoute
+  AppAccountSecuritySetupRoute: typeof AppAccountSecuritySetupRoute
+  AppAccountSecurityIndexRoute: typeof AppAccountSecurityIndexRoute
 }
 
 const AppAccountRouteRouteChildren: AppAccountRouteRouteChildren = {
@@ -1802,6 +1862,8 @@ const AppAccountRouteRouteChildren: AppAccountRouteRouteChildren = {
   AppAccountPasswordRoute: AppAccountPasswordRoute,
   AppAccountSessionsRoute: AppAccountSessionsRoute,
   AppAccountIndexRoute: AppAccountIndexRoute,
+  AppAccountSecuritySetupRoute: AppAccountSecuritySetupRoute,
+  AppAccountSecurityIndexRoute: AppAccountSecurityIndexRoute,
 }
 
 const AppAccountRouteRouteWithChildren = AppAccountRouteRoute._addFileChildren(
@@ -1867,6 +1929,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  TwoFactorSetupRoute: TwoFactorSetupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

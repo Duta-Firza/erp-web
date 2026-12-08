@@ -116,6 +116,7 @@ describe('a group user', () => {
     groupRoles: [],
     companies: [],
     sessions: [],
+    mfa: { enabled: false, required: false, enabledAt: null, viewerIsLastSuperAdmin: false },
   })
 
   it('offers no way to disable your own account', async () => {

@@ -6,6 +6,8 @@ import {
   CircleCheckIcon,
   LogOutIcon,
   SettingsIcon,
+  ShieldOffIcon,
+  TriangleAlertIcon,
   UserXIcon,
   XIcon,
 } from 'lucide-react'
@@ -42,6 +44,7 @@ import { useMediaQuery } from '@/lib/use-media-query'
 import { useCan } from '../permissions'
 import { useMe } from '../session'
 import { DeviceIcon, deviceLabel, sessionDescription, signedInAt } from '../sessions/session-device'
+import { type GroupUserMfaState, MfaStateBadge, ResetMfaSheet } from './group-user-mfa'
 
 /** "Aktif" or "Nonaktif" (IAM-04), with colour, icon and words. */
 export function UserStatusBadge({ status }: { status: UserStatus }) {
@@ -66,9 +69,10 @@ interface GroupUserDetailProps {
 }
 
 /**
- * A user as the Group Super Admin sees them (IAM-04): status, last login, companies with roles and
- * employment, active sessions, and the actions "Keluarkan dari semua sesi", "Nonaktifkan akun" and
- * "Aktifkan akun", each confirmed first (in a bottom sheet on phones).
+ * A user as the Group Super Admin sees them (IAM-04): status, last login, 2FA state (OPS-05),
+ * companies with roles and employment, active sessions, and the actions "Keluarkan dari semua
+ * sesi", "Reset 2FA", "Nonaktifkan akun" and "Aktifkan akun", each confirmed first (in a bottom
+ * sheet on phones).
  */
 export function GroupUserDetail({ userId, variant, onClose }: GroupUserDetailProps) {
   const { t } = useTranslation('iam')
@@ -151,12 +155,20 @@ function Detail({
   const isMobile = !useMediaQuery(mediaQueries.md)
   const [sheetOpen, setSheetOpen] = useState(false)
   const [pending, setPending] = useState<PendingAction>()
+  const [resettingMfa, setResettingMfa] = useState(false)
   const revoke = useRevokeGroupUserSessions()
   const disable = useDisableGroupUser()
   const enable = useEnableGroupUser()
   const busy = revoke.isPending || disable.isPending || enable.isPending
   const canManage = can('iam.user.manage')
   const isSelf = me?.user.id === user.id
+  const mfaState: GroupUserMfaState = user.mfa.enabled
+    ? 'enabled'
+    : user.mfa.required
+      ? 'required_missing'
+      : 'off'
+  // OPS-05: only an active 2FA of someone else can be reset.
+  const canResetMfa = can('iam.user_mfa.reset') && user.mfa.enabled && !isSelf
   const name = user.fullName
   const Heading = variant === 'page' ? 'h1' : 'h2'
 
@@ -191,13 +203,14 @@ function Detail({
   }
 
   const hasActions =
-    canManage &&
-    (user.sessions.length > 0 ||
-      (user.status === 'active' && !isSelf) ||
-      user.status === 'disabled')
+    canResetMfa ||
+    (canManage &&
+      (user.sessions.length > 0 ||
+        (user.status === 'active' && !isSelf) ||
+        user.status === 'disabled'))
   const actionButtons = hasActions && (
     <div className="grid gap-2 md:flex md:flex-wrap">
-      {user.sessions.length > 0 && (
+      {canManage && user.sessions.length > 0 && (
         <Button
           type="button"
           variant="outline"
@@ -211,7 +224,21 @@ function Detail({
           {t('groupUsers.revokeAll')}
         </Button>
       )}
-      {user.status === 'active' && !isSelf && (
+      {canResetMfa && (
+        <Button
+          type="button"
+          variant="outline"
+          disabled={busy}
+          onClick={() => {
+            setSheetOpen(false)
+            setResettingMfa(true)
+          }}
+        >
+          <ShieldOffIcon aria-hidden="true" />
+          {t('groupUsers.mfa.reset')}
+        </Button>
+      )}
+      {canManage && user.status === 'active' && !isSelf && (
         <Button
           type="button"
           variant="outline"
@@ -225,7 +252,7 @@ function Detail({
           {t('groupUsers.disable')}
         </Button>
       )}
-      {user.status === 'disabled' && (
+      {canManage && user.status === 'disabled' && (
         <Button
           type="button"
           disabled={busy}
@@ -316,6 +343,14 @@ function Detail({
       </div>
       {variant === 'panel' && actionButtons}
 
+      {/* OPS-05: nobody can reset the only Group Super Admin's 2FA in the app. */}
+      {isSelf && user.mfa.viewerIsLastSuperAdmin && (
+        <p className="flex items-start gap-2 rounded-lg bg-warning/12 px-3 py-2.5 text-sm font-medium text-warning">
+          <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <span>{t('groupUsers.mfa.lastAdmin')}</span>
+        </p>
+      )}
+
       <Card>
         <CardContent>
           <dl className="grid gap-3 text-sm">
@@ -330,6 +365,12 @@ function Detail({
             <div className="flex min-w-0 justify-between gap-4">
               <dt className="text-muted-foreground">{t('groupUsers.createdAt')}</dt>
               <dd className="text-right">{formatDateTime(user.createdAt, language)}</dd>
+            </div>
+            <div className="flex min-w-0 items-center justify-between gap-4">
+              <dt className="text-muted-foreground">{t('groupUsers.mfa.label')}</dt>
+              <dd className="text-right">
+                <MfaStateBadge state={mfaState} />
+              </dd>
             </div>
             {user.phone && (
               <div className="flex min-w-0 justify-between gap-4">
@@ -410,6 +451,13 @@ function Detail({
         )}
       </section>
 
+      <ResetMfaSheet
+        open={resettingMfa}
+        onOpenChange={setResettingMfa}
+        userId={user.id}
+        name={name}
+        onReset={refresh}
+      />
       <ConfirmSheet
         open={pending !== undefined}
         onOpenChange={(open) => !open && setPending(undefined)}

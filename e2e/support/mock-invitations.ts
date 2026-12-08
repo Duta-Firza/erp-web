@@ -235,6 +235,7 @@ export function registerInvitations(api: MockApi): void {
         showPhoneInDirectory: false,
       },
       defaultCompanyId: null,
+      mfa: { enabled: false, required: false, setupRequired: false },
       groupRoles: [],
       groupPermissions: [],
       companies: [],

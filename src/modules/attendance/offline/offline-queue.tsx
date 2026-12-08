@@ -117,7 +117,10 @@ async function sendQueued(entry: QueuedClockEvent): Promise<SendOutcome> {
     return { outcome: 'sent' }
   } catch (error) {
     if (!isApiProblem(error)) return { outcome: 'retry', code: 'NETWORK_ERROR' }
-    if (error.status === 401) return { outcome: 'unauthenticated' }
+    // 401, or 2FA to set up first (OPS-05): kept, and sent once the session may clock in again.
+    if (error.status === 401 || error.code === 'MFA_SETUP_REQUIRED') {
+      return { outcome: 'unauthenticated' }
+    }
     if (error.status === 0 || error.status === 429 || error.status >= 500) {
       return { outcome: 'retry', code: error.code }
     }

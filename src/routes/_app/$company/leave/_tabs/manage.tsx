@@ -6,8 +6,8 @@ import {
   LeaveRequestStatus,
   LedgerEntryType,
 } from '@/api/generated/model'
+import { isDay } from '@/lib/day'
 import { ManagePage, type ManageSearch } from '@/modules/leave/manage/manage-page'
-import { isDay } from '@/modules/people/dates'
 
 function oneOf<T extends string>(values: Record<string, T>, value: unknown): value is T {
   return Object.values(values).some((option) => option === value)

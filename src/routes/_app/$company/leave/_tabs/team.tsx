@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useCallback } from 'react'
 import { LeaveCalendarScope } from '@/api/generated/model'
+import { isDay } from '@/lib/day'
 import { TeamCalendarPage, type TeamLeaveSearch } from '@/modules/leave/team/team-calendar-page'
-import { isDay } from '@/modules/people/dates'
 
 function isScope(value: unknown): value is LeaveCalendarScope {
   return Object.values(LeaveCalendarScope).some((scope) => scope === value)

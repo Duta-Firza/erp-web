@@ -120,9 +120,13 @@ export default defineConfig(({ mode }) => {
               },
               { name: 'tanstack', test: /node_modules[\\/]@tanstack[\\/]/, priority: 20 },
               { name: 'i18n', test: /node_modules[\\/](i18next|react-i18next)[\\/]/, priority: 10 },
+              // The shell's UI libraries (OPS-07): the Radix primitives it uses, with their
+              // dependencies, sonner and the class helpers. Icons and the primitives only some pages
+              // use (tabs, switch, popover, label) ship with those pages instead. The `radix-ui`
+              // barrel is left out on purpose: as a group member it would pull in every primitive.
               {
                 name: 'ui',
-                test: /node_modules[\\/](radix-ui|@radix-ui|sonner|lucide-react|cn|class-variance-authority)[\\/]/,
+                test: /node_modules[\\/](@radix-ui[\\/]react-(?!tabs|switch|popover|label)[^\\/]+|sonner|cn|class-variance-authority)[\\/]/,
                 priority: 10,
               },
             ],

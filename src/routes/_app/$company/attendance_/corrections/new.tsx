@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useCallback } from 'react'
+import { isDay } from '@/lib/day'
 import {
   CorrectionFormPage,
   type CorrectionFormSearch,
 } from '@/modules/attendance/corrections/correction-form'
-import { isDay } from '@/modules/people/dates'
 
 /**
  * "Ajukan koreksi" (ATT-12), a full page outside the Absensi tabs: `date`, HR's `employeeId`, and

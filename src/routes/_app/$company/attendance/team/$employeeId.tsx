@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useCallback } from 'react'
+import { isDay } from '@/lib/day'
 import { isMonth } from '@/modules/attendance/days/month'
 import type { MyAttendanceSearch } from '@/modules/attendance/my/my-attendance-page'
 import { TeamMemberPage } from '@/modules/attendance/team/team-member-page'
-import { isDay } from '@/modules/people/dates'
 
 /** One team member's attendance by month (ATT-09). */
 export const Route = createFileRoute('/_app/$company/attendance/team/$employeeId')({

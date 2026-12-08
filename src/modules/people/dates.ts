@@ -19,12 +19,7 @@ export function formatDay(day: string, language: string): string {
   return formatDate(`${day}T00:00:00Z`, language, 'UTC')
 }
 
-/** Whether a `YYYY-MM-DD` string is a real calendar date. */
-export function isDay(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
-  const date = new Date(`${value}T00:00:00Z`)
-  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value)
-}
+export { isDay } from '@/lib/day'
 
 /**
  * The active company's timezone (employment dates are company-local), Jakarta until it loads.

@@ -37,10 +37,10 @@ import {
   HolidayArchivedBadge,
   HolidayMonthLists,
   HolidayRow,
-  type HolidaysSearch,
   HolidayToolbar,
   HolidayTypeBadge,
 } from './holiday-parts'
+import type { HolidaysSearch } from './holiday-search'
 
 interface GroupHolidaysPageProps {
   search: HolidaysSearch

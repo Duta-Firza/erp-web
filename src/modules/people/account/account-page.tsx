@@ -123,7 +123,7 @@ function AccountForms({ user, onImageError }: AccountFormsProps) {
     }
     applySavedUser(saved)
     // The new language applies right away, and the confirmation is already in it.
-    applyUserLanguage(saved.locale)
+    await applyUserLanguage(saved.locale)
     reset(valuesOf(saved))
     toast.success(i18n.getFixedT(saved.locale, 'people')('account.saved'))
   })

@@ -4,7 +4,7 @@ import '@/i18n'
 import { cleanup } from '@testing-library/react'
 import { toast } from 'sonner'
 import { afterAll, afterEach, beforeAll } from 'vitest'
-import { changeLanguage, defaultLanguage } from '@/i18n'
+import { changeLanguage, defaultLanguage, loadAllResources } from '@/i18n'
 import { resetActiveCompany } from '@/modules/org/active-company'
 import { installMatchMedia, resetMedia } from './media'
 import { server } from './msw/server'
@@ -20,8 +20,10 @@ window.ResizeObserver ??= class {
   disconnect() {}
 }
 
-beforeAll(() => {
+beforeAll(async () => {
   server.listen({ onUnhandledFrame: 'error' })
+  // The app bundles only `id`'s core strings (OPS-07); tests switch languages freely.
+  await loadAllResources()
 })
 
 afterEach(async () => {

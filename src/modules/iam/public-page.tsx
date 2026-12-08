@@ -22,7 +22,9 @@ export function GroupBranding() {
   const defaultLocale = branding.data?.defaultLocale
 
   // The group's default language applies until the user picks one on this device.
-  useEffect(() => followSuggestedLanguage(defaultLocale), [defaultLocale])
+  useEffect(() => {
+    void followSuggestedLanguage(defaultLocale)
+  }, [defaultLocale])
 
   if (branding.isPending && branding.fetchStatus !== 'paused') {
     return (

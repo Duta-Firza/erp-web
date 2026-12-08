@@ -5,7 +5,7 @@ import {
   EmploymentType,
   WorkArrangement,
 } from '@/api/generated/model'
-import { isDay } from '@/modules/people/dates'
+import { isDay } from '@/lib/day'
 
 /** The URL state of "Laporan" (ATT-10). */
 export interface ReportsSearch {

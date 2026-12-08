@@ -12,3 +12,6 @@ playwright/.cache/
 .env.*
 !.env.example
 *.log
+dist-lighthouse/
+.lighthouseci/
+lighthouse-reports/

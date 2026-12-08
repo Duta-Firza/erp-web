@@ -1,4 +1,3 @@
-import type { BrowserContext } from '@playwright/test'
 import type {
   CreateUploadRequest,
   FileMimeType,
@@ -6,7 +5,7 @@ import type {
   Upload,
   UploadedFile,
 } from '../../src/api/generated/model'
-import type { MockApi } from './api'
+import type { MockApi, MockContext } from './api'
 import { problemResponse } from './api'
 import { fieldProblem } from './mock-work-locations'
 
@@ -158,7 +157,7 @@ export function registerFiles(api: MockApi): void {
  * The storage origin: answers CORS preflights for the app's origin, records `PUT`s against their
  * upload intent, and serves stored images. `api.storageDown` makes every request fail.
  */
-export async function registerStorage(api: MockApi, context: BrowserContext): Promise<void> {
+export async function registerStorage(api: MockApi, context: MockContext): Promise<void> {
   await context.route(
     (url) => url.origin === STORAGE_ORIGIN,
     async (route, request) => {

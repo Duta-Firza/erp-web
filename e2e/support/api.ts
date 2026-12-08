@@ -1,4 +1,3 @@
-import type { BrowserContext, Request, Route } from '@playwright/test'
 import type {
   ApprovalFlow,
   ArchiveCompanyRequest,
@@ -107,6 +106,36 @@ import { fieldProblem, registerWorkLocations } from './mock-work-locations'
  * added later wins over an earlier one for the same route. Unknown endpoints answer 404.
  */
 
+/**
+ * The parts of Playwright's `BrowserContext`, `Route` and `Request` the mock uses. Playwright's own
+ * objects satisfy them, and the Lighthouse mock server (e2e/lighthouse/mock-server.ts) implements
+ * them over plain HTTP, so the same handlers answer both.
+ */
+export interface MockRouteRequest {
+  url(): string
+  method(): string
+  headers(): Record<string, string>
+  postData(): string | null
+  postDataJSON(): unknown
+  postDataBuffer(): Buffer | null
+}
+
+export interface MockRoute {
+  fulfill(response: {
+    status?: number
+    headers?: Record<string, string>
+    contentType?: string
+    body?: string | Buffer
+  }): Promise<void>
+}
+
+export interface MockContext {
+  route(
+    url: RegExp | ((url: URL) => boolean),
+    handler: (route: MockRoute, request: MockRouteRequest) => Promise<void>,
+  ): Promise<unknown>
+}
+
 export interface MockResponse {
   status?: number
   json?: unknown
@@ -116,7 +145,7 @@ export interface MockResponse {
 }
 
 export interface MockRequest {
-  request: Request
+  request: MockRouteRequest
   url: URL
   params: Record<string, string>
   /** The parsed JSON body, if any. */
@@ -952,7 +981,7 @@ export class MockApi {
     return this.requests.filter((entry) => entry.method === method && entry.path === path)
   }
 
-  async install(context: BrowserContext): Promise<void> {
+  async install(context: MockContext): Promise<void> {
     // Map tiles never leave the test machine: a plain tile stands in for OpenStreetMap.
     await context.route(/^https:\/\/tile\.openstreetmap\.org\//, (route) =>
       route.fulfill({
@@ -970,7 +999,7 @@ export class MockApi {
     )
   }
 
-  private async dispatch(route: Route, request: Request): Promise<void> {
+  private async dispatch(route: MockRoute, request: MockRouteRequest): Promise<void> {
     const url = new URL(request.url())
     const method = request.method()
     let body: unknown

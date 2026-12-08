@@ -53,16 +53,34 @@ interface ChannelSwitchProps {
   channel: string
   checked: boolean
   onCheckedChange: (checked: boolean) => void
+  /** Always on and not changeable (OPS-05: the email of `account.security`). */
+  locked?: boolean
+  /** The hint that says why it is locked. */
+  describedBy?: string
 }
 
-function ChannelSwitch({ label, channel, checked, onCheckedChange }: ChannelSwitchProps) {
+function ChannelSwitch({
+  label,
+  channel,
+  checked,
+  onCheckedChange,
+  locked = false,
+  describedBy,
+}: ChannelSwitchProps) {
   const id = useId()
   return (
     <div className="flex min-h-11 items-center gap-2 lg:min-h-9">
       <label htmlFor={id} className="text-sm text-muted-foreground" aria-hidden="true">
         {channel}
       </label>
-      <Switch id={id} aria-label={label} checked={checked} onCheckedChange={onCheckedChange} />
+      <Switch
+        id={id}
+        aria-label={label}
+        aria-describedby={describedBy}
+        checked={locked || checked}
+        disabled={locked}
+        onCheckedChange={onCheckedChange}
+      />
     </div>
   )
 }
@@ -77,6 +95,7 @@ function PreferenceRow({
 }) {
   const { t } = useTranslation('platform')
   const name = t(`notifications.settings.types.${typeKey(item.type)}`, { defaultValue: item.type })
+  const lockedHintId = useId()
   return (
     <li className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <div className="min-w-0">
@@ -86,12 +105,19 @@ function PreferenceRow({
             ? t('notifications.settings.alwaysInApp')
             : t('notifications.settings.noInApp')}
         </p>
+        {item.email.locked && (
+          <p id={lockedHintId} className="text-sm text-muted-foreground">
+            {t('notifications.settings.emailLocked')}
+          </p>
+        )}
       </div>
       <div className="flex shrink-0 gap-6">
         <ChannelSwitch
           channel={t('notifications.settings.email')}
           label={t('notifications.settings.emailFor', { type: name })}
           checked={item.email.value}
+          locked={item.email.locked}
+          describedBy={item.email.locked ? lockedHintId : undefined}
           onCheckedChange={(email) => onChange({ type: item.type, email })}
         />
         <ChannelSwitch

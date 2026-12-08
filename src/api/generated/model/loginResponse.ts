@@ -3,11 +3,10 @@
  * Regenerate with `pnpm gen:api`.
  * BILO by Duta Firza API 1.0.0
  */
-import type { UserSummary } from './userSummary';
+import type { LoginMfaRequired } from './loginMfaRequired';
+import type { LoginSignedIn } from './loginSignedIn';
 
 /**
- * Signed in. The session is in the erp_session cookie.
+ * Signed in, or a second factor is needed (`status`).
  */
-export interface LoginResponse {
-  user: UserSummary;
-}
+export type LoginResponse = LoginSignedIn | LoginMfaRequired;

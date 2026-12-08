@@ -58,14 +58,16 @@
       "password": "Kata sandi",
       "companies": "Perusahaan saya",
       "sessions": "Perangkat & sesi",
-      "notifications": "Notifikasi"
+      "notifications": "Notifikasi",
+      "security": "Keamanan"
     },
     "descriptions": {
       "profile": "Foto, nama, telepon, dan bahasa",
       "password": "Ganti kata sandi untuk masuk",
       "companies": "Tempat kamu bekerja dan perusahaan utamamu",
       "sessions": "Perangkat tempat akunmu sedang masuk",
-      "notifications": "Email, push, dan perangkat"
+      "notifications": "Email, push, dan perangkat",
+      "security": "Verifikasi dua langkah dan kode pemulihan"
     }
   },
   "pages": {
@@ -362,7 +364,16 @@
     "CORRECTION_EVENT_INVALID": "Absen yang dipilih sudah berubah. Muat ulang halaman ini, ya.",
     "CORRECTION_SEQUENCE_INVALID": "Hasil koreksi tidak sesuai aturan absensi.",
     "CORRECTION_NOT_PENDING": "Koreksi ini sudah tidak menunggu persetujuan.",
-    "CORRECTION_CONFLICT": "Absensi hari ini sudah berubah sejak koreksi diajukan. Tolak koreksi ini dan minta pegawai mengajukan ulang."
+    "CORRECTION_CONFLICT": "Absensi hari ini sudah berubah sejak koreksi diajukan. Tolak koreksi ini dan minta pegawai mengajukan ulang.",
+    "MFA_SETUP_REQUIRED": "Atur verifikasi dua langkah dulu untuk melanjutkan.",
+    "MFA_CHALLENGE_INVALID": "Waktu verifikasi sudah habis. Masuk lagi dengan kata sandimu, ya.",
+    "MFA_CODE_INVALID": "Kodenya belum cocok. Coba lagi, ya.",
+    "MFA_ALREADY_ENABLED": "Verifikasi dua langkah sudah aktif di akunmu.",
+    "MFA_SETUP_NOT_STARTED": "Waktu pengaturan sudah habis. Mulai lagi dari awal, ya.",
+    "MFA_NOT_ENABLED": "Verifikasi dua langkah belum aktif.",
+    "MFA_REQUIRED_FOR_ROLE": "Verifikasi dua langkah wajib untuk peranmu, jadi tidak bisa dinonaktifkan.",
+    "CURRENT_PASSWORD_REQUIRED": "Masukkan kata sandimu dulu, ya.",
+    "CANNOT_RESET_OWN_MFA": "Kamu tidak bisa mereset verifikasi dua langkahmu sendiri."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -466,5 +477,20 @@
   "privacyNotice": {
     "title": "Kebijakan privasi",
     "description": "Data yang disimpan tentangmu dan hak-hakmu"
-  }
+  },
+  "recoveryCodes": {
+    "label": "Kode pemulihan",
+    "copy": "Salin",
+    "download": "Unduh (.txt)",
+    "copied": "Kode pemulihan sudah disalin.",
+    "copyFailed": "Kode belum bisa disalin. Salin manual atau unduh filenya, ya."
+  },
+  "passwordConfirm": {
+    "label": "Kata sandi saat ini",
+    "hint": "Demi keamanan, masukkan kata sandimu dulu.",
+    "show": "Tampilkan kata sandi",
+    "required": "Masukkan kata sandimu dulu, ya."
+  },
+  "mfaLock_one": "Terlalu banyak percobaan. Coba lagi dalam {{count}} menit, ya.",
+  "mfaLock_other": "Terlalu banyak percobaan. Coba lagi dalam {{count}} menit, ya."
 }

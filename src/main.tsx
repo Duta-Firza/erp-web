@@ -1,3 +1,4 @@
+import '@/lib/zod-config'
 import '@/i18n'
 import './index.css'
 import { StrictMode } from 'react'

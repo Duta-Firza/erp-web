@@ -4,10 +4,22 @@ import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig, loadEnv, type ProxyOptions } from 'vite'
+import { defineConfig, loadEnv, type Plugin, type ProxyOptions } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { APP_DESCRIPTION, APP_FULL_NAME, APP_NAME } from './src/app/brand.ts'
 
 const DEFAULT_API_PROXY_TARGET = 'http://localhost:3000'
+
+/** Fills the product name into index.html (`%APP_FULL_NAME%`, `%APP_DESCRIPTION%`) from brand.ts. */
+function brandHtml(): Plugin {
+  return {
+    name: 'erp:brand-html',
+    transformIndexHtml: (html) =>
+      html
+        .replaceAll('%APP_FULL_NAME%', APP_FULL_NAME)
+        .replaceAll('%APP_DESCRIPTION%', APP_DESCRIPTION),
+  }
+}
 
 const { version } = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
@@ -39,6 +51,7 @@ export default defineConfig(({ mode }) => {
       }),
       react(),
       tailwindcss(),
+      brandHtml(),
       VitePWA({
         // Our own worker, src/sw.ts (ADR 0013): the precache and offline shell, plus Web Push.
         strategies: 'injectManifest',
@@ -53,9 +66,9 @@ export default defineConfig(({ mode }) => {
         includeManifestIcons: false,
         manifest: {
           id: '/',
-          name: 'Duta Firza ERP',
-          short_name: 'DF ERP',
-          description: 'Sistem ERP Duta Firza Group',
+          name: APP_FULL_NAME,
+          short_name: APP_NAME,
+          description: APP_DESCRIPTION,
           lang: 'id',
           dir: 'ltr',
           start_url: '/',

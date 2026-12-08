@@ -5,7 +5,7 @@ test('home page renders in Indonesian by default', async ({ page }) => {
 
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'id')
-  await expect(page).toHaveTitle('Beranda · Duta Firza ERP')
+  await expect(page).toHaveTitle('Beranda · BILO by Duta Firza')
 })
 
 test('the language choice is saved to the account and survives a reload', async ({ page }) => {

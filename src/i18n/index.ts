@@ -1,5 +1,6 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import { APP_FULL_NAME, APP_NAME } from '@/app/brand'
 import { readStorage, storageKeys, writeStorage } from '@/lib/storage'
 import { defaultNS, namespaces, resources } from './resources'
 
@@ -31,7 +32,11 @@ void i18n.use(initReactI18next).init({
   supportedLngs: supportedLanguages,
   // Resources are bundled, so initialisation is synchronous and the first render is translated.
   initAsync: false,
-  interpolation: { escapeValue: false },
+  interpolation: {
+    escapeValue: false,
+    // The product name, from one place (BRD-01): strings say {{appName}} or {{appFullName}}.
+    defaultVariables: { appName: APP_NAME, appFullName: APP_FULL_NAME },
+  },
 })
 
 /** The language currently shown, narrowed to a supported language. */

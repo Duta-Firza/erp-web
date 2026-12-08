@@ -12,6 +12,7 @@ import { isEmployed, useActiveCompany } from '@/app/navigation'
 import { EmptyState } from '@/components/empty-state'
 import { PageHeader } from '@/components/page-header'
 import { isNotAnEmployee, TodayCard } from '@/modules/attendance/clock/today-card'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useMe } from '@/modules/iam/session'
 import { HomeLeaveCard } from '@/modules/leave/my/home-leave-card'
 import { findCompany } from '@/modules/org/active-company'
@@ -56,7 +57,7 @@ function HomePage() {
   )
   return (
     <>
-      <PageHeader title={t('pages.home.title')} className="mb-4 md:mb-6" />
+      <PageHeader help={pageHelp.home} title={t('pages.home.title')} className="mb-4 md:mb-6" />
       <HomeGreeting />
       {employee ? (
         <div className="grid items-start gap-4 md:grid-cols-2">

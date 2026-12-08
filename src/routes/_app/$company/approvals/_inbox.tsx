@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useActiveCompany } from '@/app/navigation'
 import { PageHeader } from '@/components/page-header'
 import { SubNav, type SubNavItem } from '@/components/sub-nav'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 
 /** "Persetujuan" (APR-02): "Menunggu", "Riwayat" and, for HR, "Semua". */
@@ -43,7 +44,11 @@ function InboxLayout() {
   ]
   return (
     <>
-      <PageHeader title={t('inbox.title')} description={t('inbox.description')} />
+      <PageHeader
+        help={pageHelp.approvals}
+        title={t('inbox.title')}
+        description={t('inbox.description')}
+      />
       <SubNav label={t('inbox.views.label')} items={items} />
       <Outlet />
     </>

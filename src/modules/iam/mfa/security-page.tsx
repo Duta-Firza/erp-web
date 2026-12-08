@@ -29,6 +29,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useFormat } from '@/lib/format'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { AccountBackLink } from '@/modules/people/account/account-layout'
 import { useMe } from '../session'
 import { PasswordConfirmSheet } from './password-confirm-sheet'
@@ -49,7 +50,11 @@ export function SecurityPage() {
   return (
     <>
       <AccountBackLink />
-      <PageHeader title={t('mfa.security.title')} description={t('mfa.security.description')} />
+      <PageHeader
+        help={pageHelp.security}
+        title={t('mfa.security.title')}
+        description={t('mfa.security.description')}
+      />
       <div className="grid max-w-2xl gap-8">
         <QueryStates
           query={mfa}

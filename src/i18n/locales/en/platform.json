@@ -233,11 +233,7 @@
     },
     "installGuide": {
       "title": "Add {{appName}} to your Home Screen",
-      "description": "Push notifications on iPhone and iPad need iOS 16.4 or later.",
-      "step1": "Tap the Share button in Safari.",
-      "step2": "Choose \"Add to Home Screen\".",
-      "step3": "Open {{appName}} from the Home Screen.",
-      "step4": "Go to My account → Notifications and tap \"Turn on\"."
+      "description": "Push notifications on iPhone and iPad need iOS 16.4 or later."
     },
     "emptyDescription": "News about your requests, attendance and leave shows up here."
   }

@@ -1,0 +1,734 @@
+{
+  "home": {
+    "title": "Help",
+    "description": "Short guides to using {{appName}}. They open even without a connection.",
+    "searchLabel": "Search help",
+    "searchPlaceholder": "Search help, for example \"clock in\"",
+    "forYou": "For you",
+    "allTopics": "All topics",
+    "showAll": "See all topics",
+    "articleCount_one": "{{count}} article",
+    "articleCount_other": "{{count}} articles",
+    "install": {
+      "title": "Install the app",
+      "description": "Open {{appName}} like an app and get notifications."
+    },
+    "more": "Feedback and info",
+    "feedback": {
+      "title": "Send feedback",
+      "description": "Report a problem or share an idea."
+    },
+    "myFeedback": {
+      "title": "My feedback",
+      "description": "See the feedback you've sent."
+    },
+    "privacy": "Privacy policy",
+    "version": "{{appName}} version {{version}}"
+  },
+  "search": {
+    "results_one": "{{count}} matching article",
+    "results_other": "{{count}} matching articles",
+    "minLength": "Type at least 2 letters to search.",
+    "emptyTitle": "Nothing found",
+    "empty": "Hmm, no article matches yet. Try another keyword."
+  },
+  "article": {
+    "back": "Help",
+    "topicArticles": "Articles in this topic",
+    "related": "Related articles",
+    "helpful": "Was this helpful?",
+    "helpfulDescription": "Tell us what's still unclear, so the guide gets better.",
+    "sendFeedback": "Send feedback",
+    "openInHelp": "Open in Help",
+    "notFoundTitle": "Article not found",
+    "notFound": "This article doesn't exist or has moved. Try searching Help.",
+    "steps": "Steps",
+    "tip": "Tip",
+    "note": "Note",
+    "warning": "Important",
+    "platformsLabel": "Device",
+    "platforms": {
+      "android": "Android",
+      "ios": "iPhone/iPad",
+      "desktop": "Computer"
+    },
+    "hintKinds": {
+      "button": "Button",
+      "tab": "Tab",
+      "menu": "Menu",
+      "field": "Field",
+      "toggle": "Switch"
+    }
+  },
+  "install": {
+    "installNow": "Install now",
+    "installed": "{{appName}} is already installed on this device.",
+    "accepted": "Great! {{appName}} is being installed on your device."
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "description": "Tell us about a problem, an idea or a question. The team reads every message.",
+    "aboutArticle": "About the article: {{title}}",
+    "category": {
+      "label": "Type of feedback",
+      "bug": "Bug",
+      "suggestion": "Suggestion",
+      "question": "Question"
+    },
+    "message": {
+      "label": "Message",
+      "placeholder": "Tell us what happened, or your idea for {{appName}}.",
+      "counter": "{{count}}/{{max}}",
+      "tooShort": "The message needs at least {{min}} characters.",
+      "tooLong": "The message can have at most {{max}} characters."
+    },
+    "screenshot": {
+      "label": "Screenshot (optional)",
+      "hint": "Take a screenshot with your phone's buttons, then pick it here.",
+      "choose": "Choose an image",
+      "replace": "Replace",
+      "remove": "Remove",
+      "uploading": "Uploading the image…",
+      "uploaded": "The image is ready to send.",
+      "tooLarge": "The image can be at most 5 MB.",
+      "wrongType": "Choose a PNG, JPEG or WebP image.",
+      "failed": "The image couldn't be uploaded. Please try again."
+    },
+    "privacy": "Screenshots can show personal data. Make sure only what's needed is visible.",
+    "context": {
+      "title": "Info sent along",
+      "description": "This helps the team understand the problem. It includes:",
+      "route": "Page: {{route}}",
+      "app": "App version: {{version}}",
+      "device": "Browser, system and device type",
+      "viewport": "Screen size: {{width}} × {{height}}",
+      "displayMode": "Opened as: {{mode}}",
+      "standalone": "installed app",
+      "browser": "browser",
+      "language": "Language: {{language}}",
+      "timezone": "Device time zone: {{timezone}}",
+      "online": "Connection status",
+      "company": "Active company: {{company}}",
+      "requestId": "Request ID: {{id}}",
+      "errorEventId": "Error ID: {{id}}"
+    },
+    "submit": "Send",
+    "sent": "Thank you! Your feedback has been sent.",
+    "offline": "You're offline. Send your feedback once you're connected.",
+    "rateLimited": "You've sent quite a lot of feedback. Please try again {{when}}.",
+    "rateLimitedSoon": "You've sent quite a lot of feedback. Please try again in a little while."
+  },
+  "myFeedback": {
+    "title": "My feedback",
+    "description": "The feedback you've sent and its status.",
+    "emptyTitle": "No feedback yet",
+    "empty": "No feedback yet. Tell us about your experience!",
+    "columns": {
+      "date": "Date",
+      "category": "Type",
+      "message": "Message",
+      "status": "Status"
+    },
+    "status": {
+      "new": "New",
+      "in_review": "In review",
+      "done": "Done"
+    },
+    "resolvedOn": "Done {{date}}"
+  },
+  "topics": {
+    "getting_started": {
+      "title": "Getting started",
+      "description": "Get to know {{appName}}, install the app and use it offline."
+    },
+    "attendance": {
+      "title": "Attendance",
+      "description": "Clocking in and out, location access, history and corrections."
+    },
+    "leave": {
+      "title": "Leave",
+      "description": "Requesting leave, understanding balances and cancelling leave."
+    },
+    "approvals": {
+      "title": "Approvals",
+      "description": "Approving requests and following your team's attendance and leave."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "In-app, email and push notifications."
+    },
+    "account": {
+      "title": "Account and security",
+      "description": "Profile, password, two-step verification, devices and your personal data."
+    },
+    "company_admin": {
+      "title": "Company admin",
+      "description": "Managing employees, structure, schedules, attendance, leave and access."
+    },
+    "group_admin": {
+      "title": "Group admin",
+      "description": "Companies, users, national holidays, feedback and system status."
+    }
+  },
+  "articles": {
+    "getting-started": {
+      "title": "Getting to know {{appName}}",
+      "summary": "Sign in, get to know Home, switch companies, and set your language and appearance.",
+      "keywords": "start, log in, login, home, activate, invitation, switch company, language, theme, dark mode",
+      "body": {
+        "intro": "{{appName}} is the Duta Firza Group work app for attendance, leave and approvals. One account works in every company you work for.",
+        "s1": "Open the invitation link in your email and create a password to activate your account. The link is valid for 7 days.",
+        "s2": "Sign in with your email and password.",
+        "s3": "On Home, clock in from the Today card, then see your leave balance and the requests waiting for you.",
+        "s4": "If you work for several companies, tap the company name at the top to switch.",
+        "s5": "Open More for other pages, My account and Help.",
+        "s6": "Set your language in My account, and the Light, Dark or System appearance under This device.",
+        "tip": "Install {{appName}} on your home screen so it opens like an app and can send you notifications."
+      }
+    },
+    "install-app": {
+      "title": "Install the {{appName}} app",
+      "summary": "Install {{appName}} on Android, iPhone, iPad or a computer so it opens like an app.",
+      "keywords": "add, download, home screen, pwa, shortcut, android, iphone, ipad, laptop, desktop",
+      "body": {
+        "intro": "You can install {{appName}} straight from your browser, without the Play Store or App Store. Once installed, it opens from your home screen and can send push notifications.",
+        "android1": "Open {{appName}} in Chrome.",
+        "android2": "Tap the three-dot menu at the top right.",
+        "android3": "Choose Install app or Add to Home screen.",
+        "android4": "Tap Install, then open {{appName}} from your home screen.",
+        "ios1": "Tap the Share button in Safari.",
+        "ios2": "Choose \"Add to Home Screen\".",
+        "ios3": "Open {{appName}} from the Home Screen.",
+        "ios4": "Go to My account → Notifications and tap \"Turn on\".",
+        "desktop1": "Open {{appName}} in Chrome or Edge.",
+        "desktop2": "Click the install icon at the right end of the address bar.",
+        "desktop3": "Click Install. {{appName}} opens in its own window.",
+        "note": "On iPhone and iPad, install through Safari. Push notifications need iOS 16.4 or later and work only after {{appName}} is added to the Home Screen.",
+        "tip": "If an Install now button shows on this page, just tap it to install right away.",
+        "link": "Set up notifications"
+      }
+    },
+    "offline": {
+      "title": "When you have no connection",
+      "summary": "What still works offline, and what waits for a connection.",
+      "keywords": "offline, no internet, no signal, connection lost, network, weak signal",
+      "body": {
+        "intro": "When the connection drops, {{appName}} stays open and shows the data it loaded last. What you see may not be the latest.",
+        "works": "Still works: clocking in and out if your company allows offline clock events, reading Help, and viewing the attendance and leave you loaded last.",
+        "waits": "Waits for a connection: requesting leave or an attendance correction, approving requests, sending feedback and loading maps.",
+        "tip": "Offline clock events are sent automatically once your device is back online, while {{appName}} is open. Open {{appName}} for a moment when your signal returns.",
+        "note": "Don't sign out while clock events are still waiting to send. They would be deleted from this device."
+      }
+    },
+    "clock-in-out": {
+      "title": "Clocking in and out",
+      "summary": "Clock in from the Today card, with your location, GPS accuracy and a note.",
+      "keywords": "clock in, clock out, attendance, check in, check out, start work, punch in",
+      "body": {
+        "intro": "You clock in and out from the Today card on Home. Your location is taken only when you tap the clock button, and it isn't tracked in between.",
+        "s1": "Open Home and find the Today card.",
+        "s2": "Before your first clock-in, read the location notice and tap I understand.",
+        "s3": "Tap Clock in. Allow location access if your browser asks.",
+        "s4": "Wait until your location is found. The clock event is sent automatically, and its time and place show under Today's clock events.",
+        "s5": "When you finish work, tap Clock out.",
+        "accuracy": "If your location is less accurate than the company limit, choose Try again or Send anyway. An event sent anyway is marked Low accuracy.",
+        "tip": "Tap Add a note before clocking to write a note, for example the purpose of a field visit. Your company can require a note for flagged events.",
+        "note": "You can clock in and out several times a day, for example for field visits, up to 20 clock events a day. On holidays, clock events are still recorded."
+      }
+    },
+    "location-permission": {
+      "title": "Location access and GPS accuracy",
+      "summary": "Allow location in Chrome on Android or Safari on iPhone, and make your location more accurate.",
+      "keywords": "location access, location denied, gps, low accuracy, location not found, permission",
+      "body": {
+        "intro": "Clocking in needs location access from your browser. If access was denied, tap How to allow location on the Today card, or follow these steps.",
+        "android1": "Tap the icon to the left of the site address (the lock or settings icon).",
+        "android2": "Choose Permissions, then Location, and choose Allow.",
+        "android3": "Make sure Location is on in your phone settings, with location accuracy on.",
+        "android4": "Go back to the app and tap the clock button again.",
+        "ios1": "Open Settings, then Privacy & Security, then Location Services, and make sure it is on.",
+        "ios2": "In the same list, choose Safari Websites, choose While Using the App, and turn on Precise Location.",
+        "ios3": "In Safari, tap the aA icon in the address bar, choose Website Settings, then allow Location.",
+        "ios4": "Reload the page and tap the clock button again.",
+        "accuracy": "Low accuracy usually comes from a weak GPS signal indoors. Try these steps:",
+        "a1": "Move to an open space or near a window.",
+        "a2": "Make sure your phone's GPS or location service is on with high accuracy.",
+        "a3": "Wait a few seconds, then tap Try again.",
+        "note": "If your company requires a location, a clock event without one isn't sent. If it doesn't, the event is sent without a location and marked No location."
+      }
+    },
+    "offline-clock": {
+      "title": "Clocking in offline",
+      "summary": "Clocking in without a connection, when your events are sent, and what not sent means.",
+      "keywords": "offline, no signal, no internet, waiting to send, not sent, queue, sync, failed",
+      "body": {
+        "intro": "If your company allows offline clock events, you can clock in without a connection. The event is saved on your device and sent once you're back online.",
+        "s1": "Tap Clock in or Clock out as usual. GPS works without a connection.",
+        "s2": "The event shows under Today's clock events with the label Waiting to send.",
+        "s3": "Open {{appName}} once you're online. Events are sent one at a time, in order, and a message confirms that your offline clock events were sent.",
+        "rejected": "A rejected event shows on the Today card as a clock event not sent, with its reason, for example offline clock events aren't accepted, the event is too old, or the device time is wrong.",
+        "r1": "Tap Request a correction to add that clock event through a correction.",
+        "r2": "Tap Close when you're done.",
+        "note": "Offline clock events are marked Offline so HR can review them. If you sign out before they are sent, they are deleted from this device.",
+        "tip": "Keep your phone's clock set automatically so offline clock events get the right time."
+      }
+    },
+    "my-attendance": {
+      "title": "Your attendance history",
+      "summary": "The calendar, the list, daily statuses and your monthly summary.",
+      "keywords": "attendance history, calendar, recap, status, present, late, incomplete, hours worked",
+      "body": {
+        "intro": "The Attendance tab shows your attendance per month, with This month's summary at the top.",
+        "s1": "Open the Attendance tab.",
+        "s2": "Choose a month with the arrow buttons.",
+        "s3": "Choose Calendar or List.",
+        "s4": "Tap a day to see its clock times, places, flags and notes.",
+        "statuses": "Daily statuses: Present, Working, Not clocked in, Incomplete (a clock-in without a clock-out), Absent, Holiday, Day off and On leave. Late and Left early are counted from your schedule, after the grace period.",
+        "totals": "The summary counts the days per status and the Hours worked up to today. Hours worked is your time present minus the break.",
+        "tip": "A clock event wrong or missing? Open that day and tap Request a correction.",
+        "link": "Open Attendance"
+      }
+    },
+    "attendance-correction": {
+      "title": "Requesting an attendance correction",
+      "summary": "Change, remove or add a wrong or missing clock event, then wait for approval.",
+      "keywords": "correction, forgot to clock in, forgot to clock out, wrong clock event, fix, change time",
+      "body": {
+        "intro": "If a clock event is wrong or missing, request a correction. The original events are kept, and the correction applies only once it's approved.",
+        "s1": "Open the Attendance tab and tap the day you want to correct.",
+        "s2": "Tap Request a correction.",
+        "s3": "Tap Change time to fix a wrong clock time.",
+        "s4": "Tap Remove to cancel a clock event made by mistake.",
+        "s5": "Tap Add a clock-in or Add a clock-out for a missing clock event.",
+        "s6": "Check the Result, write a reason and attach proof if you have it.",
+        "s7": "Tap Send correction.",
+        "after": "The correction waits for approval according to your company's flow, and you can follow it in Requests. While it waits, you can cancel it with Withdraw request.",
+        "note": "You can request a correction only for today and a limited number of days back, as your company sets. A day can have only one correction waiting at a time.",
+        "tip": "You can also start from Requests: tap New request, then choose Attendance correction.",
+        "link": "Open Requests"
+      }
+    },
+    "leave-request": {
+      "title": "Requesting leave",
+      "summary": "Choose the type and dates, see the days and remaining balance, then send the request.",
+      "keywords": "leave, time off, day off, annual leave, sick leave, half day, doctor's note, stand-in",
+      "body": {
+        "intro": "You see the number of days and the balance left before you send a leave request.",
+        "s1": "Open Leave and tap Request leave.",
+        "s2": "Choose a leave type.",
+        "s3": "Enter the start and end dates. For a single day, you can choose Half day, morning or afternoon.",
+        "s4": "Check Counted days and Balance. Holidays and days off are not counted.",
+        "s5": "Write a reason of 3–500 characters. Approvers and HR can read it.",
+        "s6": "Add an attachment if asked, for example a doctor's note: PDF, PNG or JPEG, at most 10 MB.",
+        "s7": "Choose a stand-in during the leave if needed. They are told once your leave is approved.",
+        "s8": "Tap Send request.",
+        "after": "The request waits for approval according to your company's flow. Meanwhile its days count as Pending in your balance, and they are used only once it's approved.",
+        "tip": "On a phone, open Leave from the leave card on Home, from More, or from Requests: tap New request, then choose Leave.",
+        "link": "Open Leave"
+      }
+    },
+    "leave-balance": {
+      "title": "Understanding your leave balance",
+      "summary": "What Available, Entitled, Carried over and Pending mean, when leave is granted, and when it expires.",
+      "keywords": "leave balance, remaining leave, allowance, entitlement, expiring, carried over, accrual, quota",
+      "body": {
+        "intro": "The balance cards in Leave show the days available per leave type. Every number comes from the record of changes, so it can be traced.",
+        "terms": "Available is your balance minus the Pending days. Entitled is this leave year's allowance, Carried over what's left from last leave year, Used leave already taken, and Scheduled approved leave still to come.",
+        "accrual": "Leave is granted automatically by your company's rules: all at once each leave year, monthly, or at each length of service.",
+        "s1": "Open Leave.",
+        "s2": "Tap a balance card to open its details.",
+        "s3": "Choose a leave year, then check the summary and the list of Changes.",
+        "note": "Days carried into the next leave year can be capped and can expire on a set date. Carried days are used first, and the balance card warns you before days expire.",
+        "tip": "Collective leave doesn't reduce your annual leave. If a number looks wrong, contact your company's HR."
+      }
+    },
+    "leave-cancel": {
+      "title": "Withdrawing or cancelling leave",
+      "summary": "Withdraw a request that is still pending, or ask to cancel approved leave.",
+      "keywords": "cancel leave, withdraw request, cancellation, no longer need leave, return balance",
+      "body": {
+        "pending": "Request still Pending? Withdraw it yourself, and its days are available again at once.",
+        "p1": "Open Leave and tap the request you want to withdraw.",
+        "p2": "Tap Cancel the request and confirm.",
+        "approved": "Leave already Approved? Ask to cancel it. The cancellation also needs approval, and then your days go back to your balance.",
+        "a1": "Open the approved leave request.",
+        "a2": "Tap Ask to cancel.",
+        "a3": "Write a reason and tap Send.",
+        "note": "A cancellation always covers the whole leave, and you can ask for it until a few days after the leave ends, as your company sets. While it waits, you can take it back with Withdraw the cancellation request."
+      }
+    },
+    "approvals-inbox": {
+      "title": "Approving requests",
+      "summary": "Approve or reject leave, leave cancellations and attendance corrections in Approvals.",
+      "keywords": "approvals, approve, reject, decline, requests, manager, pending, approve all, decision",
+      "body": {
+        "intro": "Approvals holds the leave requests, leave cancellations and attendance corrections waiting for your decision. The number on the tab shows how many are waiting.",
+        "s1": "Open the Approvals tab.",
+        "s2": "Under Pending, tap a request to see its details, such as the balance left after the leave.",
+        "s3": "Tap Approve, add a note if needed, and confirm.",
+        "s4": "To reject, tap Reject and write a reason of 5–500 characters.",
+        "steps": "A request with several steps moves on to the next approver after you approve it. The decisions you've made are under History.",
+        "tip": "On a computer, tick several requests under Pending and click Approve to approve them together, up to 50. Rejections are always one at a time.",
+        "note": "Decisions need an internet connection. If someone else decided first, {{appName}} shows who and when.",
+        "link": "Open Approvals"
+      }
+    },
+    "team-attendance": {
+      "title": "Team attendance",
+      "summary": "See who is present, late or not clocked in yet, including on a map.",
+      "keywords": "team attendance, team presence, direct reports, who is in, late, team map, monitoring",
+      "body": {
+        "intro": "Team attendance shows the attendance of the people who report to you, day by day.",
+        "s1": "Open the Attendance tab and choose Team.",
+        "s2": "Choose a date. It starts at today.",
+        "s3": "Choose the scope Direct or All reports.",
+        "s4": "Tap a status count, such as Late, to filter the list.",
+        "s5": "Choose Map to see today's latest clock events on a map.",
+        "s6": "Tap a person's name to open their month.",
+        "note": "People on a holiday or day off aren't counted as absent. When you open someone's day details or the map, your access to their location data is recorded in the audit log.",
+        "link": "Open Attendance"
+      }
+    },
+    "team-leave": {
+      "title": "Team leave calendar",
+      "summary": "See who on your team is on leave by day, week and month.",
+      "keywords": "leave calendar, team leave, leave schedule, who is on leave, team time off, out of office",
+      "body": {
+        "intro": "The team leave calendar shows who on your team is on leave, including leave still waiting for approval.",
+        "s1": "Open Leave and choose Team.",
+        "s2": "Choose Week or Month.",
+        "s3": "Choose the scope Direct or Including indirect.",
+        "s4": "Tap a day to see who is on leave.",
+        "s5": "Turn off Show pending requests to see approved leave only.",
+        "s6": "Tap a person to see their leave details.",
+        "note": "The reason and attachment are visible only if you approve that request, or work in HR.",
+        "tip": "Before approving leave, check this calendar so the team stays staffed."
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "summary": "The notification list, email and push, their settings, and push on iPhone.",
+      "keywords": "notifications, alerts, push, email, bell, reminders, not showing, turn off notifications",
+      "body": {
+        "intro": "Notifications tell you about requests, attendance, leave and your account in all your companies. They all show in {{appName}}, and some also come by email or push.",
+        "s1": "Tap the bell icon at the top.",
+        "s2": "Choose Unread to see the ones you haven't opened.",
+        "s3": "Tap a notification to open its page. It's marked as read automatically.",
+        "s4": "Tap Mark all as read to clear the list.",
+        "set1": "Go to My account → Notifications.",
+        "set2": "Turn Email and Push on or off for each type of notification. Changes apply in every company.",
+        "set3": "On the Push notifications on this device card, tap Turn on and allow notifications.",
+        "set4": "Tap Send a test notification to check that push arrives.",
+        "note": "On iPhone and iPad, push works only after {{appName}} is added to the Home Screen, on iOS 16.4 or later.",
+        "privacy": "Emails and push notifications don't include leave types, reasons or balances. Open {{appName}} to see the details.",
+        "link": "Open notification settings"
+      }
+    },
+    "account-profile": {
+      "title": "My account",
+      "summary": "Your photo, name, phone in the directory, language, appearance and main company.",
+      "keywords": "account, profile, profile photo, phone number, directory, language, theme, dark mode",
+      "body": {
+        "intro": "Your profile is the same in every company you work for. Change it in My account.",
+        "s1": "Open the account menu and choose My account.",
+        "s2": "Tap Add photo or Change photo: PNG, JPEG or WebP, at most 2 MB.",
+        "s3": "Change your full name or phone number, then tap Save.",
+        "s4": "Turn on Show my phone number in the directory if colleagues may see your number.",
+        "s5": "Choose the language for {{appName}} and the emails it sends you.",
+        "s6": "Under This device, choose the Light, Dark or System appearance. This choice applies to this device only.",
+        "c1": "Go to My account → My companies.",
+        "c2": "Choose a company, then Make this my main company. It opens first on a new device.",
+        "note": "Only an admin can change your email. Employment details, such as your position and department, are managed by your company's HR.",
+        "link": "Open My account"
+      }
+    },
+    "password": {
+      "title": "Password",
+      "summary": "Change your password, or reset it by email if you forgot it.",
+      "keywords": "password, change password, forgot password, reset password, new password, sign-in, locked out",
+      "body": {
+        "intro": "A password needs at least 10 characters, can't be a commonly used password, and can't be your email.",
+        "s1": "Go to My account → Password.",
+        "s2": "Enter your current password.",
+        "s3": "Enter a new password and repeat it.",
+        "s4": "Tap Save. You stay signed in on this device, and other devices are signed out.",
+        "forgot": "Forgot your password? You can reset it by email.",
+        "f1": "On the sign-in page, tap Forgot your password?",
+        "f2": "Enter your account email and tap Send link.",
+        "f3": "Open the link in your email within 30 minutes and create a new password.",
+        "f4": "Sign in again with the new password. All devices have been signed out.",
+        "tip": "No email yet? Check your spam folder, or ask for a new link. An older link stops working once a new one is sent.",
+        "note": "If your account uses two-step verification, you still enter a code after resetting your password.",
+        "link": "Change password"
+      }
+    },
+    "two-factor": {
+      "title": "Two-step verification",
+      "summary": "Authenticator apps, setting it up, recovery codes, a lost phone, and who must use it.",
+      "keywords": "2fa, two-factor, authenticator, otp, 6-digit code, recovery codes, lost phone, security",
+      "body": {
+        "intro": "Two-step verification asks for a 6-digit code from an authenticator app each time you sign in, so a password alone isn't enough.",
+        "who": "It's required for Group Super Admins, Company Admins and HR Admins, who are asked to set it up before they can continue. Everyone else may turn it on and off at any time.",
+        "s1": "Install an authenticator app on your phone, for example Google Authenticator, Microsoft Authenticator or Authy.",
+        "s2": "Go to My account → Security and tap Turn on. Enter your password if asked.",
+        "s3": "Scan the QR code with your authenticator app. If you can't scan it, enter the key manually.",
+        "s4": "Enter the 6-digit code from the app.",
+        "s5": "Save the 10 recovery codes with Copy or Download (.txt), tick I've saved these codes, then tap Done.",
+        "signin": "Once it's on, your other devices are signed out, and you always get an email when this setting changes. To sign in, enter your email and password, then the 6-digit code from your authenticator app.",
+        "lost": "Lost your phone? Tap Use a recovery code on the sign-in page. Each code works only once. If you lost your recovery codes too, ask a Group Super Admin to reset your two-step verification.",
+        "tip": "Running low on recovery codes? Create new ones in My account → Security. The old codes stop working at once."
+      }
+    },
+    "sessions": {
+      "title": "Devices and sessions",
+      "summary": "See the devices where your account is signed in, and sign out the ones you don't recognize.",
+      "keywords": "sessions, devices, sign out, log out, remove device, signed in elsewhere, hacked account, security",
+      "body": {
+        "intro": "Devices & sessions shows every device where your account is signed in, with the browser, system, IP address and last activity.",
+        "s1": "Go to My account → Devices & sessions.",
+        "s2": "Check the list. The device you're using is marked This device.",
+        "s3": "Tap Sign out on a device you don't recognize, then confirm.",
+        "s4": "To sign out every other device at once, tap Sign out all other devices.",
+        "note": "See a device you don't know? Sign it out, then change your password right away.",
+        "expiry": "A session ends by itself after 30 days without use, and after 90 days at most. Then you sign in again.",
+        "link": "Open Devices & sessions"
+      }
+    },
+    "privacy": {
+      "title": "Your personal data",
+      "summary": "What data is kept, who can see it, and how to ask for a copy or a correction.",
+      "keywords": "privacy, personal data, privacy policy, data protection, location, copy of my data, delete data",
+      "body": {
+        "intro": "{{appName}} keeps the data your work needs: your account profile, employment details, attendance, leave and approvals. The full explanation is on the Privacy policy page.",
+        "location": "Your location is recorded only when you clock in or out, and isn't tracked in between. The coordinates are deleted after the retention period your company sets, but your daily attendance status is kept.",
+        "who": "Your attendance is seen by you, your manager and HR. Your leave is seen by you, your approvers and HR. Colleagues see only your directory profile, including your phone number if you show it.",
+        "s1": "Open the Privacy policy from Help, My account or the sign-in page.",
+        "s2": "Correct your own profile in My account. For employment details, contact HR.",
+        "s3": "To ask for a copy of your data or another change, write to the contact in the Privacy policy, or to your company's HR.",
+        "note": "Consent is asked only for your location when you clock in or out, and in your browser for push notifications."
+      }
+    },
+    "feedback": {
+      "title": "Sending feedback",
+      "summary": "Report a problem, share an idea, attach a screenshot, and follow it in My feedback.",
+      "keywords": "feedback, suggestion, report, report a problem, bug, error, question, screenshot, idea, complaint",
+      "body": {
+        "intro": "Found a problem or have an idea? Send feedback right from {{appName}}. Our team reads every message.",
+        "s1": "Open Help and tap Send feedback.",
+        "s2": "Choose the type of feedback: Bug, Suggestion or Question.",
+        "s3": "Write your message, 10–2,000 characters. Say what you did and what happened.",
+        "s4": "If needed, take a screenshot with your phone's buttons, then pick it here: PNG, JPEG or WebP, at most 5 MB.",
+        "s5": "Tap Send.",
+        "context": "The page, app version, device and screen size are sent along automatically, so you don't need to explain them. The details are under Info sent along.",
+        "note": "Screenshots can show personal data, so make sure only what's needed is visible. Feedback needs an internet connection and isn't saved while you're offline.",
+        "tip": "You can also send feedback from Was this helpful? in every article. Your feedback's status (New, In review or Done) is in My feedback.",
+        "link": "Open My feedback"
+      }
+    },
+    "admin-employees": {
+      "title": "Managing employees",
+      "summary": "Add, edit and end employments, or import many employees at once.",
+      "keywords": "employees, staff, employee records, import, excel, resign, end employment, manager",
+      "body": {
+        "intro": "Employees holds the employment records of this company. Each person has one account in the group, so an email that is already registered is linked to that account.",
+        "s1": "Open Employees and tap Add employee.",
+        "s2": "Enter the email, full name, employee number, employment status and join date.",
+        "s3": "Set the placement: department, direct manager, work location and position.",
+        "s4": "Tap Save, then send an invitation so the employee can sign in.",
+        "e1": "Open an employee and tap Edit to update their details.",
+        "e2": "Tap End employment, then choose the last working day and the reason.",
+        "ended": "After the last working day, the employee loses access to this company, but their account isn't disabled and their history is kept. Their direct reports need a new manager.",
+        "i1": "In Employees, tap Import employees.",
+        "i2": "Download the template, fill in one row per employee, then upload the XLSX or CSV file, up to 1,000 rows.",
+        "i3": "Check the rows with problems. Tick Send invitations to new accounts if needed, then confirm the import.",
+        "tip": "Once an employee has signed in, they manage their own name, phone and photo in My account."
+      }
+    },
+    "admin-invitations": {
+      "title": "Inviting employees",
+      "summary": "Send invitations, understand account statuses, and resend expired invitations.",
+      "keywords": "invitation, invite, activation, account not active, resend, expired, can't sign in, onboarding",
+      "body": {
+        "intro": "A new employee can't sign in until they activate their account through an invitation. The invitation has a link to create a password and is valid for 7 days.",
+        "s1": "Open the employee in Employees.",
+        "s2": "On the App access card, tap Send invitation.",
+        "s3": "For many employees, select them in the Employees list and tap Invite.",
+        "statuses": "Account statuses: Not invited, Invitation sent, Active, Expired and Disabled. People who already have an account are just told by email that they were added to this company.",
+        "r1": "Invitation expired or not received? Tap Send again. The previous link stops working.",
+        "r2": "Tap Cancel invitation if it went to the wrong person.",
+        "note": "One person can receive at most 5 invitations a day. Accounts disabled by a Group Super Admin can't be invited."
+      }
+    },
+    "admin-organization": {
+      "title": "Organization structure",
+      "summary": "Set up work locations, departments, positions and levels for your company.",
+      "keywords": "organization, organisation, work location, office, radius, department, division, grade",
+      "body": {
+        "intro": "The organization structure is used in employee records, attendance and approval flows. Set it up before you add employees.",
+        "s1": "Open Work locations and tap Add location.",
+        "s2": "Set the point on the map, or tap Use my current location, then set the radius.",
+        "s3": "Open Departments to build departments, sub-departments and their heads.",
+        "s4": "Open Positions and levels to add positions, and levels if your company uses grades.",
+        "locations": "A clock event inside a work location's radius is recorded at that location. Outside every location, the distance to the nearest one is recorded, and the event can be flagged Outside location under the Attendance policy.",
+        "note": "Data that is in use isn't deleted but archived. A department or position still used by active employees can't be archived yet.",
+        "tip": "The company's working days, timezone and default language are set in Company settings."
+      }
+    },
+    "admin-schedules": {
+      "title": "Schedules, holidays and attendance policy",
+      "summary": "Create work schedules and assign them, set company holidays, and the attendance policy.",
+      "keywords": "work schedule, shift, working hours, flexible, company holiday, collective leave, late grace",
+      "body": {
+        "intro": "Work schedules, holidays and the attendance policy decide when employees are expected to work and how their clock events are assessed.",
+        "s1": "Open Work schedules and tap Add schedule.",
+        "s2": "Choose Fixed (the same start and end times) or Flexible (a number of hours per day), then set the working days, break and grace periods.",
+        "s3": "Open the schedule, tap Assign to employees, then choose the employees and the start date.",
+        "h1": "Open Holidays to see the national holidays and collective leave from the group.",
+        "h2": "Tap Add company holiday for a holiday of your company only.",
+        "h3": "If the company works on a group holiday, turn off Day off for that date, then tap Work this day.",
+        "p1": "Open Attendance policy.",
+        "p2": "Set the Location, Timing, Offline, Corrections, Privacy and Calculation sections, then tap Save.",
+        "tip": "Employees without another schedule use the default schedule. Make your most common schedule the default.",
+        "note": "Policy changes apply from the next clock event. A schedule assigned from a past date, or a past holiday that changes, recomputes the attendance of those days."
+      }
+    },
+    "admin-attendance": {
+      "title": "Attendance reports and corrections",
+      "summary": "Reports and exports, HR clock-outs, HR corrections and recomputing attendance.",
+      "keywords": "attendance report, summary, export, excel, csv, hr correction, clock-out, recompute",
+      "body": {
+        "intro": "HR sees the whole company's attendance in Reports, fixes wrong or missing clock events, and recomputes daily statuses.",
+        "s1": "Open the Attendance tab and choose Reports.",
+        "s2": "Choose the Summary, Daily or Events view.",
+        "s3": "Set the period and filters, such as department, work location or work arrangement.",
+        "s4": "Tap Export, then choose Excel (XLSX) or CSV.",
+        "limits": "The Summary view covers at most 3 months. The Daily and Events views cover at most 31 days.",
+        "f1": "Open an employee's day from Team or from the Daily report.",
+        "f2": "On an Incomplete day, tap Record clock-out, then enter the clock-out time and a reason of at least 10 characters.",
+        "f3": "For other fixes, tap Correct attendance, choose the changes and write an HR note of at least 10 characters.",
+        "f4": "See every correction employees requested under Attendance → Corrections.",
+        "hr": "HR corrections apply at once, without approval, and the employee is told. The original clock events are kept and shown struck through.",
+        "r1": "Open Attendance policy and tap Recompute attendance.",
+        "r2": "Choose the date range and employees, then tap Recompute."
+      }
+    },
+    "admin-approval-flows": {
+      "title": "Approval flows",
+      "summary": "Set the steps and approvers for each request type, try the flow, and reassign.",
+      "keywords": "approval flow, approvers, approval steps, direct manager, reassign, workflow",
+      "body": {
+        "intro": "Approval flows decide who approves leave, leave cancellations and attendance corrections. The default is one step: the direct manager.",
+        "s1": "Open Approval flows and choose a request type.",
+        "s2": "Tap Add a step, then choose the approver: the direct manager, a manager at a given level, a role, a position or a named person.",
+        "s3": "Order the steps, up to 5.",
+        "s4": "Under Try the flow, choose an employee to see who would approve their request.",
+        "s5": "Tap Save.",
+        "rules": "Steps approve in order, and one rejection ends the request. A step with no approver goes to the HR Admin, then to the Company Admin. Requesters never approve their own requests.",
+        "note": "Flow changes apply only to new requests. Requests already in progress keep the old flow.",
+        "tip": "Approver on leave or moved on? Open the request in Approvals and tap Reassign."
+      }
+    },
+    "admin-leave": {
+      "title": "Managing leave",
+      "summary": "Leave types and rules, balances and adjustments, bulk grants, opening balances and reconciliation.",
+      "keywords": "leave settings, leave types, opening balance, adjust balance, bulk grant, reconciliation",
+      "body": {
+        "intro": "Leave settings hold the leave types and their rules. Manage, in Leave, is where you handle every employee's balances, requests and changes.",
+        "s1": "Open Leave settings and set the General settings: the leave year and the date leave starts.",
+        "s2": "Tap Add a leave type, then choose From a template or Create new.",
+        "s3": "Set the balance, carry-over, request rules, attachments and who is eligible.",
+        "s4": "Check the default values, then tap Mark as verified.",
+        "note": "The leave year and start date can't be changed once balances are recorded. Set both before granting any balance.",
+        "m1": "Open Leave and choose Manage.",
+        "m2": "Tap Import opening balances to record each employee's remaining leave on the start date.",
+        "m3": "Tap Grant leave in bulk to grant leave to many employees at once.",
+        "m4": "Open an employee and tap Adjust balance to add or subtract days with a reason.",
+        "m5": "Tap Record leave for an employee for leave that HR records. It's approved at once.",
+        "ledger": "Every balance change is recorded under Changes, and the employee is told. Reconciliation runs every night to check that each balance matches its changes.",
+        "tip": "Want to check now? Open Balance reconciliation and tap Run now."
+      }
+    },
+    "admin-access": {
+      "title": "Access and audit",
+      "summary": "Admin roles in the company, the audit log, and two-step verification for admins.",
+      "keywords": "access, roles, company admin, hr admin, permissions, rights, audit log, change history, admin 2fa",
+      "body": {
+        "intro": "Access decides who holds an admin role. Company Admins manage the company's settings, structure and access. HR Admins manage employees, attendance and leave.",
+        "s1": "Open Access and tap Add role.",
+        "s2": "Choose a member of the company.",
+        "s3": "Tap Add next to the Company Admin or HR Admin role.",
+        "s4": "To remove a role, open the person and tap Remove.",
+        "note": "A company must keep at least one Company Admin, so the last one can't be removed.",
+        "a1": "Open Audit log to see who changed what, when and from where.",
+        "a2": "Set the date range and filters. It defaults to the last 30 days, and covers at most 1 year.",
+        "mfa": "Company Admins and HR Admins must use two-step verification. Once they get the role, they're asked to set it up before they can continue."
+      }
+    },
+    "group-companies": {
+      "title": "Companies and admins",
+      "summary": "Create and archive companies, and assign their Company Admins.",
+      "keywords": "companies, add company, subsidiary, tenant, archive company, company admin, company code, group",
+      "body": {
+        "intro": "A Group Super Admin creates companies and assigns their Company Admins. From then on, each company runs itself.",
+        "s1": "Open Group admin, then Companies.",
+        "s2": "Tap Add company.",
+        "s3": "Enter the code, legal name, display name, parent company and timezone, then tap Save.",
+        "s4": "Open the company, choose Admins and tap Assign admin.",
+        "code": "The company code, 2–10 capital letters or digits starting with a letter, can't be changed once created, because it appears in page addresses, emails and exports.",
+        "archive": "Companies are never deleted. Archive a company that is no longer used: its members can't open it, but its data is kept and it can be unarchived.",
+        "a1": "Open the company and tap Archive.",
+        "a2": "Type the company code to confirm.",
+        "tip": "Only users who already have an account in the group can be assigned as Company Admin."
+      }
+    },
+    "group-users": {
+      "title": "Group users",
+      "summary": "Find accounts, sign out sessions, disable or enable accounts, and reset two-step verification.",
+      "keywords": "users, accounts, disable, block, enable, sign out sessions, reset 2fa, lost phone",
+      "body": {
+        "intro": "Users lists every account in the group, with its status, companies and active sessions.",
+        "s1": "Open Group admin, then Users.",
+        "s2": "Search by name or email and open the user.",
+        "s3": "Tap Sign out of all sessions if their device is lost or looks suspicious.",
+        "s4": "Tap Disable account to stop them signing in. Their employment records, roles and history are kept.",
+        "s5": "Tap Enable account to let them sign in again.",
+        "mfa": "A user lost their phone and recovery codes? In their details, choose Reset 2FA and write a reason of 5–500 characters. All their sessions are signed out, and they set up two-step verification again at sign-in if their role requires it.",
+        "note": "You can't disable your own account or the last active Group Super Admin, and you can't reset your own two-step verification. Keep your recovery codes safe."
+      }
+    },
+    "group-holidays": {
+      "title": "National holidays",
+      "summary": "Fill in the national holidays and collective leave for every company.",
+      "keywords": "national holidays, public holidays, collective leave, joint decree, skb, holiday calendar",
+      "body": {
+        "intro": "National holidays and collective leave are entered by a Group Super Admin and apply in every company. Enter the dates each year from the official joint decree (SKB).",
+        "s1": "Open Group admin, then National holidays.",
+        "s2": "Choose the calendar year.",
+        "s3": "Tap Add holiday.",
+        "s4": "Enter the name from the decree, choose National or Collective leave, then one date or a date range of up to 31 days.",
+        "s5": "Tap Save.",
+        "effect": "Holidays a company observes don't count as working days, for attendance or for leave. Collective leave doesn't reduce annual leave.",
+        "note": "Each company can choose to work on a given holiday, and add its own company holidays.",
+        "tip": "Changing or archiving a past holiday recomputes the attendance of that date in every company."
+      }
+    },
+    "group-operations": {
+      "title": "Feedback and system status",
+      "summary": "Follow up on user feedback and check the system's health.",
+      "keywords": "feedback, bug reports, inbox, system status, system health, server, queues, worker, monitoring",
+      "body": {
+        "intro": "Group admin has two pages for keeping an eye on {{appName}}: Feedback and System status. On a phone, open both from More.",
+        "f1": "Open Group admin, then Feedback. The number on the menu shows new feedback.",
+        "f2": "Filter by status, type, company or date. It starts at Open: New and In review.",
+        "f3": "Open an item to read the message, the screenshot and the device details.",
+        "f4": "Change the status to In review or Done, write an internal note if needed, then save.",
+        "f5": "Tap Reply by email to answer the sender.",
+        "note": "Internal notes are never shown to the sender. The sender is told when their feedback is first marked Done.",
+        "st1": "Open Group admin, then System status.",
+        "st2": "Check the overall status, the services (database, Redis, storage, email), the worker, the queues and the scheduled jobs.",
+        "st3": "Tap Check again to refresh. The page also refreshes every 30 seconds.",
+        "states": "Some services need attention means storage, email, the worker, a queue or a scheduled job needs a look. The system is having problems means the database or Redis can't be reached."
+      }
+    }
+  }
+}

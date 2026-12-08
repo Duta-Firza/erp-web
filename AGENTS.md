@@ -58,6 +58,9 @@ When you add a route, add it to `e2e/routes.ts` so the responsive check covers i
    `compact` in cards, panels and pickers), `BiloLoading` for long waits and `BiloSuccess` for results.
    Never draw BILO by hand; add a pose to the registry instead.
 8. **Code hygiene.** No `any`, and the code must pass Biome.
+9. **Guides follow the UI.** Bantuan's articles (`src/modules/help/`) name real UI strings in their
+   hints. When you rename or remove a control a guide points at, update the article in the same PR (the
+   content test fails otherwise). A new page with a guide passes `help` to `PageHeader`.
 9. **Content-Security-Policy** (OPS-05). Production forbids inline scripts, `eval` and unlisted
    origins (`src/app/security-headers.ts`, mirrored from the superproject's Caddy policy). `vite
    preview` sends it and the e2e suite fails on any violation. A new external origin changes both.

@@ -38,6 +38,7 @@ import {
 import { mediaQueries } from '@/lib/media'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { JobLevelFormDialog } from './job-level-form-dialog'
 import { PositionFormDialog } from './position-form-dialog'
@@ -67,7 +68,7 @@ export function PositionsPage(props: PositionsPageProps) {
   if (!company || !can('org.position.read', company.id)) {
     return (
       <>
-        <PageHeader title={t('positions.title')} />
+        <PageHeader help={pageHelp.positions} title={t('positions.title')} />
         <NoAccessState />
       </>
     )
@@ -112,6 +113,7 @@ function Positions({
   return (
     <>
       <PageHeader
+        help={pageHelp.positions}
         title={t('positions.title')}
         description={t('positions.description')}
         actions={isDesktop ? addButton : undefined}

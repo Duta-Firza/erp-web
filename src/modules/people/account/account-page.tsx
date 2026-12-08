@@ -23,6 +23,7 @@ import { Switch } from '@/components/ui/switch'
 import { applyUserLanguage, i18n, supportedLanguages } from '@/i18n'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useMeQuery } from '@/modules/iam/session'
 import { accountSections } from './account-sections'
 import { ProfilePhoto } from './profile-photo'
@@ -47,7 +48,11 @@ export function AccountPage() {
   const user = me.data?.user
   return (
     <>
-      <PageHeader title={t('account.title')} description={t('account.description')} />
+      <PageHeader
+        help={pageHelp.account}
+        title={t('account.title')}
+        description={t('account.description')}
+      />
       {user && <AccountForms user={user} onImageError={me} />}
     </>
   )

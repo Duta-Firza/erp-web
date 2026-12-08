@@ -61,6 +61,7 @@ describe('role-aware navigation', () => {
       'companyAudit',
       'groupArea',
       'more',
+      'help',
     ])
     expect(idsOf(groupNavItems(meFixtures.superAdmin))).toEqual([
       'groupCompanies',
@@ -70,12 +71,13 @@ describe('role-aware navigation', () => {
       'groupAudit',
       'groupSettings',
       'backToApp',
+      'help',
       'groupMore',
     ])
   })
 
   it('gives a user without any company only the way home', () => {
-    expect(idsOf(companyNavItems(meFixtures.employee, undefined))).toEqual(['home'])
+    expect(idsOf(companyNavItems(meFixtures.employee, undefined))).toEqual(['home', 'help'])
   })
 
   it('hides Approvals and the company settings from a member without roles', () => {
@@ -91,6 +93,7 @@ describe('role-aware navigation', () => {
       'team',
       'workLocations',
       'more',
+      'help',
     ])
   })
 
@@ -117,6 +120,7 @@ describe('role-aware navigation', () => {
       'companyAccess',
       'companyAudit',
       'more',
+      'help',
     ])
   })
 
@@ -195,6 +199,7 @@ describe('administration entries', () => {
       'main:team',
       'main:workLocations',
       'account:more',
+      'account:help',
     ])
   })
 

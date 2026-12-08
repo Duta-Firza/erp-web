@@ -20,6 +20,7 @@ import { StickyActionBar } from '@/components/sticky-action-bar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 
 const FORM_ID = 'leave-settings-form'
@@ -65,7 +66,7 @@ export function LeaveSettingsPage() {
   if (!readable) {
     return (
       <>
-        <PageHeader title={t('settings.title')} />
+        <PageHeader help={pageHelp.leaveSettings} title={t('settings.title')} />
         <NoAccessState />
       </>
     )
@@ -94,7 +95,11 @@ export function LeaveSettingsPage() {
           {t('settings.back')}
         </Link>
       </Button>
-      <PageHeader title={t('settings.title')} description={t('settings.description')} />
+      <PageHeader
+        help={pageHelp.leaveSettings}
+        title={t('settings.title')}
+        description={t('settings.description')}
+      />
       <QueryStates
         query={settings}
         loading={<Skeleton className="h-80 w-full max-w-2xl rounded-xl" aria-busy="true" />}

@@ -19,6 +19,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { currentLanguage } from '@/i18n'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { AccountBackLink } from '@/modules/people/account/account-layout'
 import { FormAlert, useFormAlert } from './form-alert'
 import { NewPasswordFields, UsernameHint } from './new-password-fields'
@@ -124,6 +125,7 @@ export function ChangePasswordPage() {
     <>
       <AccountBackLink />
       <PageHeader
+        help={pageHelp.password}
         title={t('changePassword.title')}
         description={t('changePassword.description')}
         actions={isDesktop ? saveButton : undefined}

@@ -47,7 +47,8 @@
       "attendancePolicy": "Attendance policy",
       "approvalFlows": "Approval flows",
       "leaveSettings": "Leave settings",
-      "groupMore": "More"
+      "groupMore": "More",
+      "help": "Help"
     }
   },
   "accountArea": {
@@ -492,5 +493,9 @@
     "required": "Enter your password first."
   },
   "mfaLock_one": "Too many attempts. Try again in {{count}} minute.",
-  "mfaLock_other": "Too many attempts. Try again in {{count}} minutes."
+  "mfaLock_other": "Too many attempts. Try again in {{count}} minutes.",
+  "help": {
+    "pageButton": "Help for this page",
+    "description": "Guides to using {{appName}}, also offline"
+  }
 }

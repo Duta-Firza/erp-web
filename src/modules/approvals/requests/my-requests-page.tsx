@@ -43,6 +43,7 @@ import { formatDayRange, useFormat } from '@/lib/format'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { useOnlineStatus } from '@/lib/use-online-status'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { ApprovalStatusBadge } from '../detail/approval-timeline'
 import { decisionErrorMessage } from '../detail/decision-error'
 import { waitingForLine } from '../inbox/approval-card'
@@ -194,6 +195,7 @@ export function MyRequestsPage({ search, onSearchChange }: MyRequestsPageProps) 
   return (
     <>
       <PageHeader
+        help={pageHelp.requests}
         title={t('requests.title')}
         description={t('requests.description')}
         actions={isDesktop && newButton}

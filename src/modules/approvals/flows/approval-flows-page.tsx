@@ -20,6 +20,7 @@ import {
 import { useFormat } from '@/lib/format'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { requestTypeLabel } from '../labels'
 
@@ -75,7 +76,7 @@ export function ApprovalFlowsPage() {
   if (!readable) {
     return (
       <>
-        <PageHeader title={t('flows.title')} />
+        <PageHeader help={pageHelp.approvalFlows} title={t('flows.title')} />
         <NoAccessState />
       </>
     )
@@ -91,7 +92,11 @@ export function ApprovalFlowsPage() {
 
   return (
     <>
-      <PageHeader title={t('flows.title')} description={t('flows.description')} />
+      <PageHeader
+        help={pageHelp.approvalFlows}
+        title={t('flows.title')}
+        description={t('flows.description')}
+      />
       <QueryStates
         query={flows}
         loading={

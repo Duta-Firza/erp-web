@@ -1,4 +1,4 @@
-import { LogOutIcon } from 'lucide-react'
+import { CircleHelpIcon, LogOutIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Avatar } from '@/components/avatar'
@@ -54,6 +54,12 @@ export function AccountSection() {
             to={section.to}
           />
         ))}
+        <ListItem
+          leading={<CircleHelpIcon />}
+          title={tc('nav.items.help')}
+          description={tc('help.description')}
+          to="/help"
+        />
       </List>
       <Button
         type="button"

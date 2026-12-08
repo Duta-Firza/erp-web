@@ -7,6 +7,7 @@ import {
   BuildingIcon,
   CalendarClockIcon,
   CalendarDaysIcon,
+  CircleHelpIcon,
   ClipboardListIcon,
   ClockIcon,
   ContactIcon,
@@ -65,6 +66,7 @@ export type NavItemId =
   | 'groupSettings'
   | 'groupMore'
   | 'backToApp'
+  | 'help'
 export type NavGroupId = 'main' | 'company' | 'admin' | 'group' | 'account'
 
 type CompanyPath =
@@ -99,6 +101,7 @@ type PlainPath =
   | '/group/audit'
   | '/group/settings'
   | '/group/more'
+  | '/help'
 
 interface NavItemBase {
   id: NavItemId
@@ -338,6 +341,15 @@ const companyNavDefinitions: readonly CompanyNavDefinition[] = [
   { id: 'more', to: '/$company/more', icon: MenuIcon, group: 'account' },
 ]
 
+/** "Bantuan" (OPS-06) in the sidebar's "Akun" group. Phones reach it from "Lainnya" and the menu. */
+const helpItem: NavItem = {
+  id: 'help',
+  to: '/help',
+  icon: CircleHelpIcon,
+  group: 'account',
+  desktopOnly: true,
+}
+
 /** The group area's navigation (`/group/...`), for group admins. */
 const groupNavDefinitions: readonly GroupNavDefinition[] = [
   {
@@ -395,6 +407,7 @@ const groupNavDefinitions: readonly GroupNavDefinition[] = [
     exact: true,
     desktopOnly: true,
   },
+  { ...helpItem },
   // Phones get four or five tabs: the items above marked desktopOnly are listed on this page.
   { id: 'groupMore', to: '/group/more', icon: MenuIcon, group: 'account', mobileOnly: true },
 ]
@@ -491,6 +504,7 @@ export function companyNavItems(
     const moreIndex = items.findIndex((item) => item.id === 'more')
     items.splice(moreIndex === -1 ? items.length : moreIndex, 0, groupAreaItem)
   }
+  items.push(helpItem)
   return items
 }
 

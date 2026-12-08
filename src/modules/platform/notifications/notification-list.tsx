@@ -24,6 +24,7 @@ import { QueryStates } from '@/components/query-states'
 import { SegmentedControl } from '@/components/segmented-control'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { NotificationRow, useOpenNotification } from './notification-item'
 
 /** How many notifications the bell's panel shows; "Lihat semua" opens the rest. */
@@ -158,6 +159,7 @@ export function NotificationsPage({ filter, onFilterChange }: NotificationsPageP
   return (
     <>
       <PageHeader
+        help={pageHelp.notifications}
         title={t('notifications.title')}
         description={t('notifications.description')}
         actions={

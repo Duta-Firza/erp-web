@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/table'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { ScheduleBadges, ScheduleDetail } from './schedule-detail'
 import { ScheduleFormDialog } from './schedule-form-dialog'
@@ -52,7 +53,7 @@ export function SchedulesPage(props: SchedulesPageProps) {
   if (!company || !can('attendance.schedule.read', company.id)) {
     return (
       <>
-        <PageHeader title={t('schedules.title')} />
+        <PageHeader help={pageHelp.schedules} title={t('schedules.title')} />
         <NoAccessState />
       </>
     )
@@ -184,6 +185,7 @@ function Schedules({
   return (
     <>
       <PageHeader
+        help={pageHelp.schedules}
         title={t('schedules.title')}
         description={t('schedules.description')}
         actions={isDesktop ? addButton : undefined}

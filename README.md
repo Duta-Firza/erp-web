@@ -235,6 +235,26 @@ The rules live in the superproject's `docs/03-design/`. In this repo:
 - **Gallery**: `/dev/components` shows every component and `/dev/brand` is the brand guideline page.
   Both are linked from the More page when enabled.
 
+## Bantuan (OPS-06)
+
+The in-app guides live in `src/modules/help/`, as typed data with strings in the lazy `help` namespace
+(no Markdown, no parser):
+- **Content:** `content/articles.ts` (33 articles in 8 topics, in `helpArticleIds` order) and
+  `locales/<lang>/help.json` under `articles.<id>` (`title`, `summary`, `keywords`, `body.*`). Steps can
+  carry UI hints (`UiHintChip`) that name the real control's i18n key, such as
+  `common:clockButton.in`, so a renamed button fails `content/help-content.test.ts` until its guide is
+  updated in the same PR.
+- **The "?" of a page:** `PageHeader help={pageHelp.<page>}` (`content/page-help.ts`) opens the article in
+  `HelpSheet` (a bottom sheet, a dialog, or a side panel from 1024 px) without leaving the page. The
+  sheet and the guides load on first use.
+- **Search:** `help-search.ts`, in-house: prefix matches, accents ignored, ranked title > keywords >
+  summary > body, at most 20 results.
+- **Routes:** `/help` and `/help/$articleId` sit outside `_app`. Offline (`onlineManager`), their guard
+  skips the session check, so Bantuan opens from the precache even after a reload.
+- **Install guide:** `install-app` holds the platform steps. PLT-04's `InstallGuideSheet` renders its
+  iPhone tab (`ios-install-steps.tsx`). `src/lib/install-prompt.ts` keeps the browser's
+  `beforeinstallprompt` from start-up for "Pasang sekarang".
+
 ## PWA
 
 The app is installable (manifest, icons) and precaches the app shell with Workbox, including the Latin

@@ -39,6 +39,7 @@ import { useOnlineStatus } from '@/lib/use-online-status'
 import { cn } from '@/lib/utils'
 import { uuidv7 } from '@/lib/uuid'
 import { invalidateApprovals } from '@/modules/approvals/use-approvals-summary'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { formatDay } from '@/modules/people/dates'
 import { formatDays } from '../leave-parts'
 import { ColleaguePicker, type PickedColleague, type RequestableType, TypePicker } from './pickers'
@@ -344,7 +345,7 @@ export function LeaveRequestForm({
   return (
     <>
       {backTo}
-      <PageHeader title={title} description={description} />
+      <PageHeader help={pageHelp.leaveRequest} title={title} description={description} />
       {!online && (
         <p className="mb-4 flex items-start gap-2 rounded-lg bg-warning/12 px-3 py-2.5 text-sm font-medium text-warning">
           <WifiOffIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -532,7 +533,7 @@ export function NewLeaveRequestPage({ typeId }: { typeId?: string }) {
     return (
       <>
         <LeaveBackLink />
-        <PageHeader title={t('request.newTitle')} />
+        <PageHeader help={pageHelp.leaveRequest} title={t('request.newTitle')} />
         <EmptyState
           illustration="thinking"
           illustrationSize="sm"
@@ -551,7 +552,7 @@ export function NewLeaveRequestPage({ typeId }: { typeId?: string }) {
         (types.data.length === 0 ? (
           <>
             <LeaveBackLink />
-            <PageHeader title={t('request.newTitle')} />
+            <PageHeader help={pageHelp.leaveRequest} title={t('request.newTitle')} />
             <EmptyState title={t('request.noTypes')} />
           </>
         ) : (

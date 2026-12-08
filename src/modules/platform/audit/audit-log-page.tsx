@@ -27,6 +27,7 @@ import { formatDate, formatLocale } from '@/lib/format'
 import { mediaQueries } from '@/lib/media'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { cn } from '@/lib/utils'
+import { pageHelp } from '@/modules/help/content/page-help'
 import { useMe } from '@/modules/iam/session'
 import { AuditEntryDetail, type AuditEntrySource } from './audit-entry-detail'
 import {
@@ -126,7 +127,7 @@ export function AuditLogPage({ scope, allowed, search, onSearchChange }: AuditLo
   if (!allowed) {
     return (
       <>
-        <PageHeader title={title} />
+        <PageHeader help={group ? undefined : pageHelp.companyAudit} title={title} />
         <NoAccessState />
       </>
     )
@@ -203,6 +204,7 @@ export function AuditLogPage({ scope, allowed, search, onSearchChange }: AuditLo
   return (
     <>
       <PageHeader
+        help={group ? undefined : pageHelp.companyAudit}
         title={title}
         description={group ? t('audit.groupDescription') : t('audit.companyDescription')}
       />

@@ -286,6 +286,14 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'my-companies', path: '/account/companies', heading: 'Perusahaan saya' },
   { name: 'notification-settings', path: '/account/notifications', heading: 'Notifikasi' },
   { name: 'notifications', path: '/notifications', heading: 'Notifikasi' },
+  // Bantuan (OPS-06): outside any company.
+  { name: 'help', path: '/help', heading: 'Bantuan' },
+  { name: 'help-employee', path: '/help', heading: 'Bantuan', persona: 'dewi@example.test' },
+  { name: 'help-search', path: '/help?q=absen', heading: 'Bantuan' },
+  { name: 'help-search-empty', path: '/help?q=zzzz', heading: 'Bantuan' },
+  { name: 'help-article', path: '/help/clock-in-out', heading: 'Absen masuk dan pulang' },
+  { name: 'help-install', path: '/help/install-app', heading: 'Pasang aplikasi BILO' },
+  { name: 'help-not-found', path: '/help/no-such-article', heading: 'Artikel tidak ditemukan' },
   {
     name: 'notifications-unread',
     path: '/notifications?filter=unread',

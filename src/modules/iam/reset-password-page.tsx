@@ -36,6 +36,19 @@ export function ResetPasswordPage() {
     <PublicPage
       title={t('resetPassword.title')}
       description={linkProblem ? undefined : t('resetPassword.description')}
+      hero={
+        linkProblem
+          ? {
+              pose: 'error',
+              heading: t('hero.linkProblem.heading'),
+              text: t('hero.linkProblem.text'),
+            }
+          : {
+              pose: 'security',
+              heading: t('hero.resetPassword.heading'),
+              text: t('hero.resetPassword.text'),
+            }
+      }
     >
       {linkProblem || !token ? (
         <LinkProblemState problem={linkProblem ?? 'missing'} />

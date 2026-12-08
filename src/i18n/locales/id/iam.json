@@ -275,5 +275,31 @@
     "enabled": "Akun {{name}} aktif kembali.",
     "cannotDisableSelf": "Anda tidak dapat menonaktifkan akun Anda sendiri.",
     "lastSuperAdmin": "Ini Super Admin Grup aktif terakhir. Tambahkan Super Admin Grup lain sebelum menonaktifkan akun ini."
+  },
+  "hero": {
+    "login": {
+      "heading": "Halo! Selamat datang kembali.",
+      "text": "Masuk untuk melanjutkan aktivitasmu hari ini."
+    },
+    "forgotPassword": {
+      "heading": "Tenang, kita atur ulang bersama.",
+      "text": "Kami kirim tautan ke emailmu, lalu kamu bisa membuat kata sandi baru."
+    },
+    "resetPassword": {
+      "heading": "Satu langkah lagi.",
+      "text": "Buat kata sandi baru yang kuat supaya akunmu tetap aman."
+    },
+    "activate": {
+      "heading": "Selamat bergabung!",
+      "text": "Buat kata sandimu, lalu kamu siap mulai bekerja."
+    },
+    "linkProblem": {
+      "heading": "Ups, tautannya tidak bisa dipakai.",
+      "text": "Tenang, akunmu aman. Minta tautan baru, lalu coba lagi, ya."
+    },
+    "invitationProblem": {
+      "heading": "Ups, undangannya tidak bisa dipakai.",
+      "text": "Tenang, akunmu aman. Minta HR perusahaanmu mengirim undangan baru, ya."
+    }
   }
 }

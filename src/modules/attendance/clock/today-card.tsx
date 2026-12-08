@@ -97,6 +97,7 @@ export function TodayCard({ className }: { className?: string }) {
           )
         ) : (
           <ErrorState
+            compact
             className="border-0 py-4"
             description={problemMessage(tc, today.error)}
             onRetry={() => void today.refetch()}

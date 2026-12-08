@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, redirect, useRouterState } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { navAreaOf, useActiveCompany } from '@/app/navigation'
+import { BiloLoading } from '@/components/bilo/bilo-loading'
 import { AppShell } from '@/components/shell/app-shell'
 import { applyUserLanguage } from '@/i18n'
 import { loadSession, useMe } from '@/modules/iam/session'
@@ -24,6 +25,11 @@ export const Route = createFileRoute('/_app')({
     return { me }
   },
   errorComponent: SessionErrorPage,
+  // A slow first load (for example /me on a weak connection) shows BILO, but only after 400 ms so a
+  // fast load never flashes it, and then for at least 600 ms so it does not blink (BRD-01).
+  pendingComponent: () => <BiloLoading variant="fullScreen" />,
+  pendingMs: 400,
+  pendingMinMs: 600,
   component: AppLayout,
 })
 

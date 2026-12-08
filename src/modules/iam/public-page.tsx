@@ -3,6 +3,8 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGetBranding } from '@/api/generated/endpoints/org/org'
 import { Avatar } from '@/components/avatar'
+import { BiloHero, type BiloHeroContent } from '@/components/bilo/bilo-hero'
+import { BiloIllustration } from '@/components/bilo/bilo-illustration'
 import { BrandMark } from '@/components/brand-mark'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { OfflineBanner } from '@/components/offline-banner'
@@ -10,6 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { followSuggestedLanguage } from '@/i18n'
 import { refetchOnImageError } from '@/lib/presigned-image'
 import { useDocumentTitle } from '@/lib/use-document-title'
+import { cn } from '@/lib/utils'
 
 /** The group's logo (or initials) and name, from the public branding endpoint (ORG-01, PLT-02). */
 export function GroupBranding() {
@@ -57,6 +60,11 @@ interface PublicPageProps {
   /** The page's h1, also the document title. */
   title: string
   description?: ReactNode
+  /**
+   * BILO and a friendly greeting (BRD-01). From 1024px BILO stands beside the form at `xl`, with
+   * the greeting; below that, BILO is small above the title and the form stays above the fold.
+   */
+  hero?: BiloHeroContent
   children: ReactNode
 }
 
@@ -64,18 +72,22 @@ interface PublicPageProps {
  * The frame of the pages used without a session (IAM-01 to IAM-03): sign in, forgot and reset
  * password, activate. Mobile: full screen, branding on top, the content, and the language switch
  * at the bottom; the page scrolls, so forms stay usable with the keyboard open. From 768px: a
- * centred card on a neutral background.
+ * centred card on a neutral background, and from 1024px BILO's hero beside it.
  */
-export function PublicPage({ title, description, children }: PublicPageProps) {
+export function PublicPage({ title, description, hero, children }: PublicPageProps) {
   useDocumentTitle(title)
 
   return (
     <div className="flex min-h-dvh flex-col bg-background md:bg-muted">
       <OfflineBanner />
-      <div className="flex flex-1 flex-col pt-(--safe-top) pb-(--safe-bottom) md:items-center md:justify-center md:py-12">
+      <div className="flex flex-1 flex-col pt-(--safe-top) pb-(--safe-bottom) md:items-center md:justify-center md:py-12 lg:flex-row lg:gap-16 lg:px-page">
+        {hero && <BiloHero {...hero} className="hidden lg:flex" />}
         <main className="flex w-full flex-1 flex-col px-page pt-10 pb-6 md:max-w-md md:flex-none md:rounded-2xl md:bg-card md:p-8 md:shadow-sm md:ring-1 md:ring-foreground/10">
           <GroupBranding />
-          <div className="mt-8 mb-6 space-y-1">
+          {hero && (
+            <BiloIllustration pose={hero.pose} size="sm" className="mx-auto mt-6 lg:hidden" />
+          )}
+          <div className={cn('mb-6 space-y-1', hero ? 'mt-4 lg:mt-8' : 'mt-8')}>
             <h1 className="text-2xl font-semibold tracking-tight text-balance">{title}</h1>
             {description && <p className="text-sm text-muted-foreground">{description}</p>}
           </div>

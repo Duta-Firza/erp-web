@@ -249,6 +249,7 @@ export function ColleaguePicker({
             </div>
           </div>
           <QueryStates
+            compact
             query={people}
             loading={<Skeleton className="h-32 w-full" aria-busy="true" />}
           >

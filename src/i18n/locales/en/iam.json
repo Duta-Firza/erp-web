@@ -275,5 +275,31 @@
     "enabled": "{{name}}'s account is active again.",
     "cannotDisableSelf": "You cannot disable your own account.",
     "lastSuperAdmin": "This is the last active Group Super Admin. Add another Group Super Admin before disabling this account."
+  },
+  "hero": {
+    "login": {
+      "heading": "Hi! Welcome back.",
+      "text": "Sign in to pick up where you left off today."
+    },
+    "forgotPassword": {
+      "heading": "No worries, let's reset it together.",
+      "text": "We'll email you a link so you can create a new password."
+    },
+    "resetPassword": {
+      "heading": "One more step.",
+      "text": "Create a strong new password to keep your account safe."
+    },
+    "activate": {
+      "heading": "Welcome aboard!",
+      "text": "Create your password and you're ready to start."
+    },
+    "linkProblem": {
+      "heading": "Oops, this link doesn't work.",
+      "text": "Your account is safe. Request a new link and try again."
+    },
+    "invitationProblem": {
+      "heading": "Oops, this invitation doesn't work.",
+      "text": "Your account is safe. Ask HR at your company to send a new invitation."
+    }
   }
 }

@@ -21,7 +21,11 @@ export function LoginPage({ onSignedIn, notice }: LoginPageProps) {
   const { t } = useTranslation('iam')
 
   return (
-    <PublicPage title={t('login.title')} description={t('login.description')}>
+    <PublicPage
+      title={t('login.title')}
+      description={t('login.description')}
+      hero={{ pose: 'welcome', heading: t('hero.login.heading'), text: t('hero.login.text') }}
+    >
       {notice === 'password-reset' && (
         <p
           role="status"

@@ -132,6 +132,7 @@ export function EmployeeSearchDialog({
           </div>
         </div>
         <QueryStates
+          compact
           query={results}
           loading={
             <div className="grid gap-2" aria-busy="true">
@@ -416,6 +417,7 @@ export function EmployeeSelectDialog({
           </p>
         )}
         <QueryStates
+          compact
           query={employees}
           loading={
             <div className="grid gap-2" aria-busy="true">

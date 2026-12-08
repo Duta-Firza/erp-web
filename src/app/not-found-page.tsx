@@ -1,11 +1,10 @@
 import { Link } from '@tanstack/react-router'
-import { SearchXIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { EmptyState } from '@/components/empty-state'
 import { PageHeader } from '@/components/page-header'
 import { Button } from '@/components/ui/button'
 
-/** Rendered inside the app shell for unknown URLs. */
+/** Rendered inside the app shell for unknown URLs. BILO searches (pose `search`). */
 export function NotFoundPage() {
   const { t } = useTranslation()
 
@@ -13,7 +12,8 @@ export function NotFoundPage() {
     <>
       <PageHeader title={t('notFound.title')} />
       <EmptyState
-        icon={SearchXIcon}
+        illustration="search"
+        illustrationSize="sm"
         title="404"
         description={t('notFound.description')}
         action={

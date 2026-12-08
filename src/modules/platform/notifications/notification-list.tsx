@@ -94,7 +94,7 @@ export function NotificationPanel({ onNavigate }: { onNavigate: () => void }) {
         )}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <QueryStates query={query} loading={<ListSkeleton rows={3} />}>
+        <QueryStates query={query} loading={<ListSkeleton rows={3} />} compact>
           {items.length === 0 ? (
             <EmptyState
               icon={BellOffIcon}

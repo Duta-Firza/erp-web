@@ -294,6 +294,9 @@ export function Head({ expression, tilt = 0, blink }: HeadProps) {
 // Body
 // ---------------------------------------------------------------------------------------------
 
+/** A thin light edge on the navy hips and legs in the dark theme only (none in the light theme). */
+const DARK_RIM = { className: 'stroke-none dark:stroke-white/25', strokeWidth: 1.5 }
+
 const TORSO =
   'M96 130H144C151 130 154.5 134 155.5 140L158.5 176C159.5 185 154 190 145.5 190H94.5C86 190 80.5 185 81.5 176L84.5 140C85.5 134 89 130 96 130Z'
 
@@ -309,6 +312,7 @@ export function Torso() {
       <path
         d="M86 182H154V194C154 200.5 149 205 142.5 205H97.5C91 205 86 200.5 86 194Z"
         fill={paint('navy')}
+        {...DARK_RIM}
       />
       <path d={TORSO} fill={paint('body')} />
       {/* The head's soft shadow on the body. */}
@@ -336,6 +340,7 @@ export function StandingLegs() {
           height="20"
           rx="8.5"
           fill={paint('navy')}
+          {...DARK_RIM}
         />
         <path
           d={`M${cx - 16.5} 221C${cx - 16.5} 210 ${cx - 9.5} 203.5 ${cx} 203.5C${cx + 9.5} 203.5 ${cx + 16.5} 210 ${cx + 16.5} 221C${cx + 16.5} 223.6 ${cx + 15} 225 ${cx + 12.5} 225H${cx - 12.5}C${cx - 15} 225 ${cx - 16.5} 223.6 ${cx - 16.5} 221Z`}
@@ -361,12 +366,13 @@ export function StandingLegs() {
 
 /**
  * Legs pointing forwards with the soles towards the viewer: BILO sits on the ground. Drawn in
- * BILO's frame (the sitting figure is lowered by 16), in front of the hips.
+ * BILO's frame (the sitting figure is lowered by 12), in front of the hips.
  */
 export function SittingLegs() {
   const paint = useBiloPaint()
   const leg = (side: -1 | 1) => {
     const x = (value: number) => 120 + side * value
+    const cx = x(39)
     return (
       <g key={side}>
         <rect
@@ -377,16 +383,26 @@ export function SittingLegs() {
           rx="9"
           transform={`rotate(${side * -56} ${x(15)} 192)`}
           fill={paint('navy')}
+          {...DARK_RIM}
         />
-        <g transform={`rotate(${side * -14} ${x(39)} 207)`}>
-          <rect x={x(39) - 13.5} y="191" width="27" height="31" rx="12.5" fill={paint('white')} />
-          <rect x={x(39) - 8.5} y="196.5" width="17" height="20" rx="8.5" fill={C.silverLight} />
+        {/* The shoe seen from the front: a white rim around a navy sole with a heel and tread. */}
+        <g transform={`rotate(${side * -14} ${cx} 207)`}>
+          <rect x={cx - 14} y="190.5" width="28" height="32" rx="13" fill={paint('white')} />
           <path
-            d={`M${x(39) - 4.5} 203H${x(39) + 4.5}M${x(39) - 4.5} 209.5H${x(39) + 4.5}`}
-            stroke={C.silver}
-            strokeWidth="2.2"
-            strokeLinecap="round"
+            d={`M${cx} 195C${cx + 6} 195 ${cx + 9.5} 199 ${cx + 9.5} 204.5V209C${cx + 9.5} 214.5 ${cx + 6} 218.5 ${cx} 218.5C${cx - 6} 218.5 ${cx - 9.5} 214.5 ${cx - 9.5} 209V204.5C${cx - 9.5} 199 ${cx - 6} 195 ${cx} 195Z`}
+            fill={paint('navy')}
           />
+          <path
+            d={`M${cx - 9.5} 209.5H${cx + 9.5}`}
+            stroke={C.white}
+            strokeWidth="1.6"
+            opacity="0.55"
+          />
+          <g stroke={C.silver} strokeWidth="2" strokeLinecap="round">
+            <path d={`M${cx - 4} 200.5H${cx + 4}`} />
+            <path d={`M${cx - 5} 204.5H${cx + 5}`} />
+            <path d={`M${cx - 3.5} 214H${cx + 3.5}`} />
+          </g>
         </g>
       </g>
     )

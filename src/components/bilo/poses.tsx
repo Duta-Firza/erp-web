@@ -90,10 +90,10 @@ function Figure({
 }: FigureProps) {
   return (
     <>
-      {sitting ? <GroundShadow cy={235} rx={66} /> : <GroundShadow />}
+      {sitting ? <GroundShadow cy={232} rx={66} /> : <GroundShadow />}
       {behind}
       <g className={bob ? 'motion-safe:animate-bilo-bob' : undefined}>
-        <g transform={sitting ? 'translate(0 16)' : undefined}>
+        <g transform={sitting ? 'translate(0 12)' : undefined}>
           {back}
           {!sitting && <StandingLegs />}
           <Torso />

@@ -68,10 +68,14 @@ export function BiloDefs({ prefix }: { prefix: string }) {
         <stop offset="0.45" stopColor={C.cyan} />
         <stop offset="1" stopColor={C.cyanDeep} />
       </linearGradient>
+      {/*
+        A slightly lighter navy in the dark theme only, so the legs and hips do not vanish on dark
+        surfaces. The character's colours stay the same in the light theme and in the app icon.
+      */}
       <linearGradient id={id('navy')} x1="0" y1="0" x2="1" y2="0.4">
-        <stop offset="0" stopColor={C.navyLight} />
-        <stop offset="0.5" stopColor={C.navy} />
-        <stop offset="1" stopColor={C.navyDeep} />
+        <stop offset="0" stopColor={C.navyLight} className="dark:[stop-color:#4469b3]" />
+        <stop offset="0.5" stopColor={C.navy} className="dark:[stop-color:#26498f]" />
+        <stop offset="1" stopColor={C.navyDeep} className="dark:[stop-color:#18346f]" />
       </linearGradient>
       <linearGradient id={id('orange')} x1="0" y1="0" x2="0.3" y2="1">
         <stop offset="0" stopColor={C.orangeLight} />

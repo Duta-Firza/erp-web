@@ -85,9 +85,16 @@ export function PublicPage({ title, description, hero, children }: PublicPagePro
         <main className="flex w-full flex-1 flex-col px-page pt-10 pb-6 md:max-w-md md:flex-none md:rounded-2xl md:bg-card md:p-8 md:shadow-sm md:ring-1 md:ring-foreground/10">
           <GroupBranding />
           {hero && (
-            <BiloIllustration pose={hero.pose} size="sm" className="mx-auto mt-6 lg:hidden" />
+            // Below 1024px BILO is a companion beside the greeting, not a second logo.
+            <div className="mt-6 flex items-center gap-3 lg:hidden">
+              <BiloIllustration pose={hero.pose} size="sm" />
+              <div className="min-w-0 space-y-0.5">
+                <p className="font-semibold text-balance">{hero.heading}</p>
+                <p className="text-sm text-pretty text-muted-foreground">{hero.text}</p>
+              </div>
+            </div>
           )}
-          <div className={cn('mb-6 space-y-1', hero ? 'mt-4 lg:mt-8' : 'mt-8')}>
+          <div className={cn('mb-6 space-y-1', hero ? 'mt-5 lg:mt-8' : 'mt-8')}>
             <h1 className="text-2xl font-semibold tracking-tight text-balance">{title}</h1>
             {description && <p className="text-sm text-muted-foreground">{description}</p>}
           </div>

@@ -49,7 +49,7 @@ export const handlers: AnyHandler[] = [
   http.get('/api/health', () => HttpResponse.json<HealthResponse>({ status: 'ok' })),
   signedInAs(meFixtures.superAdmin),
   http.post('/api/v1/auth/login', () =>
-    HttpResponse.json<LoginResponse>({ user: meFixtures.superAdmin.user }),
+    HttpResponse.json<LoginResponse>({ status: 'signed_in', user: meFixtures.superAdmin.user }),
   ),
   http.post('/api/v1/auth/logout', () => new HttpResponse(null, { status: 204 })),
   http.get('/api/v1/branding', () => HttpResponse.json<Branding>(brandingFixture)),

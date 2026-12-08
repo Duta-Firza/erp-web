@@ -20,6 +20,8 @@ import type {
   ActivationResponse,
   LoginRequest,
   LoginResponse,
+  MfaVerifyRequest,
+  MfaVerifyResponse,
   PasswordResetConfirmRequest,
   PasswordResetRequest,
   Problem
@@ -212,7 +214,7 @@ export const useCheckActivation = <TError = ErrorType<Problem>,
 }
 
 /**
- * Checks the email and password and starts a new session in the `erp_session` cookie (HttpOnly, Secure, SameSite=Lax, Path=/). Requires the app `Origin`.
+ * Checks the email and password. Without 2FA it starts a new session in the `erp_session` cookie (HttpOnly, Secure, SameSite=Lax, Path=/) and answers `status: signed_in`. With 2FA (OPS-05) it starts no session yet: it answers `status: mfa_required` and sets the 5-minute challenge cookie `erp_mfa` (HttpOnly, Secure, SameSite=Strict, Path=/api/v1/auth/mfa); send the code to `POST /auth/mfa/verify`. A new password attempt replaces the challenge. Requires the app `Origin`.
  * @summary Sign in
  */
 export const login = async (loginRequest: LoginRequest, options?: Parameters<typeof apiFetch>[1]): Promise<LoginResponse> => {
@@ -265,7 +267,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type LoginMutationVariables = {data: LoginRequest}
 
     /**
- * Checks the email and password and starts a new session in the `erp_session` cookie (HttpOnly, Secure, SameSite=Lax, Path=/). Requires the app `Origin`.
+ * Checks the email and password. Without 2FA it starts a new session in the `erp_session` cookie (HttpOnly, Secure, SameSite=Lax, Path=/) and answers `status: signed_in`. With 2FA (OPS-05) it starts no session yet: it answers `status: mfa_required` and sets the 5-minute challenge cookie `erp_mfa` (HttpOnly, Secure, SameSite=Strict, Path=/api/v1/auth/mfa); send the code to `POST /auth/mfa/verify`. A new password attempt replaces the challenge. Requires the app `Origin`.
  * @summary Sign in
  */
 export const useLogin = <TError = ErrorType<Problem>,
@@ -352,6 +354,81 @@ export const useLogout = <TError = ErrorType<Problem>,
         TContext
       > => {
       return useMutation(getLogoutMutationOptions(options), queryClient);
+    }
+    export const getVerifyMfaUrl = () => {
+
+
+
+
+  return `/api/v1/auth/mfa/verify`
+}
+
+/**
+ * The second step of a sign-in with 2FA (OPS-05). Needs the `erp_mfa` challenge cookie of `POST /auth/login` and the app `Origin`, and takes the current 6-digit code or an unused recovery code. On success it starts the session (`erp_session`) and clears the challenge. Wrong codes: 5 end the challenge; 5 for one user within 15 minutes lock the second factor for 15 minutes and notify the user; each counts toward the login limit per IP.
+ * @summary Sign in with a second factor
+ */
+export const verifyMfa = async (mfaVerifyRequest: MfaVerifyRequest, options?: Parameters<typeof apiFetch>[1]): Promise<MfaVerifyResponse> => {
+
+  return apiFetch<MfaVerifyResponse>(getVerifyMfaUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(mfaVerifyRequest)
+  }
+);}
+
+
+
+
+
+export const getVerifyMfaMutationKey = () => ['verifyMfa'] as const;
+
+export const getVerifyMfaMutationOptions = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyMfa>>, TError,VerifyMfaMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof verifyMfa>>, TError,VerifyMfaMutationVariables, TContext> => {
+
+const mutationKey = getVerifyMfaMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyMfa>>, VerifyMfaMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  verifyMfa(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VerifyMfaMutationResult = NonNullable<Awaited<ReturnType<typeof verifyMfa>>>
+    export type VerifyMfaMutationBody = MfaVerifyRequest
+    export type VerifyMfaMutationError = ErrorType<Problem>
+    export type VerifyMfaMutationVariables = {data: MfaVerifyRequest}
+
+    /**
+ * The second step of a sign-in with 2FA (OPS-05). Needs the `erp_mfa` challenge cookie of `POST /auth/login` and the app `Origin`, and takes the current 6-digit code or an unused recovery code. On success it starts the session (`erp_session`) and clears the challenge. Wrong codes: 5 end the challenge; 5 for one user within 15 minutes lock the second factor for 15 minutes and notify the user; each counts toward the login limit per IP.
+ * @summary Sign in with a second factor
+ */
+export const useVerifyMfa = <TError = ErrorType<Problem>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyMfa>>, TError,VerifyMfaMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof verifyMfa>>,
+        TError,
+        VerifyMfaMutationVariables,
+        TContext
+      > => {
+      return useMutation(getVerifyMfaMutationOptions(options), queryClient);
     }
     export const getConfirmPasswordResetUrl = () => {
 

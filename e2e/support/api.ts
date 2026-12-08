@@ -90,6 +90,7 @@ import {
   type MockLeaveRequest,
   registerLeaveRequests,
 } from './mock-leave-requests'
+import { type MockMfaLogin, registerMfaLogin, startMfaChallenge } from './mock-mfa'
 import { registerMyLeave } from './mock-my-leave'
 import { type MockNotificationState, registerNotifications } from './mock-notifications'
 import { registerPositions } from './mock-positions'
@@ -359,6 +360,12 @@ export class MockApi {
   notificationStates = new Map<string, MockNotificationState>()
   /** Whether the server has VAPID keys (PLT-04): false answers `enabled: false`. */
   pushEnabled = true
+  /** Accounts (by email) that sign in with a second factor in this test (OPS-05). */
+  mfaLogins = new Map<string, MockMfaLogin>()
+  /** The sign-in waiting for its second factor (the `erp_mfa` cookie). */
+  mfaChallenge: { email: string; attempts: number } | null = null
+  /** The second factor is locked (`429 TOO_MANY_ATTEMPTS`). */
+  mfaLocked = false
   /** Emails the API "sent" (PLT-03), oldest first. */
   outbox: MockEmail[] = []
   /** Every request the page sent to the API, in order. */
@@ -390,8 +397,11 @@ export class MockApi {
       if (this.users.some((user) => user.email === key && user.status === 'disabled')) {
         return problemResponse(403, 'ACCOUNT_DISABLED')
       }
+      // OPS-05: with 2FA, a challenge instead of a session.
+      const challenge = startMfaChallenge(this, key)
+      if (challenge) return challenge
       this.me = account
-      return { json: { user: account.user } satisfies LoginResponse }
+      return { json: { status: 'signed_in', user: account.user } satisfies LoginResponse }
     })
     this.on('POST', '/api/v1/auth/logout', () => {
       if (!this.me) return problemResponse(401, 'UNAUTHENTICATED')
@@ -455,6 +465,7 @@ export class MockApi {
     registerCorrections(this)
     registerMyLeave(this)
     registerLeaveAdmin(this)
+    registerMfaLogin(this)
   }
 
   /**

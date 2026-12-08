@@ -178,6 +178,7 @@
       "push": "Push",
       "emailFor": "Email for {{type}}",
       "pushFor": "Push for {{type}}",
+      "emailLocked": "Always sent, to keep your account secure",
       "saved": "Notification settings saved.",
       "empty": "There are no notification types for you yet.",
       "types": {
@@ -193,7 +194,8 @@
         "leave_request_recounted": "The days of your leave changed",
         "leave_balance_adjusted": "HR updated your leave balance",
         "leave_request_recorded": "HR recorded leave for you",
-        "leave_request_cancelled_by_hr": "HR cancelled your leave"
+        "leave_request_cancelled_by_hr": "HR cancelled your leave",
+        "account_security": "Account security"
       }
     },
     "push": {

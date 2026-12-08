@@ -56,13 +56,14 @@ function preference(
   inApp: boolean,
   email: boolean,
   push: boolean,
+  emailLocked = false,
 ): NotificationPreference {
   return {
     type,
     category,
     inApp,
-    email: { value: email, default: email },
-    push: { value: push, default: push },
+    email: { value: email, default: email, locked: emailLocked },
+    push: { value: push, default: push, locked: false },
   }
 }
 
@@ -74,6 +75,8 @@ export function notificationPreferenceFixtures(): NotificationPreference[] {
     preference('approval.cancelled', 'approvals', true, false, false),
     preference('approval.decided', 'requests', true, true, true),
     preference('attendance.clock_out_reminder', 'attendance', true, true, true),
+    // OPS-05: its email cannot be turned off.
+    preference('account.security', 'account', true, true, false, true),
   ]
 }
 

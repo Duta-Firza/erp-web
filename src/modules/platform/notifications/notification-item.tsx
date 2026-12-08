@@ -6,6 +6,7 @@ import {
   ClipboardListIcon,
   ClockIcon,
   ListChecksIcon,
+  ShieldAlertIcon,
   TreePalmIcon,
   UserRoundIcon,
 } from 'lucide-react'
@@ -28,6 +29,12 @@ const categoryIcons: Record<string, LucideIcon> = {
   attendance: ClockIcon,
   leave: TreePalmIcon,
   account: UserRoundIcon,
+}
+
+/** Types with an icon of their own, instead of their category's. */
+const typeIcons: Record<string, LucideIcon> = {
+  // OPS-05: 2FA changes, a recovery code used, the second factor locked.
+  'account.security': ShieldAlertIcon,
 }
 
 /** The icon of a notification category, with a bell for anything new. */
@@ -68,7 +75,7 @@ export function NotificationRow({ notification, onOpen }: NotificationRowProps) 
   const { t, i18n } = useTranslation('platform')
   const me = useMe()
   const unread = notification.readAt === null
-  const Icon = categoryIcon(notification.category)
+  const Icon = typeIcons[notification.type] ?? categoryIcon(notification.category)
   const showCompany = Boolean(notification.company) && (me?.companies.length ?? 0) > 1
   const when = relativeTime(notification.createdAt, formatLocale(i18n.resolvedLanguage ?? 'id'))
 

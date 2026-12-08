@@ -24,7 +24,10 @@ function fakeAuthApi({ signedIn = false } = {}) {
         return problemResponse(401, 'INVALID_CREDENTIALS')
       }
       state.signedIn = true
-      return HttpResponse.json<LoginResponse>({ user: meFixtures.superAdmin.user })
+      return HttpResponse.json<LoginResponse>({
+        status: 'signed_in',
+        user: meFixtures.superAdmin.user,
+      })
     }),
     http.post('/api/v1/auth/logout', () => {
       state.logouts += 1

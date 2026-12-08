@@ -178,6 +178,7 @@
       "push": "Push",
       "emailFor": "Email untuk {{type}}",
       "pushFor": "Push untuk {{type}}",
+      "emailLocked": "Selalu dikirim demi keamanan akunmu",
       "saved": "Pengaturan notifikasi sudah disimpan.",
       "empty": "Belum ada jenis notifikasi untukmu.",
       "types": {
@@ -193,7 +194,8 @@
         "leave_request_recounted": "Jumlah hari cuti berubah",
         "leave_balance_adjusted": "Saldo cuti diperbarui HR",
         "leave_request_recorded": "HR mencatat cuti untukmu",
-        "leave_request_cancelled_by_hr": "HR membatalkan cutimu"
+        "leave_request_cancelled_by_hr": "HR membatalkan cutimu",
+        "account_security": "Keamanan akun"
       }
     },
     "push": {

@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 import { useLogin } from '@/api/generated/endpoints/auth/auth'
+import type { LoginMfaRequired, LoginResponse } from '@/api/generated/model'
 import { isApiProblem } from '@/api/problem'
 import { problemMessage } from '@/api/problem-message'
 import { FormField } from '@/components/form-field'
@@ -16,10 +17,17 @@ import { FormAlert, useFormAlert } from './form-alert'
 interface LoginFormProps {
   /** Called after the API accepted the credentials and set the session cookie. */
   onSignedIn: () => Promise<void> | void
+  /**
+   * The password was right and the account has 2FA (OPS-05): no session yet, the second step
+   * follows. The email is kept for "Kembali".
+   */
+  onMfaRequired: (challenge: LoginMfaRequired, email: string) => void
+  /** The email to start with, when coming back from the second step. */
+  defaultEmail?: string
 }
 
 /** Email and password sign-in (IAM-01). */
-export function LoginForm({ onSignedIn }: LoginFormProps) {
+export function LoginForm({ onSignedIn, onMfaRequired, defaultEmail = '' }: LoginFormProps) {
   const { t } = useTranslation('iam')
   const { t: tc } = useTranslation()
   const alert = useFormAlert()
@@ -46,13 +54,14 @@ export function LoginForm({ onSignedIn }: LoginFormProps) {
     formState: { errors, isSubmitting },
   } = useForm<z.input<typeof schema>, unknown, z.output<typeof schema>>({
     resolver: zodResolver(schema),
-    defaultValues: { email: '', password: '' },
+    defaultValues: { email: defaultEmail, password: '' },
   })
 
   const onSubmit = handleSubmit(async (values) => {
     alert.clear()
+    let response: LoginResponse
     try {
-      await login.mutateAsync({ data: values })
+      response = await login.mutateAsync({ data: values })
     } catch (error) {
       if (isApiProblem(error) && error.code === 'INVALID_CREDENTIALS') {
         resetField('password')
@@ -70,6 +79,10 @@ export function LoginForm({ onSignedIn }: LoginFormProps) {
         return
       }
       alert.show(problemMessage(tc, error))
+      return
+    }
+    if (response.status === 'mfa_required') {
+      onMfaRequired(response, values.email)
       return
     }
     await onSignedIn()

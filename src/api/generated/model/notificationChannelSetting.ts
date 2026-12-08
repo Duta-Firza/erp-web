@@ -6,5 +6,7 @@
 
 export interface NotificationChannelSetting {
   default: boolean;
+  /** Always on and not changeable: show the switch on and disabled ("Selalu dikirim demi keamanan akunmu"). The email of account.security (OPS-05). */
+  locked: boolean;
   value: boolean;
 }

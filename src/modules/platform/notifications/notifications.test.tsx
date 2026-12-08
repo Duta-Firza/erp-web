@@ -185,6 +185,16 @@ describe('notification settings', () => {
     expect(email).not.toBeChecked()
   })
 
+  it('keeps the security email on and locked (OPS-05)', async () => {
+    servePreferences()
+    renderRoute('/account/notifications')
+
+    const email = await screen.findByRole('switch', { name: 'Email untuk Keamanan akun' })
+    expect(email).toBeChecked()
+    expect(email).toBeDisabled()
+    expect(email).toHaveAccessibleDescription('Selalu dikirim demi keamanan akunmu')
+  })
+
   it('says when this browser cannot receive push', async () => {
     servePreferences()
     renderRoute('/account/notifications')

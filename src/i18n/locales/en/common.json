@@ -58,14 +58,16 @@
       "password": "Password",
       "companies": "My companies",
       "sessions": "Devices & sessions",
-      "notifications": "Notifications"
+      "notifications": "Notifications",
+      "security": "Security"
     },
     "descriptions": {
       "profile": "Photo, name, phone and language",
       "password": "Change the password you sign in with",
       "companies": "Where you work, and your main company",
       "sessions": "Where your account is signed in",
-      "notifications": "Email, push and devices"
+      "notifications": "Email, push and devices",
+      "security": "Two-step verification and recovery codes"
     }
   },
   "pages": {
@@ -362,7 +364,16 @@
     "CORRECTION_EVENT_INVALID": "The chosen clock event has changed. Reload this page.",
     "CORRECTION_SEQUENCE_INVALID": "The corrected day breaks an attendance rule.",
     "CORRECTION_NOT_PENDING": "This correction is no longer waiting for approval.",
-    "CORRECTION_CONFLICT": "The attendance of this day changed since the correction was sent. Reject it and ask the employee to send a new one."
+    "CORRECTION_CONFLICT": "The attendance of this day changed since the correction was sent. Reject it and ask the employee to send a new one.",
+    "MFA_SETUP_REQUIRED": "Set up two-step verification first to continue.",
+    "MFA_CHALLENGE_INVALID": "The verification has expired. Sign in again with your password.",
+    "MFA_CODE_INVALID": "That code doesn't match. Try again.",
+    "MFA_ALREADY_ENABLED": "Two-step verification is already on for your account.",
+    "MFA_SETUP_NOT_STARTED": "The setup has expired. Start again.",
+    "MFA_NOT_ENABLED": "Two-step verification isn't on.",
+    "MFA_REQUIRED_FOR_ROLE": "Two-step verification is required for your role, so it can't be turned off.",
+    "CURRENT_PASSWORD_REQUIRED": "Enter your password first.",
+    "CANNOT_RESET_OWN_MFA": "You can't reset your own two-step verification."
   },
   "notFound": {
     "title": "Page not found",
@@ -466,5 +477,20 @@
   "privacyNotice": {
     "title": "Privacy policy",
     "description": "The data kept about you and your rights"
-  }
+  },
+  "recoveryCodes": {
+    "label": "Recovery codes",
+    "copy": "Copy",
+    "download": "Download (.txt)",
+    "copied": "Recovery codes copied.",
+    "copyFailed": "Couldn't copy the codes. Copy them by hand or download the file."
+  },
+  "passwordConfirm": {
+    "label": "Current password",
+    "hint": "For your security, enter your password first.",
+    "show": "Show password",
+    "required": "Enter your password first."
+  },
+  "mfaLock_one": "Too many attempts. Try again in {{count}} minute.",
+  "mfaLock_other": "Too many attempts. Try again in {{count}} minutes."
 }

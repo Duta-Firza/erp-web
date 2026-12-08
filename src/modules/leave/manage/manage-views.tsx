@@ -47,6 +47,8 @@ interface ViewProps<P> {
   code: string
   /** Tables from 1024 px; cards below. */
   table: boolean
+  /** A search or filter is set: an empty list is a filter with no hits (BILO searches). */
+  filtered: boolean
 }
 
 function useList<T>(
@@ -62,12 +64,16 @@ function useList<T>(
 function ListFrame<T>({
   list,
   empty,
+  filtered,
   children,
 }: {
   list: ReturnType<typeof useCursorList<T>>
-  empty: string
+  /** The titles of the empty list, without and with a filter. */
+  empty: { none: string; filtered: string }
+  filtered: boolean
   children: (items: T[]) => React.ReactNode
 }) {
+  const { t } = useTranslation('leave')
   return (
     <QueryStates
       query={list}
@@ -75,7 +81,15 @@ function ListFrame<T>({
     >
       {list.items &&
         (list.items.length === 0 ? (
-          <EmptyState title={empty} className="py-8" />
+          filtered ? (
+            <EmptyState
+              illustration="search"
+              title={empty.filtered}
+              description={t('manage.emptyFilteredDescription')}
+            />
+          ) : (
+            <EmptyState illustration="empty" title={empty.none} />
+          )
         ) : (
           <div className="grid gap-3">
             {children(list.items)}
@@ -116,7 +130,12 @@ function EmployeeCell({
  * "Saldo" (LEV-08): one row per employment for a tracked type and leave year, with every number
  * of the year; an ended employment shows its final balance ("Saldo akhir").
  */
-export function BalancesView({ params, code, table }: ViewProps<ListLeaveBalancesParams>) {
+export function BalancesView({
+  params,
+  code,
+  table,
+  filtered,
+}: ViewProps<ListLeaveBalancesParams>) {
   const { t, i18n } = useTranslation('leave')
   const language = i18n.resolvedLanguage ?? 'id'
   const days = (value: number) => formatDays(value, language)
@@ -136,7 +155,11 @@ export function BalancesView({ params, code, table }: ViewProps<ListLeaveBalance
     'available',
   ] as const
   return (
-    <ListFrame list={list} empty={t('manage.balances.empty')}>
+    <ListFrame
+      list={list}
+      filtered={filtered}
+      empty={{ none: t('manage.balances.empty'), filtered: t('manage.balances.emptyFiltered') }}
+    >
       {(rows) =>
         table ? (
           <div className="overflow-hidden rounded-xl border bg-card">
@@ -227,7 +250,12 @@ export function BalancesView({ params, code, table }: ViewProps<ListLeaveBalance
 }
 
 /** "Pengajuan" (LEV-08): every leave request of a period; each opens the LEV-05 detail. */
-export function RequestsView({ params, code, table }: ViewProps<ListLeaveRequestsParams>) {
+export function RequestsView({
+  params,
+  code,
+  table,
+  filtered,
+}: ViewProps<ListLeaveRequestsParams>) {
   const { t, i18n } = useTranslation('leave')
   const language = i18n.resolvedLanguage ?? 'id'
   const list = useList<LeaveRequest>(
@@ -237,7 +265,11 @@ export function RequestsView({ params, code, table }: ViewProps<ListLeaveRequest
   const daysOf = (request: LeaveRequest) =>
     t('request.days', { count: request.daysCount, days: formatDays(request.daysCount, language) })
   return (
-    <ListFrame list={list} empty={t('manage.requests.empty')}>
+    <ListFrame
+      list={list}
+      filtered={filtered}
+      empty={{ none: t('manage.requests.empty'), filtered: t('manage.requests.emptyFiltered') }}
+    >
       {(rows) =>
         table ? (
           <div className="overflow-hidden rounded-xl border bg-card">
@@ -330,7 +362,7 @@ export function RequestsView({ params, code, table }: ViewProps<ListLeaveRequest
 }
 
 /** "Mutasi" (LEV-08): the ledger rows of a period across employees. */
-export function LedgerView({ params, code, table }: ViewProps<ListLeaveLedgerParams>) {
+export function LedgerView({ params, code, table, filtered }: ViewProps<ListLeaveLedgerParams>) {
   const { t, i18n } = useTranslation('leave')
   const language = i18n.resolvedLanguage ?? 'id'
   const list = useList<LeaveLedgerListRow>(
@@ -345,7 +377,11 @@ export function LedgerView({ params, code, table }: ViewProps<ListLeaveLedgerPar
     </span>
   )
   return (
-    <ListFrame list={list} empty={t('manage.ledger.empty')}>
+    <ListFrame
+      list={list}
+      filtered={filtered}
+      empty={{ none: t('manage.ledger.empty'), filtered: t('manage.ledger.emptyFiltered') }}
+    >
       {(rows) =>
         table ? (
           <div className="overflow-hidden rounded-xl border bg-card">

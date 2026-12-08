@@ -62,7 +62,7 @@ test('an HR Admin records a clock-out and the employee sees "Dicatat oleh HR"', 
   await sheet.getByLabel(/^Alasan/).fill('Lupa absen pulang, dikonfirmasi atasan')
   await expectNoHorizontalOverflow(page)
   await sheet.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Absen pulang Dewi Lestari dicatat.')).toBeVisible()
+  await expect(page.getByText('Absen pulang Dewi Lestari sudah dicatat.')).toBeVisible()
   const [sent] = api
     .requestsTo(
       'POST',
@@ -91,7 +91,7 @@ test('an admin turns the clock-out reminder off', async ({ page, api }) => {
   await expect(page.getByLabel(/Kirim setelah/)).toHaveCount(0)
   await expectNoHorizontalOverflow(page)
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText(/Kebijakan absensi disimpan/)).toBeVisible()
+  await expect(page.getByText(/Kebijakan absensi sudah disimpan/)).toBeVisible()
   const [saved] = api
     .requestsTo('PATCH', '/api/v1/attendance-policy')
     .map((entry) => entry.body as UpdateAttendancePolicyRequest)

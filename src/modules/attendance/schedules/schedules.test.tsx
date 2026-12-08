@@ -47,7 +47,7 @@ describe('work schedules', () => {
     expect(created?.days[1]).toEqual({ working: true, requiredMinutes: 480, latestStart: '09:30' })
     expect(created?.days[6]).toEqual({ working: true, requiredMinutes: 270, latestStart: null })
     expect(created?.days[7]).toEqual({ working: false })
-    expect(await screen.findByText('Lapangan ditambahkan.')).toBeVisible()
+    expect(await screen.findByText('Lapangan sudah ditambahkan.')).toBeVisible()
   })
 
   it('explains an end time before the start time on that day', async () => {

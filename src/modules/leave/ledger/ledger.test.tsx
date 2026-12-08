@@ -56,6 +56,6 @@ describe('the reconciliation', () => {
     expect(screen.getByText('Saldo −1 hari di bawah batas minus 0 hari.')).toBeVisible()
     expect(screen.getByText(/Cuti tahunan · 1 Jan 2026/)).toBeVisible()
     await user.click(screen.getByRole('button', { name: 'Jalankan sekarang' }))
-    expect(await screen.findByText(/Rekonsiliasi dijalankan/)).toBeVisible()
+    expect(await screen.findByText(/Rekonsiliasi sedang berjalan/)).toBeVisible()
   })
 })

@@ -245,7 +245,7 @@ describe('my leave (LEV-06)', () => {
   it('tells a member without an employment that there is no leave here', async () => {
     renderRoute('/df/leave')
     expect(
-      await screen.findByText('Anda belum terdaftar sebagai pegawai di perusahaan ini.'),
+      await screen.findByText('Kamu belum terdaftar sebagai pegawai di perusahaan ini.'),
     ).toBeVisible()
   })
 

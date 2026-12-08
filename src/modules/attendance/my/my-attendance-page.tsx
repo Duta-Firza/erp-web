@@ -1,5 +1,5 @@
 import { keepPreviousData } from '@tanstack/react-query'
-import { CalendarXIcon, UserXIcon, WifiOffIcon } from 'lucide-react'
+import { UserXIcon, WifiOffIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -50,7 +50,13 @@ export function MyAttendancePage({ search, onSearchChange }: MyAttendancePagePro
   const timezone = data?.timezone ?? 'Asia/Jakarta'
 
   if (isApiProblem(month.error) && month.error.code === 'NOT_AN_EMPLOYEE') {
-    return <EmptyState icon={UserXIcon} title={t('days.notAnEmployee')} />
+    return (
+      <EmptyState
+        icon={UserXIcon}
+        title={t('days.notAnEmployee')}
+        description={t('days.notAnEmployeeHint')}
+      />
+    )
   }
 
   return (
@@ -84,7 +90,11 @@ export function MyAttendancePage({ search, onSearchChange }: MyAttendancePagePro
       >
         {data &&
           (data.days.length === 0 ? (
-            <EmptyState icon={CalendarXIcon} title={t('days.emptyMonth')} />
+            <EmptyState
+              illustration="empty"
+              title={t('days.emptyMonth')}
+              description={t('days.emptyMonthDescription')}
+            />
           ) : (
             <MonthView
               data={data}

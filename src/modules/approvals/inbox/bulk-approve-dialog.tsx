@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useBulkApproveApprovals } from '@/api/generated/endpoints/approvals/approvals'
 import type { ApprovalListItem, BulkApproveResult } from '@/api/generated/model'
 import { codeMessage, problemMessage } from '@/api/problem-message'
+import { BiloSuccess } from '@/components/bilo/bilo-success'
 import { FormField } from '@/components/form-field'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
 import { Button } from '@/components/ui/button'
@@ -23,7 +24,10 @@ interface BulkApproveDialogProps {
   onDone: () => void
 }
 
-/** "8 disetujui, 2 gagal" and each failure with its reason. */
+/**
+ * The bulk approval summary: BILO celebrates when every request was approved (BRD-01); otherwise
+ * "8 disetujui, 2 gagal" and each failure with its reason.
+ */
 export function BulkResults({
   result,
   items,
@@ -38,6 +42,17 @@ export function BulkResults({
   const titleOf = (id: string) => {
     const item = items.find((candidate) => candidate.id === id)
     return item ? `${item.requester.fullName} · ${item.card.title}` : id
+  }
+  if (failed.length === 0) {
+    return (
+      <div role="status">
+        <BiloSuccess
+          className="py-4"
+          title={t('bulk.allApprovedTitle')}
+          description={t('bulk.allApproved', { count: approved })}
+        />
+      </div>
+    )
   }
   return (
     <div className="grid gap-3">

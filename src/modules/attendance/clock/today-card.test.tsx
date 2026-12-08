@@ -52,7 +52,7 @@ describe('Today card', () => {
     expect(within(card).getByText('Jadwal 08:00–17:00')).toBeVisible()
     expect(within(card).getByText('Belum absen masuk')).toBeVisible()
     expect(
-      within(card).getByText('Lokasi diambil hanya saat Anda menekan tombol absen.'),
+      within(card).getByText('Lokasimu hanya diambil saat kamu menekan tombol absen.'),
     ).toBeVisible()
     expect(within(card).getByRole('button', { name: 'Absen Masuk' })).toBeEnabled()
   })
@@ -156,7 +156,7 @@ describe('Today card', () => {
 
     await user.click(within(card).getByRole('button', { name: 'Absen Masuk' }))
     const help = await screen.findByRole('dialog', { name: 'Izinkan akses lokasi' })
-    expect(within(help).getByText(/absen belum dikirim/)).toBeVisible()
+    expect(within(help).getByText(/absenmu belum dikirim/)).toBeVisible()
     expect(within(help).getByRole('heading', { name: 'iPhone (Safari)' })).toBeVisible()
     expect(api.sent).toHaveLength(0)
     await user.click(within(help).getByRole('button', { name: 'Selesai' }))
@@ -234,7 +234,7 @@ describe('Today card', () => {
     renderRoute('/df')
     const card = await todayCard()
     expect(
-      within(card).getByText('Hari ini Anda cuti (Cuti tahunan). Absen tetap dicatat.'),
+      within(card).getByText('Hari ini kamu cuti (Cuti tahunan). Absen tetap dicatat.'),
     ).toBeVisible()
     expect(within(card).queryByText('Hari ini libur. Absen tetap dicatat.')).not.toBeInTheDocument()
     expect(within(card).getByRole('button', { name: 'Absen Masuk' })).toBeEnabled()
@@ -245,7 +245,7 @@ describe('Today card', () => {
     renderRoute('/df')
     const card = await todayCard()
     expect(
-      within(card).getByText('Cuti setengah hari (pagi). Jam kerja Anda mulai 12:30.'),
+      within(card).getByText('Cuti setengah hari (pagi). Jam kerjamu mulai 12:30.'),
     ).toBeVisible()
     expect(within(card).getByText('Cuti tahunan')).toBeVisible()
   })
@@ -255,7 +255,7 @@ describe('Today card', () => {
     renderRoute('/df')
     const card = await todayCard()
     expect(
-      within(card).getByText('Cuti setengah hari (siang). Jam kerja Anda selesai 12:30.'),
+      within(card).getByText('Cuti setengah hari (siang). Jam kerjamu selesai 12:30.'),
     ).toBeVisible()
   })
 
@@ -300,7 +300,7 @@ describe('Today card', () => {
     })
     const button = within(card).getByRole('button', { name: 'Absen Masuk' })
     expect(button).toBeEnabled()
-    expect(button).toHaveAccessibleDescription(/Absen akan dikirim saat online/)
+    expect(button).toHaveAccessibleDescription(/Absenmu akan dikirim begitu online lagi/)
     online.mockRestore()
   })
 
@@ -326,7 +326,7 @@ describe('Today card', () => {
     })
     const button = within(card).getByRole('button', { name: 'Absen Masuk' })
     expect(button).toBeDisabled()
-    expect(button).toHaveAccessibleDescription(/Absen dapat dilakukan setelah perangkat terhubung/)
+    expect(button).toHaveAccessibleDescription(/Absen bisa dilakukan begitu perangkatmu terhubung/)
     online.mockRestore()
   })
 })
@@ -346,7 +346,7 @@ describe('Today card offline (ATT-06)', () => {
 
     await user.click(within(card).getByRole('button', { name: 'Absen Masuk' }))
     expect(
-      await screen.findByText('Absen disimpan di perangkat. Akan dikirim saat online.'),
+      await screen.findByText('Absenmu disimpan di perangkat dan akan dikirim begitu online lagi.'),
     ).toBeVisible()
     expect(await within(card).findByText('Menunggu dikirim')).toBeVisible()
     expect(within(card).getByRole('button', { name: 'Absen Pulang' })).toBeVisible()
@@ -364,7 +364,7 @@ describe('Today card offline (ATT-06)', () => {
       location: { latitude: -6.175092, longitude: 106.827153, accuracyM: 12 },
     })
     expect(typeof api.sent[0]?.body.clockOffsetMs).toBe('number')
-    expect(await screen.findByText('1 absen offline terkirim.')).toBeVisible()
+    expect(await screen.findByText('1 absen offline sudah terkirim.')).toBeVisible()
     await waitFor(() =>
       expect(within(card).queryByText('Menunggu dikirim')).not.toBeInTheDocument(),
     )

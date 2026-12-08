@@ -85,6 +85,6 @@ test('a member without an employment sees the empty state', async ({ page, api }
   api.me = api.accounts['siti@example.test'] ?? null
   await page.goto('/df18/attendance')
   await expect(
-    page.getByText('Anda belum terdaftar sebagai pegawai di perusahaan ini.'),
+    page.getByText('Kamu belum terdaftar sebagai pegawai di perusahaan ini.'),
   ).toBeVisible()
 })

@@ -32,7 +32,8 @@
     "generalSummary": "{{basis}} · mulai {{date}}",
     "showArchived": "Tampilkan yang diarsipkan",
     "listLabel": "Jenis cuti",
-    "empty": "Belum ada jenis cuti.",
+    "empty": "Belum ada jenis cuti",
+    "emptyDescription": "Yuk, tambahkan jenis cuti pertama dari template undang-undang, atau buat sendiri.",
     "unreviewed": "Belum diverifikasi",
     "unpaid": "Tidak berbayar",
     "archived": "Diarsipkan",
@@ -41,14 +42,14 @@
     "fromTemplate": "Dari template",
     "fromTemplateDescription": "Jenis cuti sesuai ketentuan undang-undang yang belum ada di perusahaan ini.",
     "custom": "Buat baru",
-    "customDescription": "Jenis cuti sesuai peraturan perusahaan Anda.",
+    "customDescription": "Jenis cuti sesuai peraturan perusahaanmu.",
     "templatesTitle": "Dari template",
     "templatesEmpty": "Semua template sudah ada di perusahaan ini.",
     "templateAdd": "Tambah {{name}}",
-    "templateAdded": "{{name}} ditambahkan.",
+    "templateAdded": "{{name}} sudah ditambahkan.",
     "restore": "Pulihkan",
     "restoreName": "Pulihkan {{name}}",
-    "restored": "{{name}} dipulihkan.",
+    "restored": "{{name}} sudah dipulihkan.",
     "columns": {
       "name": "Nama",
       "category": "Kategori",
@@ -82,13 +83,13 @@
     "archiveDescription": "Jenis ini tidak lagi bisa diajukan, dan pemberian saldonya berhenti. Riwayat tetap tersimpan.",
     "archivePending_one": "Ada {{count}} pengajuan yang masih menunggu. Pengajuan itu tetap berjalan.",
     "archivePending_other": "Ada {{count}} pengajuan yang masih menunggu. Pengajuan itu tetap berjalan.",
-    "archived": "{{name}} diarsipkan.",
+    "archived": "{{name}} sudah diarsipkan.",
     "restore": "Pulihkan",
-    "restored": "{{name}} dipulihkan.",
+    "restored": "{{name}} sudah dipulihkan.",
     "archivedNotice": "Jenis cuti ini diarsipkan. Pulihkan agar bisa diajukan lagi.",
-    "saved": "Jenis cuti disimpan.",
-    "created": "Jenis cuti dibuat.",
-    "readOnly": "Anda hanya dapat melihat jenis cuti ini.",
+    "saved": "Jenis cuti sudah disimpan.",
+    "created": "Jenis cuti sudah dibuat.",
+    "readOnly": "Kamu hanya bisa melihat jenis cuti ini.",
     "notFound": "Jenis cuti tidak ditemukan."
   },
   "policy": {
@@ -153,7 +154,7 @@
       "required": "Wajib"
     },
     "attachmentThreshold": "Wajib mulai (hari)",
-    "attachmentThresholdHint": "Kosongkan bila lampiran selalu opsional.",
+    "attachmentThresholdHint": "Kosongkan kalau lampiran selalu opsional.",
     "employmentTypes": "Jenis kepegawaian",
     "gender": "Khusus",
     "genders": {
@@ -161,9 +162,9 @@
       "female": "Pegawai perempuan",
       "male": "Pegawai laki-laki"
     },
-    "genderHint": "Belum diterapkan otomatis: data pegawai belum memiliki jenis kelamin.",
+    "genderHint": "Belum diterapkan otomatis: data pegawai belum mencatat jenis kelamin.",
     "selfService": "Pegawai bisa mengajukan sendiri",
-    "selfServiceHint": "Bila mati, hanya HR yang dapat mencatat cuti ini.",
+    "selfServiceHint": "Kalau dimatikan, hanya HR yang bisa mencatat cuti ini.",
     "errors": {
       "entitlement_required": "Isi jumlah hari untuk cara pemberian ini.",
       "balance_required": "Nyalakan \"Memakai saldo\" untuk pengaturan ini.",
@@ -182,17 +183,17 @@
       "calendar": "Tahun kalender",
       "anniversary": "Ulang tahun kerja"
     },
-    "basisLocked": "Tidak dapat diubah karena saldo cuti sudah ada.",
+    "basisLocked": "Tidak bisa diubah karena saldo cuti sudah ada.",
     "basisHint": "Tahun kalender: 1 Januari sampai 31 Desember. Ulang tahun kerja: mulai dari tanggal masuk setiap pegawai.",
     "startDate": "Mulai pakai cuti",
     "startDateHint": "Saldo awal dicatat per tanggal ini. Tidak ada pemberian saldo sebelum tanggal ini.",
-    "startDateLocked": "Tidak dapat diubah karena pemberian saldo sudah tercatat.",
+    "startDateLocked": "Tidak bisa diubah karena pemberian saldo sudah tercatat.",
     "expiryWarningDays": "Peringatan sisa cuti hangus (hari sebelumnya)",
     "expiryWarningHint": "0 mematikan peringatan.",
     "cancellationWindowDays": "Pembatalan cuti paling lambat (hari setelah cuti berakhir)",
     "collective": "Cuti bersama tidak memotong cuti tahunan (UU 27/2026 Pasal 118 ayat 6).",
     "collectiveLink": "Atur di Hari libur",
-    "saved": "Pengaturan cuti disimpan."
+    "saved": "Pengaturan cuti sudah disimpan."
   },
   "ledger": {
     "label": "Mutasi saldo",
@@ -210,7 +211,7 @@
     "description": "Pemeriksaan bahwa setiap saldo cocok dengan catatan mutasinya.",
     "back": "Pengaturan cuti",
     "run": "Jalankan sekarang",
-    "started": "Rekonsiliasi dijalankan. Hasilnya tampil di sini sebentar lagi.",
+    "started": "Rekonsiliasi sedang berjalan. Hasilnya tampil di sini sebentar lagi.",
     "never": "Rekonsiliasi belum pernah dijalankan.",
     "running": "Sedang berjalan",
     "failed": "Gagal",
@@ -235,7 +236,7 @@
   },
   "request": {
     "newTitle": "Ajukan cuti",
-    "newDescription": "Jumlah hari dan sisa saldo langsung terlihat sebelum Anda mengirim.",
+    "newDescription": "Jumlah hari dan sisa saldo langsung terlihat sebelum kamu mengirim.",
     "back": "Cuti",
     "type": "Jenis cuti",
     "typeChoose": "Pilih jenis cuti",
@@ -287,28 +288,28 @@
     "attachmentRemove": "Hapus lampiran",
     "attachmentUploading": "Mengunggah {{progress}}%",
     "handover": "Pengganti selama cuti",
-    "handoverHint": "Opsional. Rekan ini diberi tahu bila cuti disetujui.",
+    "handoverHint": "Opsional. Rekan ini diberi tahu kalau cuti disetujui.",
     "handoverSearch": "Cari rekan",
-    "handoverEmpty": "Tidak ada rekan yang cocok.",
+    "handoverEmpty": "Belum ketemu rekan yang cocok.",
     "warningsTitle": "Perhatian",
     "warnings": {
-      "attendance_recorded": "Anda tercatat absen pada {{dates}}. Atasan Anda akan melihat catatan ini.",
+      "attendance_recorded": "Kamu tercatat absen pada {{dates}}. Atasanmu akan melihat catatan ini.",
       "handover_on_leave": "Pengganti juga cuti pada {{dates}}."
     },
     "submit": "Kirim pengajuan",
-    "submitted": "Pengajuan cuti terkirim. Menunggu persetujuan {{names}}.",
-    "submittedApproved": "Pengajuan cuti terkirim dan langsung disetujui.",
-    "submittedNoApprover": "Pengajuan cuti terkirim.",
-    "offline": "Pengajuan cuti memerlukan koneksi internet.",
-    "notEmployee": "Anda belum terdaftar sebagai pegawai di perusahaan ini.",
-    "noTypes": "Belum ada jenis cuti yang bisa Anda ajukan.",
+    "submitted": "Sip! Pengajuan cuti berhasil dikirim. Menunggu persetujuan {{names}}.",
+    "submittedApproved": "Sip! Pengajuan cuti berhasil dikirim dan langsung disetujui.",
+    "submittedNoApprover": "Sip! Pengajuan cuti berhasil dikirim.",
+    "offline": "Pengajuan cuti butuh koneksi internet.",
+    "notEmployee": "Kamu belum terdaftar sebagai pegawai di perusahaan ini.",
+    "noTypes": "Belum ada jenis cuti yang bisa kamu ajukan.",
     "errors": {
-      "NOT_AN_EMPLOYEE": "Anda belum terdaftar sebagai pegawai di perusahaan ini.",
-      "LEAVE_TYPE_UNAVAILABLE": "Jenis cuti ini tidak bisa Anda ajukan.",
-      "LEAVE_NOT_ELIGIBLE": "Anda berhak atas jenis cuti ini mulai {{eligibleFrom}}.",
+      "NOT_AN_EMPLOYEE": "Kamu belum terdaftar sebagai pegawai di perusahaan ini.",
+      "LEAVE_TYPE_UNAVAILABLE": "Jenis cuti ini tidak bisa kamu ajukan.",
+      "LEAVE_NOT_ELIGIBLE": "Kamu berhak atas jenis cuti ini mulai {{eligibleFrom}}.",
       "LEAVE_RANGE_INVALID": "Tanggal selesai tidak boleh sebelum tanggal mulai.",
       "LEAVE_RANGE_TOO_LONG": "Rentang terlalu panjang, atau mulai lebih dari setahun lagi.",
-      "LEAVE_OUTSIDE_EMPLOYMENT": "Tanggal di luar masa kerja Anda.",
+      "LEAVE_OUTSIDE_EMPLOYMENT": "Tanggal ini di luar masa kerjamu.",
       "LEAVE_BEFORE_START_DATE": "Cuti baru bisa dicatat mulai {{leaveStartDate}}.",
       "LEAVE_HALF_DAY_NOT_ALLOWED": "Setengah hari tidak tersedia untuk pengajuan ini.",
       "LEAVE_NO_WORKING_DAYS": "Tidak ada hari yang dihitung dalam rentang ini.",
@@ -318,11 +319,11 @@
       "LEAVE_PERIOD_LIMIT_EXCEEDED": "Batas {{limitDays}} hari per periode terlampaui (sudah {{usedDays}} hari).",
       "LEAVE_ATTACHMENT_REQUIRED": "Lampiran wajib untuk pengajuan ini.",
       "LEAVE_ATTACHMENT_NOT_ALLOWED": "Jenis cuti ini tidak memakai lampiran.",
-      "ATTACHMENT_INVALID": "Lampiran tidak dapat dipakai. Unggah ulang.",
-      "HANDOVER_INVALID": "Pengganti harus rekan yang masih aktif, bukan Anda sendiri.",
+      "ATTACHMENT_INVALID": "Lampiran ini tidak bisa dipakai. Coba unggah ulang, ya.",
+      "HANDOVER_INVALID": "Pengganti harus rekan yang masih aktif, bukan kamu sendiri.",
       "LEAVE_BALANCE_INSUFFICIENT": "Saldo tahun cuti {{year}} tidak cukup: tersedia {{available}} hari, diajukan {{requested}} hari.",
       "LEAVE_OVERLAP": "Sebagian tanggal sudah dipakai pengajuan cuti lain.",
-      "unknown": "Pengajuan ini tidak dapat dikirim."
+      "unknown": "Pengajuan ini belum bisa dikirim. Periksa lagi isiannya, lalu coba lagi."
     }
   },
   "detail": {
@@ -345,7 +346,7 @@
     "handover": "Pengganti",
     "decisionNote": "Alasan penolakan",
     "cancelReasons": {
-      "withdrawn": "Dibatalkan oleh Anda.",
+      "withdrawn": "Dibatalkan olehmu.",
       "cancellation_approved": "Dibatalkan setelah pembatalan disetujui.",
       "hr": "Dibatalkan oleh HR.",
       "employment_ended": "Dibatalkan karena masa kerja berakhir.",
@@ -357,17 +358,17 @@
     "withdraw": "Batalkan pengajuan",
     "withdrawTitle": "Batalkan pengajuan cuti?",
     "withdrawDescription": "Pengajuan cuti {{dates}} akan dibatalkan.",
-    "withdrawn": "Pengajuan cuti dibatalkan.",
+    "withdrawn": "Pengajuan cuti sudah dibatalkan.",
     "requestCancellation": "Ajukan pembatalan",
     "cancelTitle": "Ajukan pembatalan cuti",
-    "cancelReturns": "{{days}} hari dikembalikan ke saldo bila disetujui.",
-    "cancelReturnsUntracked": "Cuti ini dibatalkan bila pembatalan disetujui.",
+    "cancelReturns": "{{days}} hari dikembalikan ke saldo kalau disetujui.",
+    "cancelReturnsUntracked": "Cuti ini dibatalkan kalau pembatalan disetujui.",
     "cancelReason": "Alasan",
     "cancelSubmit": "Kirim",
-    "cancelSent": "Permintaan pembatalan terkirim.",
+    "cancelSent": "Permintaan pembatalan sudah dikirim.",
     "withdrawCancellation": "Tarik permintaan pembatalan",
-    "cancellationWithdrawn": "Permintaan pembatalan ditarik.",
-    "notFound": "Pengajuan cuti ini tidak ada atau Anda tidak dapat melihatnya.",
+    "cancellationWithdrawn": "Permintaan pembatalan sudah ditarik.",
+    "notFound": "Pengajuan cuti ini tidak ada, atau kamu belum punya akses untuk melihatnya.",
     "errors": {
       "LEAVE_CANCELLATION_PENDING": "Pembatalan untuk cuti ini sudah menunggu persetujuan.",
       "LEAVE_REQUEST_NOT_APPROVED": "Hanya cuti yang sudah disetujui yang bisa dibatalkan.",
@@ -376,7 +377,7 @@
   },
   "area": {
     "title": "Cuti",
-    "description": "Saldo, pengajuan, dan riwayat cuti Anda.",
+    "description": "Saldo, pengajuan, dan riwayat cutimu.",
     "sections": {
       "label": "Bagian cuti",
       "mine": "Saya",
@@ -388,7 +389,7 @@
   "my": {
     "newRequest": "Ajukan cuti",
     "balances": "Saldo cuti",
-    "noBalances": "Belum ada jenis cuti dengan saldo untuk Anda.",
+    "noBalances": "Belum ada jenis cuti dengan saldo untukmu.",
     "available_one": "{{days}} hari tersedia",
     "available_other": "{{days}} hari tersedia",
     "balancePending": "Saldo {{balance}} · Menunggu {{pending}}",
@@ -401,10 +402,13 @@
     "nextYear": "Tahun depan: {{days}} hari sudah dijadwalkan",
     "openBalance": "Saldo {{type}}: {{days}} hari tersedia",
     "upcoming": "Cuti mendatang",
-    "noUpcoming": "Tidak ada cuti yang dijadwalkan.",
+    "noUpcoming": "Belum ada cuti yang dijadwalkan.",
     "requests": "Pengajuan cuti",
     "requestsLabel": "Daftar pengajuan cuti",
-    "noRequests": "Belum ada pengajuan cuti.",
+    "noRequests": "Belum ada pengajuan cuti",
+    "noRequestsDescription": "Butuh waktu istirahat? Yuk, ajukan cuti dan pantau statusnya di sini.",
+    "noRequestsFiltered": "Tidak ada pengajuan dengan status ini",
+    "noRequestsFilteredDescription": "Coba pilih status atau tahun lain, yuk.",
     "statusFilter": "Status pengajuan",
     "statusAll": "Semua",
     "year": "Tahun",
@@ -423,7 +427,7 @@
     "noneThisYear": "Belum dipakai tahun ini",
     "rules": "Aturan",
     "requestType": "Ajukan {{type}}",
-    "offlineData": "Anda sedang offline. Data terakhir yang dimuat ditampilkan.",
+    "offlineData": "Kamu sedang offline. Yang tampil adalah data terakhir yang dimuat.",
     "home": {
       "title": "Cuti",
       "available": "{{days}} hari tersedia",
@@ -453,11 +457,11 @@
       "balance": "Saldo"
     },
     "ledger": "Mutasi",
-    "notFound": "Jenis cuti ini tidak ada di saldo Anda."
+    "notFound": "Jenis cuti ini tidak ada di saldomu."
   },
   "team": {
     "label": "Kalender cuti tim",
-    "description": "Siapa yang cuti di tim Anda.",
+    "description": "Siapa saja yang cuti di timmu.",
     "view": "Tampilan",
     "week": "Minggu",
     "month": "Bulan",
@@ -490,7 +494,10 @@
     },
     "grid": "Cuti minggu ini",
     "person": "Pegawai",
-    "empty": "Tidak ada yang cuti pada periode ini.",
+    "empty": "Tidak ada yang cuti pada periode ini",
+    "emptyDescription": "Cuti anggota tim akan muncul di sini begitu diajukan.",
+    "emptyFiltered": "Belum ketemu cuti yang cocok",
+    "emptyFilteredDescription": "Coba ubah filternya, yuk.",
     "holiday": "Libur: {{name}}",
     "more": "+{{count}}",
     "monthLabel": "Kalender {{month}}",
@@ -520,6 +527,7 @@
       "reconciliation": "Rekonsiliasi"
     },
     "openingMissing": "Saldo awal belum diisi. Impor sisa cuti tiap pegawai per tanggal mulai, atau sesuaikan saldonya satu per satu.",
+    "emptyFilteredDescription": "Coba kata kunci lain atau ubah filternya, yuk.",
     "filters": {
       "type": "Jenis cuti",
       "year": "Tahun cuti",
@@ -558,7 +566,8 @@
     },
     "balances": {
       "label": "Saldo cuti pegawai",
-      "empty": "Tidak ada pegawai dengan saldo untuk filter ini.",
+      "empty": "Belum ada saldo cuti untuk jenis dan tahun ini",
+      "emptyFiltered": "Belum ketemu saldo yang cocok",
       "final": "Saldo akhir",
       "available": "{{days}} tersedia",
       "columns": {
@@ -577,7 +586,8 @@
     },
     "requests": {
       "label": "Pengajuan cuti pegawai",
-      "empty": "Tidak ada pengajuan cuti pada periode ini.",
+      "empty": "Belum ada pengajuan cuti pada periode ini",
+      "emptyFiltered": "Belum ketemu pengajuan yang cocok",
       "columns": {
         "employee": "Pegawai",
         "type": "Jenis",
@@ -589,7 +599,8 @@
     },
     "ledger": {
       "label": "Mutasi saldo pegawai",
-      "empty": "Tidak ada mutasi pada periode ini.",
+      "empty": "Belum ada mutasi pada periode ini",
+      "emptyFiltered": "Belum ketemu mutasi yang cocok",
       "columns": {
         "date": "Tanggal",
         "employee": "Pegawai",
@@ -602,11 +613,11 @@
     "export": {
       "button": "Ekspor",
       "title": "Ekspor {{view}}",
-      "description": "Tampilan dan filter saat ini, dalam bahasa Anda.",
+      "description": "Tampilan dan filter saat ini, dalam bahasamu.",
       "xlsx": "Excel (XLSX)",
       "csv": "CSV",
       "preparing": "Menyiapkan…",
-      "done": "File ekspor diunduh.",
+      "done": "File ekspor sudah diunduh.",
       "tooLarge": "Terlalu banyak baris ({{rows}}). Paling banyak {{max}} baris: persempit filternya."
     },
     "employee": {
@@ -652,7 +663,7 @@
       "belowLimit": "Saldo akan menjadi {{days}} hari, melewati batas minus. Tetap simpan?",
       "confirmBelow": "Ya, tetap simpan",
       "save": "Simpan",
-      "saved": "Saldo cuti {{name}} diperbarui.",
+      "saved": "Saldo cuti {{name}} sudah diperbarui.",
       "endedOnly": "Masa kerja sudah berakhir: hanya tahun cuti terakhir dengan alasan koreksi atau penggantian uang."
     },
     "bulk": {
@@ -703,7 +714,7 @@
       "grantDays": "+{{days}} hari",
       "confirm": "Berikan hak cuti",
       "confirmTitle": "Berikan hak cuti ke {{count}} pegawai?",
-      "confirmDescription": "Pemberian ini tercatat di mutasi saldo dan tidak dapat dibatalkan, hanya dikoreksi.",
+      "confirmDescription": "Pemberian ini tercatat di mutasi saldo dan tidak bisa dibatalkan, hanya bisa dikoreksi.",
       "done": "{{granted}} pegawai diberi hak cuti, {{skipped}} dilewati.",
       "again": "Beri hak lagi",
       "toManage": "Kembali ke Kelola",
@@ -734,20 +745,21 @@
       "rowsInvalid": "Baris bermasalah",
       "row": "Baris {{row}}",
       "confirm": "Impor {{count}} baris",
+      "doneTitle": "Impor selesai!",
       "cancel": "Batalkan impor",
-      "cancelled": "Impor dibatalkan.",
+      "cancelled": "Impor sudah dibatalkan.",
       "done": "{{imported}} saldo awal tercatat. {{skipped}} baris dilewati.",
       "errorReport": "Unduh laporan kesalahan",
       "again": "Impor file lain",
-      "failed": "Impor gagal.",
+      "failed": "Ups, impor belum berhasil. Coba impor lagi, ya.",
       "inProgress": "Masih ada impor yang berjalan.",
       "errors": {
         "IMPORT_FILE_INVALID": "File tidak bisa dibaca. Simpan sebagai XLSX atau CSV dari templat.",
-        "IMPORT_MISSING_COLUMNS": "Kolom wajib tidak ada. Gunakan templat.",
+        "IMPORT_MISSING_COLUMNS": "Ada kolom wajib yang hilang. Pakai templat yang tersedia, ya.",
         "IMPORT_EMPTY": "File tidak berisi baris data.",
         "IMPORT_TOO_MANY_ROWS": "File melebihi 5.000 baris.",
-        "IMPORT_FAILED": "Impor gagal. Coba lagi.",
-        "IMPORT_STALLED": "Impor terhenti. Coba lagi."
+        "IMPORT_FAILED": "Ups, impor gagal. Coba lagi, ya.",
+        "IMPORT_STALLED": "Impor terhenti di tengah jalan. Coba lagi, ya."
       },
       "rowErrors": {
         "required": "Wajib diisi",
@@ -783,7 +795,7 @@
       "hrNote": "Catatan HR",
       "hrNoteTooShort": "Catatan HR minimal {{min}} karakter.",
       "submit": "Catat cuti",
-      "recorded": "Cuti {{name}} tercatat."
+      "recorded": "Cuti {{name}} sudah tercatat."
     },
     "hrCancel": {
       "button": "Batalkan cuti",
@@ -792,7 +804,7 @@
       "reason": "Alasan pembatalan",
       "reasonTooShort": "Alasan minimal {{min}} karakter.",
       "confirm": "Batalkan cuti",
-      "done": "Cuti dibatalkan."
+      "done": "Cuti sudah dibatalkan."
     },
     "reconciliationBack": "Kelola cuti"
   }

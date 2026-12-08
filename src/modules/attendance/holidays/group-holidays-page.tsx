@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { CalendarOffIcon, PlusIcon } from 'lucide-react'
+import { PlusIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -149,9 +149,10 @@ function GroupHolidays({ search, onSearchChange }: GroupHolidaysPageProps) {
       >
         {items.length === 0 ? (
           <EmptyState
-            icon={CalendarOffIcon}
+            illustration="empty"
             title={t('holidays.empty', { year })}
             description={t('holidays.emptyGroupDescription')}
+            action={isDesktop ? addButton : undefined}
           />
         ) : isDesktop ? (
           <div className="overflow-hidden rounded-xl border bg-card">

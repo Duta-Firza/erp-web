@@ -11,9 +11,9 @@
     "addCompany": "Tambah libur perusahaan",
     "addGroup": "Tambah hari libur",
     "empty": "Belum ada hari libur di {{year}}",
-    "emptyDescription": "Hari libur nasional dari grup dan libur perusahaan akan tampil di sini.",
-    "emptyGroupDescription": "Masukkan tanggal resmi hari libur nasional dan cuti bersama dari SKB tahun ini.",
-    "readOnly": "Anda dapat melihat kalender ini, tetapi tidak dapat mengubahnya.",
+    "emptyDescription": "Hari libur nasional dari grup dan libur perusahaan akan muncul di sini.",
+    "emptyGroupDescription": "Yuk, masukkan hari libur nasional dan cuti bersama dari SKB tahun ini.",
+    "readOnly": "Kamu bisa melihat kalender ini, tapi tidak bisa mengubahnya.",
     "types": {
       "national": "Nasional",
       "collective_leave": "Cuti bersama",
@@ -29,10 +29,10 @@
     "archive": "Arsipkan",
     "restore": "Pulihkan",
     "archiveTitle": "Arsipkan {{name}}?",
-    "archiveDescription": "Hari libur yang diarsipkan tidak lagi berlaku untuk absensi dan cuti. Anda dapat memulihkannya nanti.",
-    "archiveGroupDescription": "Hari libur ini akan hilang dari kalender semua perusahaan dan tidak lagi berlaku untuk absensi dan cuti. Anda dapat memulihkannya nanti.",
-    "archived": "{{name}} diarsipkan.",
-    "restored": "{{name}} dipulihkan.",
+    "archiveDescription": "Hari libur yang diarsipkan tidak lagi berlaku untuk absensi dan cuti. Kamu bisa memulihkannya nanti.",
+    "archiveGroupDescription": "Hari libur ini akan hilang dari kalender semua perusahaan dan tidak lagi berlaku untuk absensi dan cuti. Kamu bisa memulihkannya nanti.",
+    "archived": "{{name}} sudah diarsipkan.",
+    "restored": "{{name}} sudah dipulihkan.",
     "columns": {
       "date": "Tanggal",
       "name": "Nama",
@@ -70,9 +70,9 @@
       "rangeDays_one": "{{count}} hari. Setiap tanggal disimpan sebagai satu hari libur.",
       "rangeDays_other": "{{count}} hari. Setiap tanggal disimpan sebagai satu hari libur.",
       "duplicate": "Sudah ada hari libur dengan nama ini pada {{dates}}.",
-      "saved": "{{name}} disimpan.",
-      "created": "{{name}} ditambahkan.",
-      "createdRange": "{{name}} ditambahkan untuk {{count}} tanggal."
+      "saved": "{{name}} sudah disimpan.",
+      "created": "{{name}} sudah ditambahkan.",
+      "createdRange": "{{name}} sudah ditambahkan untuk {{count}} tanggal."
     }
   },
   "schedules": {
@@ -80,8 +80,9 @@
     "description": "Jam kerja yang dipakai absensi untuk menentukan kapan pegawai diharapkan masuk.",
     "add": "Tambah jadwal",
     "empty": "Belum ada jadwal kerja",
+    "emptyDescription": "Jadwal kerja menentukan kapan pegawai diharapkan masuk dan pulang. Yuk, buat jadwal pertama.",
     "list": "Daftar jadwal kerja",
-    "readOnly": "Anda dapat melihat jadwal kerja, tetapi tidak dapat mengubahnya.",
+    "readOnly": "Kamu bisa melihat jadwal kerja, tapi tidak bisa mengubahnya.",
     "showArchived": "Tampilkan yang diarsipkan",
     "detail": "Detail jadwal",
     "closeDetail": "Tutup detail jadwal",
@@ -105,11 +106,11 @@
     "makeDefault": "Jadikan default",
     "madeDefault": "{{name}} sekarang jadwal default.",
     "archive": "Arsipkan",
-    "archived": "{{name}} diarsipkan.",
+    "archived": "{{name}} sudah diarsipkan.",
     "restore": "Pulihkan",
-    "restored": "{{name}} dipulihkan.",
+    "restored": "{{name}} sudah dipulihkan.",
     "archiveTitle": "Arsipkan {{name}}?",
-    "archiveDescription": "Jadwal yang diarsipkan tidak dapat ditetapkan ke pegawai. Jadwal yang masih dipakai pegawai tidak dapat diarsipkan.",
+    "archiveDescription": "Jadwal yang diarsipkan tidak bisa ditetapkan ke pegawai. Jadwal yang masih dipakai pegawai tidak bisa diarsipkan.",
     "assignAction": "Tetapkan ke pegawai",
     "detailTabs": "Bagian jadwal",
     "daysTab": "Hari kerja",
@@ -146,7 +147,7 @@
       "type": "Jenis jadwal",
       "typeHint": {
         "fixed": "Jam masuk dan pulang yang sama setiap hari kerja.",
-        "flexible": "Jumlah jam kerja per hari; jam masuk bebas, dengan batas paling lambat bila perlu."
+        "flexible": "Jumlah jam kerja per hari; jam masuk bebas, dengan batas paling lambat kalau perlu."
       },
       "days": "Hari kerja",
       "copyFirstDay": "Samakan dengan hari kerja pertama",
@@ -170,8 +171,8 @@
       "end": "Pulang",
       "hours": "Jam kerja",
       "latestStart": "Masuk paling lambat",
-      "saved": "{{name}} disimpan.",
-      "created": "{{name}} ditambahkan."
+      "saved": "{{name}} sudah disimpan.",
+      "created": "{{name}} sudah ditambahkan."
     },
     "assign": {
       "title": "Tetapkan {{name}}",
@@ -200,7 +201,7 @@
       "current": "Jadwal saat ini",
       "change": "Ubah jadwal",
       "defaultName": "Default: {{name}}",
-      "none": "Perusahaan belum memiliki jadwal default.",
+      "none": "Perusahaan belum punya jadwal default.",
       "upcoming": "Mulai {{date}}: {{name}}",
       "history": "Riwayat jadwal",
       "noHistory": "Belum ada riwayat jadwal",
@@ -218,8 +219,8 @@
     "title": "Kebijakan absensi",
     "description": "Aturan lokasi, akurasi, waktu, absen offline, dan penyimpanan data lokasi untuk perusahaan ini.",
     "sectionNav": "Bagian kebijakan",
-    "readOnly": "Anda dapat melihat kebijakan ini, tetapi tidak dapat mengubahnya.",
-    "saved": "Kebijakan absensi disimpan. Berlaku untuk absen berikutnya.",
+    "readOnly": "Kamu bisa melihat kebijakan ini, tapi tidak bisa mengubahnya.",
+    "saved": "Kebijakan absensi sudah disimpan. Berlaku mulai absen berikutnya.",
     "sections": {
       "location": "Lokasi",
       "time": "Waktu",
@@ -229,7 +230,7 @@
       "calculation": "Perhitungan"
     },
     "requireLocation": "Wajib lokasi saat absen",
-    "requireLocationHint": "Absen tanpa lokasi ditolak. Jika dimatikan, absen tanpa lokasi tetap diterima dan ditandai Tanpa lokasi.",
+    "requireLocationHint": "Absen tanpa lokasi ditolak. Kalau dimatikan, absen tanpa lokasi tetap diterima dan ditandai Tanpa lokasi.",
     "locationMode": "Lokasi di luar area kerja",
     "modes": {
       "record": "Catat jaraknya",
@@ -247,7 +248,7 @@
     "accuracyHint": "Lokasi yang kurang akurat dari batas ini ditandai Akurasi rendah, tetapi tetap diterima. 10–1000 meter.",
     "accuracyRange": "Isi angka bulat 10–1000.",
     "noEarlyLimit": "Tanpa batas absen masuk lebih awal",
-    "noEarlyLimitHint": "Jika menyala, pegawai dapat absen masuk kapan saja.",
+    "noEarlyLimitHint": "Kalau menyala, pegawai bisa absen masuk kapan saja.",
     "early": "Absen masuk paling cepat (menit sebelum jam masuk)",
     "earlyHint": "Hanya untuk jadwal tetap pada hari kerja. 0–720 menit.",
     "earlyRange": "Isi angka bulat 0–720.",
@@ -262,8 +263,8 @@
     "retention": "Simpan data lokasi (hari)",
     "retentionHint": "Setelah masa ini, koordinat, jarak, alamat, dan perangkat dihapus dari data absen. Status kehadiran harian tetap disimpan. 90–1825 hari.",
     "retentionRange": "Isi angka bulat 90–1825.",
-    "retentionWarning": "Data lokasi yang sudah dianonimkan tidak dapat dikembalikan.",
-    "retentionShorter": "Masa simpan lebih pendek berlaku pada proses malam berikutnya. Data lokasi yang sudah dianonimkan tidak dapat dikembalikan.",
+    "retentionWarning": "Data lokasi yang sudah dianonimkan tidak bisa dikembalikan.",
+    "retentionShorter": "Masa simpan yang lebih pendek berlaku pada proses malam berikutnya. Data lokasi yang sudah dianonimkan tidak bisa dikembalikan.",
     "startDate": "Mulai absensi",
     "startDateHint": "Sejak tanggal ini setiap pegawai mendapat status harian, termasuk Tidak hadir. Memundurkannya menghitung ulang hari di antaranya, paling jauh 93 hari.",
     "startDateRequired": "Pilih tanggal.",
@@ -286,7 +287,7 @@
   },
   "lowAccuracy": {
     "title": "Akurasi lokasi ±{{meters}} m",
-    "description": "Lokasi Anda kurang akurat (batas perusahaan ±{{threshold}} m). Anda dapat mencoba lagi atau tetap mengirim absen; absen akan ditandai akurasi rendah.",
+    "description": "Lokasimu kurang akurat (batas perusahaan ±{{threshold}} m). Kamu bisa coba lagi atau tetap mengirim absen, tapi absennya akan ditandai akurasi rendah.",
     "tipOutside": "Pindah ke tempat terbuka atau dekat jendela.",
     "tipGps": "Pastikan GPS atau layanan lokasi ponsel menyala dengan akurasi tinggi.",
     "tipWait": "Tunggu beberapa detik, lalu coba lagi.",
@@ -298,13 +299,13 @@
     "open": "Cara mengizinkan lokasi",
     "close": "Selesai",
     "retry": "Coba lagi",
-    "notSent": "Perusahaan Anda mewajibkan lokasi saat absen, jadi absen belum dikirim.",
-    "sentWithout": "Perusahaan Anda tidak mewajibkan lokasi, jadi absen dikirim tanpa lokasi.",
+    "notSent": "Perusahaanmu mewajibkan lokasi saat absen, jadi absenmu belum dikirim.",
+    "sentWithout": "Perusahaanmu tidak mewajibkan lokasi, jadi absenmu dikirim tanpa lokasi.",
     "reason": {
       "denied": "Akses lokasi untuk aplikasi ini ditolak. Izinkan lokasi di browser, lalu coba lagi.",
       "timeout": "Lokasi tidak ditemukan dalam 15 detik. Pindah ke tempat terbuka atau dekat jendela, lalu coba lagi.",
       "unavailable": "Lokasi perangkat tidak tersedia. Pastikan layanan lokasi ponsel menyala.",
-      "unsupported": "Browser ini tidak mendukung lokasi. Gunakan Chrome atau Safari versi terbaru."
+      "unsupported": "Browser ini tidak mendukung lokasi. Pakai Chrome atau Safari versi terbaru, ya."
     },
     "android": {
       "title": "Android (Chrome)",
@@ -323,16 +324,16 @@
   },
   "consent": {
     "title": "Sebelum absen pertama",
-    "description": "Baca informasi berikut tentang data lokasi Anda.",
+    "description": "Baca dulu informasi tentang data lokasimu berikut ini, ya.",
     "headings": {
       "what": "Apa yang dicatat",
       "why": "Untuk apa",
-      "who": "Siapa yang dapat melihat",
+      "who": "Siapa yang bisa melihat",
       "howLong": "Berapa lama disimpan"
     },
-    "what": "Lokasi Anda hanya pada saat absen masuk dan absen pulang, serta jenis perangkat yang dipakai. Lokasi Anda tidak dilacak di antara waktu absen.",
-    "why": "Untuk mencatat kehadiran Anda dan mencocokkannya dengan lokasi kerja perusahaan.",
-    "who": "Anda sendiri, atasan Anda, dan tim HR perusahaan. Alamat lokasi absen di luar lokasi kerja dicari melalui layanan peta pihak ketiga, tanpa nama atau identitas Anda.",
+    "what": "Lokasimu, hanya saat absen masuk dan absen pulang, serta jenis perangkat yang kamu pakai. Lokasimu tidak dilacak di antara waktu absen.",
+    "why": "Untuk mencatat kehadiranmu dan mencocokkannya dengan lokasi kerja perusahaan.",
+    "who": "Kamu sendiri, atasanmu, dan tim HR perusahaan. Alamat lokasi absen di luar lokasi kerja dicari lewat layanan peta pihak ketiga, tanpa nama atau identitasmu.",
     "howLong_one": "Koordinat lokasi disimpan selama {{count}} hari, lalu dihapus. Status kehadiran harian tetap disimpan.",
     "howLong_other": "Koordinat lokasi disimpan selama {{count}} hari, lalu dihapus. Status kehadiran harian tetap disimpan.",
     "howLongUnknown": "Koordinat lokasi disimpan sesuai kebijakan perusahaan, lalu dihapus. Status kehadiran harian tetap disimpan.",
@@ -342,11 +343,11 @@
     "title": "Tambah catatan",
     "description": "Catatan dikirim bersama absen berikutnya, misalnya tujuan kunjungan lapangan.",
     "requiredTitle": "Catatan wajib diisi",
-    "requiredDescription": "Absen ini ditandai: {{flags}}. Perusahaan Anda meminta catatan untuk absen yang ditandai.",
+    "requiredDescription": "Absen ini ditandai: {{flags}}. Perusahaanmu meminta catatan untuk absen yang ditandai.",
     "flaggedFallback": "perlu ditinjau",
     "label": "Catatan",
     "counter": "{{count}}/{{max}} karakter",
-    "requiredError": "Tulis catatan terlebih dahulu.",
+    "requiredError": "Catatan wajib diisi.",
     "cancel": "Batal",
     "save": "Simpan catatan",
     "send": "Kirim absen"
@@ -367,23 +368,23 @@
   "today": {
     "title": "Hari ini",
     "serverTime": "Waktu server",
-    "offlineLoading": "Anda sedang offline. Data absensi hari ini akan dimuat setelah perangkat terhubung.",
+    "offlineLoading": "Kamu sedang offline. Data absensi hari ini akan dimuat begitu perangkatmu terhubung lagi.",
     "schedule": "Jadwal {{start}}–{{end}}",
     "flexibleSchedule": "Jadwal fleksibel · {{hours}}",
     "holiday": "Libur: {{name}}",
     "notWorkingDay": "Hari ini bukan hari kerja",
     "dayOffNotice": "Hari ini libur. Absen tetap dicatat.",
     "leave": {
-      "full": "Hari ini Anda cuti ({{type}}). Absen tetap dicatat.",
-      "halfStart": "Cuti setengah hari ({{portion}}). Jam kerja Anda mulai {{time}}.",
-      "halfEnd": "Cuti setengah hari ({{portion}}). Jam kerja Anda selesai {{time}}.",
-      "halfFlexible": "Cuti setengah hari ({{portion}}). Waktu kerja wajib Anda {{duration}}.",
+      "full": "Hari ini kamu cuti ({{type}}). Absen tetap dicatat.",
+      "halfStart": "Cuti setengah hari ({{portion}}). Jam kerjamu mulai {{time}}.",
+      "halfEnd": "Cuti setengah hari ({{portion}}). Jam kerjamu selesai {{time}}.",
+      "halfFlexible": "Cuti setengah hari ({{portion}}). Waktu kerja wajibmu {{duration}}.",
       "half": "Cuti setengah hari ({{portion}})."
     },
     "notClockedIn": "Belum absen masuk",
     "clockedIn": "Absen masuk pukul {{time}}",
     "clockedOut": "Absen pulang pukul {{time}}",
-    "offline": "Anda sedang offline. Absen dapat dilakukan setelah perangkat terhubung kembali.",
+    "offline": "Kamu sedang offline. Absen bisa dilakukan begitu perangkatmu terhubung lagi.",
     "addNote": "Tambah catatan",
     "editNote": "Ubah catatan",
     "pendingNote": "Catatan untuk absen berikutnya: {{note}}",
@@ -393,8 +394,8 @@
     "hideMap": "Sembunyikan peta",
     "map": "Peta absen terakhir",
     "gps": {
-      "idle": "Lokasi diambil hanya saat Anda menekan tombol absen.",
-      "locating": "Mencari lokasi Anda…",
+      "idle": "Lokasimu hanya diambil saat kamu menekan tombol absen.",
+      "locating": "Mencari lokasimu…",
       "accuracy": "Akurasi ±{{meters}} m",
       "blocked": "Akses lokasi diblokir di browser ini.",
       "sentWithout": "{{reason}} Absen dikirim tanpa lokasi.",
@@ -405,7 +406,7 @@
         "unsupported": "Browser ini tidak mendukung lokasi."
       }
     },
-    "offlineQueue": "Anda sedang offline. Absen akan dikirim saat online.",
+    "offlineQueue": "Kamu sedang offline. Absenmu akan dikirim begitu online lagi.",
     "hrReason": "Alasan: {{reason}}",
     "incomplete": "Absensi {{date}} tidak lengkap: tidak ada absen pulang. Hubungi HR.",
     "incompleteCorrect": "Absensi {{date}} tidak lengkap: tidak ada absen pulang. Ajukan koreksi.",
@@ -511,10 +512,12 @@
     "viewLabel": "Tampilan",
     "calendar": "Kalender",
     "list": "Daftar",
-    "notAnEmployee": "Anda belum terdaftar sebagai pegawai di perusahaan ini.",
+    "notAnEmployee": "Kamu belum terdaftar sebagai pegawai di perusahaan ini.",
+    "notAnEmployeeHint": "Hubungi HR perusahaanmu kalau kamu seharusnya sudah terdaftar.",
     "monthLabel": "Bulan absensi",
-    "offline": "Anda sedang offline. Menampilkan data terakhir yang dimuat.",
-    "emptyMonth": "Tidak ada data absensi untuk bulan ini.",
+    "offline": "Kamu sedang offline. Yang tampil adalah data terakhir yang dimuat.",
+    "emptyMonth": "Belum ada absensi di bulan ini",
+    "emptyMonthDescription": "Hari-hari absensi akan muncul di sini begitu mulai tercatat.",
     "leave": {
       "label": "Cuti",
       "half": "½ cuti",
@@ -525,7 +528,7 @@
         "second_half": "siang"
       },
       "viewRequest": "Lihat pengajuan cuti",
-      "clockedOnLeave": "Anda absen pada hari cuti. Ajukan pembatalan cuti jika Anda bekerja.",
+      "clockedOnLeave": "Kamu absen pada hari cuti. Kalau kamu bekerja hari itu, ajukan pembatalan cuti.",
       "clockedOnLeaveOther": "Ada absen pada hari cuti ini."
     },
     "correction": {
@@ -537,13 +540,13 @@
     }
   },
   "offline": {
-    "saved": "Absen disimpan di perangkat. Akan dikirim saat online.",
-    "notAllowed": "Perusahaan Anda tidak menerima absen offline. Hubungkan perangkat, lalu coba lagi.",
-    "consentNeedsNetwork": "Absen pertama memerlukan koneksi untuk menyetujui informasi lokasi. Hubungkan perangkat, lalu coba lagi.",
+    "saved": "Absenmu disimpan di perangkat dan akan dikirim begitu online lagi.",
+    "notAllowed": "Perusahaanmu tidak menerima absen offline. Sambungkan perangkatmu ke internet, lalu coba lagi.",
+    "consentNeedsNetwork": "Absen pertama butuh koneksi internet untuk menyetujui informasi lokasi. Sambungkan perangkatmu, lalu coba lagi.",
     "pending": "Menunggu dikirim",
     "sending": "Mengirim {{done}} dari {{total}}…",
-    "sent_one": "{{count}} absen offline terkirim.",
-    "sent_other": "{{count}} absen offline terkirim.",
+    "sent_one": "{{count}} absen offline sudah terkirim.",
+    "sent_other": "{{count}} absen offline sudah terkirim.",
     "rejectedTitle_one": "{{count}} absen tidak terkirim",
     "rejectedTitle_other": "{{count}} absen tidak terkirim",
     "dismiss": "Tutup",
@@ -557,7 +560,7 @@
     "corrections": "Koreksi"
   },
   "team": {
-    "noTeam": "Anda tidak memiliki bawahan dan tidak dapat melihat absensi perusahaan.",
+    "noTeam": "Kamu belum punya anggota tim, dan belum punya akses ke absensi perusahaan.",
     "dateLabel": "Tanggal",
     "scope": "Cakupan",
     "scopes": {
@@ -583,8 +586,10 @@
     "listView": "Daftar",
     "mapView": "Peta",
     "list": "Orang dalam cakupan",
-    "empty": "Tidak ada orang dalam cakupan ini.",
-    "noMatches": "Tidak ada orang yang cocok.",
+    "empty": "Belum ada orang di cakupan ini",
+    "emptyDescription": "Orang yang absensinya bisa kamu lihat akan muncul di sini.",
+    "noMatches": "Belum ketemu orang yang cocok",
+    "noMatchesDescription": "Coba kata kunci lain atau ubah filternya, yuk.",
     "in": "Masuk {{time}}",
     "out": "Pulang {{time}}",
     "columns": {
@@ -598,7 +603,7 @@
     "onMap": "Orang di peta",
     "withoutLocation": "Tanpa lokasi",
     "back": "Kembali ke tim",
-    "notInScope": "Pegawai ini tidak ada dalam cakupan Anda."
+    "notInScope": "Pegawai ini tidak ada dalam cakupanmu."
   },
   "hrClockOut": {
     "open": "Catat absen pulang",
@@ -609,9 +614,9 @@
     "timeHint": "Waktu setempat pada hari itu. Jam sebelum absen masuk dibaca sebagai hari berikutnya.",
     "timeRequired": "Isi jam pulang.",
     "reason": "Alasan",
-    "reasonHint": "Paling sedikit {{min}} karakter. Pegawai dapat membaca alasan ini. {{count}}/{{max}}",
+    "reasonHint": "Paling sedikit {{min}} karakter. Pegawai bisa membaca alasan ini. {{count}}/{{max}}",
     "reasonTooShort": "Alasan paling sedikit {{min}} karakter.",
-    "saved": "Absen pulang {{name}} dicatat.",
+    "saved": "Absen pulang {{name}} sudah dicatat.",
     "pendingCorrection": "Ada koreksi yang menunggu persetujuan untuk hari ini."
   },
   "reports": {
@@ -654,7 +659,8 @@
       "flag": "Penanda: {{value}}",
       "voided": "Termasuk yang dibatalkan"
     },
-    "empty": "Tidak ada data untuk periode dan filter ini.",
+    "empty": "Belum ketemu data yang cocok",
+    "emptyDescription": "Coba pilih periode lain atau ubah filternya, yuk.",
     "lists": {
       "recap": "Rekap per pegawai",
       "daily": "Absensi harian",
@@ -721,7 +727,7 @@
       "xlsx": "Excel (XLSX)",
       "csv": "CSV",
       "preparing": "Menyiapkan file…",
-      "done": "Laporan diunduh.",
+      "done": "Laporan sudah diunduh.",
       "tooLarge": "Ekspor ini berisi {{rows}} baris, lebih dari batas {{max}} baris. Pilih periode yang lebih pendek."
     }
   },
@@ -740,7 +746,7 @@
     "backToList": "Kembali ke daftar koreksi",
     "backToRequests": "Kembali ke pengajuan",
     "date": "Tanggal",
-    "dateHint": "Hari yang ingin Anda koreksi.",
+    "dateHint": "Hari yang ingin kamu koreksi.",
     "chooseDate": "Pilih tanggal yang ingin dikoreksi.",
     "events": "Absen pada hari ini",
     "noEvents": "Belum ada absen pada hari ini.",
@@ -793,12 +799,12 @@
     "hrNoteTooShort": "Catatan HR minimal {{min}} karakter.",
     "submit": "Kirim koreksi",
     "apply": "Terapkan koreksi",
-    "submitted": "Koreksi dikirim. Menunggu persetujuan {{names}}.",
-    "submittedNoApprover": "Koreksi dikirim.",
+    "submitted": "Koreksi sudah dikirim. Menunggu persetujuan {{names}}.",
+    "submittedNoApprover": "Koreksi sudah dikirim.",
     "submittedApproved": "Koreksi disetujui dan sudah diterapkan.",
     "applied": "Koreksi absensi {{name}} sudah diterapkan.",
-    "offline": "Koreksi absensi memerlukan koneksi internet.",
-    "notAllowed": "Tanggal ini tidak bisa dikoreksi lagi. Hubungi HR bila perlu.",
+    "offline": "Koreksi absensi butuh koneksi internet.",
+    "notAllowed": "Tanggal ini tidak bisa dikoreksi lagi. Hubungi HR kalau perlu.",
     "pendingExists": "Sudah ada koreksi yang menunggu persetujuan untuk hari ini.",
     "errors": {
       "CORRECTION_DATE_OUT_OF_WINDOW": "Tanggal ini di luar batas koreksi. Tanggal paling awal: {{date}}.",
@@ -839,15 +845,18 @@
       "rejectedBy": "Ditolak oleh {{name}} · {{date}}",
       "withdraw": "Batalkan pengajuan",
       "withdrawTitle": "Batalkan pengajuan koreksi?",
-      "withdrawDescription": "Koreksi untuk {{date}} tidak akan diproses. Anda bisa mengajukan yang baru.",
-      "withdrawn": "Pengajuan koreksi dibatalkan.",
+      "withdrawDescription": "Koreksi untuk {{date}} tidak akan diproses. Kamu bisa mengajukan yang baru.",
+      "withdrawn": "Pengajuan koreksi sudah dibatalkan.",
       "approval": "Persetujuan",
-      "notFound": "Koreksi ini tidak ditemukan atau Anda tidak berhak melihatnya."
+      "notFound": "Koreksi ini tidak ditemukan, atau kamu belum punya akses untuk melihatnya."
     },
     "list": {
       "label": "Daftar koreksi",
       "description": "Semua koreksi absensi di perusahaan ini.",
-      "empty": "Belum ada koreksi pada periode ini.",
+      "empty": "Belum ada koreksi absensi",
+      "emptyDescription": "Koreksi yang diajukan pegawai atau diterapkan HR akan muncul di sini.",
+      "emptyFiltered": "Belum ketemu koreksi yang cocok",
+      "emptyFilteredDescription": "Coba ubah pencarian atau filternya, yuk.",
       "search": "Cari",
       "searchPlaceholder": "Nama atau nomor pegawai",
       "status": "Status",

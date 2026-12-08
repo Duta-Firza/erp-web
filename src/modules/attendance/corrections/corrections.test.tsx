@@ -173,7 +173,7 @@ describe('attendance corrections (ATT-12)', () => {
       ),
     )
     expect(
-      await screen.findByText('Koreksi dikirim. Menunggu persetujuan Siti Rahma.'),
+      await screen.findByText('Koreksi sudah dikirim. Menunggu persetujuan Siti Rahma.'),
     ).toBeVisible()
   })
 
@@ -249,7 +249,7 @@ describe('attendance corrections (ATT-12)', () => {
     const confirm = await screen.findByRole('alertdialog', { name: 'Batalkan pengajuan koreksi?' })
     await user.click(within(confirm).getByRole('button', { name: 'Batalkan pengajuan' }))
     await waitFor(() => expect(withdrawn).toBe(true))
-    expect(await screen.findByText('Pengajuan koreksi dibatalkan.')).toBeVisible()
+    expect(await screen.findByText('Pengajuan koreksi sudah dibatalkan.')).toBeVisible()
   })
 
   it('strikes through voided events and names who approved the added one', async () => {
@@ -424,7 +424,8 @@ describe('attendance corrections (ATT-12)', () => {
     expect(card).toHaveAttribute('href', `/df/attendance/corrections/${correctionIds.dewiPending}`)
 
     await user.click(screen.getByRole('button', { name: 'Disetujui' }))
-    expect(await screen.findByText('Belum ada koreksi pada periode ini.')).toBeVisible()
+    expect(await screen.findByText('Belum ketemu koreksi yang cocok')).toBeVisible()
+    expect(document.querySelector('svg[data-pose="search"]')).toBeInTheDocument()
     expect(asked.at(-1)?.get('status')).toBe('approved')
   })
 })

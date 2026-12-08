@@ -134,7 +134,7 @@ test('a denied permission explains how to allow location and sends nothing', asy
   const help = page.getByRole('dialog', { name: 'Izinkan akses lokasi' })
   await expect(help.getByRole('heading', { name: 'Android (Chrome)' })).toBeVisible()
   await expect(help.getByRole('heading', { name: 'iPhone (Safari)' })).toBeVisible()
-  await expect(help.getByText(/absen belum dikirim/)).toBeVisible()
+  await expect(help.getByText(/absenmu belum dikirim/)).toBeVisible()
   await expectNoHorizontalOverflow(page)
   await help.getByRole('button', { name: 'Selesai' }).click()
 
@@ -176,7 +176,7 @@ test('offline without offline events allowed: the button is disabled with a noti
   await expect(card.getByRole('button', { name: 'Absen Masuk' })).toBeEnabled()
   await context.setOffline(true)
   await expect(card.getByRole('button', { name: 'Absen Masuk' })).toBeDisabled()
-  await expect(card.getByText(/Absen dapat dilakukan setelah perangkat terhubung/)).toBeVisible()
+  await expect(card.getByText(/Absen bisa dilakukan begitu perangkatmu terhubung/)).toBeVisible()
   await context.setOffline(false)
 })
 

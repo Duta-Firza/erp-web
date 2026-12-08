@@ -68,7 +68,7 @@ test('offline, the last data stays and "Ajukan cuti" is disabled', async ({
   await page.goto('/df/leave')
   await expect(page.getByRole('region', { name: 'Saldo cuti' })).toContainText('7 hari tersedia')
   await context.setOffline(true)
-  await expect(page.getByText(/Pengajuan cuti memerlukan koneksi internet\./)).toBeVisible()
+  await expect(page.getByText(/Pengajuan cuti butuh koneksi internet\./)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Ajukan cuti' }).first()).toBeDisabled()
   await expect(page.getByRole('region', { name: 'Saldo cuti' })).toContainText('7 hari tersedia')
   await context.setOffline(false)
@@ -79,7 +79,7 @@ test('a member without an employment sees the empty state', async ({ page, api }
   api.me = api.accounts['siti@example.test'] ?? null
   await page.goto('/df18/leave')
   await expect(
-    page.getByText('Anda belum terdaftar sebagai pegawai di perusahaan ini.'),
+    page.getByText('Kamu belum terdaftar sebagai pegawai di perusahaan ini.'),
   ).toBeVisible()
 })
 

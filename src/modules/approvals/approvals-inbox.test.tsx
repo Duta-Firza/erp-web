@@ -97,7 +97,7 @@ describe('the approvals inbox', () => {
     await user.click(within(cards[0] as HTMLElement).getByRole('button', { name: 'Setujui' }))
     const sheet = await screen.findByRole('dialog', { name: 'Setujui pengajuan?' })
     await user.click(within(sheet).getByRole('button', { name: 'Setujui' }))
-    expect(await screen.findByText('Pengajuan disetujui.')).toBeVisible()
+    expect(await screen.findByText('Pengajuan sudah disetujui.')).toBeVisible()
     expect(approved).toEqual([approvalIds.dewiLeave])
     await waitFor(() => expect(within(list).getAllByRole('article')).toHaveLength(1))
   })
@@ -105,7 +105,9 @@ describe('the approvals inbox', () => {
   it('says when nothing waits', async () => {
     serveInbox([])
     renderRoute('/df/approvals')
-    expect(await screen.findByText('Tidak ada pengajuan yang menunggu Anda.')).toBeVisible()
+    expect(await screen.findByRole('heading', { name: 'Semua beres!' })).toBeVisible()
+    expect(screen.getByText('Tidak ada pengajuan yang menunggu persetujuanmu.')).toBeVisible()
+    expect(document.querySelector('svg[data-pose="happy"]')).toBeInTheDocument()
   })
 
   it('selects rows on desktop for "Setujui (N)"', async () => {
@@ -142,6 +144,25 @@ describe('bulk results', () => {
     expect(screen.getByRole('status')).toHaveTextContent('1 disetujui, 1 gagal')
     expect(screen.getByText('Joko Susilo · Koreksi absensi')).toBeVisible()
     expect(screen.getByText('Pengajuan ini sudah disetujui.')).toBeVisible()
+  })
+
+  it('celebrates with BILO when every request was approved', () => {
+    const items = [
+      approvalListItemOf(dewiLeaveApproval()),
+      approvalListItemOf(jokoCorrectionApproval()),
+    ]
+    const result: BulkApproveResult = {
+      results: items.map((item) => ({
+        id: item.id,
+        result: 'advanced' as const,
+        code: null,
+        detail: null,
+      })),
+    }
+    const { container } = renderWithProviders(<BulkResults result={result} items={items} />)
+    expect(screen.getByRole('heading', { name: 'Semua beres!' })).toBeVisible()
+    expect(screen.getByRole('status')).toHaveTextContent('2 pengajuan sudah disetujui.')
+    expect(container.querySelector('svg[data-pose="happy"]')).toBeInTheDocument()
   })
 })
 
@@ -237,7 +258,7 @@ describe('"Pengajuan"', () => {
         name: 'Batalkan pengajuan',
       }),
     )
-    expect(await screen.findByText('Pengajuan dibatalkan.')).toBeVisible()
+    expect(await screen.findByText('Pengajuan sudah dibatalkan.')).toBeVisible()
     expect(withdrawn).toEqual([approvalIds.dewiLeave])
     expect(await within(list).findByText('Dibatalkan')).toBeVisible()
   })
@@ -250,7 +271,8 @@ describe('"Pengajuan"', () => {
     )
     const user = userEvent.setup()
     renderRoute('/df/requests')
-    expect(await screen.findByText('Belum ada pengajuan.')).toBeVisible()
+    expect(await screen.findByText('Belum ada pengajuan')).toBeVisible()
+    expect(document.querySelector('svg[data-pose="empty"]')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Ajukan' }))
     const sheet = await screen.findByRole('dialog', { name: 'Ajukan' })
     expect(within(sheet).getByText('Cuti')).toBeVisible()

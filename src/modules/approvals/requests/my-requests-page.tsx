@@ -242,8 +242,12 @@ export function MyRequestsPage({ search, onSearchChange }: MyRequestsPageProps) 
         >
           {items.length === 0 ? (
             <EmptyState
-              icon={ClipboardListIcon}
+              illustration={filtered ? 'search' : 'empty'}
               title={filtered ? t('requests.emptyFiltered') : t('requests.empty')}
+              description={
+                filtered ? t('requests.emptyFilteredDescription') : t('requests.emptyDescription')
+              }
+              action={!filtered && isDesktop ? newButton : undefined}
             />
           ) : isDesktop ? (
             <div className="overflow-hidden rounded-xl border bg-card">

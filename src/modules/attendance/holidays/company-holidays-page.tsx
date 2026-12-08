@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { CalendarOffIcon, CircleCheckIcon, PlusIcon } from 'lucide-react'
+import { CircleCheckIcon, PlusIcon } from 'lucide-react'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -213,9 +213,10 @@ function CompanyHolidays({
       >
         {items.length === 0 ? (
           <EmptyState
-            icon={CalendarOffIcon}
+            illustration="empty"
             title={t('holidays.empty', { year })}
             description={t('holidays.emptyDescription')}
+            action={isDesktop ? addButton || undefined : undefined}
           />
         ) : isDesktop ? (
           <div className="overflow-hidden rounded-xl border bg-card">

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { CheckIcon, InboxIcon, ListChecksIcon, SearchIcon } from 'lucide-react'
+import { CheckIcon, SearchIcon } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -171,11 +171,37 @@ export function ApprovalsInbox({ view, search, onSearchChange }: ApprovalsInboxP
       return next
     })
 
-  const empty = {
-    pending: t('inbox.emptyPending'),
-    decided: t('inbox.emptyDecided'),
-    all: t('inbox.emptyAll'),
-  }[view]
+  // A search or filter with no hits shows BILO searching; otherwise each view says why it is
+  // empty: nothing waiting is good news, no history or no requests yet is a first use (BRD-01).
+  const filtered =
+    view === 'all'
+      ? Boolean(
+          search.type || search.status || search.requester || search.overdue || search.unassigned,
+        )
+      : Boolean(search.type || search.q)
+  const empty = filtered
+    ? {
+        illustration: 'search' as const,
+        title: t('inbox.emptyFiltered'),
+        description: t('inbox.emptyFilteredDescription'),
+      }
+    : {
+        pending: {
+          illustration: 'happy' as const,
+          title: t('inbox.emptyPendingTitle'),
+          description: t('inbox.emptyPending'),
+        },
+        decided: {
+          illustration: 'empty' as const,
+          title: t('inbox.emptyDecided'),
+          description: t('inbox.emptyDecidedDescription'),
+        },
+        all: {
+          illustration: 'empty' as const,
+          title: t('inbox.emptyAll'),
+          description: t('inbox.emptyAllDescription'),
+        },
+      }[view]
 
   const content = (
     <QueryStates
@@ -188,7 +214,7 @@ export function ApprovalsInbox({ view, search, onSearchChange }: ApprovalsInboxP
       }
     >
       {items.length === 0 ? (
-        <EmptyState icon={view === 'pending' ? ListChecksIcon : InboxIcon} title={empty} />
+        <EmptyState {...empty} />
       ) : isDesktop ? (
         <div className="overflow-hidden rounded-xl border bg-card">
           <Table>

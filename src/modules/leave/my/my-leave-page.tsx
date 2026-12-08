@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { CalendarCheckIcon, InfoIcon, TreePalmIcon, UserXIcon, WifiOffIcon } from 'lucide-react'
+import { CalendarCheckIcon, InfoIcon, UserXIcon, WifiOffIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -209,7 +209,20 @@ function MyLeaveRequests({ code, table, today }: { code: string; table: boolean;
       <QueryStates query={list} loading={<Skeleton className="h-32 w-full rounded-xl" />}>
         {list.items &&
           (list.items.length === 0 ? (
-            <EmptyState icon={TreePalmIcon} title={t('my.noRequests')} className="py-8" />
+            status === 'all' ? (
+              <EmptyState
+                illustration="empty"
+                title={t('my.noRequests')}
+                description={t('my.noRequestsDescription')}
+                action={table ? <NewLeaveButton /> : undefined}
+              />
+            ) : (
+              <EmptyState
+                illustration="search"
+                title={t('my.noRequestsFiltered')}
+                description={t('my.noRequestsFilteredDescription')}
+              />
+            )
           ) : (
             <div className="grid gap-3">
               <LeaveRequestRows

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ClipboardPenIcon, SearchIcon } from 'lucide-react'
+import { SearchIcon } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -286,7 +286,19 @@ export function CorrectionsListPage({ search, onSearchChange }: CorrectionsListP
         >
           {list.items &&
             (list.items.length === 0 ? (
-              <EmptyState icon={ClipboardPenIcon} title={t('corrections.list.empty')} />
+              Object.keys(params).length > 0 ? (
+                <EmptyState
+                  illustration="search"
+                  title={t('corrections.list.emptyFiltered')}
+                  description={t('corrections.list.emptyFilteredDescription')}
+                />
+              ) : (
+                <EmptyState
+                  illustration="empty"
+                  title={t('corrections.list.empty')}
+                  description={t('corrections.list.emptyDescription')}
+                />
+              )
             ) : (
               <div className="grid gap-4">
                 {isDesktop ? (

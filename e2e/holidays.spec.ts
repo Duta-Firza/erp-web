@@ -32,7 +32,9 @@ test('the super admin adds a range of collective leave', async ({ page, api }) =
   await expectNoHorizontalOverflow(page)
   await form.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText('Cuti Bersama Idulfitri ditambahkan untuk 5 tanggal.')).toBeVisible()
+  await expect(
+    page.getByText('Cuti Bersama Idulfitri sudah ditambahkan untuk 5 tanggal.'),
+  ).toBeVisible()
   const [created] = api
     .requestsTo('POST', '/api/v1/group/holidays')
     .map((entry) => entry.body as CreateGroupHolidaysRequest)
@@ -93,7 +95,7 @@ test('a company admin works on a national holiday and adds a company holiday', a
   await form.getByLabel(/^Nama hari libur/).fill('Family Day')
   await form.getByLabel(/^Tanggal/).fill(`${year}-09-18`)
   await form.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Family Day ditambahkan.')).toBeVisible()
+  await expect(page.getByText('Family Day sudah ditambahkan.')).toBeVisible()
   const [created] = api
     .requestsTo('POST', '/api/v1/holidays')
     .map((entry) => entry.body as CreateHolidaysRequest)
@@ -110,13 +112,13 @@ test('a company holiday is archived and restored', async ({ page }) => {
     .getByRole('alertdialog', { name: 'Arsipkan Ulang Tahun Perusahaan?' })
     .getByRole('button', { name: 'Arsipkan' })
     .click()
-  await expect(page.getByText('Ulang Tahun Perusahaan diarsipkan.')).toBeVisible()
+  await expect(page.getByText('Ulang Tahun Perusahaan sudah diarsipkan.')).toBeVisible()
   await expect(page.getByText('Ulang Tahun Perusahaan', { exact: true })).toHaveCount(0)
 
   await page.goto('/df/settings/holidays?status=all')
   await page.getByRole('button', { name: 'Tindakan untuk Ulang Tahun Perusahaan' }).click()
   await page.getByRole('menuitem', { name: 'Pulihkan' }).click()
-  await expect(page.getByText('Ulang Tahun Perusahaan dipulihkan.')).toBeVisible()
+  await expect(page.getByText('Ulang Tahun Perusahaan sudah dipulihkan.')).toBeVisible()
 })
 
 test('the year switcher shows next year', async ({ page }) => {

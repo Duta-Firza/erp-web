@@ -356,7 +356,11 @@ function SelfCorrectionForm({ search, onSearchChange }: CorrectionFormPageProps)
     return (
       <>
         {header}
-        <EmptyState icon={UserXIcon} title={t('days.notAnEmployee')} />
+        <EmptyState
+          icon={UserXIcon}
+          title={t('days.notAnEmployee')}
+          description={t('days.notAnEmployeeHint')}
+        />
       </>
     )
   }

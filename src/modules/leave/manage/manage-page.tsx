@@ -343,6 +343,7 @@ export function ManagePage({ search, onSearchChange }: ManagePageProps) {
     search.entryType,
     view !== 'balances' && search.leaveTypeId,
   ].filter(Boolean).length
+  const filtered = activeFilters > 0 || Boolean(search.q)
 
   const actions = [
     ...(canAdjust
@@ -513,12 +514,12 @@ export function ManagePage({ search, onSearchChange }: ManagePageProps) {
         </p>
       ) : view === 'balances' ? (
         leaveTypeId ? (
-          <BalancesView params={balanceParams} code={code} table={isDesktop} />
+          <BalancesView params={balanceParams} code={code} table={isDesktop} filtered={filtered} />
         ) : null
       ) : view === 'requests' ? (
-        <RequestsView params={requestParams} code={code} table={isDesktop} />
+        <RequestsView params={requestParams} code={code} table={isDesktop} filtered={filtered} />
       ) : (
-        <LedgerView params={ledgerParams} code={code} table={isDesktop} />
+        <LedgerView params={ledgerParams} code={code} table={isDesktop} filtered={filtered} />
       )}
     </div>
   )

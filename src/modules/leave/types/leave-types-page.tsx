@@ -8,7 +8,6 @@ import {
   ScaleIcon,
   SettingsIcon,
   ShieldAlertIcon,
-  TreePalmIcon,
 } from 'lucide-react'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -279,7 +278,12 @@ export function LeaveTypesPage() {
           }
         >
           {items.length === 0 ? (
-            <EmptyState icon={TreePalmIcon} title={t('types.empty')} />
+            <EmptyState
+              illustration="empty"
+              title={t('types.empty')}
+              description={canManage ? t('types.emptyDescription') : undefined}
+              action={isDesktop ? addButton || undefined : undefined}
+            />
           ) : isDesktop ? (
             <div className="overflow-hidden rounded-xl border bg-card">
               <Table>

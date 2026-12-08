@@ -102,7 +102,12 @@ function Schedules({
       }
     >
       {items.length === 0 ? (
-        <EmptyState icon={CalendarClockIcon} title={t('schedules.empty')} />
+        <EmptyState
+          illustration="empty"
+          title={t('schedules.empty')}
+          description={canManage ? t('schedules.emptyDescription') : undefined}
+          action={isDesktop ? addButton || undefined : undefined}
+        />
       ) : isDesktop ? (
         <div className="overflow-hidden rounded-xl border bg-card">
           <Table className="table-fixed">

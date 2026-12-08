@@ -108,7 +108,7 @@ describe('the leave request form', () => {
     ).toBeVisible()
     expect(screen.getAllByText('Tersedia 7 hari → sisa 6 hari')[0]).toBeVisible()
     expect(screen.getAllByText('Perkiraan')[0]).toBeVisible()
-    expect(screen.getByText(/Anda tercatat absen pada 24 Des 2026/)).toBeVisible()
+    expect(screen.getByText(/Kamu tercatat absen pada 24 Des 2026/)).toBeVisible()
 
     await user.type(screen.getByLabelText(/^Alasan/), 'Liburan.')
     await user.click(screen.getByRole('button', { name: 'Kirim pengajuan' }))
@@ -137,7 +137,7 @@ describe('the leave request form', () => {
     )
     renderRoute('/df/leave/requests/new')
     expect(
-      await screen.findByText('Anda belum terdaftar sebagai pegawai di perusahaan ini.'),
+      await screen.findByText('Kamu belum terdaftar sebagai pegawai di perusahaan ini.'),
     ).toBeVisible()
   })
 })
@@ -218,7 +218,7 @@ describe('the leave detail', () => {
         name: 'Batalkan pengajuan',
       }),
     )
-    expect(await screen.findByText('Pengajuan cuti dibatalkan.')).toBeVisible()
-    expect(await screen.findByText('Dibatalkan oleh Anda.')).toBeVisible()
+    expect(await screen.findByText('Pengajuan cuti sudah dibatalkan.')).toBeVisible()
+    expect(await screen.findByText('Dibatalkan olehmu.')).toBeVisible()
   })
 })

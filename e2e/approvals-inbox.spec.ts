@@ -70,7 +70,7 @@ test('Siti approves Dewi\'s leave from "Menunggu"', async ({ page, api }) => {
     )
   }
   await sheet.getByRole('button', { name: 'Setujui' }).click()
-  await expect(page.getByText('Pengajuan disetujui.')).toBeVisible()
+  await expect(page.getByText('Pengajuan sudah disetujui.')).toBeVisible()
   expect(api.requestsTo('POST', `/api/v1/approvals/${approvalIds.dewiLeave}/approve`)).toHaveLength(
     1,
   )
@@ -158,7 +158,7 @@ test('Dewi follows her requests in "Pengajuan" and withdraws one', async ({ page
     .getByRole('alertdialog', { name: 'Batalkan pengajuan ini?' })
     .getByRole('button', { name: 'Batalkan pengajuan' })
     .click()
-  await expect(page.getByText('Pengajuan dibatalkan.')).toBeVisible()
+  await expect(page.getByText('Pengajuan sudah dibatalkan.')).toBeVisible()
   await expect(sick.getByText('Dibatalkan')).toBeVisible()
 
   await page.getByRole('button', { name: 'Ajukan' }).click()

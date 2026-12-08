@@ -54,6 +54,8 @@ does this; `pnpm dev` always has it).
 | `pnpm gen:api` | Takes `openapi.json` from `../erp-api` at `origin/main` into `openapi/openapi.json` and regenerates `src/api/generated/` |
 | `pnpm gen:api:check` | Regenerates from the committed spec and fails if `src/api/generated/` changes (CI) |
 | `pnpm gen:pwa-assets` | Regenerates the PWA icons in `public/` from `public/favicon.svg` |
+| `pnpm check:bundle` | Checks the gzip sizes of the last build against the bundle budget (`scripts/check-bundle-size.mjs`) |
+| `pnpm lighthouse` | Builds the mock API and runs Lighthouse CI on the last build (`lighthouserc.json`), then prints the scores |
 
 The first `pnpm test:e2e` needs a browser: `pnpm exec playwright install chromium`.
 
@@ -138,16 +140,33 @@ Sessions are an `HttpOnly` cookie set by the API (IAM-01, ADR 0005); the web app
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`, in parallel jobs:
 - **Checks:** `pnpm install --frozen-lockfile`, `pnpm gen:api:check`, `biome ci`, typecheck, unit
-  tests, build, a check that `src/routeTree.gen.ts` is committed, and
+  tests, build, the bundle size budget, a check that `src/routeTree.gen.ts` is committed, and
   `pnpm audit --prod --audit-level high`.
 - **E2E (1/4 … 4/4):** the Playwright suite (Chromium, three widths, axe in both themes), split with
   `--shard` across four jobs. Each builds the app itself.
-- **CI:** one status that passes only when the checks and every shard passed.
+- **Lighthouse:** Lighthouse CI on the mobile preset (below).
+- **CI:** one status that passes only when the checks, every shard and Lighthouse passed.
 
 On failure a shard uploads its Playwright report as `playwright-report-<shard>`; on success the
 screenshots are uploaded as `screenshots-<shard>`, ready for the PR description. A PR merges only when
 CI is green. Run one shard locally with `pnpm exec playwright test --shard=2/4`. Dependabot proposes npm updates weekly (minor and patch grouped) and GitHub Actions updates
 monthly.
+
+**Performance (OPS-07, ADR 0017).**
+- **The bundle budget:** `scripts/check-bundle-size.mjs` reads the build manifest
+  (`dist/.vite/manifest.json`) and gzips each file. It checks the initial JS (the entry and its static
+  imports), the initial CSS, the largest route chunk and the largest other lazy chunk, prints each
+  with its budget and headroom, and writes them to the job summary. Budgets ratchet down to the new
+  size plus 10% when an improvement lands. Raising one needs a reason in the PR description.
+- **Lighthouse:** the `Lighthouse` job audits `/login`, `/df`, `/df/attendance`, `/df/leave` and
+  `/df/approvals` on the mobile preset (simulated throttling), 3 runs each, and asserts the targets on
+  the median run (`lighthouserc.json`). The build is served by `vite preview`, whose `/api` proxy
+  points at `e2e/lighthouse/mock-server.ts`: the e2e `MockApi` behind a small HTTP adapter, bundled
+  with `vite build --ssr`. `/login` is signed out; the other pages are Andi, an employee and manager
+  in DF with requests waiting. The reports are uploaded as the `lighthouse-reports` artifact (14
+  days), never to a public store, and the job summary shows each URL's scores. Locally:
+  `pnpm build && pnpm lighthouse` (needs Chrome, or `CHROME_PATH`). Until the first improvements
+  land, the assertions are warnings (the baseline run); after that a missed target fails the job.
 
 ## Design system
 

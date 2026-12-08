@@ -103,6 +103,9 @@ export default defineConfig(({ mode }) => {
       alias: { '@': path.resolve(import.meta.dirname, 'src') },
     },
     build: {
+      // dist/.vite/manifest.json: the bundle budget (scripts/check-bundle-size.mjs) reads the entry's
+      // static imports and the lazy chunks from it. It is neither served nor precached.
+      manifest: true,
       rolldownOptions: {
         output: {
           // Libraries change less often than app code: separate chunks stay cached (browser and
@@ -139,7 +142,7 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: 'jsdom',
       setupFiles: ['./src/test/setup.ts'],
-      include: ['src/**/*.test.{ts,tsx}'],
+      include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
       restoreMocks: true,
     },
   }

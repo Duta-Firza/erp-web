@@ -50,6 +50,9 @@ jobs:
         env:
           VITE_ENABLE_SHOWCASE: "true"
 
+      - name: Check the bundle size budget
+        run: pnpm check:bundle
+
       - name: Check that the generated route tree is committed
         run: git diff --exit-code -- src/routeTree.gen.ts
 
@@ -115,17 +118,66 @@ jobs:
           path: test-results/screenshots/
           retention-days: 14
 
+  # Lighthouse on the mobile preset (OPS-07, ADR 0017): the production build, served by vite
+  # preview with its /api proxy pointed at the e2e mock API (e2e/lighthouse/mock-server.ts), 3 runs
+  # per URL, judged on the median run (lighthouserc.json). Reports go to a workflow artifact only.
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm (version from packageManager)
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Build the mock API
+        run: pnpm lighthouse:build
+
+      - name: Lighthouse (mobile, 3 runs per URL)
+        run: pnpm exec lhci autorun
+        env:
+          # The runner's preinstalled Chrome.
+          CHROME_PATH: /usr/bin/google-chrome
+
+      - name: Summarise the scores
+        if: always()
+        run: node scripts/lighthouse-summary.mjs
+
+      - name: Upload the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/
+          retention-days: 14
+          if-no-files-found: ignore
+
   # One status for the whole run, under the name the earlier single job had: it passes only when
-  # the checks and every e2e shard passed.
+  # the checks, every e2e shard and Lighthouse passed.
   ci:
     name: CI
     if: always()
-    needs: [checks, e2e]
+    needs: [checks, e2e, lighthouse]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Require the checks and every e2e shard
+      - name: Require the checks, every e2e shard and Lighthouse
         run: |
-          echo "checks: ${{ needs.checks.result }}, e2e: ${{ needs.e2e.result }}"
+          echo "checks: ${{ needs.checks.result }}, e2e: ${{ needs.e2e.result }}, lighthouse: ${{ needs.lighthouse.result }}"
           test "${{ needs.checks.result }}" = "success"
           test "${{ needs.e2e.result }}" = "success"
+          test "${{ needs.lighthouse.result }}" = "success"

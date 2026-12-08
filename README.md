@@ -205,8 +205,10 @@ monthly.
   with `vite build --ssr`. `/login` is signed out; the other pages are Andi, an employee and manager
   in DF with requests waiting. The reports are uploaded as the `lighthouse-reports` artifact (14
   days), never to a public store, and the job summary shows each URL's scores. Locally:
-  `pnpm build && pnpm lighthouse` (needs Chrome, or `CHROME_PATH`). Until the first improvements
-  land, the assertions are warnings (the baseline run); after that a missed target fails the job.
+  `pnpm build && pnpm lighthouse` (needs Chrome, or `CHROME_PATH`). Accessibility and best practices
+  fail the job. Performance, LCP, TBT and CLS still warn: the data pages (`/df`, `/df/leave`,
+  `/df/approvals`) miss them after the first improvements, and lowering a target needs the owner's
+  agreement (OPS-07, open question 1).
 
 ## Design system
 

@@ -61,6 +61,19 @@ export function ActivatePage() {
       description={
         details ? t('activate.description', { company: details.companyName }) : undefined
       }
+      hero={
+        unusable
+          ? {
+              pose: 'error',
+              heading: t('hero.invitationProblem.heading'),
+              text: t('hero.invitationProblem.text'),
+            }
+          : {
+              pose: 'welcome',
+              heading: t('hero.activate.heading'),
+              text: t('hero.activate.text'),
+            }
+      }
     >
       {unusable ? (
         <InvalidInvitation missing={token === null} />
@@ -82,7 +95,8 @@ export function ActivatePage() {
 
 function CheckFailed({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   const { t: tc } = useTranslation()
-  return <ErrorState description={problemMessage(tc, error)} onRetry={onRetry} />
+  // The page's hero already shows BILO: the compact form avoids a second one.
+  return <ErrorState compact description={problemMessage(tc, error)} onRetry={onRetry} />
 }
 
 /** The invitation cannot be used: ask HR for a new one, or sign in if already activated. */

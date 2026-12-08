@@ -64,6 +64,11 @@ export function ForgotPasswordPage() {
     <PublicPage
       title={t('forgotPassword.title')}
       description={sentTo ? undefined : t('forgotPassword.description')}
+      hero={{
+        pose: 'notification',
+        heading: t('hero.forgotPassword.heading'),
+        text: t('hero.forgotPassword.text'),
+      }}
     >
       {sentTo ? (
         <div className="grid gap-5">

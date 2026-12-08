@@ -208,7 +208,7 @@ export function CorrectionDayCard({ label, day, timeZone, emphasis }: Correction
       aria-label={label}
       className={cn(
         'grid min-w-0 content-start gap-3 rounded-xl border p-3',
-        emphasis && 'border-primary/40 bg-primary/5',
+        emphasis && 'border-primary/40 bg-primary/4',
       )}
     >
       <h3 className="text-sm font-semibold">{label}</h3>

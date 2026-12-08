@@ -16,6 +16,7 @@ import {
   MapPinCheckIcon,
   MapPinIcon,
   NetworkIcon,
+  PaletteIcon,
   SlidersHorizontalIcon,
   SlidersVerticalIcon,
   TreePalmIcon,
@@ -290,6 +291,14 @@ function MorePage() {
                 title={t('pages.more.showcase')}
                 description={t('pages.more.showcaseDescription')}
                 to="/dev/components"
+              />
+            )}
+            {showcaseEnabled && (
+              <ListItem
+                leading={<PaletteIcon />}
+                title={t('pages.more.brand')}
+                description={t('pages.more.brandDescription')}
+                to="/dev/brand"
               />
             )}
           </List>

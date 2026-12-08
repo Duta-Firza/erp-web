@@ -90,6 +90,7 @@ export function UserSearchDialog({
           </div>
         </div>
         <QueryStates
+          compact
           query={users}
           loading={
             <div className="grid gap-2" aria-busy="true">

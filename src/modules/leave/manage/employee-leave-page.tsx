@@ -148,7 +148,7 @@ export function EmployeeLeavePage({ employeeId }: { employeeId: string }) {
                         onClick={() => setSelected(balance.leaveType.id)}
                         className={cn(
                           'grid w-full min-w-0 gap-1.5 rounded-xl border bg-card p-4 text-left transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                          balance.leaveType.id === typeId && 'border-primary bg-primary/5',
+                          balance.leaveType.id === typeId && 'border-primary bg-primary/4',
                         )}
                       >
                         <span className="flex min-w-0 items-center gap-2 text-sm font-medium">

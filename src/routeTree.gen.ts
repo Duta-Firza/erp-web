@@ -28,6 +28,7 @@ import { Route as AppAccountCompaniesRouteImport } from './routes/_app/account/c
 import { Route as AppAccountNotificationsRouteImport } from './routes/_app/account/notifications'
 import { Route as AppAccountPasswordRouteImport } from './routes/_app/account/password'
 import { Route as AppAccountSessionsRouteImport } from './routes/_app/account/sessions'
+import { Route as AppDevBrandRouteImport } from './routes/_app/dev/brand'
 import { Route as AppDevComponentsRouteImport } from './routes/_app/dev/components'
 import { Route as AppGroupIndexRouteImport } from './routes/_app/group/index'
 import { Route as AppGroupAdminsRouteImport } from './routes/_app/group/admins'
@@ -184,6 +185,11 @@ const AppAccountSessionsRoute = AppAccountSessionsRouteImport.update({
   id: '/sessions',
   path: '/sessions',
   getParentRoute: () => AppAccountRouteRoute,
+} as any)
+const AppDevBrandRoute = AppDevBrandRouteImport.update({
+  id: '/dev/brand',
+  path: '/dev/brand',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppDevComponentsRoute = AppDevComponentsRouteImport.update({
   id: '/dev/components',
@@ -552,6 +558,7 @@ export interface FileRoutesByFullPath {
   '/account/notifications': typeof AppAccountNotificationsRoute
   '/account/password': typeof AppAccountPasswordRoute
   '/account/sessions': typeof AppAccountSessionsRoute
+  '/dev/brand': typeof AppDevBrandRoute
   '/dev/components': typeof AppDevComponentsRoute
   '/group/admins': typeof AppGroupAdminsRoute
   '/group/audit': typeof AppGroupAuditRoute
@@ -629,6 +636,7 @@ export interface FileRoutesByTo {
   '/account/notifications': typeof AppAccountNotificationsRoute
   '/account/password': typeof AppAccountPasswordRoute
   '/account/sessions': typeof AppAccountSessionsRoute
+  '/dev/brand': typeof AppDevBrandRoute
   '/dev/components': typeof AppDevComponentsRoute
   '/group/admins': typeof AppGroupAdminsRoute
   '/group/audit': typeof AppGroupAuditRoute
@@ -710,6 +718,7 @@ export interface FileRoutesById {
   '/_app/account/notifications': typeof AppAccountNotificationsRoute
   '/_app/account/password': typeof AppAccountPasswordRoute
   '/_app/account/sessions': typeof AppAccountSessionsRoute
+  '/_app/dev/brand': typeof AppDevBrandRoute
   '/_app/dev/components': typeof AppDevComponentsRoute
   '/_app/group/admins': typeof AppGroupAdminsRoute
   '/_app/group/audit': typeof AppGroupAuditRoute
@@ -793,6 +802,7 @@ export interface FileRouteTypes {
     | '/account/notifications'
     | '/account/password'
     | '/account/sessions'
+    | '/dev/brand'
     | '/dev/components'
     | '/group/admins'
     | '/group/audit'
@@ -870,6 +880,7 @@ export interface FileRouteTypes {
     | '/account/notifications'
     | '/account/password'
     | '/account/sessions'
+    | '/dev/brand'
     | '/dev/components'
     | '/group/admins'
     | '/group/audit'
@@ -950,6 +961,7 @@ export interface FileRouteTypes {
     | '/_app/account/notifications'
     | '/_app/account/password'
     | '/_app/account/sessions'
+    | '/_app/dev/brand'
     | '/_app/dev/components'
     | '/_app/group/admins'
     | '/_app/group/audit'
@@ -1157,6 +1169,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/account/sessions'
       preLoaderRoute: typeof AppAccountSessionsRouteImport
       parentRoute: typeof AppAccountRouteRoute
+    }
+    '/_app/dev/brand': {
+      id: '/_app/dev/brand'
+      path: '/dev/brand'
+      fullPath: '/dev/brand'
+      preLoaderRoute: typeof AppDevBrandRouteImport
+      parentRoute: typeof AppRoute
     }
     '/_app/dev/components': {
       id: '/_app/dev/components'
@@ -1805,6 +1824,7 @@ interface AppRouteChildren {
   AppGroupRouteRoute: typeof AppGroupRouteRouteWithChildren
   AppNotificationsRoute: typeof AppNotificationsRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppDevBrandRoute: typeof AppDevBrandRoute
   AppDevComponentsRoute: typeof AppDevComponentsRoute
 }
 
@@ -1814,6 +1834,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppGroupRouteRoute: AppGroupRouteRouteWithChildren,
   AppNotificationsRoute: AppNotificationsRoute,
   AppIndexRoute: AppIndexRoute,
+  AppDevBrandRoute: AppDevBrandRoute,
   AppDevComponentsRoute: AppDevComponentsRoute,
 }
 

@@ -1,0 +1,312 @@
+{
+  "title": "Brand guidelines",
+  "description": "The BILO by Duta Firza identity: the character, colours, voice and how to use them.",
+  "sections": {
+    "identity": "Identity",
+    "meaning": "What the name means",
+    "personality": "Personality",
+    "character": "The BILO character",
+    "poses": "BILO's poses",
+    "palette": "Colour",
+    "voice": "Voice and tone",
+    "usage": "Usage examples",
+    "name": "Name and icon"
+  },
+  "identity": {
+    "intro": "BILO is the platform's mascot and digital work buddy. BILO makes the platform feel friendly, modern and easy to use without losing its professional feel. BILO is a colleague who helps, not a chatbot that keeps talking, and not a decoration on every page.",
+    "taglineLabel": "Tagline",
+    "messageLabel": "Brand message",
+    "message": "One platform to connect everything your company does."
+  },
+  "meaning": {
+    "idLabel": "Indonesian",
+    "enLabel": "English",
+    "idValue": "Bisnis · Integrasi · Layanan · Operasional",
+    "enValue": "Business Integration & Lifecycle Operations",
+    "lettersLabel": "The four letters",
+    "letters": {
+      "b": {
+        "area": "Business",
+        "description": "Clients, sales, projects and business activity."
+      },
+      "i": {
+        "area": "Integration",
+        "description": "Connecting data, departments and processes."
+      },
+      "l": {
+        "area": "Services",
+        "description": "HR, employees, procurement and internal needs."
+      },
+      "o": {
+        "area": "Operations",
+        "description": "Workflow, approvals, finance and administration."
+      }
+    }
+  },
+  "personality": {
+    "intro": "Five traits you can feel in every BILO greeting, state and piece of feedback.",
+    "traits": {
+      "friendly": {
+        "name": "Friendly",
+        "description": "Greets you warmly, like a colleague you respect."
+      },
+      "helpful": {
+        "name": "Helpful",
+        "description": "Every problem comes with the next step."
+      },
+      "smart": {
+        "name": "Smart",
+        "description": "Explains things briefly, clearly and precisely."
+      },
+      "reliable": {
+        "name": "Reliable",
+        "description": "Calm and precise about what matters, like balances and approvals."
+      },
+      "playful": {
+        "name": "Playful",
+        "description": "A little humour, only in light moments."
+      }
+    }
+  },
+  "character": {
+    "intro": "A small, friendly robot with chibi proportions: the head is about 55% of its height.",
+    "anatomyLabel": "Anatomy",
+    "parts": {
+      "head": {
+        "name": "Head",
+        "description": "A rounded white helmet with silver shading."
+      },
+      "face": {
+        "name": "Face",
+        "description": "A navy visor with a small glare. Eyes and mouth are white or cyan."
+      },
+      "ears": {
+        "name": "Ears",
+        "description": "Headphone-like discs in cyan, with navy rims."
+      },
+      "sprout": {
+        "name": "Sprout",
+        "description": "Two green leaves on top of the head, a sign of growth."
+      },
+      "body": {
+        "name": "Body",
+        "description": "A short white body with a bold coral B."
+      },
+      "limbs": {
+        "name": "Arms and legs",
+        "description": "Cyan sleeves, navy legs, and white hands and shoes."
+      }
+    },
+    "expressionsLabel": "Expressions",
+    "expressions": "Happy, wink, curious, thinking, apologetic, sleepy and focused.",
+    "doLabel": "Do",
+    "dontLabel": "Don't",
+    "do": {
+      "registry": "Use the registry poses as they are.",
+      "colours": "Keep BILO's colours and proportions.",
+      "room": "Give BILO room: next to the text, never behind it."
+    },
+    "dont": {
+      "distort": "Recolour, stretch, rotate or crop BILO.",
+      "friends": "Draw new characters or \"friends\" for BILO.",
+      "coral": "Use coral anywhere on BILO other than the B.",
+      "filler": "Add BILO to a page only to fill space.",
+      "text": "Put text on top of BILO."
+    }
+  },
+  "poses": {
+    "intro": "Every pose has a job. Use the registry poses instead of drawing new ones.",
+    "identifierLabel": "Identifier",
+    "useCases": {
+      "welcome": "Sign in, activation and onboarding.",
+      "happy": "Success, greetings and \"all done\".",
+      "notification": "Notifications, reminders and the push prompt.",
+      "empty": "Empty lists on first use.",
+      "error": "Load and save errors, and links that no longer work.",
+      "loading": "Initial loading and long processes.",
+      "thinking": "Help and information.",
+      "tip": "Tips and suggestions.",
+      "offline": "No connection.",
+      "security": "No access, session expired and security pages.",
+      "search": "Searches or filters with no results, and pages not found.",
+      "mark": "The brand mark and the app icon."
+    },
+    "sizesLabel": "Sizes",
+    "sizes": {
+      "xs": "Inline next to text",
+      "sm": "Error, offline and no-access states; sign-in pages on phones",
+      "md": "Empty lists and result panels",
+      "lg": "The sign-in hero on tablets",
+      "xl": "The sign-in hero on desktop"
+    },
+    "whereNotLabel": "BILO does not appear in",
+    "whereNot": "Form validation, loading buttons, loading lists, toasts, tables and small panels, and important notifications."
+  },
+  "palette": {
+    "intro": "The Balanced palette: Navy stays dominant, and cyan adds the modern touch.",
+    "roleLabel": "Role",
+    "limitLabel": "Limits",
+    "colors": {
+      "navy": {
+        "name": "Navy",
+        "role": "The identity colour: the primary accent in the light theme, text on brand surfaces, and BILO's visor.",
+        "limit": "Dominant."
+      },
+      "cyan": {
+        "name": "Cyan",
+        "role": "Technology and interaction: the dark theme's accent, active details, BILO's ears and sleeves.",
+        "limit": "Only 2.7:1 on white, so never text or the only state cue in the light theme."
+      },
+      "white": {
+        "name": "White",
+        "role": "Backgrounds and BILO's body.",
+        "limit": "None."
+      },
+      "silver": {
+        "name": "Silver",
+        "role": "BILO's shading and details, subtle brand surfaces.",
+        "limit": "Decoration only."
+      },
+      "orange": {
+        "name": "Orange",
+        "role": "Highlights, ideas and positive moments: sparkles, the bell, the lightbulb.",
+        "limit": "A fill or an icon, never text on white."
+      },
+      "coral": {
+        "name": "Coral",
+        "role": "The B on BILO's chest and the small alert badge in the error pose.",
+        "limit": "An accent only. The destructive colour stays red."
+      }
+    },
+    "sprout": "The sprout green is the only colour outside the palette. It stays because it says \"growth\".",
+    "rulesLabel": "Rules",
+    "rules": {
+      "dominant": "Navy stays dominant, and cyan adds the modern touch.",
+      "accents": "Orange and coral are small accents.",
+      "notAll": "Never use every colour at once in one component.",
+      "neutrals": "Neutrals (zinc) and status colours do not change."
+    },
+    "tokensLabel": "UI tokens",
+    "tokensIntro": "Components use semantic tokens, never the palette colours directly.",
+    "lightLabel": "Light",
+    "darkLabel": "Dark",
+    "tokens": {
+      "primary": "The accent: primary buttons, active navigation and links.",
+      "ring": "The focus indicator, the same as the accent.",
+      "brand": "BILO, brand surfaces and highlights. Never for text below AA."
+    }
+  },
+  "voice": {
+    "intro": "BILO speaks like a friendly, competent colleague. Warm and simple, and still clear and professional when the information matters.",
+    "principles": {
+      "friendly": {
+        "name": "Friendly and close",
+        "description": "Write as you would to a colleague you respect, with a warm, natural tone."
+      },
+      "simple": {
+        "name": "Simple and clear",
+        "description": "Short sentences and everyday words."
+      },
+      "positive": {
+        "name": "Positive, with a way forward",
+        "description": "Every problem comes with what to do next."
+      },
+      "humour": {
+        "name": "A little humour, rarely",
+        "description": "Only in light moments, never in errors that cost the user something."
+      },
+      "professional": {
+        "name": "Professional when it matters",
+        "description": "Approvals, leave balances, attendance and security stay precise."
+      },
+      "noBlame": {
+        "name": "No blame",
+        "description": "\"Oops, something went wrong\", never \"You entered it wrong\"."
+      }
+    },
+    "examplesLabel": "Before and after",
+    "avoidLabel": "Avoid",
+    "biloLabel": "BILO's voice",
+    "examples": {
+      "login": {
+        "context": "Sign in",
+        "avoid": "Login successful",
+        "bilo": "Hi! Good to see you again. Let's get started!"
+      },
+      "loading": {
+        "context": "Loading",
+        "avoid": "Loading data...",
+        "bilo": "Hang on, BILO is getting everything ready."
+      },
+      "empty": {
+        "context": "Empty list",
+        "avoid": "No data available",
+        "bilo": "Nothing here yet. Add the first one!"
+      },
+      "error": {
+        "context": "Error",
+        "avoid": "Something went wrong",
+        "bilo": "Oops, we hit a snag. Let's try that again."
+      },
+      "success": {
+        "context": "Success",
+        "avoid": "Data saved successfully",
+        "bilo": "Done! Your data is saved."
+      },
+      "notification": {
+        "context": "Notification",
+        "avoid": "You have pending approvals",
+        "bilo": "3 requests are waiting for your approval."
+      },
+      "search": {
+        "context": "Search",
+        "avoid": "No results found",
+        "bilo": "Hmm, nothing matches yet. Try another keyword."
+      },
+      "permission": {
+        "context": "Access",
+        "avoid": "Access denied",
+        "bilo": "Looks like you don't have access to this page yet."
+      },
+      "offline": {
+        "context": "Offline",
+        "avoid": "Network error",
+        "bilo": "Your connection is having trouble. Check your network."
+      }
+    }
+  },
+  "usage": {
+    "intro": "The real components with BILO, exactly as the app shows them.",
+    "examples": {
+      "empty": "Empty list",
+      "error": "Load error",
+      "noAccess": "No access",
+      "offline": "Offline",
+      "success": "Result",
+      "loading": "Long process",
+      "greeting": "The Home greeting"
+    },
+    "emptyTitle": "No employees here yet",
+    "emptyDescription": "Add your first team member!",
+    "emptyAction": "Add Employee",
+    "successTitle": "Done! Your data is saved.",
+    "successDescription": "42 employees were imported.",
+    "successAction": "View Employees",
+    "greeting": "Good morning, Dewi!",
+    "greetingSubline": "3 requests are waiting for your approval.",
+    "greetingAction": "Open Approvals"
+  },
+  "name": {
+    "intro": "The product name may still change, so it is written in one place only.",
+    "fullLabel": "Full name",
+    "shortLabel": "Short name",
+    "rules": {
+      "running": "Use the short name in running text.",
+      "full": "Use the full name where it is needed: the PWA name, email footers and public page titles.",
+      "variables": "UI text uses variables, never the literal name:",
+      "source": "Where the web app reads the name:"
+    },
+    "iconLabel": "App icon",
+    "iconDescription": "BILO's head on Navy, for the brand mark, the favicon and the PWA icons."
+  }
+}

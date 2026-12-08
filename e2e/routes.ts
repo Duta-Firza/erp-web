@@ -398,5 +398,7 @@ export const appRoutes: readonly AppRoute[] = [
   { name: 'group-more', path: '/group/more', heading: 'Lainnya' },
   // Development showcase; enabled in the e2e build (VITE_ENABLE_SHOWCASE=true).
   { name: 'dev-components', path: '/dev/components', heading: 'Galeri komponen' },
+  // The brand guideline page (BRD-01), behind the same flag as the showcase.
+  { name: 'dev-brand', path: '/dev/brand', heading: 'Panduan merek' },
   { name: 'not-found', path: '/this-page-does-not-exist', heading: 'Halaman tidak ditemukan' },
 ]

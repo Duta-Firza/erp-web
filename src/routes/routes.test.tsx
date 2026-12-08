@@ -13,21 +13,27 @@ describe('routes', () => {
     ['/df/approvals', 'Persetujuan'],
     ['/df/more', 'Lainnya'],
     ['/dev/components', 'Galeri komponen'],
+    ['/dev/brand', 'Panduan merek'],
   ])('renders %s inside the app shell', async (path, heading) => {
     renderRoute(path)
 
     expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeVisible()
     expect(screen.getByRole('main')).toBeInTheDocument()
     expect(screen.getAllByRole('navigation', { name: 'Navigasi utama' }).length).toBeGreaterThan(0)
-    expect(document.title).toBe(`${heading} · Duta Firza ERP`)
+    expect(document.title).toBe(`${heading} · BILO by Duta Firza`)
   })
 
   it('renders the not-found page inside the shell for an unknown path', async () => {
-    renderRoute('/does-not-exist')
+    const { container } = renderRoute('/does-not-exist')
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Halaman tidak ditemukan' }),
     ).toBeVisible()
+    // BILO searches, at `sm`, beside the text that carries the meaning.
+    expect(container.querySelector('svg[data-pose="search"]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    )
     expect(screen.getByRole('link', { name: 'Kembali ke Beranda' })).toHaveAttribute('href', '/')
     expect(screen.getAllByRole('navigation', { name: 'Navigasi utama' }).length).toBeGreaterThan(0)
   })

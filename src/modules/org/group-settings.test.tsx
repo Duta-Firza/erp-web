@@ -221,6 +221,6 @@ describe('login branding', () => {
     )
     renderRoute('/login')
 
-    expect(await screen.findByText('Duta Firza ERP')).toBeVisible()
+    expect(await screen.findByText('BILO by Duta Firza')).toBeVisible()
   })
 })

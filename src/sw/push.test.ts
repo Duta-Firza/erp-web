@@ -90,7 +90,7 @@ describe('notificationFor', () => {
 
   it('still shows a notification for a payload it cannot read (Safari requires one)', () => {
     expect(notificationFor(null, origin)).toMatchObject({
-      title: 'Duta Firza ERP',
+      title: 'BILO',
       options: { body: '', data: { url: '/', id: null } },
     })
   })

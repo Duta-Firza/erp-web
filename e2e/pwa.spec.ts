@@ -14,8 +14,8 @@ test('the web app manifest describes an installable app', async ({ page, request
   expect(response.ok()).toBe(true)
   const manifest = await response.json()
   expect(manifest).toMatchObject({
-    name: 'Duta Firza ERP',
-    short_name: 'DF ERP',
+    name: 'BILO by Duta Firza',
+    short_name: 'BILO',
     lang: 'id',
     display: 'standalone',
     start_url: '/',

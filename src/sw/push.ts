@@ -1,4 +1,5 @@
 import type { PushSubscriptionInput } from '@/api/generated/model'
+import { APP_NAME } from '@/app/brand'
 
 /*
  * The service worker's push and click logic as plain functions (PLT-04, ADR 0013), so it can be
@@ -100,7 +101,7 @@ export function notificationFor(payload: PushPayload | null, origin: string): No
   const options = { icon: NOTIFICATION_ICON, badge: NOTIFICATION_BADGE }
   if (!payload) {
     return {
-      title: 'Duta Firza ERP',
+      title: APP_NAME,
       options: { ...options, body: '', data: { url: '/', id: null } },
     }
   }

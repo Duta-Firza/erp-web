@@ -14,7 +14,8 @@
       "topBar": "Top bar",
       "map": "Map",
       "calendar": "Calendar",
-      "clock": "Clock button"
+      "clock": "Clock button",
+      "bilo": "BILO"
     },
     "buttons": {
       "primary": "Request leave",
@@ -89,6 +90,20 @@
     },
     "calendar": {
       "year": "Sample year"
+    },
+    "bilo": {
+      "poses": "All poses",
+      "sizes": "Sizes",
+      "states": "Components with BILO",
+      "emptyTitle": "No employees here yet",
+      "emptyDescription": "Add your first team member!",
+      "emptyAction": "Add Employee",
+      "successTitle": "Done! Your data is saved.",
+      "successDescription": "42 employees were imported.",
+      "successAction": "View Employees",
+      "greeting": "Good morning, Dewi!",
+      "greetingSubline": "3 requests are waiting for your approval.",
+      "greetingAction": "Open Approvals"
     }
   }
 }

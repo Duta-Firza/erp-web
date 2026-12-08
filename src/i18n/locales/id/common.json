@@ -1,8 +1,8 @@
 {
   "app": {
-    "name": "Duta Firza ERP",
-    "shortName": "DF ERP",
-    "tagline": "Absensi dan cuti untuk seluruh perusahaan Duta Firza Group."
+    "name": "{{appFullName}}",
+    "shortName": "{{appName}}",
+    "tagline": "Teman kerja andalanmu"
   },
   "nav": {
     "label": "Navigasi utama",
@@ -97,6 +97,8 @@
       "version": "Versi {{version}}",
       "showcase": "Galeri komponen",
       "showcaseDescription": "Khusus pengembangan",
+      "brand": "Panduan merek",
+      "brandDescription": "BILO, warna, dan gaya bahasa",
       "admin": "Administrasi",
       "groupAreaDescription": "Perusahaan, admin, audit, dan pengaturan grup",
       "companyAdmin": "Perusahaan ini",
@@ -447,5 +449,8 @@
     "previous": "Hari sebelumnya",
     "next": "Hari berikutnya",
     "today": "Hari ini"
+  },
+  "bilo": {
+    "loading": "Sebentar ya, BILO sedang menyiapkan semuanya."
   }
 }

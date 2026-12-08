@@ -1,8 +1,8 @@
 {
   "app": {
-    "name": "Duta Firza ERP",
-    "shortName": "DF ERP",
-    "tagline": "Attendance and leave for every Duta Firza Group company."
+    "name": "{{appFullName}}",
+    "shortName": "{{appName}}",
+    "tagline": "Your go-to work buddy"
   },
   "nav": {
     "label": "Main navigation",
@@ -97,6 +97,8 @@
       "version": "Version {{version}}",
       "showcase": "Component gallery",
       "showcaseDescription": "Development only",
+      "brand": "Brand guidelines",
+      "brandDescription": "BILO, colours and voice",
       "admin": "Administration",
       "groupAreaDescription": "Companies, admins, audit and group settings",
       "companyAdmin": "This company",
@@ -447,5 +449,8 @@
     "previous": "Previous day",
     "next": "Next day",
     "today": "Today"
+  },
+  "bilo": {
+    "loading": "Hang on, BILO is getting everything ready."
   }
 }

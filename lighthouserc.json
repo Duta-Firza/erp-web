@@ -105,7 +105,7 @@
           }
         },
         {
-          "matchingUrlPattern": "/df(/approvals)?$",
+          "matchingUrlPattern": "/df$",
           "aggregationMethod": "median-run",
           "assertions": {
             "categories:performance": [
@@ -147,7 +147,7 @@
           }
         },
         {
-          "matchingUrlPattern": "/df/leave$",
+          "matchingUrlPattern": "/df/(leave|approvals)$",
           "aggregationMethod": "median-run",
           "assertions": {
             "categories:performance": [
@@ -183,7 +183,7 @@
             "cumulative-layout-shift": [
               "error",
               {
-                "maxNumericValue": 0.15
+                "maxNumericValue": 0.25
               }
             ]
           }

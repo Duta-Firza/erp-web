@@ -4,7 +4,8 @@
 ;(() => {
   try {
     var stored = window.localStorage.getItem('erp.theme')
-    var preference = stored === 'light' || stored === 'dark' ? stored : 'system'
+    // Light unless the person chose Gelap or Sistem (PPL-05, 2026-12-09).
+    var preference = stored === 'dark' || stored === 'system' ? stored : 'light'
     var dark =
       preference === 'dark' ||
       (preference === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)

@@ -23,11 +23,12 @@ function lastMonth() {
 
 /**
  * WCAG AA, colour contrast included, in both themes. The theme is read at load, so the dark pass
- * reloads the page (its URL keeps what is open) and waits for `ready` again.
+ * saves the "Gelap" choice, reloads the page (its URL keeps what is open) and waits for `ready` again.
  */
 async function expectAccessible(page: Page, ready: Locator) {
   for (const colorScheme of ['light', 'dark'] as const) {
     if (colorScheme === 'dark') {
+      await page.evaluate(() => window.localStorage.setItem('erp.theme', 'dark'))
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
       await page.goto(page.url())
       await expect(ready).toBeVisible()

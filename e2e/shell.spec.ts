@@ -7,6 +7,13 @@ function viewportWidth(page: Page): number {
   return page.viewportSize()?.width ?? 0
 }
 
+/** The user menu: in the top app bar on phones, at the bottom of the rail or sidebar from 768 px. */
+function userMenuButton(page: Page) {
+  return viewportWidth(page) < 768
+    ? page.getByRole('banner').getByRole('button', { name: 'Menu akun' })
+    : page.locator('aside').getByRole('button', { name: /Menu akun|Admin Grup/ })
+}
+
 /** Segmented controls use visually hidden radios: click the visible label, as a user does. */
 async function chooseOption(page: Page, label: string) {
   await page.locator('label').filter({ hasText: label }).click()
@@ -238,17 +245,38 @@ test('the skip link moves focus to the main content', async ({ page }) => {
 })
 
 test.describe('theme', () => {
-  test('follows the system, and a manual choice overrides it and persists', async ({ page }) => {
+  test('starts light on a dark system, and "Mode gelap" switches it and persists', async ({
+    page,
+  }) => {
     await page.emulateMedia({ colorScheme: 'dark' })
-    await page.goto('/account')
-    await expect(page.locator('html')).toHaveClass(/dark/)
-
-    await chooseOption(page, 'Terang')
+    await page.goto('/df')
+    await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
     await expect(page.locator('html')).not.toHaveClass(/dark/)
+
+    await userMenuButton(page).click()
+    await page.getByRole('menuitemcheckbox', { name: 'Mode gelap' }).click()
+    await expect(page.locator('html')).toHaveClass(/dark/)
+    // The menu stays open, with the switch on.
+    await expect(page.getByRole('menuitemcheckbox', { name: 'Mode gelap' })).toBeChecked()
 
     await page.reload()
+    await expect(page.locator('html')).toHaveClass(/dark/)
+    await page.goto('/account')
+    await expect(page.getByRole('radio', { name: 'Gelap' })).toBeChecked()
+  })
+
+  test('"Sistem" in Akun saya follows the system', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto('/account')
     await expect(page.locator('html')).not.toHaveClass(/dark/)
     await expect(page.getByRole('radio', { name: 'Terang' })).toBeChecked()
+
+    await chooseOption(page, 'Sistem')
+    await expect(page.locator('html')).toHaveClass(/dark/)
+
+    await page.reload()
+    await expect(page.locator('html')).toHaveClass(/dark/)
+    await expect(page.getByRole('radio', { name: 'Sistem' })).toBeChecked()
   })
 
   test('applies the saved theme before the app runs (no flash)', async ({ page }) => {

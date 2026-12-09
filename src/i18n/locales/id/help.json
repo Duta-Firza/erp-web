@@ -182,7 +182,7 @@
         "s3": "Di Beranda, absen dari kartu Hari ini, lalu lihat saldo cuti dan pengajuan yang menunggumu.",
         "s4": "Kalau kamu bekerja di beberapa perusahaan, ketuk nama perusahaan di bagian atas untuk berpindah.",
         "s5": "Buka Lainnya untuk halaman lain, Akun saya, dan Bantuan.",
-        "s6": "Atur bahasa di Akun saya, dan tampilan Terang, Gelap, atau Sistem di bagian Perangkat ini.",
+        "s6": "Tampilan awalnya Terang. Nyalakan Mode gelap dari menu akun, atau pilih Terang, Gelap, atau Sistem di bagian Perangkat ini di Akun saya. Bahasa juga diatur di Akun saya.",
         "tip": "Pasang {{appName}} di layar utama supaya bisa dibuka seperti aplikasi dan menerima notifikasi."
       }
     },
@@ -435,7 +435,7 @@
         "s3": "Ubah nama lengkap atau nomor telepon, lalu ketuk Simpan.",
         "s4": "Nyalakan Tampilkan nomor telepon di direktori kalau rekan kerja boleh melihat nomormu.",
         "s5": "Pilih bahasa untuk {{appName}} dan email yang dikirim kepadamu.",
-        "s6": "Di Perangkat ini, pilih tampilan Terang, Gelap, atau Sistem. Pilihan ini hanya berlaku di perangkat ini.",
+        "s6": "Di Perangkat ini, pilih tampilan Terang (bawaan), Gelap, atau Sistem. Mode gelap juga bisa dinyalakan cepat dari menu akun. Pilihan ini hanya berlaku di perangkat ini.",
         "c1": "Buka Akun saya → Perusahaan saya.",
         "c2": "Pilih perusahaan, lalu Jadikan perusahaan utama. Perusahaan ini dibuka lebih dulu di perangkat baru.",
         "note": "Email hanya bisa diubah oleh admin. Data kepegawaian, seperti jabatan dan departemen, diatur HR perusahaanmu.",

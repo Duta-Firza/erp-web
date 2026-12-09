@@ -186,7 +186,8 @@
     "label": "Appearance",
     "light": "Light",
     "dark": "Dark",
-    "system": "System"
+    "system": "System",
+    "darkMode": "Dark mode"
   },
   "language": {
     "label": "Language",

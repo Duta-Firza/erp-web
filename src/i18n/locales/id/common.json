@@ -186,7 +186,8 @@
     "label": "Tampilan",
     "light": "Terang",
     "dark": "Gelap",
-    "system": "Sistem"
+    "system": "Sistem",
+    "darkMode": "Mode gelap"
   },
   "language": {
     "label": "Bahasa",

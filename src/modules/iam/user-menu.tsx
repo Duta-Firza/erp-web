@@ -5,14 +5,17 @@ import {
   CircleHelpIcon,
   LogOutIcon,
   MessageSquarePlusIcon,
+  MoonIcon,
 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { navAreaOf } from '@/app/navigation'
+import { useTheme } from '@/app/theme'
 import { Avatar } from '@/components/avatar'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -36,8 +39,9 @@ interface UserMenuProps {
 
 /**
  * The signed-in user's menu: who is signed in, the way into or out of the group area, the account
- * pages (PPL-05: "Akun saya" and its sections) and "Sign out" with a confirmation. Renders nothing without a session (for example on the not-found page
- * of a visitor).
+ * pages (PPL-05: "Akun saya" and its sections), the "Mode gelap" switch, help, feedback and "Sign out"
+ * with a confirmation. Renders nothing without a session (for example on the not-found page of a
+ * visitor).
  */
 export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProps) {
   const { t } = useTranslation('iam')
@@ -47,6 +51,7 @@ export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProp
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const [confirmOpen, setConfirmOpen] = useState(false)
   const feedback = useFeedback()
+  const { resolvedTheme, setPreference } = useTheme()
   if (!me) return null
   const { fullName, email, avatarUrl } = me.user
   const inGroupArea = navAreaOf(pathname) === 'group'
@@ -124,6 +129,17 @@ export function UserMenu({ variant = 'sidebar', expanded = false }: UserMenuProp
               </Link>
             </DropdownMenuItem>
           ))}
+          {/* A quick switch (PPL-05, 2026-12-09): on saves "Gelap", off saves "Terang". "Akun saya"
+              also offers "Sistem". The menu stays open so the change is visible. */}
+          <DropdownMenuCheckboxItem
+            className="pl-3 lg:pl-2"
+            checked={resolvedTheme === 'dark'}
+            onCheckedChange={(checked) => setPreference(checked ? 'dark' : 'light')}
+            onSelect={(event) => event.preventDefault()}
+          >
+            <MoonIcon aria-hidden="true" />
+            {tc('theme.darkMode')}
+          </DropdownMenuCheckboxItem>
           <DropdownMenuItem asChild>
             <Link to="/help">
               <CircleHelpIcon aria-hidden="true" />

@@ -66,6 +66,10 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
+  /* The sticky header: the top app bar on phones, the content header from 768 px. */
+  --header-height: calc(var(--app-bar-height) + var(--safe-top));
+  /* Where side panels and section menus stick: 32 px below the sticky header. */
+  --sticky-top: calc(var(--header-height) + 2rem);
 }
 
 .dark {
@@ -228,6 +232,11 @@
 
   body {
     @apply min-h-dvh bg-background text-base text-foreground antialiased;
+  }
+
+  /* In the app shell, anchors and focused fields scroll into view below the sticky header. */
+  html:has([data-sticky-header]) {
+    scroll-padding-top: var(--header-height);
   }
 
   /* A visible focus indicator everywhere. Components that draw their own ring keep it. */

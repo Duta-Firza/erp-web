@@ -242,7 +242,7 @@ export function AuditLogPage({ scope, allowed, search, onSearchChange }: AuditLo
       {isDesktop && search.entry ? (
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
           <div className="min-w-0">{list}</div>
-          <aside className="min-w-0 rounded-xl border bg-card p-4 lg:sticky lg:top-8">
+          <aside className="min-w-0 rounded-xl border bg-card p-4 lg:sticky lg:top-(--sticky-top)">
             {detail}
           </aside>
         </div>

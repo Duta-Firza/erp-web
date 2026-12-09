@@ -149,7 +149,8 @@ function PersonName({ employee, context, month, day, className }: PersonNameProp
 }
 
 /** Sticky header cells (the table container lets them stick to the page). */
-const headClass = 'sticky top-0 z-10 h-auto bg-card py-2 align-bottom whitespace-normal'
+const headClass =
+  'sticky top-(--header-height) z-10 h-auto bg-card py-2 align-bottom whitespace-normal'
 
 function ReportTable({ label, children }: { label: string; children: ReactNode }) {
   return (

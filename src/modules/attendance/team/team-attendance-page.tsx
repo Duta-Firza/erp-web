@@ -289,7 +289,7 @@ export function TeamAttendancePage({ search, onSearchChange }: TeamAttendancePag
       {isTablet ? (
         <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
           <div className="min-w-0">{list}</div>
-          <aside aria-label={t('team.mapView')} className="min-w-0 md:sticky md:top-8">
+          <aside aria-label={t('team.mapView')} className="min-w-0 md:sticky md:top-(--sticky-top)">
             {mapView}
           </aside>
         </div>

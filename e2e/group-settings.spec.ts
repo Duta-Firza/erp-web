@@ -10,16 +10,8 @@ function viewportWidth(page: Page): number {
 }
 
 async function signOut(page: Page) {
-  if (viewportWidth(page) < 768) {
-    await page.getByRole('banner').getByRole('button', { name: 'Menu akun' }).click()
-  } else if (viewportWidth(page) < 1024) {
-    await page.locator('aside').getByRole('button', { name: 'Menu akun' }).click()
-  } else {
-    await page
-      .locator('aside')
-      .getByRole('button', { name: /Admin Grup/ })
-      .click()
-  }
+  // The top app bar on phones, the content header from 768 px: one banner shows at a time.
+  await page.getByRole('banner').getByRole('button', { name: 'Menu akun' }).click()
   await page.getByRole('menuitem', { name: 'Keluar' }).click()
   await page.getByRole('alertdialog').getByRole('button', { name: 'Keluar' }).click()
   await expect(page).toHaveURL('/login')

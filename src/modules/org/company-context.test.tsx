@@ -9,6 +9,16 @@ import { problemResponse, signedInAs } from '@/test/msw/handlers'
 import { server } from '@/test/msw/server'
 import { renderRoute } from '@/test/render'
 
+/**
+ * The mobile top app bar. jsdom applies no CSS, so the content header (hidden below 768 px) is a
+ * banner too; the top app bar comes first.
+ */
+function topAppBar() {
+  const [banner] = screen.getAllByRole('banner')
+  if (!banner) throw new Error('top app bar not found')
+  return banner
+}
+
 function captureCompanyHeaders() {
   const headers: (string | null)[] = []
   server.use(
@@ -31,8 +41,7 @@ describe('company switcher', () => {
     const { router } = renderRoute('/df18/attendance')
     await screen.findByRole('heading', { level: 1, name: 'Absensi' })
 
-    const banner = screen.getByRole('banner')
-    await user.click(within(banner).getByRole('button', { name: /Ganti perusahaan/ }))
+    await user.click(within(topAppBar()).getByRole('button', { name: /Ganti perusahaan/ }))
     const sheet = await screen.findByRole('dialog', { name: 'Ganti perusahaan' })
     const options = within(sheet).getAllByRole('button', { name: /Duta Firza/ })
     expect(options.map((option) => option.textContent)).toEqual([
@@ -44,7 +53,7 @@ describe('company switcher', () => {
     await user.click(options[0] as HTMLElement)
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/df/attendance'))
-    expect(within(screen.getByRole('banner')).getByRole('button', { name: /DF\b/ })).toBeVisible()
+    expect(within(topAppBar()).getByRole('button', { name: /DF\b/ })).toBeVisible()
   })
 
   it('opens a popover from the sidebar header on desktop', async () => {
@@ -72,9 +81,7 @@ describe('tenant context', () => {
     expect(await screen.findByText('PT Duta Firza Delapan Belas')).toBeVisible()
     expect(headers).toEqual([ids.df18])
 
-    await user.click(
-      within(screen.getByRole('banner')).getByRole('button', { name: /Ganti perusahaan/ }),
-    )
+    await user.click(within(topAppBar()).getByRole('button', { name: /Ganti perusahaan/ }))
     await user.click(
       within(await screen.findByRole('dialog')).getByRole('button', { name: /DF · Admin HR/ }),
     )

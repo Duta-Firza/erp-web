@@ -22,10 +22,17 @@ function sidebar() {
   return aside
 }
 
-/** The rail's toggle sits at the start of the content header, outside the rail. */
-function railToggle() {
-  const toggle = screen.getByRole('button', { name: 'Perluas menu' })
-  expect(sidebar()).not.toContainElement(toggle)
+/** The content header (tablet, desktop). jsdom applies no CSS, so the top app bar is a banner too. */
+function contentHeader() {
+  const header = screen.getAllByRole('banner').at(-1)
+  if (!header) throw new Error('content header not found')
+  return header
+}
+
+/** The sidebar toggle starts the content header, outside the sidebar. */
+function headerToggle(name: 'Perluas menu' | 'Ciutkan menu') {
+  const toggle = within(contentHeader()).getByRole('button', { name })
+  expect(within(contentHeader()).getAllByRole('button')[0]).toBe(toggle)
   return toggle
 }
 
@@ -85,27 +92,29 @@ describe('AppShell', () => {
       'page',
     )
 
-    const toggle = within(sidebar()).getByRole('button', { name: 'Ciutkan menu' })
+    // The sidebar holds the logo and the menu. The toggle, the bell and the user menu are in the
+    // content header, and the toggle stays in the same place, open or collapsed.
+    expect(
+      within(sidebar()).queryByRole('button', { name: /^(Perluas menu|Ciutkan menu|Menu akun)$/ }),
+    ).not.toBeInTheDocument()
+    expect(within(contentHeader()).getAllByRole('button').at(-1)).toHaveAccessibleName('Menu akun')
+
+    const toggle = headerToggle('Ciutkan menu')
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(document.getElementById(toggle.getAttribute('aria-controls') ?? '')).toBe(
+      within(sidebar()).getByRole('navigation', { name: 'Navigasi utama' }),
+    )
     await user.click(toggle)
 
     expect(sidebar()).toHaveAttribute('data-expanded', 'false')
     expect(window.localStorage.getItem('erp.sidebar.collapsed')).toBe('true')
-    // The rail holds no toggle: it moves to the content header, next to the logo.
-    expect(
-      within(sidebar()).queryByRole('button', { name: /^(Perluas|Ciutkan) menu$/ }),
-    ).not.toBeInTheDocument()
-    const expand = railToggle()
+    const expand = headerToggle('Perluas menu')
     expect(expand).toHaveAttribute('aria-expanded', 'false')
     expect(expand).toHaveAttribute('aria-controls', toggle.getAttribute('aria-controls'))
-    expect(document.getElementById(expand.getAttribute('aria-controls') ?? '')).toBe(
-      within(sidebar()).getByRole('navigation', { name: 'Navigasi utama' }),
-    )
 
     await user.click(expand)
     expect(sidebar()).toHaveAttribute('data-expanded', 'true')
     expect(window.localStorage.getItem('erp.sidebar.collapsed')).toBe('false')
-    expect(screen.queryByRole('button', { name: 'Perluas menu' })).not.toBeInTheDocument()
   })
 
   it('shows the icon rail on tablet, which expands over the content and closes on Escape', async () => {
@@ -115,12 +124,16 @@ describe('AppShell', () => {
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 
     expect(sidebar()).toHaveAttribute('data-expanded', 'false')
-    await user.click(railToggle())
+    await user.click(headerToggle('Perluas menu'))
     expect(sidebar()).toHaveAttribute('data-expanded', 'true')
+    // The drawer covers the content header, so it carries its own toggle.
     expect(within(sidebar()).getByRole('button', { name: 'Ciutkan menu' })).toHaveAttribute(
       'aria-expanded',
       'true',
     )
+    expect(
+      within(contentHeader()).queryByRole('button', { name: /^(Perluas|Ciutkan) menu$/ }),
+    ).not.toBeInTheDocument()
 
     await user.keyboard('{Escape}')
     expect(sidebar()).toHaveAttribute('data-expanded', 'false')
@@ -132,7 +145,7 @@ describe('AppShell', () => {
     renderRoute('/df')
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 
-    await user.click(railToggle())
+    await user.click(headerToggle('Perluas menu'))
     await user.click(within(sidebar()).getByRole('link', { name: 'Absensi' }))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Absensi' })).toBeVisible()

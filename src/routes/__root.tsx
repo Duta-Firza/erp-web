@@ -13,10 +13,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootLayout,
   // Unknown URLs keep the navigation, so the user can always get back.
   notFoundComponent: () => (
-    <AppShell
-      account={({ expanded }) => <UserMenu expanded={expanded} />}
-      topBarActions={<UserMenu variant="topBar" />}
-    >
+    <AppShell topBarActions={<UserMenu />} headerActions={<UserMenu />}>
       <NotFoundPage />
     </AppShell>
   ),

@@ -7,11 +7,9 @@ function viewportWidth(page: Page): number {
   return page.viewportSize()?.width ?? 0
 }
 
-/** The user menu: in the top app bar on phones, at the bottom of the rail or sidebar from 768 px. */
+/** The user menu: at the end of the top app bar on phones and of the content header from 768 px. */
 function userMenuButton(page: Page) {
-  return viewportWidth(page) < 768
-    ? page.getByRole('banner').getByRole('button', { name: 'Menu akun' })
-    : page.locator('aside').getByRole('button', { name: /Menu akun|Admin Grup/ })
+  return page.getByRole('banner').getByRole('button', { name: 'Menu akun' })
 }
 
 /** Segmented controls use visually hidden radios: click the visible label, as a user does. */
@@ -118,19 +116,21 @@ test.describe('mobile shell (< 768px)', () => {
 })
 
 /**
- * With the rail, "Perluas menu" starts the content header, right after the logo, in the 56 px logo
- * row (owner decision, 2026-12-09). It is a control, so it never sits among the rail's menu items.
+ * The sidebar toggle starts the content header, right after the sidebar's edge, in the row of the
+ * logo, whether the sidebar is open or the rail (owner decisions, 2026-12-09). It is a control, so
+ * it never sits in the sidebar among the menu items.
  */
-async function expectToggleInLogoRow(page: Page) {
-  const rail = page.locator('aside')
-  await expect(rail.getByRole('button', { name: 'Perluas menu' })).toHaveCount(0)
-  const toggle = await page.getByRole('button', { name: 'Perluas menu' }).boundingBox()
-  const logo = await rail.getByRole('button').first().boundingBox()
+async function expectToggleInHeader(page: Page, name: 'Perluas menu' | 'Ciutkan menu') {
+  const sidebar = page.locator('aside')
+  await expect(sidebar.getByRole('button', { name })).toHaveCount(0)
+  const toggle = await page.getByRole('banner').getByRole('button', { name }).boundingBox()
+  const edge = (await sidebar.boundingBox())?.width ?? 0
+  const logo = await sidebar.getByRole('button').first().boundingBox()
   expect(toggle).not.toBeNull()
   expect(logo).not.toBeNull()
   if (!toggle || !logo) return
-  expect(toggle.x).toBeGreaterThanOrEqual(72)
-  expect(toggle.x).toBeLessThan(120)
+  expect(toggle.x).toBeGreaterThanOrEqual(edge)
+  expect(toggle.x).toBeLessThan(edge + 48)
   expect(toggle.y + toggle.height / 2).toBeCloseTo(logo.y + logo.height / 2, 0)
 }
 
@@ -147,16 +147,19 @@ test.describe('tablet shell (768-1023px)', () => {
     const rail = page.locator('aside')
 
     await expect(rail).toBeVisible()
-    await expect(page.getByRole('banner')).toBeHidden()
+    // One banner: the content header. The phone's top app bar is hidden.
+    await expect(page.getByRole('banner')).toHaveCount(1)
     expect((await rail.boundingBox())?.width).toBe(72)
     const mainLeft = (await page.getByRole('main').boundingBox())?.x
 
-    await expectToggleInLogoRow(page)
+    await expectToggleInHeader(page, 'Perluas menu')
     await page.getByRole('button', { name: 'Perluas menu' }).click()
     await expect(rail).toHaveAttribute('data-expanded', 'true')
     await expect.poll(async () => (await rail.boundingBox())?.width).toBe(256)
     // Over the content, not beside it.
     expect((await page.getByRole('main').boundingBox())?.x).toBe(mainLeft)
+    // The drawer covers the content header, so it carries its own toggle beside the logo.
+    await expect(rail.getByRole('button', { name: 'Ciutkan menu' })).toBeVisible()
 
     await page.keyboard.press('Escape')
     await expect(rail).toHaveAttribute('data-expanded', 'false')
@@ -192,6 +195,7 @@ test.describe('desktop shell (>= 1024px)', () => {
     expect((await sidebar.boundingBox())?.width).toBe(256)
     expect((await page.getByRole('main').boundingBox())?.x).toBe(256)
 
+    await expectToggleInHeader(page, 'Ciutkan menu')
     await page.getByRole('button', { name: 'Ciutkan menu' }).click()
     await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(72)
 
@@ -199,7 +203,7 @@ test.describe('desktop shell (>= 1024px)', () => {
     await expect(sidebar).toHaveAttribute('data-expanded', 'false')
     expect((await page.getByRole('main').boundingBox())?.x).toBe(72)
 
-    await expectToggleInLogoRow(page)
+    await expectToggleInHeader(page, 'Perluas menu')
     await page.getByRole('button', { name: 'Perluas menu' }).click()
     await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(256)
   })
@@ -312,6 +316,29 @@ test.describe('theme', () => {
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
     expect(background).not.toBe('rgb(255, 255, 255)')
   })
+})
+
+test('keeps the content header at the top while the page scrolls, with the user menu at its end', async ({
+  page,
+}) => {
+  test.skip(viewportWidth(page) < 768, 'tablet and desktop')
+  await page.goto('/dev/brand')
+  await expect(page.getByRole('heading', { level: 1, name: 'Panduan merek' })).toBeVisible()
+  const header = page.getByRole('banner')
+
+  // The bell and then the user menu end it, at the top right.
+  const menu = await userMenuButton(page).boundingBox()
+  const width = viewportWidth(page)
+  expect(menu && menu.x + menu.width).toBeGreaterThan(width - 40)
+  expect(menu?.y).toBeLessThan(56)
+  await expect(page.locator('aside').getByRole('button', { name: 'Menu akun' })).toHaveCount(0)
+
+  await page.mouse.move(width / 2, 400)
+  await page.mouse.wheel(0, 1500)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500)
+  expect((await header.boundingBox())?.y).toBe(0)
+  await expect(header.getByRole('button', { name: /^(Perluas|Ciutkan) menu$/ })).toBeInViewport()
+  await expect(userMenuButton(page)).toBeInViewport()
 })
 
 test('prints only the page content, without the navigation', async ({ page }) => {

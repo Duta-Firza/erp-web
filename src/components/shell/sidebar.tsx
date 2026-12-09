@@ -16,10 +16,52 @@ interface SidebarProps {
   /** Expanded over the content (tablet) rather than beside it (desktop). */
   overlay: boolean
   onToggle: () => void
+  /** The id of the navigation, which the toggle controls. */
+  navId: string
   /** The signed-in user's menu, at the bottom. */
   account?: (props: { expanded: boolean }) => ReactNode
   /** Replaces the app mark and name at the top, for example with the company switcher. */
   header?: (props: { expanded: boolean }) => ReactNode
+}
+
+interface SidebarToggleProps {
+  expanded: boolean
+  /** The id of the navigation it expands and collapses. */
+  controls: string
+  onToggle: () => void
+  className?: string
+}
+
+/**
+ * Expands and collapses the sidebar. It stays in the logo row (owner decision, 2026-12-09): at the end
+ * of the sidebar header when the sidebar is open, and at the start of the content header, right after
+ * the logo, when it is the rail. It is a control, not a destination, so it never sits among the menu
+ * items.
+ */
+export function SidebarToggle({ expanded, controls, onToggle, className }: SidebarToggleProps) {
+  const { t } = useTranslation()
+  const label = expanded ? t('nav.collapse') : t('nav.expand')
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className={cn('shrink-0 text-muted-foreground aria-expanded:bg-transparent', className)}
+          onClick={onToggle}
+          aria-controls={controls}
+          aria-expanded={expanded}
+          aria-label={label}
+        >
+          {expanded ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" sideOffset={8}>
+        {label}
+      </TooltipContent>
+    </Tooltip>
+  )
 }
 
 function groupItems(items: readonly NavItem[]) {
@@ -34,36 +76,21 @@ function groupItems(items: readonly NavItem[]) {
 
 /**
  * Tablet and desktop primary navigation (>= 768px). Tablet shows the icon rail, which expands over
- * the content; desktop shows the grouped sidebar, which collapses to the rail. The toggle sits next
- * to the logo or company switcher (owner decision, 2026-12-09): beside it in the sidebar, right
- * below it in the rail.
+ * the content; desktop shows the grouped sidebar, which collapses to the rail. When expanded, the
+ * toggle sits beside the logo or company switcher; the rail's toggle lives in the content header
+ * (AppShell), so the rail holds only the logo, the menu and the user menu.
  */
-export function Sidebar({ items, expanded, overlay, onToggle, account, header }: SidebarProps) {
+export function Sidebar({
+  items,
+  expanded,
+  overlay,
+  onToggle,
+  navId,
+  account,
+  header,
+}: SidebarProps) {
   const { t } = useTranslation()
-  const navId = useId()
   const groupLabelId = useId()
-  const toggleLabel = expanded ? t('nav.collapse') : t('nav.expand')
-  const toggle = (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="shrink-0 text-muted-foreground aria-expanded:bg-transparent"
-          onClick={onToggle}
-          aria-controls={navId}
-          aria-expanded={expanded}
-          aria-label={toggleLabel}
-        >
-          {expanded ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent side={expanded ? 'bottom' : 'right'} sideOffset={8}>
-        {toggleLabel}
-      </TooltipContent>
-    </Tooltip>
-  )
 
   return (
     <aside
@@ -92,9 +119,8 @@ export function Sidebar({ items, expanded, overlay, onToggle, account, header }:
             </>
           )}
         </div>
-        {expanded && toggle}
+        {expanded && <SidebarToggle expanded controls={navId} onToggle={onToggle} />}
       </div>
-      {!expanded && <div className="flex shrink-0 justify-center px-3 pt-3">{toggle}</div>}
 
       <nav id={navId} aria-label={t('nav.label')} className="flex-1 overflow-y-auto p-3">
         {groupItems(items.filter((item) => !item.mobileOnly)).map((group, index) => (

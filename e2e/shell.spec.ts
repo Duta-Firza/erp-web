@@ -117,6 +117,23 @@ test.describe('mobile shell (< 768px)', () => {
   })
 })
 
+/**
+ * With the rail, "Perluas menu" starts the content header, right after the logo, in the 56 px logo
+ * row (owner decision, 2026-12-09). It is a control, so it never sits among the rail's menu items.
+ */
+async function expectToggleInLogoRow(page: Page) {
+  const rail = page.locator('aside')
+  await expect(rail.getByRole('button', { name: 'Perluas menu' })).toHaveCount(0)
+  const toggle = await page.getByRole('button', { name: 'Perluas menu' }).boundingBox()
+  const logo = await rail.getByRole('button').first().boundingBox()
+  expect(toggle).not.toBeNull()
+  expect(logo).not.toBeNull()
+  if (!toggle || !logo) return
+  expect(toggle.x).toBeGreaterThanOrEqual(72)
+  expect(toggle.x).toBeLessThan(120)
+  expect(toggle.y + toggle.height / 2).toBeCloseTo(logo.y + logo.height / 2, 0)
+}
+
 test.describe('tablet shell (768-1023px)', () => {
   test.beforeEach(({ page }) => {
     const width = viewportWidth(page)
@@ -134,6 +151,7 @@ test.describe('tablet shell (768-1023px)', () => {
     expect((await rail.boundingBox())?.width).toBe(72)
     const mainLeft = (await page.getByRole('main').boundingBox())?.x
 
+    await expectToggleInLogoRow(page)
     await page.getByRole('button', { name: 'Perluas menu' }).click()
     await expect(rail).toHaveAttribute('data-expanded', 'true')
     await expect.poll(async () => (await rail.boundingBox())?.width).toBe(256)
@@ -180,6 +198,10 @@ test.describe('desktop shell (>= 1024px)', () => {
     await page.reload()
     await expect(sidebar).toHaveAttribute('data-expanded', 'false')
     expect((await page.getByRole('main').boundingBox())?.x).toBe(72)
+
+    await expectToggleInLogoRow(page)
+    await page.getByRole('button', { name: 'Perluas menu' }).click()
+    await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(256)
   })
 
   test('opens dialogs centred and shows toasts at the bottom right', async ({ page }) => {

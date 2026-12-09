@@ -16,7 +16,7 @@ interface SidebarProps {
   /** Expanded over the content (tablet) rather than beside it (desktop). */
   overlay: boolean
   onToggle: () => void
-  /** The signed-in user's menu, above the collapse toggle. */
+  /** The signed-in user's menu, at the bottom. */
   account?: (props: { expanded: boolean }) => ReactNode
   /** Replaces the app mark and name at the top, for example with the company switcher. */
   header?: (props: { expanded: boolean }) => ReactNode
@@ -34,12 +34,36 @@ function groupItems(items: readonly NavItem[]) {
 
 /**
  * Tablet and desktop primary navigation (>= 768px). Tablet shows the icon rail, which expands over
- * the content; desktop shows the grouped sidebar, which collapses to the rail.
+ * the content; desktop shows the grouped sidebar, which collapses to the rail. The toggle sits next
+ * to the logo or company switcher (owner decision, 2026-12-09): beside it in the sidebar, right
+ * below it in the rail.
  */
 export function Sidebar({ items, expanded, overlay, onToggle, account, header }: SidebarProps) {
   const { t } = useTranslation()
   const navId = useId()
   const groupLabelId = useId()
+  const toggleLabel = expanded ? t('nav.collapse') : t('nav.expand')
+  const toggle = (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="shrink-0 text-muted-foreground aria-expanded:bg-transparent"
+          onClick={onToggle}
+          aria-controls={navId}
+          aria-expanded={expanded}
+          aria-label={toggleLabel}
+        >
+          {expanded ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side={expanded ? 'bottom' : 'right'} sideOffset={8}>
+        {toggleLabel}
+      </TooltipContent>
+    </Tooltip>
+  )
 
   return (
     <aside
@@ -52,21 +76,25 @@ export function Sidebar({ items, expanded, overlay, onToggle, account, header }:
     >
       <div
         className={cn(
-          'flex h-(--app-bar-height) shrink-0 items-center gap-3 border-b',
-          header ? (expanded ? 'px-3' : 'justify-center') : expanded ? 'px-5' : 'justify-center',
+          'flex h-(--app-bar-height) shrink-0 items-center gap-1 border-b',
+          expanded ? (header ? 'pr-2 pl-3' : 'pr-2 pl-5') : 'justify-center',
         )}
       >
-        {header ? (
-          header({ expanded })
-        ) : (
-          <>
-            <BrandMark />
-            <span className={cn('truncate text-base font-semibold', !expanded && 'sr-only')}>
-              {t('app.name')}
-            </span>
-          </>
-        )}
+        <div className={cn('flex min-w-0 items-center gap-3', expanded && 'flex-1')}>
+          {header ? (
+            header({ expanded })
+          ) : (
+            <>
+              <BrandMark />
+              <span className={cn('truncate text-base font-semibold', !expanded && 'sr-only')}>
+                {t('app.name')}
+              </span>
+            </>
+          )}
+        </div>
+        {expanded && toggle}
       </div>
+      {!expanded && <div className="flex shrink-0 justify-center px-3 pt-3">{toggle}</div>}
 
       <nav id={navId} aria-label={t('nav.label')} className="flex-1 overflow-y-auto p-3">
         {groupItems(items.filter((item) => !item.mobileOnly)).map((group, index) => (
@@ -93,22 +121,13 @@ export function Sidebar({ items, expanded, overlay, onToggle, account, header }:
         ))}
       </nav>
 
-      <div className={cn('flex shrink-0 flex-col gap-1 border-t p-3', !expanded && 'items-center')}>
-        {account?.({ expanded })}
-        <Button
-          type="button"
-          variant="ghost"
-          size={expanded ? 'default' : 'icon'}
-          className={cn('aria-expanded:bg-transparent', expanded && 'w-full justify-start')}
-          onClick={onToggle}
-          aria-controls={navId}
-          aria-expanded={expanded}
-          aria-label={expanded ? undefined : t('nav.expand')}
+      {account && (
+        <div
+          className={cn('flex shrink-0 flex-col gap-1 border-t p-3', !expanded && 'items-center')}
         >
-          {expanded ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
-          {expanded && t('nav.collapse')}
-        </Button>
-      </div>
+          {account({ expanded })}
+        </div>
+      )}
     </aside>
   )
 }

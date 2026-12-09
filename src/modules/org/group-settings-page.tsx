@@ -161,7 +161,7 @@ function GroupSettingsForm({ settings, onLogoError }: GroupSettingsFormProps) {
       />
       <div className="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
         <nav aria-label={t('groupSettings.sectionNav')} className="hidden lg:block">
-          <ul className="sticky top-8 grid gap-1">
+          <ul className="sticky top-(--sticky-top) grid gap-1">
             {[
               { id: profileId, label: t('groupSettings.sections.profile') },
               { id: defaultsId, label: t('groupSettings.sections.defaults') },

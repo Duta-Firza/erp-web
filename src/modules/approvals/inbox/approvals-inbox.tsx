@@ -411,7 +411,7 @@ export function ApprovalsInbox({ view, search, onSearchChange }: ApprovalsInboxP
           {open && (
             <aside
               aria-label={t('inbox.detailPanel')}
-              className="min-w-0 rounded-xl border bg-card p-4 md:sticky md:top-8"
+              className="min-w-0 rounded-xl border bg-card p-4 md:sticky md:top-(--sticky-top)"
             >
               <ApprovalDetailView
                 key={open}

@@ -34,7 +34,7 @@ function TopicNav({ article }: { article: HelpArticle }) {
   const headingId = useId()
   return (
     <nav aria-labelledby={headingId} className="hidden lg:block">
-      <div className="sticky top-6 grid gap-2">
+      <div className="sticky top-(--sticky-top) grid gap-2">
         <h2 id={headingId} className="px-2 text-sm font-semibold text-muted-foreground">
           {t(`topics.${article.topic}.title`)}
         </h2>

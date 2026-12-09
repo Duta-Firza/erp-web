@@ -208,7 +208,7 @@ function Departments({
             {isSplit && (
               <aside
                 aria-label={t('departments.detail')}
-                className="min-w-0 self-start rounded-xl border bg-card p-4 md:sticky md:top-8"
+                className="min-w-0 self-start rounded-xl border bg-card p-4 md:sticky md:top-(--sticky-top)"
               >
                 {detail ?? (
                   <p className="py-8 text-center text-sm text-muted-foreground">

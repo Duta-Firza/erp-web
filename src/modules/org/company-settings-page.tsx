@@ -173,7 +173,7 @@ function CompanySettingsForm({ settings, canUpdate }: CompanySettingsFormProps) 
       />
       <div className="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
         <nav aria-label={t('companySettings.sectionNav')} className="hidden lg:block">
-          <ul className="sticky top-8 grid gap-1">
+          <ul className="sticky top-(--sticky-top) grid gap-1">
             {sections.map((section) => (
               <li key={section.id}>
                 <a

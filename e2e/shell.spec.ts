@@ -344,6 +344,24 @@ test('keeps the content header at the top while the page scrolls, with the user 
   await expect(userMenuButton(page)).toBeInViewport()
 })
 
+test('keeps sticky section menus below the content header', async ({ page }) => {
+  test.skip(viewportWidth(page) < 1024, 'the section menu shows from 1024 px')
+  // A short window, so the page scrolls well past the menu.
+  await page.setViewportSize({ width: viewportWidth(page), height: 480 })
+  await page.goto('/df/settings/general')
+  await expect(page.getByRole('heading', { level: 1, name: 'Pengaturan perusahaan' })).toBeVisible()
+  const menu = page.getByRole('navigation', { name: 'Bagian pengaturan' }).getByRole('list')
+  await expect(menu).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Simpan' })).toBeVisible()
+
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200)
+  const header = await page.getByRole('banner').boundingBox()
+  const box = await menu.boundingBox()
+  // 32 px under the header, not behind it.
+  expect(box && header && box.y - (header.y + header.height)).toBeCloseTo(32, 0)
+})
+
 test('switches the theme and the language from the content header', async ({ page, api }) => {
   test.skip(viewportWidth(page) < 768, 'tablet and desktop')
   await page.goto('/df')

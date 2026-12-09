@@ -13,7 +13,10 @@ export function AccountLayout() {
   const { t } = useTranslation()
   return (
     <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start lg:gap-10">
-      <nav aria-label={t('accountArea.sections')} className="hidden lg:sticky lg:top-8 lg:block">
+      <nav
+        aria-label={t('accountArea.sections')}
+        className="hidden lg:sticky lg:top-(--sticky-top) lg:block"
+      >
         <p className="mb-3 px-3 text-sm font-semibold text-muted-foreground">
           {t('accountArea.title')}
         </p>

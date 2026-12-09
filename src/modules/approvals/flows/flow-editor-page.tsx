@@ -345,7 +345,7 @@ export function FlowEditorPage({ requestType }: { requestType: ApprovalRequestTy
               requestType={requestType}
               steps={steps}
               skipRepeatedApprover={skip}
-              className="lg:sticky lg:top-8"
+              className="lg:sticky lg:top-(--sticky-top)"
             />
           )}
         </div>

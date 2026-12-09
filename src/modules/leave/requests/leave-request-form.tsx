@@ -489,7 +489,7 @@ export function LeaveRequestForm({
             </Button>
           </StickyActionBar>
         </form>
-        <aside className="hidden min-w-0 gap-4 lg:sticky lg:top-8 lg:grid">
+        <aside className="hidden min-w-0 gap-4 lg:sticky lg:top-(--sticky-top) lg:grid">
           <SummaryCard
             preview={data}
             counting={type?.rules.counting ?? 'working_days'}

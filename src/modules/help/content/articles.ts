@@ -44,6 +44,7 @@ import {
   RefreshCwIcon,
   RotateCwIcon,
   SendIcon,
+  SettingsIcon,
   SlidersVerticalIcon,
   StarIcon,
   Trash2Icon,
@@ -657,6 +658,11 @@ export const helpArticles: readonly HelpArticle[] = [
             text: 'articles.notifications.body.set1',
             hints: [
               { kind: 'menu', label: 'common:accountArea.items.notifications', icon: BellIcon },
+              {
+                kind: 'button',
+                label: 'platform:notifications.settings.title',
+                icon: SettingsIcon,
+              },
             ],
           },
           {

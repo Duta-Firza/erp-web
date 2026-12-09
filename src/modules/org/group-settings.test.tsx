@@ -163,7 +163,7 @@ describe('group area', () => {
       'href',
       '/group/audit',
     )
-    expect(within(main).getByRole('link', { name: /^Pengaturan/ })).toHaveAttribute(
+    expect(within(main).getByRole('link', { name: /^Pengaturan(?! notifikasi)/ })).toHaveAttribute(
       'href',
       '/group/settings',
     )

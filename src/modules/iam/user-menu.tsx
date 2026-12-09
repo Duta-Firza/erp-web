@@ -28,6 +28,7 @@ import { cn } from '@/lib/utils'
 import { useFeedback } from '@/modules/help/feedback/use-feedback'
 import { findCompany, lastCompanyCode } from '@/modules/org/active-company'
 import { accountSections } from '@/modules/people/account/account-sections'
+import { LanguageRadioItems, useLanguageChoice } from '@/modules/people/account/language-menu'
 import { hasGroupArea } from './permissions'
 import { useMeQuery } from './session'
 import { SignOutConfirm } from './sign-out'
@@ -53,17 +54,18 @@ export function contextRoles(
 
 interface UserMenuProps {
   /**
-   * `topBar`: the avatar alone, at the end of the phone's top app bar. `header`: the avatar with the
-   * name and the roles under it, at the end of the content header from 768 px (owner decision,
-   * 2026-12-09). Long text ends in "…".
+   * `topBar`: the avatar alone, at the end of the phone's top app bar; its menu also holds "Mode
+   * gelap" and the language. `header`: the avatar with the name and the roles under it, at the end
+   * of the content header from 768 px, where the language and theme buttons sit beside it, so its
+   * menu leaves them out (owner decisions, 2026-12-09). Long text ends in "…".
    */
   variant?: 'topBar' | 'header'
 }
 
 /**
  * The signed-in user's menu. It shows who is signed in, the way into or out of the group area, the
- * account pages (PPL-05: "Akun saya" and its sections), the "Mode gelap" switch, help, feedback and
- * "Sign out" with a confirmation. Renders nothing without a session (for example on the not-found
+ * account pages (PPL-05: "Akun saya" and its sections), on phones the "Mode gelap" switch and the
+ * language, then help, feedback and "Sign out" with a confirmation. Renders nothing without a session (for example on the not-found
  * page of a visitor).
  */
 export function UserMenu({ variant = 'topBar' }: UserMenuProps) {
@@ -76,6 +78,7 @@ export function UserMenu({ variant = 'topBar' }: UserMenuProps) {
   const feedback = useFeedback()
   const { resolvedTheme, setPreference } = useTheme()
   const active = useActiveCompany()
+  const language = useLanguageChoice()
   if (!me) return null
   const { fullName, email, avatarUrl } = me.user
   const area = navAreaOf(pathname)
@@ -165,17 +168,28 @@ export function UserMenu({ variant = 'topBar' }: UserMenuProps) {
               </Link>
             </DropdownMenuItem>
           ))}
-          {/* A quick switch (PPL-05, 2026-12-09): on saves "Gelap", off saves "Terang". "Akun saya"
-              also offers "Sistem". The menu stays open so the change is visible. */}
-          <DropdownMenuCheckboxItem
-            className="pl-3 lg:pl-2"
-            checked={resolvedTheme === 'dark'}
-            onCheckedChange={(checked) => setPreference(checked ? 'dark' : 'light')}
-            onSelect={(event) => event.preventDefault()}
-          >
-            <MoonIcon aria-hidden="true" />
-            {tc('theme.darkMode')}
-          </DropdownMenuCheckboxItem>
+          {!header && (
+            <>
+              <DropdownMenuSeparator />
+              {/* A quick switch (PPL-05, 2026-12-09): on saves "Gelap", off saves "Terang". "Akun
+                  saya" also offers "Sistem". The menu stays open so the change is visible. */}
+              <DropdownMenuCheckboxItem
+                className="pl-3"
+                checked={resolvedTheme === 'dark'}
+                onCheckedChange={(checked) => setPreference(checked ? 'dark' : 'light')}
+                onSelect={(event) => event.preventDefault()}
+              >
+                <MoonIcon aria-hidden="true" />
+                {tc('theme.darkMode')}
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel className="px-3 pt-2 pb-1">
+                {tc('language.label')}
+              </DropdownMenuLabel>
+              <LanguageRadioItems choice={language} keepOpen />
+              <DropdownMenuSeparator />
+            </>
+          )}
           <DropdownMenuItem asChild>
             <Link to="/help">
               <CircleHelpIcon aria-hidden="true" />

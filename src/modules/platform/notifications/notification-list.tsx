@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { BellOffIcon, CheckCheckIcon } from 'lucide-react'
+import { BellOffIcon, CheckCheckIcon, SettingsIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import {
@@ -139,7 +139,8 @@ interface NotificationsPageProps {
 /**
  * "Notifikasi" (`/notifications`, PLT-04): one list across the group and every company the user
  * can open, newest first, with "Belum dibaca" and infinite scroll. Full screen on phones; from
- * 768 px the bell also opens a panel.
+ * 768 px the bell also opens a panel. "Pengaturan notifikasi" leads to the settings in the account
+ * area, which are named apart from this list (owner decision, 2026-12-09).
  */
 export function NotificationsPage({ filter, onFilterChange }: NotificationsPageProps) {
   const { t } = useTranslation('platform')
@@ -163,17 +164,25 @@ export function NotificationsPage({ filter, onFilterChange }: NotificationsPageP
         title={t('notifications.title')}
         description={t('notifications.description')}
         actions={
-          anyUnread && (
-            <Button
-              type="button"
-              variant="outline"
-              disabled={markAll.isPending}
-              onClick={() => markAll.markAll(items)}
-            >
-              <CheckCheckIcon aria-hidden="true" />
-              {t('notifications.markAllRead')}
+          <>
+            {anyUnread && (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={markAll.isPending}
+                onClick={() => markAll.markAll(items)}
+              >
+                <CheckCheckIcon aria-hidden="true" />
+                {t('notifications.markAllRead')}
+              </Button>
+            )}
+            <Button asChild variant="outline">
+              <Link to="/account/notifications">
+                <SettingsIcon aria-hidden="true" />
+                {t('notifications.settings.title')}
+              </Link>
             </Button>
-          )
+          </>
         }
       />
       <div className="grid max-w-2xl gap-4">

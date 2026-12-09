@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import { ThemeToggleButton } from '@/app/theme'
 import { AppShell } from '@/components/shell/app-shell'
 import { UserMenu } from '@/modules/iam/user-menu'
+import { LanguageMenu } from '@/modules/people/account/language-menu'
 import { NotificationBell } from '@/modules/platform/notifications/notification-bell'
 
 interface SignedInShellProps {
@@ -10,7 +12,10 @@ interface SignedInShellProps {
   sidebarHeader?: (props: { expanded: boolean }) => ReactNode
 }
 
-/** The app shell of a signed-in person: the user menu and the notification bell (PLT-04). */
+/**
+ * The app shell of a signed-in person: the notification bell (PLT-04) and the user menu, and from
+ * 768 px the language and theme switches before the bell (PPL-05 change, 2026-12-09).
+ */
 export function SignedInShell({ children, topBarIdentity, sidebarHeader }: SignedInShellProps) {
   return (
     <AppShell
@@ -22,8 +27,10 @@ export function SignedInShell({ children, topBarIdentity, sidebarHeader }: Signe
       }
       headerActions={
         <>
+          <LanguageMenu />
+          <ThemeToggleButton />
           <NotificationBell variant="header" />
-          <UserMenu />
+          <UserMenu variant="header" />
         </>
       }
       topBarIdentity={topBarIdentity}

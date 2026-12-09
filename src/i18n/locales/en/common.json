@@ -187,7 +187,9 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
-    "darkMode": "Dark mode"
+    "darkMode": "Dark mode",
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
   },
   "language": {
     "label": "Language",

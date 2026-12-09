@@ -70,7 +70,9 @@ describe('company access', () => {
     const user = userEvent.setup()
     renderRoute('/df18/settings/access')
 
-    await user.click(await screen.findByRole('button', { name: /Siti Rahma/ }))
+    // In the page: the signed-in Siti's own name is also on the user menu in the header.
+    const main = await screen.findByRole('main')
+    await user.click(await within(main).findByRole('button', { name: /Siti Rahma/ }))
     const sheet = await screen.findByRole('dialog', { name: 'Peran Siti Rahma' })
     await user.click(
       await within(sheet).findByRole('button', { name: 'Cabut peran Admin Perusahaan' }),

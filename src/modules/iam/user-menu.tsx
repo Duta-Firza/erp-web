@@ -9,7 +9,8 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { navAreaOf } from '@/app/navigation'
+import type { MeCompany, MeResponse, RoleCode } from '@/api/generated/model'
+import { type NavArea, navAreaOf, useActiveCompany } from '@/app/navigation'
 import { useTheme } from '@/app/theme'
 import { Avatar } from '@/components/avatar'
 import { Button } from '@/components/ui/button'
@@ -23,20 +24,49 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { refetchOnImageError } from '@/lib/presigned-image'
+import { cn } from '@/lib/utils'
 import { useFeedback } from '@/modules/help/feedback/use-feedback'
+import { findCompany, lastCompanyCode } from '@/modules/org/active-company'
 import { accountSections } from '@/modules/people/account/account-sections'
 import { hasGroupArea } from './permissions'
 import { useMeQuery } from './session'
 import { SignOutConfirm } from './sign-out'
 
 /**
- * The signed-in user's menu, behind the avatar at the end of the mobile top app bar and of the
- * content header from 768 px (owner decision, 2026-12-09). It shows who is signed in, the way into or out of the group area, the account
- * pages (PPL-05: "Akun saya" and its sections), the "Mode gelap" switch, help, feedback and "Sign out"
- * with a confirmation. Renders nothing without a session (for example on the not-found page of a
- * visitor).
+ * The roles under the name: those in the company of the URL, the group roles in the group area, and
+ * elsewhere (Akun saya, Notifikasi, Bantuan) those in the company `/` opens. A Group Super Admin may
+ * hold no role in a company itself, so the group roles stand in.
  */
-export function UserMenu() {
+export function contextRoles(
+  me: MeResponse,
+  area: NavArea,
+  active: MeCompany | undefined,
+): readonly RoleCode[] {
+  if (area === 'group') return me.groupRoles
+  const company =
+    active ??
+    findCompany(me, lastCompanyCode() ?? '') ??
+    me.companies.find((candidate) => candidate.id === me.defaultCompanyId) ??
+    me.companies[0]
+  return company?.roles.length ? company.roles : me.groupRoles
+}
+
+interface UserMenuProps {
+  /**
+   * `topBar`: the avatar alone, at the end of the phone's top app bar. `header`: the avatar with the
+   * name and the roles under it, at the end of the content header from 768 px (owner decision,
+   * 2026-12-09). Long text ends in "…".
+   */
+  variant?: 'topBar' | 'header'
+}
+
+/**
+ * The signed-in user's menu. It shows who is signed in, the way into or out of the group area, the
+ * account pages (PPL-05: "Akun saya" and its sections), the "Mode gelap" switch, help, feedback and
+ * "Sign out" with a confirmation. Renders nothing without a session (for example on the not-found
+ * page of a visitor).
+ */
+export function UserMenu({ variant = 'topBar' }: UserMenuProps) {
   const { t } = useTranslation('iam')
   const { t: tc } = useTranslation()
   const meQuery = useMeQuery()
@@ -45,9 +75,17 @@ export function UserMenu() {
   const [confirmOpen, setConfirmOpen] = useState(false)
   const feedback = useFeedback()
   const { resolvedTheme, setPreference } = useTheme()
+  const active = useActiveCompany()
   if (!me) return null
   const { fullName, email, avatarUrl } = me.user
-  const inGroupArea = navAreaOf(pathname) === 'group'
+  const area = navAreaOf(pathname)
+  const inGroupArea = area === 'group'
+  const header = variant === 'header'
+  const roles = header
+    ? contextRoles(me, area, active)
+        .map((role) => tc(`roles.${role}`))
+        .join(' · ')
+    : ''
 
   return (
     <>
@@ -57,8 +95,13 @@ export function UserMenu() {
           <Button
             type="button"
             variant="ghost"
-            // The avatar sits flush with the page edge, like the icon buttons beside it.
-            className="-mr-2 size-11 rounded-full p-0 lg:size-10"
+            className={cn(
+              // The avatar sits flush with the page edge, like the icon buttons beside it.
+              '-mr-2',
+              header
+                ? 'h-11 max-w-60 justify-start gap-2.5 rounded-full py-1 pr-3 pl-1 lg:h-10'
+                : 'size-11 rounded-full p-0 lg:size-10',
+            )}
           >
             <Avatar
               name={fullName}
@@ -67,8 +110,26 @@ export function UserMenu() {
               decorative
               onImageError={refetchOnImageError(meQuery)}
             />
-            {/* A visible label would not fit; the initials are decorative. */}
-            <span className="sr-only">{t('account.menu')}</span>
+            {header ? (
+              <>
+                {/* The spaces are text nodes, so the name reads "Menu akun: Siti Rahma, Admin HR". */}
+                <span className="sr-only">{t('account.menu')}:</span>{' '}
+                <span className="grid min-w-0 text-left leading-tight">
+                  <span className="truncate text-sm font-medium">{fullName}</span>
+                  {roles && (
+                    <>
+                      <span className="sr-only">,</span>{' '}
+                      <span className="truncate text-xs font-normal text-muted-foreground">
+                        {roles}
+                      </span>
+                    </>
+                  )}
+                </span>
+              </>
+            ) : (
+              // A visible label would not fit; the initials are decorative.
+              <span className="sr-only">{t('account.menu')}</span>
+            )}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent side="bottom" align="end" className="w-64">

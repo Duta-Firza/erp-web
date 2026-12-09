@@ -97,7 +97,7 @@ describe('AppShell', () => {
     expect(
       within(sidebar()).queryByRole('button', { name: /^(Perluas menu|Ciutkan menu|Menu akun)$/ }),
     ).not.toBeInTheDocument()
-    expect(within(contentHeader()).getAllByRole('button').at(-1)).toHaveAccessibleName('Menu akun')
+    expect(within(contentHeader()).getAllByRole('button').at(-1)).toHaveAccessibleName(/^Menu akun/)
 
     const toggle = headerToggle('Ciutkan menu')
     expect(toggle).toHaveAttribute('aria-expanded', 'true')

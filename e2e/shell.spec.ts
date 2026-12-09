@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { expectNoHorizontalOverflow } from './support/overflow'
 import { expect, test } from './support/test'
 
 const navLabels = ['Beranda', 'Absensi', 'Pengajuan', 'Persetujuan', 'Lainnya']
@@ -326,11 +327,13 @@ test('keeps the content header at the top while the page scrolls, with the user 
   await expect(page.getByRole('heading', { level: 1, name: 'Panduan merek' })).toBeVisible()
   const header = page.getByRole('banner')
 
-  // The bell and then the user menu end it, at the top right.
+  // The bell and then the user menu end it, at the top right, with the name and the roles.
   const menu = await userMenuButton(page).boundingBox()
   const width = viewportWidth(page)
   expect(menu && menu.x + menu.width).toBeGreaterThan(width - 40)
   expect(menu?.y).toBeLessThan(56)
+  await expect(userMenuButton(page)).toContainText('Admin Grup')
+  await expect(userMenuButton(page)).toContainText('Super Admin Grup')
   await expect(page.locator('aside').getByRole('button', { name: 'Menu akun' })).toHaveCount(0)
 
   await page.mouse.move(width / 2, 400)
@@ -339,6 +342,47 @@ test('keeps the content header at the top while the page scrolls, with the user 
   expect((await header.boundingBox())?.y).toBe(0)
   await expect(header.getByRole('button', { name: /^(Perluas|Ciutkan) menu$/ })).toBeInViewport()
   await expect(userMenuButton(page)).toBeInViewport()
+})
+
+test('switches the theme and the language from the content header', async ({ page, api }) => {
+  test.skip(viewportWidth(page) < 768, 'tablet and desktop')
+  await page.goto('/df')
+  await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
+  const header = page.getByRole('banner')
+
+  await header.getByRole('button', { name: 'Ganti ke mode gelap' }).click()
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await header.getByRole('button', { name: 'Ganti ke mode terang' }).click()
+  await expect(page.locator('html')).not.toHaveClass(/dark/)
+  expect(await page.evaluate(() => window.localStorage.getItem('erp.theme'))).toBe('light')
+
+  // The language is the account's (PATCH /me), as in Akun saya.
+  await header.getByRole('button', { name: 'Bahasa: ID' }).click()
+  await page.getByRole('menuitemradio', { name: 'English' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Home' })).toBeVisible()
+  expect(api.requestsTo('PATCH', '/api/v1/me').at(-1)?.body).toEqual({ locale: 'en' })
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(header.getByRole('button', { name: 'Language: EN' })).toBeVisible()
+})
+
+test('cuts a long name and long roles in the header with "…"', async ({ page, api }) => {
+  test.skip(viewportWidth(page) < 768, 'tablet and desktop')
+  if (api.me) {
+    api.me.user = {
+      ...api.me.user,
+      fullName: 'Raden Mas Muhammad Abdurrahman Wicaksono Prawirodirjo',
+    }
+  }
+  await page.goto('/df')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+
+  const profile = userMenuButton(page)
+  await expect(profile).toContainText('Raden Mas')
+  expect((await profile.boundingBox())?.width).toBeLessThanOrEqual(240)
+  const name = profile.getByText('Raden Mas Muhammad Abdurrahman Wicaksono Prawirodirjo')
+  expect(await name.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true)
+  expect(await name.evaluate((element) => getComputedStyle(element).textOverflow)).toBe('ellipsis')
+  await expectNoHorizontalOverflow(page)
 })
 
 test('prints only the page content, without the navigation', async ({ page }) => {

@@ -26,6 +26,7 @@ import {
   HouseIcon,
   ImageUpIcon,
   KeyRoundIcon,
+  LanguagesIcon,
   ListChecksIcon,
   ListIcon,
   LocateFixedIcon,
@@ -115,6 +116,8 @@ export const helpArticles: readonly HelpArticle[] = [
           {
             text: 'articles.getting-started.body.s6',
             hints: [
+              { kind: 'button', label: 'common:language.label', icon: LanguagesIcon },
+              { kind: 'button', label: 'common:theme.switchToDark', icon: MoonIcon },
               { kind: 'menu', label: 'common:theme.darkMode', icon: MoonIcon },
               { kind: 'menu', label: 'common:accountArea.title', icon: UserRoundIcon },
               { kind: 'field', label: 'common:theme.label' },
@@ -711,13 +714,17 @@ export const helpArticles: readonly HelpArticle[] = [
           },
           {
             text: 'articles.account-profile.body.s5',
-            hints: [{ kind: 'field', label: 'people:account.language' }],
+            hints: [
+              { kind: 'field', label: 'people:account.language' },
+              { kind: 'button', label: 'common:language.label', icon: LanguagesIcon },
+            ],
           },
           {
             text: 'articles.account-profile.body.s6',
             hints: [
               { kind: 'field', label: 'common:theme.label' },
               { kind: 'menu', label: 'common:theme.darkMode', icon: MoonIcon },
+              { kind: 'button', label: 'common:theme.switchToDark', icon: MoonIcon },
             ],
           },
         ],

@@ -187,7 +187,9 @@
     "light": "Terang",
     "dark": "Gelap",
     "system": "Sistem",
-    "darkMode": "Mode gelap"
+    "darkMode": "Mode gelap",
+    "switchToDark": "Ganti ke mode gelap",
+    "switchToLight": "Ganti ke mode terang"
   },
   "language": {
     "label": "Bahasa",

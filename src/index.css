@@ -248,4 +248,16 @@
     }
     /* biome-ignore-end lint/complexity/noImportantStyles: see above */
   }
+
+  /*
+   * Printing (or "Save as PDF") keeps the colors on screen: swatches, tints and the accent print
+   * without the browser's "Background graphics" option. The shell hides its navigation with
+   * `print:hidden`, so only the page content prints.
+   */
+  @media print {
+    html {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
 }

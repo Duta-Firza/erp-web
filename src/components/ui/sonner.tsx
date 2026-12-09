@@ -26,7 +26,7 @@ function Toaster(props: ToasterProps) {
       position={isTabletUp ? 'bottom-right' : 'top-center'}
       offset={isTabletUp ? 24 : mobileOffset}
       mobileOffset={mobileOffset}
-      className="toaster group"
+      className="toaster group print:hidden"
       icons={{
         success: <CircleCheckIcon className="size-4 text-success" />,
         info: <InfoIcon className="size-4 text-info" />,

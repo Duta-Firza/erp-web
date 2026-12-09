@@ -314,6 +314,26 @@ test.describe('theme', () => {
   })
 })
 
+test('prints only the page content, without the navigation', async ({ page }) => {
+  await page.goto('/dev/brand')
+  await expect(page.getByRole('heading', { level: 1, name: 'Panduan merek' })).toBeVisible()
+
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.locator('aside')).toBeHidden()
+  await expect(page.getByRole('banner')).toBeHidden()
+  for (const nav of await page.getByRole('navigation', { name: 'Navigasi utama' }).all()) {
+    await expect(nav).toBeHidden()
+  }
+  await expect(page.getByRole('button', { name: /^(Perluas|Ciutkan) menu$/ })).toBeHidden()
+  const bells = await page.getByLabel(/^Notifikasi/).all()
+  expect(bells.length).toBeGreaterThan(0)
+  for (const bell of bells) await expect(bell).toBeHidden()
+  // The content takes the whole page: no room kept for the rail, the sidebar or the tab bar.
+  const main = await page.getByRole('main').boundingBox()
+  expect(main?.x).toBe(0)
+  expect(main?.width).toBe(page.viewportSize()?.width)
+})
+
 test('shows the offline banner while the network is down', async ({ page, context }) => {
   await page.goto('/df')
   await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()

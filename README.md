@@ -39,6 +39,10 @@ point it elsewhere. Variables prefixed with `VITE_` end up in the browser bundle
 them. `VITE_ENABLE_SHOWCASE=true` turns on the component gallery in a production build (the e2e build
 does this; `pnpm dev` always has it).
 
+`pnpm dev` also shows the TanStack Query and Router devtools buttons at the bottom corners. Press
+**⌥⇧D** (Alt+Shift+D) to hide them when they cover a control, and again to show them. The choice is
+remembered in this browser (`erp.devtools.hidden`). They never print.
+
 ## Scripts
 
 | Script | What it does |
@@ -220,7 +224,10 @@ The rules live in the superproject's `docs/03-design/`. In this repo:
 - **Theme**: light, dark or system (`src/app/theme/`). `public/theme-init.js` applies the saved theme
   before the first paint; keep it in step with `src/app/theme/theme.ts` (a test runs it).
 - **App shell** (`src/components/shell/`): top app bar and bottom tab bar on mobile, icon rail on tablet,
-  grouped sidebar on desktop. Navigation items are in `src/app/navigation.ts`.
+  grouped sidebar on desktop. Navigation items are in `src/app/navigation.ts`. Printing (or "Save as
+  PDF") shows the page content only: the shell's navigation, banners and toasts carry `print:hidden`,
+  and `src/index.css` keeps the colors on paper. Give anything new that floats over the page
+  `print:hidden` too, and `break-inside-avoid` to cards that should not split across pages.
 - **Components** (`src/components/`): PageHeader, List/ListItem, StatCard, StatusBadge, FormField,
   StickyActionBar, ResponsiveDialog, ConfirmSheet, EmptyState, ErrorState, OfflineBanner,
   SegmentedControl, OtpInput, RecoveryCodeList, QrCodeImage (OPS-05), and the shadcn primitives in

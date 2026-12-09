@@ -16,7 +16,8 @@ import { TopAppBar } from './top-app-bar'
  * The layout frame for signed-in pages (docs/03-design/responsive-layout.md):
  * - mobile (< 768px): top app bar and bottom tab bar;
  * - tablet (768-1023px): icon rail that expands over the content;
- * - desktop (>= 1024px): grouped sidebar that collapses to the rail (remembered).
+ * - desktop (>= 1024px): grouped sidebar that collapses to the rail (remembered);
+ * - print: the page content only, without any of the navigation.
  */
 interface AppShellProps {
   children: ReactNode
@@ -95,7 +96,7 @@ export function AppShell({
           type="button"
           tabIndex={-1}
           aria-label={t('nav.collapse')}
-          className="fixed inset-0 z-30 hidden cursor-default bg-black/30 md:block lg:hidden"
+          className="fixed inset-0 z-30 hidden cursor-default bg-black/30 md:block lg:hidden print:hidden"
           onClick={() => setTabletExpanded(false)}
         />
       )}
@@ -103,6 +104,7 @@ export function AppShell({
         className={cn(
           'flex min-h-dvh min-w-0 flex-col md:pl-(--rail-width)',
           !desktopCollapsed && 'lg:pl-(--sidebar-width)',
+          'print:min-h-0 print:pl-0',
         )}
       >
         <TopAppBar actions={topBarActions} identity={topBarIdentity} />
@@ -111,7 +113,7 @@ export function AppShell({
           toggle, so expanding never hides among the menu items. Scrolls with the page: side panels
           stick to the top of the viewport (md:top-8).
         */}
-        <div className="hidden h-14 items-center gap-2 border-b px-page md:flex">
+        <div className="hidden h-14 items-center gap-2 border-b px-page md:flex print:hidden">
           {!expanded && (
             <SidebarToggle
               expanded={false}
@@ -127,7 +129,7 @@ export function AppShell({
         <main
           id={MAIN_CONTENT_ID}
           tabIndex={-1}
-          className="flex-1 pb-[calc(var(--tab-bar-height)+var(--safe-bottom))] outline-none md:pb-0"
+          className="flex-1 pb-[calc(var(--tab-bar-height)+var(--safe-bottom))] outline-none md:pb-0 print:pb-0"
         >
           <div className="mx-auto w-full max-w-6xl px-page pt-5 pb-8 md:pt-6">{children}</div>
         </main>

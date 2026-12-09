@@ -25,7 +25,7 @@ export function TopAppBar({ title, backTo, actions, identity, className }: TopAp
   return (
     <header
       className={cn(
-        'sticky top-0 z-30 border-b bg-background/95 pt-(--safe-top) backdrop-blur supports-backdrop-filter:bg-background/85 md:hidden',
+        'sticky top-0 z-30 border-b bg-background/95 pt-(--safe-top) backdrop-blur supports-backdrop-filter:bg-background/85 md:hidden print:hidden',
         className,
       )}
     >

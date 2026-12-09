@@ -96,7 +96,7 @@ export function Sidebar({
     <aside
       data-expanded={expanded}
       className={cn(
-        'fixed inset-y-0 left-0 z-40 hidden flex-col border-r bg-background pt-(--safe-top) pl-(--safe-left) transition-[width] duration-200 md:flex',
+        'fixed inset-y-0 left-0 z-40 hidden flex-col border-r bg-background pt-(--safe-top) pl-(--safe-left) transition-[width] duration-200 md:flex print:hidden',
         expanded ? 'w-(--sidebar-width)' : 'w-(--rail-width)',
         overlay && 'shadow-xl',
       )}

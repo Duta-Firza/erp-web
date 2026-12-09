@@ -33,4 +33,6 @@ export const storageKeys = {
   pushPromptSnoozedUntil: 'erp.push.prompt-snoozed-until',
   /** When (epoch ms) this device last compared its push subscription with the server (PLT-04). */
   pushCheckedAt: 'erp.push.checked-at',
+  /** "true" while the development devtools buttons are hidden (⌥⇧D, development only). */
+  devtoolsHidden: 'erp.devtools.hidden',
 } as const

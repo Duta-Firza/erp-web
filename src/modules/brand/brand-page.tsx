@@ -33,7 +33,8 @@ function Section({
   const id = useId()
   return (
     <section aria-labelledby={id} className="grid gap-5">
-      <div className="grid gap-1">
+      {/* Printed, a title never ends a page, and a panel never splits across two. */}
+      <div className="grid gap-1 break-after-avoid">
         <h2 id={id} className="text-xl font-semibold tracking-tight">
           {title}
         </h2>
@@ -46,7 +47,12 @@ function Section({
 
 function Panel({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cn('rounded-xl bg-card p-4 ring-1 ring-foreground/10 md:p-5', className)}>
+    <div
+      className={cn(
+        'break-inside-avoid rounded-xl bg-card p-4 ring-1 ring-foreground/10 md:p-5',
+        className,
+      )}
+    >
       {children}
     </div>
   )

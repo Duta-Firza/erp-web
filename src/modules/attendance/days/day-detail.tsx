@@ -274,7 +274,7 @@ export function DayDetailFrame({
   return (
     <aside
       aria-label={t('days.detail')}
-      className="min-w-0 rounded-xl border bg-card p-4 md:sticky md:top-8"
+      className="min-w-0 rounded-xl border bg-card p-4 md:sticky md:top-(--sticky-top)"
     >
       <div className="mb-4 flex items-start justify-between gap-2">
         <h2 className="text-base font-semibold">{title}</h2>

@@ -121,12 +121,7 @@ test('a signed-in user changes their password', async ({ page, api }) => {
   if (viewportWidth(page) < 768) {
     await page.getByRole('link', { name: /^Kata sandi/ }).click()
   } else {
-    if (viewportWidth(page) < 1024) await page.getByRole('button', { name: 'Menu akun' }).click()
-    else
-      await page
-        .locator('aside')
-        .getByRole('button', { name: /Admin Grup/ })
-        .click()
+    await page.getByRole('banner').getByRole('button', { name: 'Menu akun' }).click()
     await page.getByRole('menuitem', { name: 'Kata sandi' }).click()
   }
   await expect(page).toHaveURL('/account/password')

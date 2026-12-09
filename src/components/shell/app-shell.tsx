@@ -14,15 +14,14 @@ import { TopAppBar } from './top-app-bar'
 
 /**
  * The layout frame for signed-in pages (docs/03-design/responsive-layout.md):
- * - mobile (< 768px): top app bar and bottom tab bar;
- * - tablet (768-1023px): icon rail that expands over the content;
- * - desktop (>= 1024px): grouped sidebar that collapses to the rail (remembered);
+ * - mobile (< 768px): sticky top app bar and bottom tab bar;
+ * - tablet (768-1023px): icon rail that expands over the content, and the sticky content header;
+ * - desktop (>= 1024px): grouped sidebar that collapses to the rail (remembered), and the sticky
+ *   content header;
  * - print: the page content only, without any of the navigation.
  */
 interface AppShellProps {
   children: ReactNode
-  /** The signed-in user's menu at the bottom of the sidebar or rail (tablet and desktop). */
-  account?: (props: { expanded: boolean }) => ReactNode
   /** Trailing actions of the mobile top app bar, for example the user menu. */
   topBarActions?: ReactNode
   /** Replaces the app identity in the top app bar (mobile), for example the company switcher. */
@@ -30,15 +29,14 @@ interface AppShellProps {
   /** Replaces the app identity at the top of the sidebar or rail (tablet, desktop). */
   sidebarHeader?: (props: { expanded: boolean }) => ReactNode
   /**
-   * Actions at the top right of the content (tablet, desktop), for example the notification bell.
-   * On mobile they belong in `topBarActions`.
+   * The end of the content header (tablet, desktop), for example the notification bell and the user
+   * menu. On mobile they belong in `topBarActions`.
    */
   headerActions?: ReactNode
 }
 
 export function AppShell({
   children,
-  account,
   topBarActions,
   topBarIdentity,
   sidebarHeader,
@@ -88,7 +86,6 @@ export function AppShell({
         overlay={overlay}
         onToggle={toggleSidebar}
         navId={navId}
-        account={account}
         header={sidebarHeader}
       />
       {overlay && (
@@ -109,22 +106,31 @@ export function AppShell({
       >
         <TopAppBar actions={topBarActions} identity={topBarIdentity} />
         {/*
-          The content header continues the sidebar's logo row. With the rail, it starts with the
-          toggle, so expanding never hides among the menu items. Scrolls with the page: side panels
-          stick to the top of the viewport (md:top-8).
+          The content header (owner decisions, 2026-12-09): it continues the sidebar's logo row and
+          stays at the top while the page scrolls. The toggle starts it, in the same place whether
+          the sidebar is open or the rail; the bell and the user menu end it. Side panels stick
+          below it (--sticky-top). Under the tablet drawer's scrim (z-30).
         */}
-        <div className="hidden h-14 items-center gap-2 border-b px-page md:flex print:hidden">
-          {!expanded && (
-            <SidebarToggle
-              expanded={false}
-              controls={navId}
-              onToggle={toggleSidebar}
-              // Lines the icon up with the page content below.
-              className="-ml-3 lg:-ml-2"
-            />
-          )}
-          {headerActions && <div className="ml-auto flex items-center gap-2">{headerActions}</div>}
-        </div>
+        <header
+          data-sticky-header=""
+          className="sticky top-0 z-20 hidden border-b bg-background/95 pt-(--safe-top) backdrop-blur supports-backdrop-filter:bg-background/85 md:block print:hidden"
+        >
+          {/* The border is part of the 56 px, as in the sidebar header, so both lines meet. */}
+          <div className="flex h-[calc(var(--app-bar-height)-1px)] items-center gap-2 px-page">
+            {(isDesktop || !expanded) && (
+              <SidebarToggle
+                expanded={expanded}
+                controls={navId}
+                onToggle={toggleSidebar}
+                // Lines the icon up with the page content below.
+                className="-ml-3 lg:-ml-2"
+              />
+            )}
+            {headerActions && (
+              <div className="ml-auto flex items-center gap-1">{headerActions}</div>
+            )}
+          </div>
+        </header>
         <OfflineBanner />
         <main
           id={MAIN_CONTENT_ID}

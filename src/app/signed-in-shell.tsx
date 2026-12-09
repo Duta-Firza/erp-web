@@ -14,14 +14,18 @@ interface SignedInShellProps {
 export function SignedInShell({ children, topBarIdentity, sidebarHeader }: SignedInShellProps) {
   return (
     <AppShell
-      account={({ expanded }) => <UserMenu expanded={expanded} />}
       topBarActions={
         <>
           <NotificationBell variant="topBar" />
-          <UserMenu variant="topBar" />
+          <UserMenu />
         </>
       }
-      headerActions={<NotificationBell variant="header" />}
+      headerActions={
+        <>
+          <NotificationBell variant="header" />
+          <UserMenu />
+        </>
+      }
       topBarIdentity={topBarIdentity}
       sidebarHeader={sidebarHeader}
     >

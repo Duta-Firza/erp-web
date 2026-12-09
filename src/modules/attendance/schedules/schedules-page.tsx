@@ -212,7 +212,7 @@ function Schedules({
           <div className="min-w-0">{list}</div>
           <aside
             aria-label={t('schedules.detail')}
-            className="min-w-0 rounded-xl border bg-card p-4 md:sticky md:top-8"
+            className="min-w-0 rounded-xl border bg-card p-4 md:sticky md:top-(--sticky-top)"
           >
             <ScheduleDetail
               key={open}

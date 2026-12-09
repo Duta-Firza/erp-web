@@ -18,8 +18,6 @@ interface SidebarProps {
   onToggle: () => void
   /** The id of the navigation, which the toggle controls. */
   navId: string
-  /** The signed-in user's menu, at the bottom. */
-  account?: (props: { expanded: boolean }) => ReactNode
   /** Replaces the app mark and name at the top, for example with the company switcher. */
   header?: (props: { expanded: boolean }) => ReactNode
 }
@@ -33,10 +31,10 @@ interface SidebarToggleProps {
 }
 
 /**
- * Expands and collapses the sidebar. It stays in the logo row (owner decision, 2026-12-09): at the end
- * of the sidebar header when the sidebar is open, and at the start of the content header, right after
- * the logo, when it is the rail. It is a control, not a destination, so it never sits among the menu
- * items.
+ * Expands and collapses the sidebar. It always starts the content header, right after the sidebar's
+ * edge, whether the sidebar is open or the rail (owner decisions, 2026-12-09). It is a control, not a
+ * destination, so it never sits among the menu items. The tablet drawer, which covers the content
+ * header, carries its own copy beside the logo.
  */
 export function SidebarToggle({ expanded, controls, onToggle, className }: SidebarToggleProps) {
   const { t } = useTranslation()
@@ -76,19 +74,10 @@ function groupItems(items: readonly NavItem[]) {
 
 /**
  * Tablet and desktop primary navigation (>= 768px). Tablet shows the icon rail, which expands over
- * the content; desktop shows the grouped sidebar, which collapses to the rail. When expanded, the
- * toggle sits beside the logo or company switcher; the rail's toggle lives in the content header
- * (AppShell), so the rail holds only the logo, the menu and the user menu.
+ * the content; desktop shows the grouped sidebar, which collapses to the rail. It holds the logo or
+ * company switcher and the menu. The toggle and the user menu live in the content header (AppShell).
  */
-export function Sidebar({
-  items,
-  expanded,
-  overlay,
-  onToggle,
-  navId,
-  account,
-  header,
-}: SidebarProps) {
+export function Sidebar({ items, expanded, overlay, onToggle, navId, header }: SidebarProps) {
   const { t } = useTranslation()
   const groupLabelId = useId()
 
@@ -104,7 +93,7 @@ export function Sidebar({
       <div
         className={cn(
           'flex h-(--app-bar-height) shrink-0 items-center gap-1 border-b',
-          expanded ? (header ? 'pr-2 pl-3' : 'pr-2 pl-5') : 'justify-center',
+          !expanded ? 'justify-center' : cn(header ? 'pl-3' : 'pl-5', overlay ? 'pr-2' : 'pr-3'),
         )}
       >
         <div className={cn('flex min-w-0 items-center gap-3', expanded && 'flex-1')}>
@@ -119,7 +108,7 @@ export function Sidebar({
             </>
           )}
         </div>
-        {expanded && <SidebarToggle expanded controls={navId} onToggle={onToggle} />}
+        {overlay && <SidebarToggle expanded controls={navId} onToggle={onToggle} />}
       </div>
 
       <nav id={navId} aria-label={t('nav.label')} className="flex-1 overflow-y-auto p-3">
@@ -146,14 +135,6 @@ export function Sidebar({
           </div>
         ))}
       </nav>
-
-      {account && (
-        <div
-          className={cn('flex shrink-0 flex-col gap-1 border-t p-3', !expanded && 'items-center')}
-        >
-          {account({ expanded })}
-        </div>
-      )}
     </aside>
   )
 }

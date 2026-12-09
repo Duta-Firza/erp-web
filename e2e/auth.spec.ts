@@ -35,13 +35,8 @@ test('signs in, stays signed in after a reload, and signs out', async ({ page, a
       .click()
     await page.getByRole('button', { name: 'Keluar' }).click()
   } else {
-    // Tablet and desktop: the user menu at the bottom of the rail or sidebar.
-    if (viewportWidth(page) < 1024) await page.getByRole('button', { name: 'Menu akun' }).click()
-    else
-      await page
-        .locator('aside')
-        .getByRole('button', { name: /Admin Grup/ })
-        .click()
+    // Tablet and desktop: the user menu at the end of the content header.
+    await page.getByRole('banner').getByRole('button', { name: 'Menu akun' }).click()
     await page.getByRole('menuitem', { name: 'Keluar' }).click()
   }
   const confirm = page.getByRole('alertdialog', { name: 'Keluar dari BILO?' })

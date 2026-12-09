@@ -130,10 +130,7 @@ test('Bantuan is in the user menu and on the More page', async ({ page }, testIn
   if (testInfo.project.name === 'mobile-360') {
     await page.getByRole('link', { name: /^Bantuan/ }).click()
   } else {
-    await page
-      .locator('aside')
-      .getByRole('button', { name: /Menu akun|Admin Grup/ })
-      .click()
+    await page.getByRole('banner').getByRole('button', { name: 'Menu akun' }).click()
     await page.getByRole('menuitem', { name: 'Bantuan' }).click()
   }
   await expect(page).toHaveURL('/help')

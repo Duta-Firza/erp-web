@@ -441,7 +441,7 @@ function SelfCorrectionForm({ search, onSearchChange }: CorrectionFormPageProps)
         {allowed && (
           <aside
             aria-label={t('corrections.preview.title')}
-            className="hidden min-w-0 gap-2 lg:sticky lg:top-8 lg:grid"
+            className="hidden min-w-0 gap-2 lg:sticky lg:top-(--sticky-top) lg:grid"
           >
             <h2 className="text-sm font-semibold">{t('corrections.preview.title')}</h2>
             {result}
@@ -620,7 +620,7 @@ function HrCorrectionForm({ employeeId, search, onSearchChange }: HrCorrectionFo
         {date && detail && (
           <aside
             aria-label={t('corrections.preview.title')}
-            className="hidden min-w-0 gap-2 lg:sticky lg:top-8 lg:grid"
+            className="hidden min-w-0 gap-2 lg:sticky lg:top-(--sticky-top) lg:grid"
           >
             <h2 className="text-sm font-semibold">{t('corrections.preview.title')}</h2>
             {result}

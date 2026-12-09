@@ -12,11 +12,9 @@ function viewportWidth(page: Page): number {
   return page.viewportSize()?.width ?? 0
 }
 
-/** The signed-in user's menu: in the top app bar on mobile, at the bottom of the rail or sidebar. */
+/** The user menu: at the end of the top app bar on phones and of the content header from 768 px. */
 function userMenuButton(page: Page) {
-  return viewportWidth(page) < 768
-    ? page.getByRole('banner').getByRole('button', { name: 'Menu akun' })
-    : page.locator('aside').getByRole('button', { name: /Menu akun|Admin Grup/ })
+  return page.getByRole('banner').getByRole('button', { name: 'Menu akun' })
 }
 
 const png = { name: 'saya.png', mimeType: 'image/png', buffer: LOGO_PNG }

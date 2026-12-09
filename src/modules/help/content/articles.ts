@@ -37,6 +37,7 @@ import {
   MapPinIcon,
   MenuIcon,
   MonitorSmartphoneIcon,
+  MoonIcon,
   PencilIcon,
   PlusIcon,
   RefreshCwIcon,
@@ -114,6 +115,7 @@ export const helpArticles: readonly HelpArticle[] = [
           {
             text: 'articles.getting-started.body.s6',
             hints: [
+              { kind: 'menu', label: 'common:theme.darkMode', icon: MoonIcon },
               { kind: 'menu', label: 'common:accountArea.title', icon: UserRoundIcon },
               { kind: 'field', label: 'common:theme.label' },
             ],
@@ -713,7 +715,10 @@ export const helpArticles: readonly HelpArticle[] = [
           },
           {
             text: 'articles.account-profile.body.s6',
-            hints: [{ kind: 'field', label: 'common:theme.label' }],
+            hints: [
+              { kind: 'field', label: 'common:theme.label' },
+              { kind: 'menu', label: 'common:theme.darkMode', icon: MoonIcon },
+            ],
           },
         ],
       },

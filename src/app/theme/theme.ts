@@ -11,6 +11,9 @@ export const themePreferences = ['light', 'dark', 'system'] as const
 export type ThemePreference = (typeof themePreferences)[number]
 export type ResolvedTheme = 'light' | 'dark'
 
+/** Every device starts light until the person picks another theme (PPL-05, 2026-12-09). */
+export const defaultThemePreference: ThemePreference = 'light'
+
 /** Browser UI colour (status bar, title bar) per theme: the --background token. */
 export const themeColors: Record<ResolvedTheme, string> = {
   light: '#ffffff',
@@ -23,7 +26,7 @@ export function isThemePreference(value: unknown): value is ThemePreference {
 
 export function readThemePreference(): ThemePreference {
   const stored = readStorage(storageKeys.theme)
-  return isThemePreference(stored) ? stored : 'system'
+  return isThemePreference(stored) ? stored : defaultThemePreference
 }
 
 export function storeThemePreference(preference: ThemePreference): void {

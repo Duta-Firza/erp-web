@@ -17,12 +17,23 @@ function renderSwitcher() {
 const root = document.documentElement
 
 describe('theme', () => {
-  it('follows the system setting by default, live', () => {
+  it('starts light without a saved choice, even on a dark system', () => {
+    setPrefersDark(true)
     renderSwitcher()
 
-    expect(screen.getByRole('radio', { name: 'Sistem' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Terang' })).toBeChecked()
     expect(root).not.toHaveClass('dark')
     expect(root.style.colorScheme).toBe('light')
+  })
+
+  it('follows the system setting live once "Sistem" is chosen', async () => {
+    const user = userEvent.setup()
+    renderSwitcher()
+
+    await user.click(screen.getByRole('radio', { name: 'Sistem' }))
+
+    expect(window.localStorage.getItem('erp.theme')).toBe('system')
+    expect(root).not.toHaveClass('dark')
 
     act(() => setPrefersDark(true))
 
@@ -35,15 +46,15 @@ describe('theme', () => {
     setPrefersDark(true)
     renderSwitcher()
 
-    await user.click(screen.getByRole('radio', { name: 'Terang' }))
-
-    expect(root).not.toHaveClass('dark')
-    expect(window.localStorage.getItem('erp.theme')).toBe('light')
-
     await user.click(screen.getByRole('radio', { name: 'Gelap' }))
 
     expect(root).toHaveClass('dark')
     expect(window.localStorage.getItem('erp.theme')).toBe('dark')
+
+    await user.click(screen.getByRole('radio', { name: 'Terang' }))
+
+    expect(root).not.toHaveClass('dark')
+    expect(window.localStorage.getItem('erp.theme')).toBe('light')
   })
 
   it('restores the saved choice on start', () => {
@@ -78,9 +89,11 @@ describe('public/theme-init.js (runs before the app, to avoid a flash)', () => {
   it.each([
     ['dark', false, true],
     ['light', true, false],
-    [null, true, true],
+    ['system', true, true],
+    ['system', false, false],
+    [null, true, false],
     [null, false, false],
-    ['bogus', true, true],
+    ['bogus', true, false],
   ])('saved %s with system dark %s gives dark=%s', (saved, systemDark, expectDark) => {
     if (saved) window.localStorage.setItem('erp.theme', saved)
     setPrefersDark(systemDark)

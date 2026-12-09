@@ -182,7 +182,7 @@
         "s3": "On Home, clock in from the Today card, then see your leave balance and the requests waiting for you.",
         "s4": "If you work for several companies, tap the company name at the top to switch.",
         "s5": "Open More for other pages, My account and Help.",
-        "s6": "Set your language in My account, and the Light, Dark or System appearance under This device.",
+        "s6": "The app starts in Light. Turn on Dark mode from the account menu, or choose Light, Dark or System under This device in My account. Your language is set in My account too.",
         "tip": "Install {{appName}} on your home screen so it opens like an app and can send you notifications."
       }
     },
@@ -435,7 +435,7 @@
         "s3": "Change your full name or phone number, then tap Save.",
         "s4": "Turn on Show my phone number in the directory if colleagues may see your number.",
         "s5": "Choose the language for {{appName}} and the emails it sends you.",
-        "s6": "Under This device, choose the Light, Dark or System appearance. This choice applies to this device only.",
+        "s6": "Under This device, choose the Light (default), Dark or System appearance. You can also turn on Dark mode quickly from the account menu. This choice applies to this device only.",
         "c1": "Go to My account → My companies.",
         "c2": "Choose a company, then Make this my main company. It opens first on a new device.",
         "note": "Only an admin can change your email. Employment details, such as your position and department, are managed by your company's HR.",

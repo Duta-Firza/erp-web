@@ -33,7 +33,7 @@ for (const route of appRoutes) {
 }
 
 test('main screens in dark mode have no horizontal overflow', async ({ page }, testInfo) => {
-  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.addInitScript(() => window.localStorage.setItem('erp.theme', 'dark'))
   for (const route of appRoutes.filter(({ name }) => ['home', 'more'].includes(name))) {
     await page.goto(route.path)
     await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible()

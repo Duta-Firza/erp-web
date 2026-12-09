@@ -171,7 +171,7 @@
       "feedback": "Feedback"
     },
     "settings": {
-      "title": "Notifications",
+      "title": "Notification settings",
       "description": "Choose which notifications are sent by email and push. Applies in every company.",
       "alwaysInApp": "Always shown in {{appName}}",
       "noInApp": "Not shown in the notification list",

@@ -286,7 +286,11 @@ export const appRoutes: readonly AppRoute[] = [
   },
   { name: 'my-sessions', path: '/account/sessions', heading: 'Perangkat & sesi' },
   { name: 'my-companies', path: '/account/companies', heading: 'Perusahaan saya' },
-  { name: 'notification-settings', path: '/account/notifications', heading: 'Notifikasi' },
+  {
+    name: 'notification-settings',
+    path: '/account/notifications',
+    heading: 'Pengaturan notifikasi',
+  },
   { name: 'notifications', path: '/notifications', heading: 'Notifikasi' },
   // Bantuan (OPS-06): outside any company.
   { name: 'help', path: '/help', heading: 'Bantuan' },

@@ -60,6 +60,20 @@ test('the bell counts unread notifications, and "Tandai semua dibaca" clears the
   expect(api.requestsTo('POST', '/api/v1/notifications/read-all')).toHaveLength(1)
 })
 
+test('the list and its settings have different names, and the list links to the settings', async ({
+  page,
+  api,
+}) => {
+  giveNotifications(api, meFixtures.superAdmin.user.id)
+  await page.goto('/df')
+  await openList(page, 'Notifikasi, 2 belum dibaca')
+
+  await page.getByRole('link', { name: 'Pengaturan notifikasi' }).click()
+  await expect(page).toHaveURL('/account/notifications')
+  await expect(page.getByRole('heading', { level: 1, name: 'Pengaturan notifikasi' })).toBeVisible()
+  await expectNoHorizontalOverflow(page)
+})
+
 test('Siti, in DF, opens a DF18 notification and lands in DF18', async ({ page, api }) => {
   api.me = api.accounts['siti@example.test'] ?? null
   giveNotifications(api, meFixtures.companyAdmin.user.id)
@@ -79,7 +93,7 @@ test('Siti, in DF, opens a DF18 notification and lands in DF18', async ({ page, 
 
 test('notification settings save each switch at once', async ({ page, api }) => {
   await page.goto('/account/notifications')
-  await expect(page.getByRole('heading', { level: 1, name: 'Notifikasi' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Pengaturan notifikasi' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Persetujuan' })).toBeVisible()
   await expectNoHorizontalOverflow(page)
 

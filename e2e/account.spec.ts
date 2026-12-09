@@ -77,6 +77,8 @@ test('a user changes their photo, name and language and sees them in the shell',
   await userMenuButton(page).click()
   await expect(page.getByRole('menu').getByText('Admin Grup Utama')).toBeVisible()
   await page.keyboard.press('Escape')
+  // On phones the menu also holds a "Bahasa" choice: wait until it is gone.
+  await expect(page.getByRole('menu')).toBeHidden()
 
   // The language applies right away.
   await page.getByLabel('Bahasa').selectOption('en')

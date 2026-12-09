@@ -275,6 +275,7 @@ test.describe('theme', () => {
   test('starts light on a dark system, and "Mode gelap" switches it and persists', async ({
     page,
   }) => {
+    test.skip(viewportWidth(page) >= 768, 'phones: from 768 px the theme button is in the header')
     await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto('/df')
     await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
@@ -362,6 +363,24 @@ test('keeps sticky section menus below the content header', async ({ page }) => 
   expect(box && header && box.y - (header.y + header.height)).toBeCloseTo(32, 0)
 })
 
+test('the phone user menu switches the language too, and stays open', async ({ page, api }) => {
+  test.skip(viewportWidth(page) >= 768, 'phones')
+  await page.goto('/df')
+  await expect(page.getByRole('heading', { level: 1, name: 'Beranda' })).toBeVisible()
+
+  await userMenuButton(page).click()
+  const languages = page.getByRole('group', { name: 'Bahasa' })
+  await expect(languages.getByRole('menuitemradio', { name: 'Bahasa Indonesia' })).toBeChecked()
+  await expect(page.getByRole('menuitem', { name: 'Pengaturan notifikasi' })).toBeVisible()
+  await languages.getByRole('menuitemradio', { name: 'English' }).click()
+
+  await expect(page.getByRole('heading', { level: 1, name: 'Home' })).toBeVisible()
+  expect(api.requestsTo('PATCH', '/api/v1/me').at(-1)?.body).toEqual({ locale: 'en' })
+  await expect(page.getByRole('menuitemradio', { name: 'English' })).toBeChecked()
+  await expect(page.getByRole('menuitemcheckbox', { name: 'Dark mode' })).toBeVisible()
+  await expectNoHorizontalOverflow(page)
+})
+
 test('switches the theme and the language from the content header', async ({ page, api }) => {
   test.skip(viewportWidth(page) < 768, 'tablet and desktop')
   await page.goto('/df')
@@ -381,6 +400,12 @@ test('switches the theme and the language from the content header', async ({ pag
   expect(api.requestsTo('PATCH', '/api/v1/me').at(-1)?.body).toEqual({ locale: 'en' })
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(header.getByRole('button', { name: 'Language: EN' })).toBeVisible()
+
+  // The user menu beside them leaves both out.
+  await header.getByRole('button', { name: /^Account menu/ }).click()
+  await expect(page.getByRole('menuitem', { name: 'My account' })).toBeVisible()
+  await expect(page.getByRole('menuitemcheckbox')).toHaveCount(0)
+  await expect(page.getByRole('menuitemradio')).toHaveCount(0)
 })
 
 test('cuts a long name and long roles in the header with "…"', async ({ page, api }) => {

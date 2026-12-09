@@ -254,6 +254,6 @@ describe('administration entries', () => {
     )
     expect(within(main).queryByRole('heading', { name: 'Administrasi' })).toBeNull()
     expect(within(main).queryByRole('link', { name: /^Departemen/ })).toBeNull()
-    expect(within(main).queryByRole('link', { name: /^Pengaturan/ })).toBeNull()
+    expect(within(main).queryByRole('link', { name: /^Pengaturan(?! notifikasi)/ })).toBeNull()
   })
 })

@@ -171,7 +171,7 @@
       "feedback": "Masukan"
     },
     "settings": {
-      "title": "Notifikasi",
+      "title": "Pengaturan notifikasi",
       "description": "Pilih notifikasi yang dikirim lewat email dan push. Berlaku di semua perusahaan.",
       "alwaysInApp": "Selalu tampil di {{appName}}",
       "noInApp": "Tidak tampil di daftar notifikasi",

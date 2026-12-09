@@ -102,6 +102,8 @@ export function formatTable(rows) {
     '',
     `Targets: ${goals}.`,
     '',
+    'The :x: marks show the OPS-07 goal. The merge gate is the per-page floor in lighthouserc.json.',
+    '',
   ].join('\n')
 }
 

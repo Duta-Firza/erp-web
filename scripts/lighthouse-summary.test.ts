@@ -49,5 +49,6 @@ describe('formatTable', () => {
 
     expect(table).toContain('| /df | :x: 82 | 100 | 96 | :x: 3.12 s | 0.15 s | 0.020 |')
     expect(table).toContain('Targets: Performance ≥ 90, Accessibility ≥ 95')
+    expect(table).toContain('The merge gate is the per-page floor in lighthouserc.json.')
   })
 })

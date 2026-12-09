@@ -122,7 +122,9 @@ jobs:
 
   # Lighthouse on the mobile preset (OPS-07, ADR 0017): the production build, served by vite
   # preview with its /api proxy pointed at the e2e mock API (e2e/lighthouse/mock-server.ts), 3 runs
-  # per URL, judged on the median run (lighthouserc.json). Reports go to a workflow artifact only.
+  # per URL, judged on the median run. lighthouserc.json holds a per-page gate (performance floor and
+  # CLS, set at today's level less the CI runner noise, owner decision 2026-12-09); LCP and TBT only
+  # warn. Reports go to a workflow artifact only.
   lighthouse:
     name: Lighthouse
     runs-on: ubuntu-latest

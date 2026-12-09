@@ -1,5 +1,5 @@
 import { useRouter } from '@tanstack/react-router'
-import { type ReactNode, useCallback, useEffect, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavItems } from '@/app/navigation'
 import { OfflineBanner } from '@/components/offline-banner'
@@ -8,7 +8,7 @@ import { readStorage, storageKeys, writeStorage } from '@/lib/storage'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { cn } from '@/lib/utils'
 import { BottomTabBar } from './bottom-tab-bar'
-import { Sidebar } from './sidebar'
+import { Sidebar, SidebarToggle } from './sidebar'
 import { MAIN_CONTENT_ID, SkipLink } from './skip-link'
 import { TopAppBar } from './top-app-bar'
 
@@ -46,6 +46,7 @@ export function AppShell({
   const { t } = useTranslation()
   const router = useRouter()
   const items = useNavItems()
+  const navId = useId()
   const isDesktop = useMediaQuery(mediaQueries.lg)
   const [desktopCollapsed, setDesktopCollapsed] = useState(
     () => readStorage(storageKeys.sidebarCollapsed) === 'true',
@@ -85,6 +86,7 @@ export function AppShell({
         expanded={expanded}
         overlay={overlay}
         onToggle={toggleSidebar}
+        navId={navId}
         account={account}
         header={sidebarHeader}
       />
@@ -104,26 +106,30 @@ export function AppShell({
         )}
       >
         <TopAppBar actions={topBarActions} identity={topBarIdentity} />
-        {/* Scrolls with the page: side panels stick to the top of the viewport (md:top-8). */}
-        {headerActions && (
-          <div className="hidden h-14 items-center justify-end gap-2 border-b px-page md:flex">
-            {headerActions}
-          </div>
-        )}
+        {/*
+          The content header continues the sidebar's logo row. With the rail, it starts with the
+          toggle, so expanding never hides among the menu items. Scrolls with the page: side panels
+          stick to the top of the viewport (md:top-8).
+        */}
+        <div className="hidden h-14 items-center gap-2 border-b px-page md:flex">
+          {!expanded && (
+            <SidebarToggle
+              expanded={false}
+              controls={navId}
+              onToggle={toggleSidebar}
+              // Lines the icon up with the page content below.
+              className="-ml-3 lg:-ml-2"
+            />
+          )}
+          {headerActions && <div className="ml-auto flex items-center gap-2">{headerActions}</div>}
+        </div>
         <OfflineBanner />
         <main
           id={MAIN_CONTENT_ID}
           tabIndex={-1}
           className="flex-1 pb-[calc(var(--tab-bar-height)+var(--safe-bottom))] outline-none md:pb-0"
         >
-          <div
-            className={cn(
-              'mx-auto w-full max-w-6xl px-page pt-5 pb-8 md:pt-8',
-              headerActions && 'md:pt-6',
-            )}
-          >
-            {children}
-          </div>
+          <div className="mx-auto w-full max-w-6xl px-page pt-5 pb-8 md:pt-6">{children}</div>
         </main>
       </div>
       <BottomTabBar items={items} />

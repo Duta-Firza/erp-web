@@ -22,6 +22,13 @@ function sidebar() {
   return aside
 }
 
+/** The rail's toggle sits at the start of the content header, outside the rail. */
+function railToggle() {
+  const toggle = screen.getByRole('button', { name: 'Perluas menu' })
+  expect(sidebar()).not.toContainElement(toggle)
+  return toggle
+}
+
 describe('AppShell', () => {
   it('shows the five primary destinations in the bottom tab bar, with the active one marked', async () => {
     // Siti works in DF ("Pengajuan") and approves there ("Persetujuan").
@@ -84,10 +91,21 @@ describe('AppShell', () => {
 
     expect(sidebar()).toHaveAttribute('data-expanded', 'false')
     expect(window.localStorage.getItem('erp.sidebar.collapsed')).toBe('true')
-    expect(within(sidebar()).getByRole('button', { name: 'Perluas menu' })).toHaveAttribute(
-      'aria-expanded',
-      'false',
+    // The rail holds no toggle: it moves to the content header, next to the logo.
+    expect(
+      within(sidebar()).queryByRole('button', { name: /^(Perluas|Ciutkan) menu$/ }),
+    ).not.toBeInTheDocument()
+    const expand = railToggle()
+    expect(expand).toHaveAttribute('aria-expanded', 'false')
+    expect(expand).toHaveAttribute('aria-controls', toggle.getAttribute('aria-controls'))
+    expect(document.getElementById(expand.getAttribute('aria-controls') ?? '')).toBe(
+      within(sidebar()).getByRole('navigation', { name: 'Navigasi utama' }),
     )
+
+    await user.click(expand)
+    expect(sidebar()).toHaveAttribute('data-expanded', 'true')
+    expect(window.localStorage.getItem('erp.sidebar.collapsed')).toBe('false')
+    expect(screen.queryByRole('button', { name: 'Perluas menu' })).not.toBeInTheDocument()
   })
 
   it('shows the icon rail on tablet, which expands over the content and closes on Escape', async () => {
@@ -97,8 +115,12 @@ describe('AppShell', () => {
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 
     expect(sidebar()).toHaveAttribute('data-expanded', 'false')
-    await user.click(within(sidebar()).getByRole('button', { name: 'Perluas menu' }))
+    await user.click(railToggle())
     expect(sidebar()).toHaveAttribute('data-expanded', 'true')
+    expect(within(sidebar()).getByRole('button', { name: 'Ciutkan menu' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
 
     await user.keyboard('{Escape}')
     expect(sidebar()).toHaveAttribute('data-expanded', 'false')
@@ -110,7 +132,7 @@ describe('AppShell', () => {
     renderRoute('/df')
     await screen.findByRole('heading', { level: 1, name: 'Beranda' })
 
-    await user.click(within(sidebar()).getByRole('button', { name: 'Perluas menu' }))
+    await user.click(railToggle())
     await user.click(within(sidebar()).getByRole('link', { name: 'Absensi' }))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Absensi' })).toBeVisible()

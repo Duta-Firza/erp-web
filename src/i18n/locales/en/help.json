@@ -182,6 +182,7 @@
         "s3": "On Home, clock in from the Today card, then see your leave balance and the requests waiting for you.",
         "s4": "If you work for several companies, tap the company name at the top to switch.",
         "s5": "Open More for other pages, My account and Help.",
+        "search": "Find a menu, a colleague or a guide with the search field at the top, or press Ctrl+K (⌘K on a Mac). On a phone, tap the magnifying glass at the top right.",
         "s6": "The app starts in Light. On a phone, change the language and turn on Dark mode from the account menu (tap your photo at the top right). On a tablet or computer, the language and theme buttons are at the top, next to notifications. You can also choose Light, Dark or System under This device in My account, and set your language in My account.",
         "tip": "Install {{appName}} on your home screen so it opens like an app and can send you notifications."
       }

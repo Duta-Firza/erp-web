@@ -506,5 +506,76 @@
   "feedback": {
     "send": "Send feedback",
     "report": "Report a problem"
+  },
+  "globalSearch": {
+    "placeholder": "Search menus, colleagues or help",
+    "open": "Search",
+    "title": "Search {{appName}}",
+    "listLabel": "Search results",
+    "groups": {
+      "menu": "Menu",
+      "people": "Colleagues",
+      "help": "Help"
+    },
+    "seeAllPeople": "See all in Directory",
+    "peopleLoading": "Searching colleagues…",
+    "peopleOffline": "You can search colleagues when you're online.",
+    "peopleError": "Colleagues can't be searched right now.",
+    "peopleNone": "No colleague with that name.",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "emptyTitle": "Hmm, nothing for “{{query}}” yet",
+    "emptyDescription": "Try another word, or look for the answer in Help.",
+    "openHelp": "Open Help",
+    "openDirectory": "Open Directory",
+    "hints": {
+      "move": "move",
+      "open": "open",
+      "close": "close"
+    },
+    "synonyms": {
+      "home": "dashboard start overview",
+      "attendance": "clock in out check presence history",
+      "leave": "time off holiday sick annual balance permission",
+      "requests": "submissions correction status",
+      "approvals": "approve reject pending inbox",
+      "directory": "colleagues employees contacts phone people",
+      "team": "team reports members manager",
+      "people": "staff employee records invite",
+      "companyProfile": "company logo address",
+      "companySettings": "company time zone general",
+      "workLocations": "office location radius geofence address",
+      "holidays": "public holidays calendar days off",
+      "schedules": "schedule shift working hours days",
+      "attendancePolicy": "rules late tolerance radius",
+      "approvalFlows": "flow approver steps",
+      "leaveSettings": "leave types policy quota",
+      "departments": "division unit",
+      "positions": "job title level grade",
+      "companyAccess": "roles admin permissions access",
+      "companyAudit": "history trail log changes",
+      "more": "more",
+      "groupArea": "group admin manage",
+      "groupCompanies": "companies subsidiaries",
+      "groupAdmins": "group admins super",
+      "groupUsers": "users accounts",
+      "groupHolidays": "national public holidays",
+      "groupAudit": "history trail log",
+      "groupSettings": "group settings",
+      "groupSystem": "system server queues status",
+      "groupFeedback": "feedback suggestions complaints reports",
+      "groupMore": "more",
+      "backToApp": "app back home",
+      "help": "guide how to faq",
+      "notifications": "alerts updates bell",
+      "account": {
+        "profile": "profile photo name phone language theme appearance",
+        "password": "password change",
+        "security": "security two step verification 2fa recovery codes",
+        "sessions": "devices sessions sign out",
+        "companies": "companies main",
+        "notifications": "notification settings email push"
+      }
+    }
   }
 }

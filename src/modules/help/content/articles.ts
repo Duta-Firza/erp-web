@@ -43,6 +43,7 @@ import {
   PlusIcon,
   RefreshCwIcon,
   RotateCwIcon,
+  SearchIcon,
   SendIcon,
   SettingsIcon,
   SlidersVerticalIcon,
@@ -113,6 +114,13 @@ export const helpArticles: readonly HelpArticle[] = [
           {
             text: 'articles.getting-started.body.s5',
             hints: [{ kind: 'tab', label: 'common:nav.items.more', icon: MenuIcon }],
+          },
+          {
+            text: 'articles.getting-started.body.search',
+            hints: [
+              { kind: 'field', label: 'common:globalSearch.placeholder', icon: SearchIcon },
+              { kind: 'button', label: 'common:globalSearch.open', icon: SearchIcon },
+            ],
           },
           {
             text: 'articles.getting-started.body.s6',

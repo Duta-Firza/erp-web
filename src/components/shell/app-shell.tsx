@@ -33,6 +33,8 @@ interface AppShellProps {
    * menu. On mobile they belong in `topBarActions`.
    */
   headerActions?: ReactNode
+  /** The search field (PLT-05), in the content header's free space after the toggle. */
+  headerSearch?: ReactNode
 }
 
 export function AppShell({
@@ -41,6 +43,7 @@ export function AppShell({
   topBarIdentity,
   sidebarHeader,
   headerActions,
+  headerSearch,
 }: AppShellProps) {
   const { t } = useTranslation()
   const router = useRouter()
@@ -108,7 +111,8 @@ export function AppShell({
         {/*
           The content header (owner decisions, 2026-12-09): it continues the sidebar's logo row and
           stays at the top while the page scrolls. The toggle starts it, in the same place whether
-          the sidebar is open or the rail; the bell and the user menu end it. Side panels stick
+          the sidebar is open or the rail, and the search follows (PLT-05); the bell and the user
+          menu end it. Side panels stick
           below it (--sticky-top). Under the tablet drawer's scrim (z-30).
         */}
         <header
@@ -126,8 +130,9 @@ export function AppShell({
                 className="-ml-3 lg:-ml-2"
               />
             )}
+            {headerSearch && <div className="min-w-0 flex-1 lg:max-w-md">{headerSearch}</div>}
             {headerActions && (
-              <div className="ml-auto flex items-center gap-1">{headerActions}</div>
+              <div className="ml-auto flex shrink-0 items-center gap-1">{headerActions}</div>
             )}
           </div>
         </header>

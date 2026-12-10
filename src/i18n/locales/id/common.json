@@ -506,5 +506,76 @@
   "feedback": {
     "send": "Kirim masukan",
     "report": "Laporkan masalah"
+  },
+  "globalSearch": {
+    "placeholder": "Cari menu, rekan, atau bantuan",
+    "open": "Cari",
+    "title": "Cari di {{appName}}",
+    "listLabel": "Hasil pencarian",
+    "groups": {
+      "menu": "Menu",
+      "people": "Rekan kerja",
+      "help": "Bantuan"
+    },
+    "seeAllPeople": "Lihat semua di Direktori",
+    "peopleLoading": "Mencari rekan kerja…",
+    "peopleOffline": "Rekan kerja bisa dicari saat kamu online.",
+    "peopleError": "Rekan kerja belum bisa dicari.",
+    "peopleNone": "Tidak ada rekan kerja dengan nama itu.",
+    "results_one": "{{count}} hasil",
+    "results_other": "{{count}} hasil",
+    "emptyTitle": "Hmm, belum ketemu “{{query}}”",
+    "emptyDescription": "Coba kata lain, atau cari jawabannya di Bantuan.",
+    "openHelp": "Buka Bantuan",
+    "openDirectory": "Buka Direktori",
+    "hints": {
+      "move": "pindah",
+      "open": "buka",
+      "close": "tutup"
+    },
+    "synonyms": {
+      "home": "dashboard utama awal ringkasan",
+      "attendance": "absen presensi kehadiran masuk pulang riwayat",
+      "leave": "izin libur sakit tahunan saldo",
+      "requests": "permintaan ajuan koreksi izin status",
+      "approvals": "setujui approve tolak menunggu kotak masuk",
+      "directory": "rekan karyawan kontak telepon orang kolega",
+      "team": "tim bawahan anggota atasan",
+      "people": "karyawan data kepegawaian undang",
+      "companyProfile": "perusahaan logo alamat",
+      "companySettings": "perusahaan zona waktu umum",
+      "workLocations": "kantor lokasi radius geofence alamat",
+      "holidays": "libur tanggal merah cuti bersama kalender",
+      "schedules": "jadwal shift jam kerja hari kerja",
+      "attendancePolicy": "aturan absen terlambat toleransi radius",
+      "approvalFlows": "alur approver tahap persetujuan",
+      "leaveSettings": "jenis cuti kebijakan kuota",
+      "departments": "divisi bagian unit",
+      "positions": "posisi jabatan level golongan",
+      "companyAccess": "peran role admin hak akses izin",
+      "companyAudit": "riwayat jejak log perubahan",
+      "more": "lainnya",
+      "groupArea": "grup admin kelola",
+      "groupCompanies": "perusahaan anak usaha",
+      "groupAdmins": "admin grup super",
+      "groupUsers": "pengguna akun",
+      "groupHolidays": "libur nasional tanggal merah",
+      "groupAudit": "riwayat jejak log",
+      "groupSettings": "pengaturan grup",
+      "groupSystem": "sistem server antrean status",
+      "groupFeedback": "masukan saran keluhan laporan",
+      "groupMore": "lainnya",
+      "backToApp": "aplikasi kembali beranda",
+      "help": "panduan cara tanya",
+      "notifications": "kabar pemberitahuan lonceng",
+      "account": {
+        "profile": "profil foto nama telepon bahasa tema tampilan",
+        "password": "kata sandi ganti sandi",
+        "security": "keamanan verifikasi dua langkah kode pemulihan",
+        "sessions": "perangkat sesi keluar",
+        "companies": "perusahaan utama",
+        "notifications": "pengaturan notifikasi email push"
+      }
+    }
   }
 }

@@ -11,7 +11,7 @@ import {
   useWithdrawLeaveCancellation,
   useWithdrawLeaveRequest,
 } from '@/api/generated/endpoints/leave/leave'
-import type { LeaveRequestDetail, LeaveRequestStatus } from '@/api/generated/model'
+import type { LeaveRequestDetail } from '@/api/generated/model'
 import { isApiProblem } from '@/api/problem'
 import { problemMessage } from '@/api/problem-message'
 import { ConfirmSheet } from '@/components/confirm-sheet'
@@ -20,7 +20,7 @@ import { FormField } from '@/components/form-field'
 import { PageHeader } from '@/components/page-header'
 import { QueryStates } from '@/components/query-states'
 import { ResponsiveDialog } from '@/components/responsive-dialog'
-import { type Status, StatusBadge } from '@/components/status-badge'
+import { StatusBadge } from '@/components/status-badge'
 import { StickyActionBar } from '@/components/sticky-action-bar'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -33,21 +33,10 @@ import { REASON_MAX, REASON_MIN } from '@/modules/approvals/detail/decision-shee
 import { invalidateApprovals } from '@/modules/approvals/use-approvals-summary'
 import { formatDay } from '@/modules/people/dates'
 import { formatDays, LeaveColorDot } from '../leave-parts'
+import { LeaveStatusBadge } from '../leave-status'
 import { HrCancelSheet } from '../manage/hr-cancel-sheet'
 import { LeaveBackLink } from './leave-request-form'
 import { useLeaveDates } from './request-parts'
-
-export const leaveStatusTone: Record<LeaveRequestStatus, Status> = {
-  pending: 'warning',
-  approved: 'success',
-  rejected: 'danger',
-  cancelled: 'neutral',
-}
-
-export function LeaveStatusBadge({ status }: { status: LeaveRequestStatus }) {
-  const { t } = useTranslation('leave')
-  return <StatusBadge status={leaveStatusTone[status]}>{t(`detail.status.${status}`)}</StatusBadge>
-}
 
 /** The detail's problem messages for cancellations (LEV-05), or the common one. */
 function useCancellationError() {

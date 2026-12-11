@@ -15,25 +15,11 @@ import type {
   ApprovalDetail,
   ApprovalDetailStepsItem,
   ApprovalHistoryEntry,
-  ApprovalStatus,
 } from '@/api/generated/model'
 import { type Status, StatusBadge } from '@/components/status-badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatDateTime } from '@/lib/format'
 import { cn } from '@/lib/utils'
-
-/** The outcome of an instance as a status badge: Menunggu, Disetujui, Ditolak, Dibatalkan. */
-export const approvalStatusTone: Record<ApprovalStatus, Status> = {
-  pending: 'warning',
-  approved: 'success',
-  rejected: 'danger',
-  cancelled: 'neutral',
-}
-
-export function ApprovalStatusBadge({ status }: { status: ApprovalStatus }) {
-  const { t } = useTranslation('approvals')
-  return <StatusBadge status={approvalStatusTone[status]}>{t(`status.${status}`)}</StatusBadge>
-}
 
 const stepTone: Record<ApprovalDetailStepsItem['status'], Status> = {
   waiting: 'neutral',

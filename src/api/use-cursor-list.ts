@@ -1,4 +1,4 @@
-import { type QueryKey, useInfiniteQuery } from '@tanstack/react-query'
+import { infiniteQueryOptions, type QueryKey, useInfiniteQuery } from '@tanstack/react-query'
 
 interface CursorPage<T> {
   data: T[]
@@ -19,13 +19,23 @@ interface CursorListOptions<T> {
  * URL) refreshes it.
  */
 export function useCursorList<T>({ queryKey, fetchPage, enabled }: CursorListOptions<T>) {
-  const query = useInfiniteQuery({
+  const query = useInfiniteQuery({ ...cursorListOptions({ queryKey, fetchPage }), enabled })
+  const items = query.data?.pages.flatMap((page) => page.data)
+  return { ...query, items }
+}
+
+/**
+ * The infinite query behind `useCursorList`, for a route loader to prefetch the first page with
+ * the same key (OPS-08): `queryClient.prefetchInfiniteQuery(cursorListOptions(...))`.
+ */
+export function cursorListOptions<T>({
+  queryKey,
+  fetchPage,
+}: Pick<CursorListOptions<T>, 'queryKey' | 'fetchPage'>) {
+  return infiniteQueryOptions({
     queryKey: [...queryKey, 'infinite'],
     queryFn: ({ pageParam, signal }) => fetchPage(pageParam, signal),
     initialPageParam: undefined as string | undefined,
-    getNextPageParam: (last) => last.nextCursor ?? undefined,
-    enabled,
+    getNextPageParam: (last: CursorPage<T>) => last.nextCursor ?? undefined,
   })
-  const items = query.data?.pages.flatMap((page) => page.data)
-  return { ...query, items }
 }

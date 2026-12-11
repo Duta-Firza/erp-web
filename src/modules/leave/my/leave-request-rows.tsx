@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/table'
 import { formatDayRange } from '@/lib/format'
 import { formatDays, LeaveColorDot } from '../leave-parts'
-import { LeaveStatusBadge } from '../requests/leave-request-page'
+import { LeaveStatusBadge } from '../leave-status'
 
 /** "Menunggu persetujuan Andi Pratama (langkah 1 dari 2)" while a request waits; else nothing. */
 export function useWaitingLine(): (request: LeaveRequest) => string | undefined {

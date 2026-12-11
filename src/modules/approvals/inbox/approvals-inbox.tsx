@@ -1,11 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import { CheckIcon, SearchIcon } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
+import { lazy, Suspense, useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  getListApprovalInboxQueryKey,
   getListApprovalsQueryKey,
-  listApprovalInbox,
   listApprovals,
 } from '@/api/generated/endpoints/approvals/approvals'
 import {
@@ -44,14 +42,28 @@ import { useOnlineStatus } from '@/lib/use-online-status'
 import { cn } from '@/lib/utils'
 import { EmployeePickerField, type PickedEmployee } from '@/modules/people/employee-picker'
 import { PushPromptCard } from '@/modules/platform/notifications/push-cards'
-import { ApprovalDetailView, decisionSummary } from '../detail/approval-detail-page'
-import { ApprovalStatusBadge } from '../detail/approval-timeline'
+import { ApprovalStatusBadge } from '../approval-status'
+import { decisionSummary } from '../detail/decision-summary'
 import { useDecision } from '../detail/use-decision'
 import { requestTypeLabel } from '../labels'
 import { useApprovalsSummary } from '../use-approvals-summary'
 import { ApprovalCard, waitingForLine, waitingTime } from './approval-card'
-import { BULK_MAX, BulkApproveDialog } from './bulk-approve-dialog'
+import { BULK_MAX } from './bulk'
+import { inboxList } from './inbox-queries'
 import { TypeChips } from './type-chips'
+
+/*
+ * Code the first screen does not show loads on use (OPS-08): the detail panel beside the list
+ * (tablet and desktop, once an item is open; it preloads when the pointer or focus enters the list)
+ * and the bulk approval dialog.
+ */
+const loadDetail = () => import('../detail/approval-detail-page')
+const ApprovalDetailView = lazy(() =>
+  loadDetail().then((module) => ({ default: module.ApprovalDetailView })),
+)
+const BulkApproveDialog = lazy(() =>
+  import('./bulk-approve-dialog').then((module) => ({ default: module.BulkApproveDialog })),
+)
 
 export type InboxView = 'pending' | 'decided' | 'all'
 
@@ -78,12 +90,6 @@ interface ApprovalsInboxProps {
 }
 
 function useInboxList(view: InboxView, search: InboxSearch, q: string | undefined) {
-  const inboxParams = {
-    view: view === 'decided' ? ('decided' as const) : ('pending' as const),
-    requestType: search.type,
-    q,
-    limit: PAGE_SIZE,
-  }
   const allParams = {
     requestType: search.type,
     status: search.status,
@@ -98,10 +104,7 @@ function useInboxList(view: InboxView, search: InboxSearch, q: string | undefine
           queryKey: getListApprovalsQueryKey(allParams),
           fetchPage: (cursor, signal) => listApprovals({ ...allParams, cursor }, { signal }),
         }
-      : {
-          queryKey: getListApprovalInboxQueryKey(inboxParams),
-          fetchPage: (cursor, signal) => listApprovalInbox({ ...inboxParams, cursor }, { signal }),
-        },
+      : inboxList(view, search.type, q),
   )
 }
 
@@ -126,6 +129,8 @@ export function ApprovalsInbox({ view, search, onSearchChange }: ApprovalsInboxP
   const summary = useApprovalsSummary(view === 'pending' && Boolean(company))
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())
   const [bulkOpen, setBulkOpen] = useState(false)
+  // Mounted on first use and kept, so the dialog can animate out.
+  const [bulkMounted, setBulkMounted] = useState(false)
   const decision = useDecision({
     onDecided: (id) => {
       if (search.instance === id) onSearchChange({ ...search, instance: undefined })
@@ -371,7 +376,6 @@ export function ApprovalsInbox({ view, search, onSearchChange }: ApprovalsInboxP
 
   return (
     <div className="grid min-w-0 gap-4">
-      {view === 'pending' && <PushPromptCard />}
       <TypeChips
         value={search.type}
         counts={counts}
@@ -407,18 +411,26 @@ export function ApprovalsInbox({ view, search, onSearchChange }: ApprovalsInboxP
             open && 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_24rem]',
           )}
         >
-          <div className="min-w-0">{content}</div>
+          <div
+            className="min-w-0"
+            onPointerEnter={() => void loadDetail()}
+            onFocusCapture={() => void loadDetail()}
+          >
+            {content}
+          </div>
           {open && (
             <aside
               aria-label={t('inbox.detailPanel')}
               className="min-w-0 rounded-xl border bg-card p-4 md:sticky md:top-(--sticky-top)"
             >
-              <ApprovalDetailView
-                key={open}
-                instanceId={open}
-                variant="panel"
-                onClose={() => onSearchChange({ ...search, instance: undefined })}
-              />
+              <Suspense fallback={<DetailPanelSkeleton />}>
+                <ApprovalDetailView
+                  key={open}
+                  instanceId={open}
+                  variant="panel"
+                  onClose={() => onSearchChange({ ...search, instance: undefined })}
+                />
+              </Suspense>
             </aside>
           )}
         </div>
@@ -427,18 +439,32 @@ export function ApprovalsInbox({ view, search, onSearchChange }: ApprovalsInboxP
       )}
       {selectable && selected.size > 0 && (
         <SelectionBar count={selected.size} onClear={() => setSelected(new Set())}>
-          <Button type="button" disabled={!online} onClick={() => setBulkOpen(true)}>
+          <Button
+            type="button"
+            disabled={!online}
+            onClick={() => {
+              setBulkMounted(true)
+              setBulkOpen(true)
+            }}
+          >
             <CheckIcon aria-hidden="true" />
             {t('bulk.action', { count: selected.size })}
           </Button>
         </SelectionBar>
       )}
-      <BulkApproveDialog
-        open={bulkOpen}
-        onOpenChange={setBulkOpen}
-        items={items.filter((item) => selected.has(item.id))}
-        onDone={() => setSelected(new Set())}
-      />
+      {bulkMounted && (
+        <Suspense fallback={null}>
+          <BulkApproveDialog
+            open={bulkOpen}
+            onOpenChange={setBulkOpen}
+            items={items.filter((item) => selected.has(item.id))}
+            onDone={() => setSelected(new Set())}
+          />
+        </Suspense>
+      )}
+      {/* Below the list, as on Home (OPS-07): it appears once the push config lands, and above the
+          list it pushed everything down (OPS-08). */}
+      {view === 'pending' && <PushPromptCard />}
       {decision.sheet}
       {view === 'pending' && !online && (
         <p className="text-sm font-medium text-warning">{t('decision.offline')}</p>
@@ -550,6 +576,17 @@ function OverviewFilters({
       >
         {controls(draft, setDraft)}
       </FilterSheet>
+    </div>
+  )
+}
+
+/** The detail panel while its code loads: the shape of its header and first lines. */
+function DetailPanelSkeleton() {
+  return (
+    <div className="grid gap-3" aria-busy="true">
+      <Skeleton className="h-6 w-2/3" />
+      <Skeleton className="h-4 w-1/2" />
+      <Skeleton className="h-24 w-full" />
     </div>
   )
 }

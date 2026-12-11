@@ -8,7 +8,7 @@ import { StatusBadge } from '@/components/status-badge'
 import { Button } from '@/components/ui/button'
 import { formatDayRange } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { ApprovalStatusBadge } from '../detail/approval-timeline'
+import { ApprovalStatusBadge } from '../approval-status'
 import { requestTypeLabel } from '../labels'
 
 const HOUR_MS = 60 * 60 * 1000

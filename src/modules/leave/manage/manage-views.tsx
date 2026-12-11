@@ -34,8 +34,8 @@ import { formatDayRange } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { formatDay } from '@/modules/people/dates'
 import { formatDays, LeaveColorDot } from '../leave-parts'
+import { LeaveStatusBadge } from '../leave-status'
 import { signedDays } from '../ledger/ledger-list'
-import { LeaveStatusBadge } from '../requests/leave-request-page'
 
 const PAGE_SIZE = 50
 

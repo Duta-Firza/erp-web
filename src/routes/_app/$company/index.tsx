@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { HouseIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { getGetApprovalsSummaryQueryOptions } from '@/api/generated/endpoints/approvals/approvals'
 import {
   getGetMyAttendanceTodayQueryOptions,
   useGetMyAttendanceToday,
@@ -11,6 +12,7 @@ import { HomeGreeting } from '@/app/home-greeting'
 import { isEmployed, useActiveCompany } from '@/app/navigation'
 import { EmptyState } from '@/components/empty-state'
 import { PageHeader } from '@/components/page-header'
+import { settleWithin } from '@/lib/settle-within'
 import { isNotAnEmployee, TodayCard } from '@/modules/attendance/clock/today-card'
 import { pageHelp } from '@/modules/help/content/page-help'
 import { useMe } from '@/modules/iam/session'
@@ -19,16 +21,24 @@ import { findCompany } from '@/modules/org/active-company'
 import { PushPromptCard } from '@/modules/platform/notifications/push-cards'
 
 export const Route = createFileRoute('/_app/$company/')({
-  // Home's requests start with the route chunk rather than after the first render, so the cards
-  // usually render with their data and do not shift the page (OPS-07). Not awaited.
-  loader: ({ context, params }) => {
+  // Home's requests start with the route chunk rather than after the first render (OPS-07). The
+  // page waits, at most a second, for the two that decide its layout (OPS-08): the waiting
+  // approvals count (a second line and a button in the greeting) and the Today card (the leave
+  // card sits under it). It then renders once, in its final shape, instead of shifting.
+  loader: async ({ context, params }) => {
     const { queryClient, me } = context
-    void queryClient.prefetchQuery(getGetMyAttendanceTodayQueryOptions())
+    const layout: Promise<unknown>[] = [
+      queryClient.prefetchQuery(getGetMyAttendanceTodayQueryOptions()),
+    ]
     const company = findCompany(me, params.company)
     if (company && isEmployed(me, company)) {
       void queryClient.prefetchQuery(getListMyLeaveBalancesQueryOptions())
       void queryClient.prefetchQuery(getListWorkLocationsQueryOptions({ limit: 100 }))
     }
+    if (company?.canApprove) {
+      layout.push(queryClient.ensureQueryData(getGetApprovalsSummaryQueryOptions()))
+    }
+    await settleWithin(Promise.allSettled(layout))
   },
   component: HomePage,
 })

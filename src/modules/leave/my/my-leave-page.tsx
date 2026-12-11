@@ -3,8 +3,6 @@ import { CalendarCheckIcon, InfoIcon, WifiOffIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  getListMyLeaveRequestsQueryKey,
-  listMyLeaveRequests,
   useGetMyLeaveUsage,
   useListMyLeaveBalances,
   useListMyLeaveTypes,
@@ -34,8 +32,7 @@ import { todayIn, useCompanyTimezone } from '@/modules/people/dates'
 import { formatDays, LeaveColorDot } from '../leave-parts'
 import { BalanceCard } from './balance-card'
 import { LeaveRequestRows } from './leave-request-rows'
-
-const PAGE_SIZE = 20
+import { myLeaveRequestList, upcomingLeaveList } from './my-leave-queries'
 
 /**
  * "Ajukan cuti": the LEV-04 form. Disabled offline, with the reason next to it (LEV-06).
@@ -153,11 +150,7 @@ export function MyLeavePage() {
 
 function UpcomingLeave({ today, code, table }: { today: string; code: string; table: boolean }) {
   const { t } = useTranslation('leave')
-  const params = { status: Statuses.approved, from: today, limit: PAGE_SIZE }
-  const list = useCursorList({
-    queryKey: getListMyLeaveRequestsQueryKey(params),
-    fetchPage: (cursor, signal) => listMyLeaveRequests({ ...params, cursor }, { signal }),
-  })
+  const list = useCursorList(upcomingLeaveList(today))
   // Soonest first: the list comes newest first.
   const items = [...(list.items ?? [])].sort((a, b) => a.startDate.localeCompare(b.startDate))
   return (
@@ -184,15 +177,7 @@ function MyLeaveRequests({ code, table, today }: { code: string; table: boolean;
   const [status, setStatus] = useState<StatusFilter>('all')
   const currentYear = Number(today.slice(0, 4))
   const [year, setYear] = useState(currentYear)
-  const params = {
-    ...(status !== 'all' && { status }),
-    year,
-    limit: PAGE_SIZE,
-  }
-  const list = useCursorList({
-    queryKey: getListMyLeaveRequestsQueryKey(params),
-    fetchPage: (cursor, signal) => listMyLeaveRequests({ ...params, cursor }, { signal }),
-  })
+  const list = useCursorList(myLeaveRequestList(status, year))
   const options: { value: StatusFilter; label: string }[] = [
     { value: 'all', label: t('my.statusAll') },
     ...Object.values(Statuses).map((value) => ({ value, label: t(`detail.status.${value}`) })),

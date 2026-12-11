@@ -102,6 +102,29 @@ describe('the approvals inbox', () => {
     await waitFor(() => expect(within(list).getAllByRole('article')).toHaveLength(1))
   })
 
+  it("asks for the list and the types once: the route's loaders and the page share them (OPS-08)", async () => {
+    serveInbox([approvalListItemOf(dewiLeaveApproval())])
+    const asked: string[] = []
+    server.use(
+      signedInAs(meFixtures.companyAdmin),
+      http.get('/api/v1/approvals/inbox', ({ request }) => {
+        asked.push(`inbox?${new URL(request.url).searchParams.toString()}`)
+        return HttpResponse.json<ApprovalList>({
+          data: [approvalListItemOf(dewiLeaveApproval())],
+          nextCursor: null,
+        })
+      }),
+      http.get('/api/v1/approval-request-types', () => {
+        asked.push('types')
+        return HttpResponse.json([{ type: 'leave_request' }, { type: 'attendance_correction' }])
+      }),
+    )
+    renderRoute('/df/approvals')
+
+    await screen.findByRole('list', { name: 'Daftar pengajuan' })
+    expect(asked.sort()).toEqual(['inbox?view=pending&limit=20', 'types'])
+  })
+
   it('says when nothing waits', async () => {
     serveInbox([])
     renderRoute('/df/approvals')

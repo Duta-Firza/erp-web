@@ -4,11 +4,12 @@ import { useActiveCompany } from '@/app/navigation'
 import { PageHeader } from '@/components/page-header'
 import { SubNav, type SubNavItem } from '@/components/sub-nav'
 import { mediaQueries } from '@/lib/media'
+import { settleWithin } from '@/lib/settle-within'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { pageHelp } from '@/modules/help/content/page-help'
 import { useCan } from '@/modules/iam/permissions'
 import { NewLeaveButton } from '@/modules/leave/my/my-leave-page'
-import { useShowsLeaveTeam } from '@/modules/leave/team/team-calendar-page'
+import { prefetchMyTeam, useShowsLeaveTeam } from '@/modules/leave/team/use-shows-leave-team'
 
 /**
  * "Cuti" (LEV-06): "Saya", with "Tim" (LEV-07) for managers and HR and "Kelola" (LEV-08) for HR.
@@ -17,6 +18,9 @@ import { useShowsLeaveTeam } from '@/modules/leave/team/team-calendar-page'
  * on "Saya" from 1024 px.
  */
 export const Route = createFileRoute('/_app/$company/leave/_tabs')({
+  // Whether the "Saya | Tim" tabs show depends on the direct reports, so the page waits for them,
+  // at most a second, rather than pushing the content down when they land (OPS-08).
+  loader: ({ context }) => settleWithin(prefetchMyTeam(context.queryClient)),
   component: LeaveLayout,
 })
 

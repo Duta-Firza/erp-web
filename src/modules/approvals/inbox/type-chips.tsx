@@ -4,6 +4,7 @@ import { useListApprovalRequestTypes } from '@/api/generated/endpoints/approvals
 import type { ApprovalRequestType } from '@/api/generated/model'
 import { cn } from '@/lib/utils'
 import { requestTypeLabel } from '../labels'
+import { REQUEST_TYPES_STALE_TIME } from './inbox-queries'
 
 interface TypeChipsProps {
   value: ApprovalRequestType | undefined
@@ -20,7 +21,7 @@ interface TypeChipsProps {
 export function TypeChips({ value, onChange, counts, className }: TypeChipsProps) {
   const { t } = useTranslation('approvals')
   const name = useId()
-  const types = useListApprovalRequestTypes({ query: { staleTime: 10 * 60_000 } })
+  const types = useListApprovalRequestTypes({ query: { staleTime: REQUEST_TYPES_STALE_TIME } })
   const total = counts ? [...counts.values()].reduce((sum, count) => sum + count, 0) : undefined
   const options: { value: ApprovalRequestType | undefined; label: string }[] = [
     {

@@ -188,6 +188,18 @@ export default defineConfig(({ mode }) => {
               // dependencies, sonner and the class helpers. Icons and the primitives only some pages
               // use (tabs, switch, popover, label) ship with those pages instead. The `radix-ui`
               // barrel is left out on purpose: as a group member it would pull in every primitive.
+              // OPS-08: the app code the entry loads, in one chunk instead of about twenty small
+              // ones. Each file costs a round trip, six at a time over HTTP/1.1.
+              { name: 'app', test: /[\\/]src[\\/]/, tags: ['$initial'], priority: 5 },
+              // OPS-08: the components, helpers and icons that two or more pages share, in one
+              // chunk (about 22 KiB gzip) instead of dozens of 1–2 KiB files. Loaded with the first
+              // page and cached for the others.
+              {
+                name: 'shared',
+                test: /[\\/]src[\\/](components|lib)[\\/]|lucide-react/,
+                minShareCount: 2,
+                priority: 3,
+              },
               {
                 name: 'ui',
                 test: /node_modules[\\/](@radix-ui[\\/]react-(?!tabs|switch|popover|label)[^\\/]+|sonner|cn|class-variance-authority)[\\/]/,

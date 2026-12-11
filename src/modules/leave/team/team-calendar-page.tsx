@@ -65,18 +65,6 @@ interface TeamCalendarPageProps {
   onSearchChange: (search: TeamLeaveSearch) => void
 }
 
-/** Whether "Tim" applies (LEV-07): the user has reports, or reads every leave record. */
-export function useShowsLeaveTeam(): boolean {
-  const company = useActiveCompany()
-  const can = useCan()
-  const team = useGetMyTeam(
-    { include: 'direct' },
-    { query: { enabled: Boolean(company), retry: false } },
-  )
-  const readsCompany = Boolean(company && can('leave.record.read', company.id))
-  return readsCompany || (team.data?.data.length ?? 0) > 0
-}
-
 function useWeekdayFormat() {
   const { i18n } = useTranslation()
   const locale = formatLocale(i18n.resolvedLanguage ?? 'id')

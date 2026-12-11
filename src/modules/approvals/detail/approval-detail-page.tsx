@@ -17,7 +17,6 @@ import {
   useReassignApproval,
   useWithdrawApproval,
 } from '@/api/generated/endpoints/approvals/approvals'
-import type { ApprovalDetail } from '@/api/generated/model'
 import { isApiProblem } from '@/api/problem'
 import { useActiveCompany } from '@/app/navigation'
 import { Avatar } from '@/components/avatar'
@@ -32,23 +31,14 @@ import { formatDayRange } from '@/lib/format'
 import { refetchOnImageError } from '@/lib/presigned-image'
 import { useOnlineStatus } from '@/lib/use-online-status'
 import { cn } from '@/lib/utils'
+import { ApprovalStatusBadge } from '../approval-status'
 import { requestTypeLabel } from '../labels'
 import { invalidateApprovals } from '../use-approvals-summary'
-import { ApprovalHistory, ApprovalStatusBadge, ApprovalSteps } from './approval-timeline'
+import { ApprovalHistory, ApprovalSteps } from './approval-timeline'
 import { decisionErrorMessage } from './decision-error'
+import { decisionSummary } from './decision-summary'
 import { ReassignSheet } from './reassign-sheet'
 import { useDecision } from './use-decision'
-
-/** What the decision sheets show about the request: "Cuti tahunan · Budi Santoso · 10–12 Des". */
-export function decisionSummary(
-  item: Pick<ApprovalDetail, 'card' | 'requester'>,
-  language: string,
-): string {
-  const period = item.card.period
-    ? formatDayRange(item.card.period.from, item.card.period.to, language)
-    : undefined
-  return [item.card.title, item.requester.fullName, period].filter(Boolean).join(' · ')
-}
 
 interface ApprovalDetailViewProps {
   instanceId: string

@@ -70,5 +70,8 @@ test('a member without the permission sees no access and no menu entry', async (
 
   await expect(page.getByText('Tidak ada akses')).toBeVisible()
   await page.goto('/df18/more')
-  await expect(page.getByRole('link', { name: /Pengaturan/ })).toHaveCount(0)
+  // Wait for the page, or the count below would pass before it rendered.
+  await expect(page.getByRole('heading', { level: 1, name: 'Lainnya' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Pengaturan notifikasi' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /^Pengaturan(?! notifikasi)/ })).toHaveCount(0)
 })

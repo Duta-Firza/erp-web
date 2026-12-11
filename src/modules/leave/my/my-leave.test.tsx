@@ -185,6 +185,26 @@ describe('my leave (LEV-06)', () => {
     )
   })
 
+  it("asks for each list once: the route's loader and the page share their queries (OPS-08)", async () => {
+    const api = fakeMyLeave()
+    let balances = 0
+    server.use(
+      http.get('/api/v1/me/leave/balances', () => {
+        balances += 1
+        return HttpResponse.json<MyLeaveBalanceList>([annualBalanceFixture(TODAY)])
+      }),
+    )
+    renderRoute('/df/leave')
+
+    await screen.findByRole('list', { name: 'Daftar pengajuan cuti' })
+    await screen.findByRole('list', { name: 'Cuti mendatang' })
+    expect(balances).toBe(1)
+    expect(api.asked.map((params) => params.toString()).sort()).toEqual([
+      `status=approved&from=${TODAY}&limit=20`,
+      'year=2026&limit=20',
+    ])
+  })
+
   it('filters the requests by status and opens the rules of another type', async () => {
     const api = fakeMyLeave()
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })

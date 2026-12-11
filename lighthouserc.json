@@ -111,7 +111,7 @@
             "categories:performance": [
               "error",
               {
-                "minScore": 0.55
+                "minScore": 0.71
               }
             ],
             "categories:accessibility": [
@@ -147,13 +147,13 @@
           }
         },
         {
-          "matchingUrlPattern": "/df/(leave|approvals)$",
+          "matchingUrlPattern": "/df/leave$",
           "aggregationMethod": "median-run",
           "assertions": {
             "categories:performance": [
               "error",
               {
-                "minScore": 0.55
+                "minScore": 0.8
               }
             ],
             "categories:accessibility": [
@@ -183,7 +183,49 @@
             "cumulative-layout-shift": [
               "error",
               {
-                "maxNumericValue": 0.25
+                "maxNumericValue": 0.1
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/df/approvals$",
+          "aggregationMethod": "median-run",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.79
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "largest-contentful-paint": [
+              "warn",
+              {
+                "maxNumericValue": 2500
+              }
+            ],
+            "total-blocking-time": [
+              "warn",
+              {
+                "maxNumericValue": 200
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.1
               }
             ]
           }

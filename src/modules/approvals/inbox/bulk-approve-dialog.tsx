@@ -12,9 +12,7 @@ import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { REASON_MAX } from '../detail/decision-sheet'
 import { invalidateApprovals } from '../use-approvals-summary'
-
-/** The most requests one bulk approval takes (APR-02). */
-export const BULK_MAX = 50
+import { BULK_MAX } from './bulk'
 
 interface BulkApproveDialogProps {
   open: boolean

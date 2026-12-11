@@ -22,9 +22,10 @@ import { PushPromptCard } from '@/modules/platform/notifications/push-cards'
 
 export const Route = createFileRoute('/_app/$company/')({
   // Home's requests start with the route chunk rather than after the first render (OPS-07). The
-  // page waits, at most a second, for the two that decide its layout (OPS-08): the waiting
-  // approvals count (a second line and a button in the greeting) and the Today card (the leave
-  // card sits under it). It then renders once, in its final shape, instead of shifting.
+  // page waits, at most a second, for the ones that decide its first screen (OPS-08): the waiting
+  // approvals count (a second line and a button in the greeting), the Today card (the leave card
+  // sits under it) and the leave balances (the leave card). It then renders once, in its final
+  // shape, instead of shifting.
   loader: async ({ context, params }) => {
     const { queryClient, me } = context
     const layout: Promise<unknown>[] = [
@@ -32,7 +33,7 @@ export const Route = createFileRoute('/_app/$company/')({
     ]
     const company = findCompany(me, params.company)
     if (company && isEmployed(me, company)) {
-      void queryClient.prefetchQuery(getListMyLeaveBalancesQueryOptions())
+      layout.push(queryClient.prefetchQuery(getListMyLeaveBalancesQueryOptions()))
       void queryClient.prefetchQuery(getListWorkLocationsQueryOptions({ limit: 100 }))
     }
     if (company?.canApprove) {
